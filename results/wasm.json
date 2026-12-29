@@ -1,0 +1,127 @@
+{
+  "node": "v22.21.0",
+  "wasm_bytes": 145415,
+  "host_imports": 0,
+  "rows": [
+    {
+      "n": 4,
+      "seed": 77,
+      "pitch": 500,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "10",
+        "14",
+        "15",
+        "8"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 179.76600000000008
+    },
+    {
+      "n": 8,
+      "seed": 118,
+      "pitch": 760,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "26",
+        "6",
+        "255",
+        "128"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 92.349917
+    },
+    {
+      "n": 16,
+      "seed": 2041,
+      "pitch": 640,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "51561",
+        "59807",
+        "65535",
+        "32768"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 1683.1368749999997
+    },
+    {
+      "n": 32,
+      "seed": 71,
+      "pitch": 555,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "3944620040",
+        "486547464",
+        "4294967295",
+        "2147483648"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 3407.717291000001
+    },
+    {
+      "n": 64,
+      "seed": 71,
+      "pitch": 555,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "7208187344860602120",
+        "6199451723627503624",
+        "18446744073709551615",
+        "9223372036854775808"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 1468.3087500000001
+    },
+    {
+      "n": 64,
+      "seed": 9,
+      "pitch": 500,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "14601367873206680624",
+        "18438800927768445048",
+        "18446744073709551615",
+        "9223372036854775808"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 2293.4792909999996
+    },
+    {
+      "n": 64,
+      "seed": 33547,
+      "pitch": 610,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "17457213556964557921",
+        "739724775580075105",
+        "18446744073709551615",
+        "9223372036854775808"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 2593.961292
+    },
+    {
+      "n": 64,
+      "seed": 4294967295,
+      "pitch": 680,
+      "native_plan_match": true,
+      "queries": [
+        "0",
+        "10651366259737862996",
+        "10390298510831510268",
+        "18446744073709551615",
+        "9223372036854775808"
+      ],
+      "positions_scores_and_risks_match": true,
+      "one_prepare_ms": 279.12870900000416
+    }
+  ]
+}

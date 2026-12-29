@@ -1,0 +1,26 @@
+{
+  "host_machine": "arm64",
+  "unicorn_version": "2.1.4",
+  "table_bytes": 4016,
+  "table_sha256": "1b963b775494fdf3dd67bd85257154c2401cfcb69d8211c438facfcb1378350b",
+  "native_c": {
+    "profiles": 100,
+    "plans_sha256": "dfe5a9565aaee632c162f66996b0db64e8f168c857e3e0f3e5e7b56155a7c217"
+  },
+  "cortex_m4_emulated": {
+    "code_section_bytes": 466,
+    "allocated_section_bytes": 482,
+    "code_sha256": "2e029c7675feb99d178024c0aa047f6c15c41773c89e901c1b4e0475f5ce6b01",
+    "profiles": 100,
+    "plans_sha256": "dfe5a9565aaee632c162f66996b0db64e8f168c857e3e0f3e5e7b56155a7c217"
+  },
+  "rv32im_emulated": {
+    "code_section_bytes": 1004,
+    "allocated_section_bytes": 1004,
+    "code_sha256": "1dd611c70f33cb6b72c06a7aa56f162526b108a2cf1544839a666e364a4a1303",
+    "profiles": 100,
+    "plans_sha256": "dfe5a9565aaee632c162f66996b0db64e8f168c857e3e0f3e5e7b56155a7c217"
+  },
+  "all_masks_and_integer_losses_match": true,
+  "physical_board_tested": false
+}

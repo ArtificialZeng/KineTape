@@ -1,0 +1,86 @@
+# KineTape · 让机器人在行动前比较多种未来
+
+[English](README.md) · [更换派单](results/dispatch.html) · [会车实验](results/lab.html) · [MuJoCo 车队回放](results/replay.html) · [验证原理](docs/contract.md)
+
+[测试范围与记录](docs/validation.md) · [标准库离线核验器](benchmarks/check_release.py)
+
+解压后在项目根目录运行 `python -m benchmarks.check_release`，只用 Python 标准库即可从车尾反向求解，复算 101 份派单。
+
+**如果 64 台移动机器人各有两个动作，能否找出全队最优方案，又不逐个跑完 2⁶⁴ 种组合？**
+
+KineTape 把指定的动作选择编译成一组带条件的局部轨迹。某辆车的下一步只受几台邻车影响时，很多全局方案会共用同一行数据。程序根据每一步所有可能的位置重新找邻居。哪怕两台车分别改道都没有影响，只有同时改道才会相遇，这次相遇也会进入计算。
+
+![会车实验界面](docs/lab.png)
+
+## 把固定车队的调度结果表装进 4,016 字节
+
+双击 [dispatch.html](results/dispatch.html)，选一辆车，拖动目标距离，观察哪几辆车需要一起减速。你可以重排 101 份示例派单、修改任意车辆的目标，并导出自己的速度方案。
+
+![离线车队调度](docs/dispatch.png)
+
+在这一条固定车队上，每台车的结果最多取决于自己和前两台车的选择。领车 2 种、第二台车 4 种、其余 62 台车各 8 种，共 502 项。每项两个 32 位整数，分别记录最终位移和间距代价。更换目标后，动态规划只需重新读取和组合这些数据。
+
+[结果表](edge/platoon.bin)占 **4,016 字节**。[C 求解器](edge/dispatch.h)编译为 WebAssembly 后另占 **657 字节**。网页还包含界面和示例派单。原生 C、Cortex-M4 与 RV32IM 指令模拟器在 100 份派单上输出完全相同的 64 位方案和整数损失。[跨架构记录](results/edge.json)覆盖指令模拟，尚无实体开发板验证。表内不含完整轨迹和物理引擎，换场景、初始状态、车辆模型或动作窗口需要重新计算。
+
+## 一分钟体验
+
+下载后双击 [lab.html](results/lab.html)，断网也能操作。先保留 32 辆车和 55.5 cm 间隔，点「各自决策」，再点「联合最优」。两种策略都允许每辆车选择左右两条路线。红色标出相距不足 40 cm 的采样车对。点一台车的编号，可以看单独改动造成的损失。把车数改成 64，会在本机重新编译和求解。
+
+这个页面内置 Rust 编译成的 WebAssembly。它使用平面运动学和局部感知控制。第二个页面 [replay.html](results/replay.html) 使用提前记录的 MuJoCo 物理轨迹，展示换道和刹车如何影响后车。三个页面各自独立，无需安装工具。
+
+## 真正节省了什么
+
+| 实验 | 实测结果 | 解释 |
+|---|---|---|
+| [64 辆车，100 份派单](docs/dispatch.md) | 相对各车独立选择，平均降损 **20.59%**。相对三个起点的单车翻转搜索，平均降损 **3.49%**，98 胜 2 平 | 固定一个 MuJoCo 物理场景，只换交付目标。派单损失由到位误差和跟车距离不足组成 |
+| [64 个同时生效的路线选择](results/audit_crossing.json) | 25,386 次局部转移编译完成。独立编写的 Python 动力学核验 149,112 次局部转移，另复跑 412 条完整轨迹 | 审核找到七项真正的六车联合效应。全局组合数表示覆盖范围，未逐一运行约 1.84 × 10¹⁹ 条轨迹 |
+| [16 辆车会车](results/native.json) | 本机编译加规划中位数 **11.00 ms**，同一 Rust 动力学的专用穷举 **2,608.94 ms** | 同一台 M3 Max，单线程，各七轮。4 辆车时穷举更快。这里只对比求最优方案的方法 |
+| [24 辆车，一次刹车](results/mujoco.json) | 有了基准轨迹后重算 471 个车步。完整重跑需 2,640，已知受影响车道的手工方案需 540 | 逐字节对齐连续仿真。车步数与耗时分别统计 |
+| [50 个会车变体](results/route_sweep.json) | 简单的左右分流规则 **50 次全部追平最优** | 规则是在看到初步结果后加入的。此任务有几何捷径，穷举耗时不能代表专用方法耗时 |
+| [换道](results/merge.json) | 第 69 帧出现基准轨迹中不存在的跨车道感知关系，邻道三车末端少走约 19、13、7 cm | 基准轨迹上的固定邻接图会遗漏这条关系 |
+
+![MuJoCo 回放](docs/replay.png)
+
+**边界很重要。** MuJoCo 模型为每台车独立计算车轮、底盘和地面接触，车与车通过传感器和速度控制相互作用。没有做统一的车间刚体接触求解或实体机器人实验。64 车派单只有 0.48 秒决策窗口。目标、动力学、时间步和可用动作都固定时，最优性才具有这里的含义。
+
+## 两台车就能推翻一种直觉
+
+起点在 −2 m 和 +2 m。两车各有一次向内移动 1.5 m 的机会。移动各得 1 分，每感知到一辆邻车扣 3 分，半径为 1 m。四个方案的总分依次为 0、1、1、−4。分别评估会让两辆车都移动，联合规划只选一辆。运行 [最小实例](examples/meeting.py) 可以复核。
+
+## 本地安装
+
+在已装 Rust、Python 3.12 和 uv 的系统上，从项目根目录执行以下命令。首次构建需要下载依赖。
+
+~~~sh
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements-tested.txt
+maturin develop --release --locked
+python -m examples.meeting
+python -m pytest -q
+cargo test --locked --release
+~~~
+
+~~~sh
+python -m examples.mujoco_fleet --merge
+python -m examples.mujoco_family
+python -m examples.mujoco_64
+python -m examples.dispatch_sweep
+cargo run --release --locked --bin measure
+cargo build --release --locked --bin crossing
+python -m benchmarks.audit_crossing
+~~~
+
+[接口与正确性证明](docs/contract.md) · [完整测量方法](docs/measurements.md) · [原始结果](results) · [前人工作](docs/prior-art.md)
+
+## 哪些情况要放弃压缩
+
+每个局部模型必须确定、同步、完整暴露状态，只看自己的动作和指定范围内的邻居。奖励能分解成每一步各车的整数分数。全局共享状态、不断前进的隐式随机数源、不可见的远距离通信都会破坏保证。开关写入不能冲突。
+
+在 [反例](results/dense_limit.json) 中，每台车都能读到所有开关，而且输出能区分所有组合。8 个开关就要 256 行。设上限为 256 行时，10 个开关会触发错误。另一个瓶颈是联合求解时同时耦合的开关数。两者最坏情况都呈指数增长。
+
+## 研究位置
+
+[World Labs 的机器人仿真工作](https://worldlabs.ai/blog/real-to-sim-to-real)关注把现实交互转为可评估策略的仿真。[V-JEPA 2](https://ai.meta.com/research/vjepa)研究由动作驱动的预测和规划。KineTape 处理其中一个具体的计算问题，即当一个局部转移模型可用时，如何在多台机器人之间共享不同动作方案的计算、优化全队目标并验证结果。这里没有训练视觉基础模型。
+
+差分仿真、条件执行、变量消元与 Shapley 分解均有先例。本项目独立实现了根据多种可达位置动态构造相遇条件、保留邻居缺席分支、按位合并相同输出，并交给另一套程序逐格核验的完整流程。尚无全球首创、第三方认证或行业影响力结论。

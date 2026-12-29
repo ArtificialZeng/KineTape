@@ -1,0 +1,40 @@
+{
+  "mujoco": "4.2.0",
+  "numpy": "2.6.0",
+  "cars": 24,
+  "lanes": 4,
+  "ticks": 110,
+  "seconds_per_tick": 0.04,
+  "mujoco_substeps_per_evaluation": 20,
+  "action_edits": 25,
+  "snapshots_compared_per_pair": 2664,
+  "float64_per_snapshot": 62,
+  "both_wheels_touching_samples": [
+    2568,
+    2575
+  ],
+  "base_vs_continuous_byte_equal": true,
+  "fork_vs_continuous_byte_equal": true,
+  "fork_vs_rerun_byte_equal": true,
+  "known_lane_suffix_vs_continuous_byte_equal": true,
+  "fork_evaluations": 471,
+  "rerun_evaluations": 2640,
+  "known_lane_suffix_evaluations": 540,
+  "single_run_seconds": {
+    "record": 2.289913459098898,
+    "fork": 0.3306141250068322,
+    "rerun": 1.2405461659654975,
+    "known_lane_suffix_record": 0.20293587492778897
+  },
+  "first_slowdown_tick": [
+    21,
+    27,
+    34,
+    42,
+    50,
+    58
+  ],
+  "minimum_sampled_center_gap_m": 0.36168394894756,
+  "sensor_edges_gained": 4,
+  "sensor_edges_lost": 4
+}

@@ -1,0 +1,110 @@
+# KineTape
+
+**Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](results/dispatch.html) · [Live lab](results/lab.html) · [MuJoCo replay](results/replay.html)
+
+[Validation record](docs/validation.md) · [Check the release offline](benchmarks/check_release.py)
+
+Run `python -m benchmarks.check_release` in an extracted checkout to recompute all 101 dispatch decisions with only the Python standard library.
+
+A robot changes lanes. The car behind it speeds up. A driver in another lane brakes. Which of these reactions would survive if several commands changed at once?
+
+KineTape takes a deterministic local simulator, a recorded control sequence and up to 64 groups of alternative actions. It builds conditional trajectories for every subset of the alternatives. It can recover an individual trajectory, find a joint plan that maximizes an additive integer score, and assign exact Shapley credit to each intervention. Its cost depends on how many choices interact locally and how those interactions couple during planning.
+
+![The self-contained crossing experiment](docs/lab.png)
+
+**Open the downloaded [lab.html](results/lab.html) offline.** Select 64 vehicles, switch from independent choices to joint optimization, then change any route. A Rust kernel compiled to WebAssembly runs the kinematic crossing experiment inside the page. It checks the chosen optimal plan by rerunning the full fleet. The second file, [replay.html](results/replay.html), plays measured MuJoCo trajectories and single-intervention replays.
+
+## Dispatch without a simulator on the device
+
+The [offline dispatch lab](results/dispatch.html) is the shortest path from a MuJoCo experiment to a new decision. Select a robot and move its target. The browser reoptimizes the entire platoon using a **4,016-byte table and a 657-byte C-to-Wasm solver**. No physics calls are made when only these goals change.
+
+![Goal editing and offline dispatch](docs/dispatch.png)
+
+The table contains just the terminal displacement and spacing cost for 502 local choices. It covers one fixed initial state, controller, speed menu and horizon. It cannot replace a general physics engine. The [same C source](edge/dispatch.h) produced identical masks and integer losses on the host and in instruction emulators for Cortex-M4 and RISC-V RV32IM across 100 profiles. See the [format, proof, and reproduction instructions](edge/README.md).
+
+## The smallest counterexample
+
+Two robots start at −2 m and +2 m. Each can step 1.5 m toward the center for a reward of 1. Each pays 3 for detecting a neighbor within 1 m. Neither move in isolation reveals the encounter. A simulator that freezes the original neighbor graph will get the joint plan wrong.
+
+| Moves | None | Left robot | Right robot | Both |
+|---|---:|---:|---:|---:|
+| Score | 0 | 1 | 1 | −4 |
+
+The [12-call local check](examples/meeting.py) recovers this table, a best score of 1 and Shapley credits of −2 for each switch. The larger tests include interactions involving six choices simultaneously.
+
+## Use your own simulator
+
+Install a recent stable Rust toolchain, Python 3.12 and uv. From a source checkout on macOS or Linux, create an environment and build the extension in place. Pinned dependencies document the author's tested macOS environment. The MuJoCo package is optional for the core.
+
+~~~sh
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements-tested.txt
+maturin develop --release --locked
+python -m examples.meeting
+python -m pytest -q
+cargo test --release --locked
+~~~
+
+~~~python
+import numpy as np
+from kinetape import Tape, Edit
+from kinetape.verify import verify
+from examples.meeting import Corridor, reward
+
+tape = Tape(Corridor(), [[-2., 0.], [2., 0.]], np.zeros((2, 2, 1)))
+switches = [[Edit(0, 0, [1.5])], [Edit(0, 1, [-1.5])]]
+family = tape.compile(switches, reward)
+mask, value, peak_width = family.optimize()
+trajectory = family.states(mask)
+assert family.score(3) == -4 and value == 1
+assert sum(family.shapley()) == family.score(3) - family.score(0)
+verify(tape, switches, reward, family.program)
+~~~
+
+For a single edited run, use tape.fork(edits). The full baseline is tape.rerun(edits). Implement model.step(t,i,state,action,ids,neighbors) and model.radius, or implement the [Rust Local trait](src/lib.rs). States must include all private memory and start with planar coordinates. Neighbors are sorted by ID. Rewards and dynamics must use only declared inputs. Read the [precise contract, proof, and failure cases](docs/contract.md) before adapting a controller.
+
+## Evidence
+
+| Experiment | Finding | Evidence |
+|---|---|---|
+| A connected 64-cart MuJoCo platoon | 8,300 cart steps to record and compile. A separate verifier evaluated 9,776 local inputs. Eleven continuous runs matched all 21,824 snapshots byte for byte. | [Task](docs/mujoco-64.md) · [Data](results/mujoco64.json) |
+| 100 changes to delivery targets on the same physics | Mean loss decreased 20.59% versus independent decisions and 3.49% versus the best of three single-flip searches. The latter tied twice. Retargeting required zero additional physics calls, excluding verification. | [Protocol](docs/dispatch.md) · [All profiles](results/dispatch.json) |
+| 64 binary route choices in the planar crossing | 25,386 local transitions. A separately coded Python controller checked 149,112 local inputs and 412 full trajectories. Seven nonzero sixth-order interactions survived direct mixed-difference checks. | [Audit code](benchmarks/audit_crossing.py) · [Data](results/audit_crossing.json) |
+| Native planning, 16 simultaneous route choices | 11.00 ms median for compilation plus optimization versus 2,608.94 ms for a specialized exhaustive runner. Exhaustive search wins at four choices. | [Timing method](docs/measurements.md) · [Samples](results/native.json) |
+| Four MuJoCo brake commands | All 16 combinations and all 9,088 complete snapshots matched continuous physics. The compiler used 1,648 cart steps. A hand-partitioned prefix tree used 1,772. | [Protocol](docs/mujoco.md) · [Data](results/family.json) |
+| [50 crossing variants](results/route_sweep.json) | A bespoke left/right split rule **tied the optimum in all 50**. The task has exploitable geometric structure. | [Strong baseline](docs/measurements.md) |
+| One lane change | The new cross-lane sensor edge first appears at frame 69. The next lane's three carts lose roughly 19, 13 and 7 cm of progress. | [Data](results/merge.json) |
+| Browser portability | The embedded module has no host imports. Plans and five queried cases per configuration matched the native binary across eight settings. | [Node harness](benchmarks/wasm.mjs) · [Data](results/wasm.json) |
+
+![Recorded wheel-contact simulation](docs/replay.png)
+
+### Reproduce
+
+~~~sh
+python -m examples.mujoco_fleet
+python -m examples.mujoco_fleet --merge
+python -m examples.mujoco_family
+python -m examples.mujoco_64
+python -m examples.dispatch_sweep
+cargo build --locked --release --bin crossing
+cargo run --locked --release --bin measure
+python -m benchmarks.audit_crossing
+python -m examples.dense_limit
+~~~
+
+The [measurement guide](docs/measurements.md) covers rebuilding the standalone HTML, independent checks and which timings can be compared. All reported tests are author-run. No third-party certification is implied.
+
+## What scales, and what fails
+
+For every tick KineTape indexes all possible positions. It intersects compatible branch conditions and preserves the cases where a neighbor is absent. Bitwise identical sibling outputs are folded. The [independent checker](kinetape/verify.py) works from the opposite direction. It scans all potentially interacting pairs and enumerates the support of local inputs, then compares every compatible output row. This verifies coverage by induction without enumerating every global assignment.
+
+A binary menu of 64 choices has 18,446,744,073,709,551,616 assignments. That number describes the domain. There was no exhaustive run of that size. A dense [negative control](results/dense_limit.json) uses every bit at every actor and hits the configured 256-row cap at ten switches. Both local compilation and variable elimination can require exponential work. The program raises a limit error when its configured budget is exhausted.
+
+The MuJoCo examples run one rigid-body system per cart with wheel–ground contact. Carts interact through local range feedback. The 64-cart test uses a short 0.48 s decision window, synthetic objectives and no inter-cart impact solver. The crossing controller is a separate kinematic model. Results do not establish real-world driving performance or accelerate arbitrary MuJoCo scenes.
+
+## Research context
+
+[World Labs](https://worldlabs.ai/blog/real-to-sim-to-real) describes grounding robot simulators in real interactions. [V-JEPA 2](https://ai.meta.com/research/vjepa) explores action-conditioned prediction and planning. KineTape addresses a complementary systems question once a local transition model is available. How can many action choices share simulation while keeping the resulting decisions auditable?
+
+There is substantial prior work on differential simulation, conditional execution, graphical models, variable elimination and Shapley credit. The [prior-art review](docs/prior-art.md) narrows the contribution to an implementation that derives conditions from changing spatial encounters, preserves both presence and absence, and lets an independent checker reconstruct the transitions. No priority or general performance claim is made.

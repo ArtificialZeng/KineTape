@@ -1,0 +1,304 @@
+{
+  "arch": "aarch64",
+  "os": "macos",
+  "rows": [
+    {
+      "all_pairs_masks": 16,
+      "best": -108,
+      "bitwise_states": 1408,
+      "compile_and_optimize_ns": [
+        1018583,
+        960000,
+        927917,
+        908875,
+        893209,
+        904208,
+        901541
+      ],
+      "exhaustive_score_count": 16,
+      "k": 4,
+      "mask": "0",
+      "median_compiled_ns": 908875,
+      "median_exhaustive_ns": 139209,
+      "ratio_of_medians": 0.1531662769907853,
+      "spec": {
+        "n": 4,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [
+        140042,
+        139333,
+        138417,
+        139209,
+        138625,
+        139334,
+        138833
+      ],
+      "stats": {
+        "evaluations": 611,
+        "incompatible_pairs": 3636,
+        "max_contexts": 14,
+        "max_reward_bits": 4,
+        "max_state_bits": 4,
+        "max_state_rows": 12,
+        "max_transition_bits": 4,
+        "reward_rows": 382,
+        "state_rows": 486
+      },
+      "width": 4,
+      "without_folding": {
+        "evaluations": 751,
+        "incompatible_pairs": 8390,
+        "max_contexts": 14,
+        "max_reward_bits": 4,
+        "max_state_bits": 4,
+        "max_state_rows": 14,
+        "max_transition_bits": 4,
+        "reward_rows": 751,
+        "state_rows": 755
+      }
+    },
+    {
+      "all_pairs_masks": 256,
+      "best": -820,
+      "bitwise_states": 45056,
+      "compile_and_optimize_ns": [
+        4038791,
+        4000209,
+        4008833,
+        4279333,
+        3658667,
+        4558250,
+        4948583
+      ],
+      "exhaustive_score_count": 256,
+      "k": 8,
+      "mask": "240",
+      "median_compiled_ns": 4038791,
+      "median_exhaustive_ns": 4550542,
+      "ratio_of_medians": 1.12670895820061,
+      "spec": {
+        "n": 8,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [
+        4465084,
+        4305208,
+        5071500,
+        4623375,
+        4550542,
+        4104584,
+        4611042
+      ],
+      "stats": {
+        "evaluations": 2200,
+        "incompatible_pairs": 14906,
+        "max_contexts": 54,
+        "max_reward_bits": 5,
+        "max_state_bits": 5,
+        "max_state_rows": 18,
+        "max_transition_bits": 8,
+        "reward_rows": 1029,
+        "state_rows": 1304
+      },
+      "width": 5,
+      "without_folding": {
+        "evaluations": 6094,
+        "incompatible_pairs": 447488,
+        "max_contexts": 79,
+        "max_reward_bits": 8,
+        "max_state_bits": 8,
+        "max_state_rows": 79,
+        "max_transition_bits": 8,
+        "reward_rows": 6094,
+        "state_rows": 6102
+      }
+    },
+    {
+      "all_pairs_masks": 4096,
+      "best": -1084,
+      "bitwise_states": 1081344,
+      "compile_and_optimize_ns": [
+        7199209,
+        7218000,
+        7336667,
+        7380584,
+        9107917,
+        7188500,
+        7358208
+      ],
+      "exhaustive_score_count": 4096,
+      "k": 12,
+      "mask": "8",
+      "median_compiled_ns": 7336667,
+      "median_exhaustive_ns": 115191584,
+      "ratio_of_medians": 15.700805829131948,
+      "spec": {
+        "n": 12,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [
+        130315125,
+        107848417,
+        112318500,
+        115191584,
+        136113417,
+        112491625,
+        116563000
+      ],
+      "stats": {
+        "evaluations": 3779,
+        "incompatible_pairs": 26618,
+        "max_contexts": 57,
+        "max_reward_bits": 6,
+        "max_state_bits": 6,
+        "max_state_rows": 20,
+        "max_transition_bits": 8,
+        "reward_rows": 1676,
+        "state_rows": 2142
+      },
+      "width": 6,
+      "without_folding": {
+        "evaluations": 21730,
+        "incompatible_pairs": 4204066,
+        "max_contexts": 260,
+        "max_reward_bits": 12,
+        "max_state_bits": 12,
+        "max_state_rows": 260,
+        "max_transition_bits": 12,
+        "reward_rows": 21730,
+        "state_rows": 21742
+      }
+    },
+    {
+      "all_pairs_masks": 66,
+      "best": -1718,
+      "bitwise_states": 23232,
+      "compile_and_optimize_ns": [
+        10945042,
+        10622750,
+        10395250,
+        11025917,
+        10996916,
+        14623291,
+        11279209
+      ],
+      "exhaustive_score_count": 65536,
+      "k": 16,
+      "mask": "8200",
+      "median_compiled_ns": 10996916,
+      "median_exhaustive_ns": 2608935709,
+      "ratio_of_medians": 237.24248771200945,
+      "spec": {
+        "n": 16,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [
+        2353502583,
+        2608935709,
+        2718239542,
+        2572115125,
+        2795440459,
+        2539546458,
+        2667307042
+      ],
+      "stats": {
+        "evaluations": 5498,
+        "incompatible_pairs": 40046,
+        "max_contexts": 57,
+        "max_reward_bits": 6,
+        "max_state_bits": 6,
+        "max_state_rows": 20,
+        "max_transition_bits": 8,
+        "reward_rows": 2377,
+        "state_rows": 3056
+      },
+      "width": 6,
+      "without_folding": null
+    },
+    {
+      "all_pairs_masks": 67,
+      "best": -4855,
+      "bitwise_states": 47168,
+      "compile_and_optimize_ns": [
+        18408875,
+        17024625,
+        17987709,
+        17444250,
+        16658542,
+        16820708,
+        16720625
+      ],
+      "exhaustive_score_count": 0,
+      "k": 32,
+      "mask": "3944620040",
+      "median_compiled_ns": 17024625,
+      "median_exhaustive_ns": null,
+      "ratio_of_medians": null,
+      "spec": {
+        "n": 32,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [],
+      "stats": {
+        "evaluations": 12139,
+        "incompatible_pairs": 88254,
+        "max_contexts": 61,
+        "max_reward_bits": 6,
+        "max_state_bits": 6,
+        "max_state_rows": 20,
+        "max_transition_bits": 8,
+        "reward_rows": 4993,
+        "state_rows": 6449
+      },
+      "width": 6,
+      "without_folding": null
+    },
+    {
+      "all_pairs_masks": 67,
+      "best": -10618,
+      "bitwise_states": 94336,
+      "compile_and_optimize_ns": [
+        38870708,
+        40739083,
+        35524500,
+        36133083,
+        37063208,
+        34560875,
+        36246709
+      ],
+      "exhaustive_score_count": 0,
+      "k": 64,
+      "mask": "7208187344860602120",
+      "median_compiled_ns": 36246709,
+      "median_exhaustive_ns": null,
+      "ratio_of_medians": null,
+      "spec": {
+        "n": 64,
+        "pitch_mm": 555,
+        "seed": 71
+      },
+      "specialized_exhaustive_ns": [],
+      "stats": {
+        "evaluations": 25386,
+        "incompatible_pairs": 182612,
+        "max_contexts": 67,
+        "max_reward_bits": 6,
+        "max_state_bits": 6,
+        "max_state_rows": 21,
+        "max_transition_bits": 8,
+        "reward_rows": 10179,
+        "state_rows": 13168
+      },
+      "width": 6,
+      "without_folding": null
+    }
+  ],
+  "single_thread": true,
+  "warmup": 1
+}

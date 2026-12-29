@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KineTape · 多机器人会车实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#10213a;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1280px,93%);margin:auto;padding-bottom:36px}header,section,.flex,.tools,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #ced8e7}
+header strong{font:bold 25px Arial;letter-spacing:-1px}header span{font-size:14px;border-left:1px solid #ccd6e4;color:#51617b;padding-left:18px;margin-left:6px}
+header em{margin-left:auto;color:#027765;font:600 13px ui-monospace,monospace}
+section{justify-content:space-between;gap:14px;margin:22px 0 16px}h1{margin:0;font-size:clamp(25px,2.4vw,38px);letter-spacing:-1px}p{color:#4d617b;margin:2px 0}small{font-size:13px;color:#51617b}
+button,select{font-family:inherit;font-size:14px;line-height:1.2;font-weight:600;display:inline-block;border-radius:9px;border:1px solid #d5dfea;background:white;color:inherit;cursor:pointer;padding:11px 14px}select{padding:9px 5px}button:hover{border-color:#2365ee;color:#1751cd}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fda315}button.active,.primary{color:white;background:#155ae8;border-color:#155ae8}button.primary:hover{color:white;background:#124ab9}label{display:flex;align-items:center;gap:8px;font-size:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.sim{background:#102139;color:#fff;border:1px solid #11223b;border-radius:18px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.tools{padding:14px 18px;background:#162a44;font-size:13px;color:#cfdfef}.tools span{white-space:nowrap}
+.key{display:inline-block;height:10px;width:10px;border-radius:4px;margin-right:6px}.push{margin-left:auto}
+canvas{display:block;width:100%;flex:none;contain:size;min-height:275px;max-height:330px;height:318px;cursor:crosshair;background:#11243b}
+.sim footer{padding:12px 18px}.sim footer input{flex:1;min-width:70px;accent-color:#67e6d4;cursor:pointer}.sim button{border:1px solid #42607b;background:#203c58;color:white;padding:8px 12px}
+#counter{font:600 14px ui-monospace,monospace}.paper{border:1px solid #d7e0eb;background:white;border-radius:18px;padding:17px 20px;min-width:0}h3{margin:0;font-size:17px}
+#cost{display:block;font:750 39px/1.3 -apple-system,system-ui;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+#risk{font-weight:650;color:#b04429}hr{border:none;border-top:1px solid #e0e6ef;margin:13px 0}.row{justify-content:space-between;gap:4px;font-size:14px;margin-top:10px}.bar{height:6px;margin-top:5px;border-radius:3px;background:#edf1f7}.bar i{display:block;height:100%;border-radius:4px;background:#889eb8}#progress{font-size:13px;color:#00766a;margin-top:15px}
+#mask{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:13px 0 7px}#mask button{font:600 13px ui-monospace,monospace;border-radius:6px;padding:7px 1px;min-width:0}#mask button[aria-pressed=true]{background:#155ae8;border-color:#155ae8;color:white}#mask button.warn{box-shadow:inset 0 -4px #ff7659}
+.controls,.metrics{margin-top:15px}.metrics{display:grid;grid-template-columns:2fr 1.35fr 1.35fr 1.4fr;gap:9px}
+.metrics div{padding:0 18px 0 0}.metrics b{display:block;font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:650}details{margin:16px 2px;font-size:14px}details p{margin-top:8px;max-width:920px}
+@media(max-width:970px){.split{grid-template-columns:1fr}.paper{padding:14px 16px}.scores{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}.scores hr{display:none}.metrics{grid-template-columns:1.6fr 1fr}.tools{gap:8px}.split{gap:12px}}
+@media(max-width:660px){header span{display:none}.scores{grid-template-columns:1fr}#mask{grid-template-columns:repeat(8,1fr)}.push{margin-left:0}.tools .push{width:100%}section{margin:14px 0 12px}main{width:94%}.tools{font-size:12px}.metrics{grid-template-columns:1fr 1fr}.metrics div:first-child{grid-column:1/-1}.metrics b{font-size:17px}button{padding:9px 10px}canvas{height:260px;min-height:220px}.tools,.sim footer{padding:11px 13px}}
+</style>
+<main>
+<header><svg width="33" height="32" viewBox="0 0 35 34" fill="none" aria-hidden="true"><g stroke-width="4.8" stroke-linecap="round"><path d="M4 5V29" stroke="currentColor"/><path d="M5 17H14Q17 17 20 13L26 5" stroke="#155ae8"/><path d="M5 17H14Q17 17 20 21L26 29" stroke="currentColor"/></g><circle cx="29" cy="5" r="4.4" fill="#155ae8"/><circle cx="29" cy="29" r="4.4" fill="currentColor"/></svg>
+<strong>KineTape</strong><span>多机器人会车实验室</span><em id="status">正在载入 Rust 内核…</em></header>
+<section><div><h1>每台车都能改道，怎样一起走？</h1><p>在原计划和联合最优间切换，或点击车号改变一台车的路线。</p></div>
+<div class="flex"><label>车数 <select id="count"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></label>
+<label>横向间隔 <select id="pitch"><option value="500">50 cm</option><option selected value="555">55.5 cm</option><option value="610">61 cm</option><option value="680">68 cm</option><option value="760">76 cm</option></select></label>
+<button id="shuffle">换一批车 ↻</button></div></section>
+<div class="split">
+<div class="sim">
+<div class="tools"><span><i class="key" style="background:#54dcce"></i>向上</span><span><i class="key" style="background:#ffd18a"></i>向下</span><span><i class="key" style="background:#ff735e"></i>距离小于 40 cm</span><span id="tickinfo" class="push"></span></div>
+<canvas id="plot" aria-label="会车轨迹，可点选车号切换路线"></canvas>
+<footer class="flex"><button id="play">▶ 播放</button><input type="range" aria-label="时间" id="tick" min="0" max="21" value="10" step="0.01"><b id="counter"></b><button id="peak">最拥挤时</button></footer>
+</div>
+<aside class="paper scores"><div><h3>当前方案损失 <small>越低越好</small></h3><b id="cost">—</b><p id="risk"></p><small id="regret"></small></div><div><hr>
+<h3>三种方案对比</h3><div id="bars"></div>
+<div id="progress">等待求解</div></div></aside></div>
+<div class="paper controls"><nav><h3>选择改道车辆</h3><span id="selection"></span><div class="push flex"><button id="base">原计划</button><button id="greedy">各自决策</button><button class="primary" id="joint">联合最优</button></div></nav>
+<div id="mask"></div><small>蓝色表示改道，红色下划线表示这一刻距离过近。显示时各轴独立缩放，轨迹仅作示意。</small></div>
+<div class="paper metrics">
+<div><small>可查询的二元组合数</small><b id="worlds"></b></div>
+<div><small>编译用局部转移次数</small><b id="evals"></b></div>
+<div><small>单次转移最多涉及的开关</small><b id="bits"></b></div>
+<div><small>本机编译、规划及最优回放</small><b id="elapsed"></b></div>
+</div>
+<details><summary>这些数字是怎样算出的？</summary>
+<p>浏览器使用内嵌的 Rust / WebAssembly 内核，离线执行 21 个时间步，每步 0.1 秒。每台车可以保留或反转最初 0.7 秒的横向指令。车会根据 81 厘米范围内的邻居调整速度。这个平面运动学模型不求解碰撞冲量，也不代表现实通行保障。</p>
+<p>损失由改道代价、减速和过近事件组成。每对车在每个计分时刻相距不足 40 厘米加 1,200 分，不足 28 厘米再加 8,000 分。“各自决策”让每辆车按单独改动是否改善原计划作选择。联合最优在给定二选一动作集合内最小化总损失。</p>
+<p>编译器只拆分可能改变一个局部输入的条件。全局组合数是可表示的配置数量，不代表实际逐个跑过这些世界。优化后再以全车两两测距重跑最优方案，检查每一帧状态和分数。切换方案直接读取条件表，改变车数、间隔或车辆偏好才重新编译。整套操作不需要服务器。<span id="seed"></span></p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US"),cv=$("plot"),ctx=cv.getContext("2d");
+let kernel,plan,data,mask=0n,seed=71,running=false,start=0,points=[],marked="",anim=0;
+function read(p){let result=JSON.parse(new TextDecoder().decode(new Uint8Array(kernel.memory.buffer,p,kernel.out_len())));if(result.error)throw Error(result.error);return result}
+function init(){
+ stop(); $("status").textContent="正在计算…";
+ try{let t=performance.now();plan=read(kernel.prepare(+$("count").value,seed,+$("pitch").value));
+ $("elapsed").textContent=(performance.now()-t).toFixed(1)+" ms";$("status").textContent="● 本机运行 · WASM";
+ $("worlds").textContent=fmt(1n<<BigInt(plan.spec.n));$("evals").textContent=fmt(plan.stats.evaluations);
+ $("bits").textContent=plan.stats.max_transition_bits+" / "+plan.spec.n;
+ $("seed").textContent=" 当前随机种子 "+seed+"。";
+ $("progress").textContent="✓ 最优方案通过 "+fmt(plan.verified_steps)+" 个车步的全量重跑核验";
+ $("bars").innerHTML="";
+ for(let [name,v,c] of [["原计划",plan.baseline,"#91a6c1"],["各自决策",plan.greedy_score,"#456594"],["联合最优",plan.best,"#0eaa94"]]){
+ let div=document.createElement("div");div.innerHTML='<div class="row"><span>'+name+'</span><b>'+fmt(-v)+'</b></div><div class="bar"><i style="background:'+c+';width:'+(100*(-v)/Math.max(1,-plan.baseline,-plan.greedy_score))+'%"></i></div>';$("bars").append(div)}
+ $("mask").innerHTML="";
+ for(let i=0;i<plan.spec.n;i++){let b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0");b.onclick=()=>pick(mask^(1n<<BigInt(i)));$("mask").append(b)}
+ pick(0n);peak()
+ }catch(e){$("status").textContent=e.message;throw e}
+}
+function pick(x){
+ mask=x;data=read(kernel.inspect(Number(x&4294967295n),Number(x>>32n)));marked=null;
+ $("cost").textContent=fmt(-data.score);$("risk").textContent=data.risk.flat().length+" 次过近记录（车对 × 步）";
+ $("regret").textContent=data.score===plan.best?"已达到这批车的最低损失":"比联合最优多 "+fmt(plan.best-data.score)+" 分";
+ $("selection").textContent=[...mask.toString(2)].filter(i=>i==="1").length+" / "+plan.spec.n+" 台";
+ [...$("mask").children].forEach((b,i)=>b.setAttribute("aria-pressed",!!(mask>>BigInt(i)&1n)));
+ for(let [id,v] of [["base",0n],["greedy",BigInt(plan.greedy)],["joint",BigInt(plan.mask)]])$(id).className=x===v?"active":"";
+ draw()
+}
+function peak(){stop();let n=data.risk.map(r=>r.length);$("tick").value=Math.max(...n)?n.indexOf(Math.max(...n)):10;draw()}
+function stop(){running=false;cancelAnimationFrame(anim);$("play").textContent="▶ 播放"}
+function draw(){
+ if(!data)return;
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const u=+$("tick").value,t=Math.floor(u),f=u-t,n=plan.spec.n;
+ const danger=new Set(data.risk[t].flat());
+ $("tickinfo").textContent="当前 "+data.risk[t].length+" 对过近";$("counter").textContent=(u*.1).toFixed(2)+" s";
+ if(marked!==t){[...$("mask").children].forEach((b,i)=>b.classList.toggle("warn",danger.has(i)));marked=t}
+ let margin=18,dx=(w-2*margin)/n,sx=dx/(plan.spec.pitch_mm/1000),sy=(h-48)/2.55;
+ const px=p=>[margin+dx*.5+p[0]*sx,h/2-p[1]*sy],pos=data.positions;
+ const line=(a,b,c,width=1)=>{ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()};
+ for(let i=0;i<=n;i++)line([margin+i*dx,0],[margin+i*dx,h],"#1d354f");
+ for(let i=-5;i<=5;i++)line([0,h/2+sy*i/4],[w,h/2+sy*i/4],i?"#1d354f":"#3c5774");
+ points=[];
+ for(let i=0;i<n;i++){
+ let shade=i%2?"#ffce84":"#56e0cf",a=pos[t][i],b=pos[Math.min(t+1,21)][i];
+ let pt=px([a[0]*(1-f)+b[0]*f,a[1]*(1-f)+b[1]*f]);points.push(pt);
+ for(let j=1;j<pos.length;j++)line(px(pos[j-1][i]),px(pos[j][i]),shade+(j<=t?"9a":"37"),j<=t?2:1);
+ if(dx>15){ctx.font="11px ui-monospace,monospace";ctx.fillStyle=mask>>BigInt(i)&1n?"#fff":"#9fb8ce";ctx.textAlign="center";ctx.fillText(String(i+1).padStart(2,"0"),margin+dx*(i+.5),i%2?16:h-7)}
+ }
+ for(let [i,j] of data.risk[t])line(points[i],points[j],"#ff735e",3);
+ points.forEach(([x,y],i)=>{
+ let r=Math.max(2.6,Math.min(11,dx*.35)),c=danger.has(i)?"#ff735e":i%2?"#ffce84":"#56e0cf";
+ ctx.save();ctx.translate(x,y);ctx.rotate(i%2?Math.PI:0);ctx.fillStyle=c;
+ if(danger.has(i)){ctx.beginPath();ctx.arc(0,0,r+5,0,Math.PI*2);ctx.fillStyle="#ff705549";ctx.fill();ctx.fillStyle=c}
+ ctx.beginPath();ctx.roundRect(-r*.8,-r*1.25,r*1.6,r*2.5,r*.46);ctx.fill();ctx.strokeStyle="#0c233b";ctx.lineWidth=1;ctx.stroke();ctx.fillStyle="#18324b";
+ ctx.beginPath();ctx.moveTo(0,-r*.73);ctx.lineTo(r*.55,r*.28);ctx.lineTo(-r*.55,r*.28);ctx.fill();ctx.restore()
+ })
+}
+function frame(now){if(!running)return;let u=(now-start)/220;$("tick").value=Math.min(21,u);draw();if(u>=21)stop();else anim=requestAnimationFrame(frame)}
+$("play").onclick=()=>{if(running)return stop();running=true;start=performance.now();$("play").textContent="Ⅱ 暂停";anim=requestAnimationFrame(frame)};
+$("peak").onclick=peak;$("tick").oninput=()=>{stop();draw()};
+cv.onclick=e=>{let scores=points.map(([x,y])=>Math.hypot(e.offsetX-x,e.offsetY-y)),d=Math.min(...scores);if(d<24)pick(mask^(1n<<BigInt(scores.indexOf(d))))};
+$("count").onchange=$("pitch").onchange=init;$("shuffle").onclick=()=>{seed=(seed+1)>>>0;init()};
+$("base").onclick=()=>pick(0n);$("greedy").onclick=()=>pick(BigInt(plan.greedy));$("joint").onclick=()=>pick(BigInt(plan.mask));
+window.addEventListener("resize",draw);
+WebAssembly.instantiate(Uint8Array.from(atob("KINETAPE_BINARY"),v=>v.charCodeAt(0))).then(r=>{kernel=r.instance.exports;init()}).catch(e=>{$("status").textContent="内核加载失败 · "+e.message})
+</script></html>

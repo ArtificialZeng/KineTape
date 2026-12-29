@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>一台车换道或停车，会影响谁？ · KineTape</title>
+  <style>/* REPLAY_CSS */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="35" height="34" viewBox="0 0 35 34" fill="none" aria-hidden="true">
+      <g stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5V29" stroke="currentColor"/>
+        <path d="M5 17H14Q17 17 20 13L26 5" stroke="#155ae8"/>
+        <path d="M5 17H14Q17 17 20 21L26 29" stroke="currentColor"/>
+      </g>
+      <circle cx="29" cy="5" r="4.4" fill="#155ae8"/>
+      <circle cx="29" cy="29" r="4.4" fill="currentColor"/>
+    </svg>
+    KineTape
+    <span id="brand-note">多机器人反事实实验</span>
+  </div>
+  <button id="help" class="soft">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4.2 2.3c-1.3.8-1.6 1.3-1.6 2.7m0 2.7v.1"/></svg>
+    读图指南
+  </button>
+</header>
+<main>
+  <div class="intro">
+    <h1>一台车换道或停车，会影响谁？</h1>
+    <div class="facts">
+      <span><b id="robots"></b> 台机器人</span>
+      <span><b id="seconds"></b> 秒仿真</span>
+      <span><b id="steps"></b> 个时间步</span>
+      <span class="mobile-saving">少算 <b id="mobile-saving"></b> 的步数</span>
+    </div>
+  </div>
+  <div class="layout">
+    <article class="stage" aria-label="车队俯视回放">
+      <div class="stage-head">
+        <div class="legend">
+          <span><i class="dot mint"></i>干预车</span>
+          <span><i class="dot amber"></i>连锁变化</span>
+          <span><i class="dot neutral"></i>未变化</span>
+        </div>
+        <button id="ghost" aria-pressed="true" title="显示或隐藏未干预时的位置和轨迹">
+          <span class="dash"></span>基准轨迹
+          <span class="toggle"></span>
+        </button>
+      </div>
+      <div class="viewport">
+        <canvas id="world" aria-label="机器人位置图。可点击任意车查看编号"></canvas>
+        <output id="inspect"></output>
+        <button id="zoom" aria-pressed="false" title="放大并跟踪所选机器人">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.1 15.1L21 21M7.5 10.5h6M10.5 7.5v6"/></svg>
+          <span>局部放大</span>
+        </button>
+      </div>
+      <div class="deck">
+        <div class="deck-head">
+          <div><span class="signal"></span>状态变化台数 <b id="now"></b></div>
+          <button id="jump" title="跳转到变化台数最多的时刻"></button>
+        </div>
+        <div class="timeline">
+          <canvas id="plot" aria-hidden="true"></canvas>
+          <input id="frame" type="range" aria-label="回放时间" min="0" step="1">
+        </div>
+        <div class="transport">
+          <button id="play" class="round" aria-label="播放">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L21 12L7 20Z"/></svg>
+          </button>
+          <button id="restart" class="round" title="从头重播" aria-label="从头重播">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6h6"/><path d="M4 9a8.5 8.5 0 1 1 .5 7"/></svg>
+          </button>
+          <span class="time"><b id="time"></b> / <span id="duration"></span> s</span>
+          <button id="seek" title="跳到干预前一刻"><i class="dot mint"></i><span id="phase"></span></button>
+          <button id="speed" title="切换回放速度" aria-label="切换回放速度">1×</button>
+        </div>
+      </div>
+    </article>
+    <aside>
+      <section class="cases">
+        <h2>选择干预</h2>
+        <div id="cases" role="group" aria-label="干预案例"></div>
+        <div class="event"><span id="label"></span><span id="interval"></span></div>
+        <p id="physics-note" hidden>MuJoCo 模拟车轮与地面的接触。车辆通过测距响应彼此，不计算车与车的碰撞。</p>
+      </section>
+      <section class="impact">
+        <h2>此刻状态变化<span id="tick"></span></h2>
+        <div class="score"><strong id="count"></strong><span id="total"></span></div>
+        <div id="matrix" aria-label="机器人状态，指向或点击方格查看编号"></div>
+        <div id="list"></div>
+      </section>
+      <section class="work">
+        <h2>全程计算量<span id="verified">单位 · 智能体步</span></h2>
+        <div class="score saving">少算 <strong id="saving"></strong></div>
+        <div class="comparison"><span>全量重跑</span><b id="full"></b></div>
+        <div class="bar"><span></span></div>
+        <div class="comparison"><span>增量重算</span><b id="partial"></b></div>
+        <div class="bar blue"><span id="fill"></span></div>
+        <p>每台机器人推进一步计一次，不含记录基准的开销。次数降幅不代表耗时降幅。</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog">
+    <h2 id="guide-title">怎样读这次实验？<button class="soft" value="close">关闭</button></h2>
+    <h3>两条时间线，只改一台车的动作</h3>
+    <p>先记录所有机器人正常行驶的基准。再让选中的一台车换道或暂时停车，观察周围车辆如何响应。切换编号即可比较不同干预，每个案例单独运行。</p>
+    <h3>哪些车发生了变化？</h3>
+    <p>青色标出干预车，橙色标出其他状态有变化的车。细虚线与空心圆表示基准轨迹和位置。状态还可能包含速度等信息，所以两车影像重合时状态也可能不同。浅色通行带取自全程基准位置。彩色尾迹只保留最近一段。小屏幕中，机器人图标可能略有放大。</p>
+    <p>方格标出每台机器人的状态。干预车状态改变时带有亮色圆点。变化台数包含此时状态不同的干预车。点击车辆或方格可以锁定编号，选择“局部放大”即可跟踪它。左上角显示该车此时与基准位置的距离。</p>
+    <div id="physics-guide" hidden>
+      <h3>物理模拟了什么？</h3>
+      <p id="model"></p>
+      <p id="checks"></p>
+    </div>
+    <h3>为什么可以少算？</h3>
+    <p>记录基准后，只需重算可能受干预影响的部分。一次重算也可能得到相同状态。因此，变化台数与重算次数含义不同。全程计数只涵盖一次干预，不含首次记录基准的开销。</p>
+    <h3>回放操作</h3>
+    <p>初始画面停在变化台数的峰值，首次播放从头开始。拖动曲线定位任意时刻，青色背景代表修改控制指令的时段。按空格播放或暂停，左右键逐步查看。所有数据都已嵌入页面，可离线使用。</p>
+  </form>
+</dialog>
+<script id="payload" type="application/json">REPLAY_DATA</script>
+<script>/* REPLAY_JS */</script>
+</body>
+</html>

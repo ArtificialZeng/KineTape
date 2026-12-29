@@ -1,0 +1,12 @@
+/target/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+.DS_Store
+*.dylib
+*.so
+*.dll

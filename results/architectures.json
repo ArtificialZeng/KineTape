@@ -1,0 +1,73 @@
+{
+  "files": [
+    "target/release/crossing: Mach-O 64-bit executable arm64",
+    "target/x86_64-apple-darwin/release/crossing: Mach-O 64-bit executable x86_64"
+  ],
+  "host": "Apple Silicon, Rosetta 2 for x86_64",
+  "rows": [
+    {
+      "k": 4,
+      "seed": 77,
+      "pitch_mm": 500,
+      "identical_program_bytes": 45446,
+      "program_sha256": "2b2d261afce55c25f1c9ca648f4300faf26721c171dabce83b10de9adddc60a6",
+      "same_plan": true
+    },
+    {
+      "k": 8,
+      "seed": 118,
+      "pitch_mm": 760,
+      "identical_program_bytes": 45987,
+      "program_sha256": "dd2672855f4f828fc1aeaf484a3bbdb7f1123678305e968046956163af7d897b",
+      "same_plan": true
+    },
+    {
+      "k": 16,
+      "seed": 2041,
+      "pitch_mm": 640,
+      "identical_program_bytes": 233089,
+      "program_sha256": "292da760824539812947ada9c8b2344144ca43cb3cfdec932ab67136046c756c",
+      "same_plan": true
+    },
+    {
+      "k": 32,
+      "seed": 71,
+      "pitch_mm": 555,
+      "identical_program_bytes": 682390,
+      "program_sha256": "925652a0186eecf4fb44a89848f10d004cddcc78b585cfd5a18e26d76db040b4",
+      "same_plan": true
+    },
+    {
+      "k": 64,
+      "seed": 71,
+      "pitch_mm": 555,
+      "identical_program_bytes": 1602415,
+      "program_sha256": "e3a8fedc683232a1ede97edb06a40d79f2e925c602799db26d8165f67f7e1fef",
+      "same_plan": true
+    },
+    {
+      "k": 64,
+      "seed": 9,
+      "pitch_mm": 500,
+      "identical_program_bytes": 1493289,
+      "program_sha256": "2a1f6c97fa01394e3741bbbf56e621b44e873631063b505aa8cb978bce83580e",
+      "same_plan": true
+    },
+    {
+      "k": 64,
+      "seed": 33547,
+      "pitch_mm": 610,
+      "identical_program_bytes": 1297040,
+      "program_sha256": "f0756d47a8de0b52f76da236d8e36267b0df7248ecb4c60981900999700743f0",
+      "same_plan": true
+    },
+    {
+      "k": 64,
+      "seed": 4294967295,
+      "pitch_mm": 680,
+      "identical_program_bytes": 1009881,
+      "program_sha256": "67e636e6e608131750772de3b0188f9e28c65562b524aead0a23c3e01421ba8e",
+      "same_plan": true
+    }
+  ]
+}

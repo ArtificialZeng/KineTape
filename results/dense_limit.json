@@ -1,0 +1,22 @@
+[
+  {
+    "k": 2,
+    "max_state_rows": 4
+  },
+  {
+    "k": 4,
+    "max_state_rows": 16
+  },
+  {
+    "k": 6,
+    "max_state_rows": 64
+  },
+  {
+    "k": 8,
+    "max_state_rows": 256
+  },
+  {
+    "k": 10,
+    "error": "conditional frontier limit 256 at tick 1 actor 0"
+  }
+]

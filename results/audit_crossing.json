@@ -1,0 +1,223 @@
+{
+  "command": "target/release/crossing 64 71 555",
+  "plan_command": "target/release/crossing 64 71 555 --plan",
+  "spec": {
+    "n": 64,
+    "seed": 71,
+    "pitch_mm": 555,
+    "ticks": 21
+  },
+  "program_stdout_sha256": "e3a8fedc683232a1ede97edb06a40d79f2e925c602799db26d8165f67f7e1fef",
+  "represented_masks": "18446744073709551616",
+  "verification": {
+    "method": "Shared kinetape.verify with an independently coded Python controller and reward",
+    "coverage": "All local input assignments and compatible output rows by induction",
+    "local_model_calls": 149112,
+    "state_row_count": 13168,
+    "reward_row_count": 10179,
+    "all_state_bytes_and_integer_rewards_match": true,
+    "direct_all_pairs_replay_masks": 412,
+    "all_selected_trajectories_match": true
+  },
+  "scores": {
+    "baseline": -744093,
+    "all_edits": -803192,
+    "greedy": -435406
+  },
+  "rust_plan": {
+    "mask": "7208187344860602120",
+    "score": -10618,
+    "width": 6
+  },
+  "python_plan": {
+    "mask": "7208187344860602120",
+    "score": -10618,
+    "width": 6
+  },
+  "shapley": {
+    "definition": "All edits minus baseline. Each player is one seven-tick route switch.",
+    "values_by_bit": [
+      "-58243/2",
+      "-94781/60",
+      "4499/10",
+      "30022/15",
+      "65237/30",
+      "26171/15",
+      "15545/12",
+      "14323/30",
+      "2909/10",
+      "172799/60",
+      "16042/15",
+      "46933/60",
+      "2465/6",
+      "150133/60",
+      "-3791/3",
+      "-3169/6",
+      "-8575/12",
+      "-50873/60",
+      "-5653/60",
+      "7600/3",
+      "31601/60",
+      "-42299/30",
+      "86857/60",
+      "356/5",
+      "-4469/3",
+      "-54724/15",
+      "-70301/30",
+      "-13541/20",
+      "-220453/60",
+      "-2123/5",
+      "17327/12",
+      "-14485/12",
+      "-29906/15",
+      "-41876/15",
+      "-2431/3",
+      "23959/15",
+      "43261/60",
+      "33677/20",
+      "28527/20",
+      "-8599/12",
+      "-4694/15",
+      "-27713/30",
+      "-18077/20",
+      "173719/60",
+      "3514/3",
+      "5941/12",
+      "8323/4",
+      "35621/60",
+      "49213/30",
+      "15669/20",
+      "-17771/20",
+      "102847/60",
+      "-45323/20",
+      "-8289/10",
+      "22177/15",
+      "299/5",
+      "-106163/30",
+      "-21268/15",
+      "-89291/60",
+      "-25483/15",
+      "-12833/6",
+      "-14410/3",
+      "20173/4",
+      "-112155/4"
+    ],
+    "sum": "-59099",
+    "all_edits_minus_baseline": -59099,
+    "mobius_matches_shared_family_shapley": true
+  },
+  "mobius": {
+    "nonzero_coefficients_by_degree_after_cancellation": {
+      "0": 1,
+      "1": 64,
+      "2": 191,
+      "3": 267,
+      "4": 211,
+      "5": 45,
+      "6": 7
+    },
+    "interaction_component_sizes": [
+      64
+    ],
+    "highest_degree": 6,
+    "highest_degree_count": 7,
+    "witness_zero_based_bits": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "witness_coefficient": 54,
+    "independent_mixed_difference": 54,
+    "witness_replays": 64,
+    "unique_masks_for_all_top_terms": 409,
+    "highest_degree_terms": [
+      {
+        "bits": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "coefficient": 54,
+        "mixed_difference": 54
+      },
+      {
+        "bits": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "coefficient": -54,
+        "mixed_difference": -54
+      },
+      {
+        "bits": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "coefficient": -20,
+        "mixed_difference": -20
+      },
+      {
+        "bits": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "coefficient": -54,
+        "mixed_difference": -54
+      },
+      {
+        "bits": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ],
+        "coefficient": -54,
+        "mixed_difference": -54
+      },
+      {
+        "bits": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "coefficient": 27,
+        "mixed_difference": 27
+      },
+      {
+        "bits": [
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "coefficient": -27,
+        "mixed_difference": -27
+      }
+    ]
+  }
+}

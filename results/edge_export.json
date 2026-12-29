@@ -1,0 +1,11 @@
+{
+  "bytes": 4016,
+  "rows": 502,
+  "sha256": "1b963b775494fdf3dd67bd85257154c2401cfcb69d8211c438facfcb1378350b",
+  "mujoco": "4.2.0",
+  "physics_calls": 18076,
+  "verifier_calls": 9776,
+  "native_cover_masks": 8,
+  "checked_profiles": 100,
+  "terminal_and_cost_rows_match_native": true
+}

@@ -1,0 +1,96 @@
+{
+  "mujoco": "4.2.0",
+  "numpy": "2.6.0",
+  "lanes": 2,
+  "cars_per_lane": 4,
+  "ticks": 70,
+  "pulses_lane_rank_start_duration": [
+    [
+      0,
+      0,
+      10,
+      20
+    ],
+    [
+      0,
+      1,
+      21,
+      12
+    ],
+    [
+      1,
+      0,
+      11,
+      22
+    ],
+    [
+      1,
+      2,
+      27,
+      11
+    ]
+  ],
+  "checked_masks": 16,
+  "packed_snapshots_checked": 9088,
+  "all_masks_byte_equal_to_continuous": true,
+  "all_hand_tree_masks_byte_equal_to_continuous": true,
+  "all_scores_equal_to_endpoint_difference": true,
+  "all_shapley_equal_to_permutations": true,
+  "progress_um_by_mask": [
+    16907856,
+    14732346,
+    15942601,
+    14731242,
+    14483945,
+    12308435,
+    13518690,
+    12307331,
+    16267670,
+    14092160,
+    15302415,
+    14091056,
+    14483295,
+    12307785,
+    13518040,
+    12306681
+  ],
+  "shapley_um": [
+    "-3386869/2",
+    "-966359/2",
+    "-2104143",
+    "-320418"
+  ],
+  "within_lane_pair_interaction_um": [
+    964151,
+    639536
+  ],
+  "best_mask": 0,
+  "best_score_um": 16907856,
+  "peak_elimination_width": 2,
+  "cross_lane_additive": true,
+  "full_cart_steps_all_masks": 8960,
+  "cart_steps_if_split_into_lanes": 2240,
+  "known_lane_prefix_tree_cart_steps": 1772,
+  "record_cart_steps": 560,
+  "record_plus_compilation_cart_steps": 1648,
+  "query_cart_steps": 0,
+  "compilation": {
+    "evaluations": 1648,
+    "max_contexts": 4,
+    "max_state_rows": 4,
+    "max_transition_bits": 2,
+    "max_state_bits": 2,
+    "max_reward_bits": 2,
+    "state_rows": 1404,
+    "reward_rows": 1377,
+    "incompatible_pairs": 4324,
+    "record_calls": 560,
+    "additional_calls": 1088,
+    "total_physics_calls": 1648
+  },
+  "single_run_seconds": {
+    "record": 0.22877183300442994,
+    "compile": 0.5811010840116069,
+    "known_lane_prefix_tree_record": 1.090448125032708
+  }
+}

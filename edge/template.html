@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'">
+<title>KineTape · 4 KB 车队调度实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,"PingFang SC",sans-serif;background:#eff4f9;color:#10213a}
+main{max-width:1170px;margin:0 auto;padding:22px}header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #d2deea;padding-bottom:15px;color:#526580}header b{font:800 24px Arial;color:#132342;letter-spacing:-1px}em{color:#007863;font:600 13px ui-monospace,monospace;margin-left:auto}h1{font-size:clamp(24px,3vw,38px);margin:18px 0 3px}p{margin:0;color:#526580}small{font-size:13px}
+h2{font-size:17px;margin:0}section{display:grid;grid-template-columns: minmax(0,1fr) 328px;gap:15px;margin:18px 0}
+article,aside,footer{padding:20px;border-radius:18px;border:1px solid #d7e2f0;background:white}article{background:#10213a;color:#f1f6ff;min-width:0}
+article p{color:#b4cee7;font-size:13px}.left{margin-left:auto}.buttons{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:19px 0}
+button,select{background:white;border:1px solid #c7d9ea;color:#142745;cursor:pointer;border-radius:9px;font:600 14px/1.3 system-ui;padding:8px 12px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #f4b557}
+.buttons button{border:2px solid transparent;background:#214462;color:#caeaff;position:relative;padding:8px 2px;min-width:0}
+.buttons button.slow{background:#68dfcb;color:#0e3444}.buttons button[aria-pressed=true]{border-color:white;box-shadow:0 0 0 2px #1785f4}
+.buttons b,.buttons small{display:block;font:600 13px ui-monospace,monospace}.buttons small{font-size:11px;margin-top:4px}
+#legend{display:flex;align-items:center;gap:17px;color:#cce1f7;font-size:13px}.chip{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}#legend span:last-child{margin-left:auto}input{width:100%;accent-color:#1361e2;margin:14px 0}
+hr{border:0;border-top:1px solid #d9e3f0;margin:18px 0}.big{font-weight:750;font-size:34px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#gain{color:#057866;font-weight:650}#custom{font-size:13px;color:#526580}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}footer b{display:block;font-size:22px;letter-spacing:-.45px}
+#download{margin-top:16px;width:100%;background:#125cec;color:#fff;border:none;padding:11px}details{margin:16px 0}summary{cursor:pointer;font-weight:600}details p{font-size:14px;margin-top:8px}
+@media(max-width:910px){section{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){main{padding:14px 10px}header span{display:none}article,aside,footer{padding:13px}.buttons{gap:5px}.buttons button{padding:7px 0}.buttons small{font-size:10px}.buttons b{font-size:12px}#legend{font-size:12px;gap:8px;flex-wrap:wrap}#legend span:last-child{margin-left:0}.left{margin-left:0}footer b{font-size:17px}}
+</style>
+<main><header><b>KineTape</b><span> / &nbsp; 端侧调度实验</span><em id="status">加载中</em></header>
+<h1>64 辆车，谁该减速？</h1><p>选一份派单，再点车号调整目标。浏览器里的 C 求解器会重新安排整支车队。</p>
+<section><article>
+<nav><h2>车队指令</h2><div class="row left"><select aria-label="选择派单" id="preset"></select><button id="next">下一份</button></div></nav>
+<div id="fleet" class="buttons"></div>
+<div id="legend"><span><i class="chip" style="background:#487aa2"></i>原速 0.8 m/s</span><span><i class="chip" style="background:#68dfcb"></i>减速 0.3 m/s</span><span id="slows"></span></div>
+<p style="margin-top:12px">从左往右、从上往下排列。01 号为领车。数字下方是目标速度，实际车速还受前方车辆影响。</p>
+</article>
+<aside>
+<div class="row"><h2 id="active">车辆目标</h2><button id="reset" class="left">恢复派单</button></div>
+<div class="big"><span id="cm">—</span> <small>cm</small></div>
+<p>未来 0.48 秒的目标前进距离</p><input aria-label="目标距离，微米" id="goal" type="range" min="145000" max="390000" step="1">
+<div class="row"><small>14.5 cm</small><small style="margin-left:auto">39.0 cm</small></div>
+<hr><h2>全队加权损失</h2><div class="big" id="loss"></div><p id="gain"></p>
+<div id="custom"></div><hr>
+<p>独立选择 <b id="ind"></b></p><p>全员原速 <b id="fast"></b></p>
+<button id="download">导出当前方案 JSON</button>
+</aside></section>
+<footer><div><small>固定场景的结果表</small><b>4,016 字节</b></div><div><small>读取的局部选项</small><b>502 项</b></div><div><small>重排新增物理调用</small><b>0 次</b></div></footer>
+<p><small>本页使用 MuJoCo 预先验证的车队数据。4,016 字节仅指结果表，不含求解器和网页。仅用于仿真研究。</small></p>
+<details><summary>为什么换派单不必重跑物理？</summary><p>车队的起点、控制器、车速选项和时间窗口固定。每台车的最终位移与间距代价最多只受自己和前两台车的动作影响。对这些局部组合保存两个整数即可。换了目标距离以后，动态规划重新计算总损失最低的速度组合。</p><p>损失为全队到位误差绝对值之和，另加各车平均间距低于 60 厘米的缺口之和的三倍，单位为米。“独立选择”只看自己单独减速能否改善全员原速方案。车轮与地面接触由 MuJoCo 计算，车辆之间由测距反馈耦合。改变底盘、传感器、起点或动作窗口需要重新编译。</p></details>
+</main><script>
+const profiles=TARGETS_DATA;
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const table=decode("TABLE_DATA"),binary=decode("WASM_DATA");
+const $=id=>document.getElementById(id), num=i=>String(i+1).padStart(2,"0");
+let w,heap,idx=0,targets,latest;
+function evaluate(mask){
+ let loss=0,ofs=0,ds=new DataView(table.buffer);
+ for(let i=0;i<64;i++){
+ let count=1<<Math.min(3,i+1), key=Number((mask>>BigInt(Math.max(0,i-2)))&BigInt(count-1));
+ let j=8*(ofs+key);loss+=12*Math.abs(ds.getInt32(j,true)-targets[i])+ds.getInt32(j+4,true);ofs+=count
+ }return loss
+}
+function solve(){
+ const goals=heap+4016, out=goals+256;
+ const memory=new DataView(w.memory.buffer);
+ targets.forEach((v,i)=>memory.setInt32(goals+4*i,v,true));w.plan64(heap,goals,out);
+ const mask=memory.getBigUint64(out,true),loss=Number(memory.getBigUint64(out+8,true));
+ const fast=evaluate(0n);let greed=0n;
+ for(let i=0;i<64;i++)if(evaluate(1n<<BigInt(i))<fast)greed|=1n<<BigInt(i);
+ const ind=evaluate(greed);if(loss!==evaluate(mask)||loss>Math.min(fast,ind))throw Error("求解器校验失败");
+ latest={seed:Number($("preset").value),target_um:targets,slow_mask_hex:"0x"+mask.toString(16).padStart(16,"0"),integer_loss:loss,independent_loss:ind,all_fast_loss:fast};
+ let slows=0;
+ [...$("fleet").children].forEach((b,i)=>{
+ let slow=!!(mask>>BigInt(i)&1n);slows+=slow;
+ b.setAttribute("aria-pressed",idx===i);b.className=slow?"slow":"";b.lastChild.textContent=slow?"0.3":"0.8";
+ b.title=num(i)+" 号目标 "+(targets[i]/10000).toFixed(2)+" cm"
+ });
+ $("slows").textContent=slows+" 辆减速";$("active").textContent=num(idx)+" 号车";
+ $("goal").value=targets[idx];$("cm").textContent=(targets[idx]/10000).toFixed(2);
+ const meters=v=>(v/12000000).toFixed(4)+" m";
+ $("loss").textContent=meters(loss);$("fast").textContent=meters(fast);$("ind").textContent=meters(ind);
+ $("gain").textContent=ind===loss?"与独立选择相同":"比独立选择少 "+(100*(ind-loss)/ind).toFixed(2)+"%";
+ let changes=targets.filter((v,i)=>v!==profiles[$("preset").value][i]).length;
+ $("custom").textContent=changes?"已修改 "+changes+" 辆车的目标":"原始派单目标";
+}
+function reset(){targets=profiles[$("preset").value].slice();solve()}
+for(let key of [2028,...Array.from({length:100},(_,i)=>3000+i)])$("preset").add(new Option("派单 "+key,key));
+for(let i=0;i<64;i++){let b=document.createElement("button");b.innerHTML="<b>"+num(i)+"</b><small>—</small>";b.onclick=()=>{idx=i;solve()};$("fleet").appendChild(b)}
+$("preset").onchange=reset;$("reset").onclick=reset;
+$("next").onclick=()=>{$("preset").selectedIndex=($("preset").selectedIndex+1)%101;reset()};
+$("goal").oninput=()=>{targets[idx]=+$("goal").value;solve()};
+$("download").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:"application/json"}));a.download="KineTape-"+latest.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+WebAssembly.instantiate(binary).then(r=>{w=r.instance.exports;heap=w.__heap_base.value;if(w.memory.buffer.byteLength<heap+4288)w.memory.grow(1);new Uint8Array(w.memory.buffer,heap,4016).set(table);reset();$("status").textContent="● 本机求解 · C / WASM"}).catch(e=>{$("status").textContent=e.message});
+</script></html>

@@ -1,0 +1,5 @@
+# Runtime and author QA pins, CPython 3.12.13 macOS Apple Silicon
+numpy==2.6.0
+mujoco==4.2.0
+pytest==9.2.0
+maturin>=1.7,<2

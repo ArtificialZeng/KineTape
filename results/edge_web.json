@@ -1,0 +1,8 @@
+{
+  "runtime": "v24.24.0",
+  "profiles": 101,
+  "table_bytes": 4016,
+  "wasm_module_bytes": 657,
+  "host_imports": 0,
+  "all_masks_and_costs_match": true
+}

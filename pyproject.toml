@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "kinetape"
+version = "0.1.0"
+description = "Exact conditional rollouts for interacting local systems"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+robot = ["mujoco>=3.3"]
+
+[tool.maturin]
+module-name = "kinetape._core"
+features = ["python"]
+python-source = "."

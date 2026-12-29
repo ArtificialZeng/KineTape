@@ -1,0 +1,25 @@
+{
+  "mujoco": "4.2.0",
+  "numpy": "2.6.0",
+  "ticks": 152,
+  "cars": 6,
+  "first_cross_lane_sensor_frame": 69,
+  "minimum_cross_lane_gap_m": [
+    1.45,
+    0.46274939882621796
+  ],
+  "lane_1_first_frame_over_1mm_behind": [
+    108,
+    114,
+    124
+  ],
+  "lane_1_final_loss_m": [
+    0.19037260974860226,
+    0.13027540712969854,
+    0.0694917609076331
+  ],
+  "fork_evaluations": 495,
+  "full_evaluations": 912,
+  "base_and_fork_byte_equal_to_continuous": true,
+  "both_compiled_masks_byte_equal_to_continuous": true
+}
