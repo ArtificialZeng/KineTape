@@ -1,6 +1,8 @@
 # KineTape · 让机器人在行动前比较多种未来
 
-[English](README.md) · [更换派单](results/dispatch.html) · [会车实验](results/lab.html) · [MuJoCo 车队回放](results/replay.html) · [验证原理](docs/contract.md)
+[English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
+
+[在线体验](https://artificialzeng.github.io/KineTape/) · [下载 v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [测试范围与记录](docs/validation.md) · [标准库离线核验器](benchmarks/check_release.py)
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore three robot fleet experiments in your browser. Change dispatch targets, optimize crossing routes and replay MuJoCo braking waves.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>KineTape · Robot fleet experiments</title>
+<script>document.documentElement.lang=navigator.language.toLowerCase().startsWith("zh")?"zh":"en"</script>
+<style>
+*{box-sizing:border-box}
+html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
+body{margin:0;background:#f2f5fa;color:#11223d;font:16px/1.6 system-ui,-apple-system,sans-serif}main{width:min(1120px,92%);margin:auto}
+header,nav,.logo,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0;border-bottom:1px solid #cad6e6}
+.logo{gap:8px;font:800 25px Arial;letter-spacing:-1px}a,button{color:#1255cb;text-decoration:none;font-family:inherit;font-weight:600}
+a:hover{text-decoration:underline}button{font-size:14px;border:1px solid #c9d6e9;background:white;border-radius:8px;padding:7px 12px;cursor:pointer}
+nav{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(32px,4.2vw,56px);line-height:1.14;letter-spacing:-.04em;margin:16px 0 22px}
+h2{font-size:24px;line-height:1.27;letter-spacing:-.6px}p{color:#48607d}section{display:grid;grid-template-columns:0.95fr 1.05fr;align-items:center;gap:36px;padding:45px 0}
+.tag{font:600 13px ui-monospace,monospace;color:#087970;letter-spacing:1px}img{display:block;width:100%;height:auto}
+.primary{display:inline-block;margin-top:24px;border-radius:10px;background:#155ae8;color:white;padding:12px 18px;font-size:16px}
+.preview{display:block;border-radius:15px;overflow:hidden;border:1px solid #cbd9eb;box-shadow:0 12px 26px #243c6512}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}article{border:1px solid #d6e0ed;background:white;border-radius:16px;overflow:hidden}
+article .info{padding:22px}article p{font-size:15px;margin:10px 0 14px}article img{object-fit:cover;object-position:top;aspect-ratio:1.97}
+aside{margin:24px 0 12px;padding:20px 25px;background:#102139;color:white;border-radius:14px}
+aside p{margin:7px 0 12px;color:#d0deee;font-size:15px}aside a{color:#74eee0}
+footer{font-size:14px;border:0;color:#506684;margin-bottom:20px}
+@media(max-width:790px){.grid,section{grid-template-columns:1fr;gap:20px}section{padding:25px 0}header,nav{gap:12px}nav{font-size:13px}.logo{font-size:22px}section p{font-size:15px}.primary{margin-top:15px}footer{gap:10px}}
+</style>
+<main>
+<header>
+<div class="logo">
+<svg width="32" height="32" viewBox="0 0 35 34" fill="none" aria-hidden="true"><g stroke-width="4.8" stroke-linecap="round"><path d="M4 5V29" stroke="currentColor"/><path d="M5 17H14Q17 17 20 13L26 5" stroke="#155ae8"/><path d="M5 17H14Q17 17 20 21L26 29" stroke="currentColor"/></g><circle cx="29" cy="5" r="4" fill="#155ae8"/><circle cx="29" cy="29" r="4" fill="currentColor"/></svg>
+KineTape</div>
+<nav><a href="https://github.com/ArtificialZeng/KineTape">GitHub</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0"><span lang="zh">下载</span><span lang="en">Download</span></a><button onclick="document.documentElement.lang=document.documentElement.lang==='zh'?'en':'zh'"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
+</header>
+<section>
+<div><div class="tag">01 / DISPATCH &nbsp; · &nbsp; v0.1.0</div>
+<div lang="en"><h1>64 robots.<br>Who should slow down?</h1>
+<p>Change one robot’s delivery target and watch the fleet replan. A 4,016-byte table of outcomes from one fixed MuJoCo scenario lets your browser solve new assignments without running physics again.</p><a class="primary" href="results/dispatch.html">Try dispatch →</a></div>
+<div lang="zh"><h1>64 台机器人，<br>谁该减速？</h1><p>改一辆车的目标距离，看看全队怎样调整。我们把一个固定 MuJoCo 场景的位移和间距代价存进 4,016 字节的表里，换派单时无需重跑物理仿真。</p><a class="primary" href="results/dispatch.html">打开调度实验 →</a></div>
+</div>
+<a href="results/dispatch.html" class="preview"><img src="docs/dispatch.png" width="1360" height="1052" alt="64-cart dispatch demo"></a>
+</section>
+<div class="grid">
+<article>
+<a href="results/lab.html"><img src="docs/lab.png" alt="Kinematic crossing lab"></a>
+<div class="info"><div class="tag">02 / RUST + WEBASSEMBLY</div>
+<div lang="en"><h2>Change a route</h2><p>Two streams of robots share a crossing. Compare isolated decisions with a joint plan, then flip any robot’s route.</p><a href="results/lab.html">Run the crossing lab →</a></div>
+<div lang="zh"><h2>两队机器人，怎样交错通行？</h2><p>选择车辆数量和横向间距，比较各自决策和联合规划。点击任意车号，重新选择路线。</p><a href="results/lab.html">打开会车实验 →</a></div>
+</div></article>
+<article>
+<a href="results/replay.html"><img src="docs/replay.png" alt="MuJoCo cart replay"></a>
+<div class="info"><div class="tag">03 / MUJOCO</div>
+<div lang="en"><h2>Follow a braking wave</h2><p>Scrub four recorded interventions to see how a lane change or a brief stop affects a 24-cart fleet.</p><a href="results/replay.html">Explore the replay →</a></div>
+<div lang="zh"><h2>一辆车换道，会影响谁？</h2><p>拖动时间轴，观察换道或短暂停车带来的连锁反应。四组回放使用 24 辆小车的仿真记录。</p><a href="results/replay.html">查看物理回放 →</a></div>
+</div></article>
+</div>
+<aside>
+<div lang="en"><strong>What was tested</strong><p>All three demos run locally and have Chinese controls. The 4,016 bytes cover only the fixed task table. The C solver adds a 657-byte Wasm module. Cart wheels interact with the ground while neighboring carts respond through sensors. Physical vehicles and embedded boards have not been tested.</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/docs/validation.md">Review evidence and limits →</a></div>
+<div lang="zh"><strong>如何理解实验结果</strong><p>三个实验均可下载后离线运行。4,016 字节只含固定场景的结果表，C 求解器编译成 WebAssembly 后另占 657 字节。MuJoCo 仿真计算车轮与地面接触，车间通过测距反馈联动。尚未进行实车和实体开发板测试。</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/README.zh-CN.md">阅读中文技术说明 →</a></div>
+</aside>
+<footer><span>KineTape · ArtificialZeng</span><nav><a href="https://github.com/ArtificialZeng/KineTape#readme">README</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/README.zh-CN.md">中文说明</a><a href="https://github.com/ArtificialZeng/KineTape/issues">Issues</a></nav></footer>
+</main></html>

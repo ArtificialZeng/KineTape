@@ -1,6 +1,8 @@
 # KineTape
 
-**Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](results/dispatch.html) · [Live lab](results/lab.html) · [MuJoCo replay](results/replay.html)
+**Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
+
+[Interactive experiments](https://artificialzeng.github.io/KineTape/) · [Download v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [Validation record](docs/validation.md) · [Check the release offline](benchmarks/check_release.py)
 
