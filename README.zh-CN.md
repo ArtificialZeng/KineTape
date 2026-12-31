@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 同一个目标，什么时候必须再测一次
+
+静止承重后测过两个独立方向，目标恰好是绕未知轴转 30°。若要求所有相容物体共用一条精确轨迹，连续自由旋转的最短累计转角约为 143.875°。允许转 150° 就可以出发，限制为 90° 则必须补测。
+
+[改变行程上限](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh) · [中文说明](docs/budget.zh-CN.md) · [推导](budget/THEORY.md) · [19 页研究稿](budget/knowledge-and-motion.pdf) · [复现](budget/README.md)
+
+[![同一个目标，什么时候必须再测一次](docs/budget.png)](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh)
+
 ## 陌生机械臂的第一次搬运
 
 从三组打乱的点云辨认身体，去接载，再决定是否需要多测一次。七种改造机械臂在最新 28 组仿真中，全部把两件不同的载荷送到指定位姿。关闭新增位姿检查也通过 28 组。前两批有四次超差和三次拒绝。
