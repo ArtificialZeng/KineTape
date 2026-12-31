@@ -1,0 +1,2933 @@
+{
+  "total": {
+    "carrier": 35,
+    "prefix": 34,
+    "repair": 0,
+    "approved": 33,
+    "multiple": 0,
+    "ideal_miss": 2,
+    "actual_miss": 2,
+    "n": 35,
+    "start": {
+      "support": 27,
+      "ordered": 27,
+      "contained": 24,
+      "max_vector_error": {
+        "n": 27,
+        "median": 0.019731984020631078,
+        "max": 0.2372466565413436
+      }
+    },
+    "final": {
+      "support": 34,
+      "ordered": 34,
+      "contained": 29,
+      "max_vector_error": {
+        "n": 34,
+        "median": 0.012146317903815942,
+        "max": 0.13785175528359248
+      }
+    },
+    "stops": [
+      11,
+      19,
+      3
+    ],
+    "disagreement": 0,
+    "ordered": {
+      "completed": 33,
+      "physical": 31,
+      "success": 31,
+      "angle": {
+        "n": 33,
+        "median": 0.004938477589281431,
+        "max": 0.09664206497496663
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "averaged": {
+      "completed": 33,
+      "physical": 9,
+      "success": 9,
+      "angle": {
+        "n": 33,
+        "median": 0.05914139490935836,
+        "max": 0.2095431993613555
+      },
+      "gains": 22,
+      "losses": 0
+    },
+    "linear": {
+      "completed": 33,
+      "physical": 10,
+      "success": 10,
+      "angle": {
+        "n": 33,
+        "median": 0.06831417978463265,
+        "max": 0.21091472147316023
+      },
+      "gains": 21,
+      "losses": 0
+    },
+    "reverse": {
+      "completed": 30,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 30,
+        "median": 0.12608421147006016,
+        "max": 0.39276509674300625
+      },
+      "gains": 24,
+      "losses": 0
+    },
+    "magnitude": {
+      "completed": 33,
+      "physical": 29,
+      "success": 29,
+      "angle": {
+        "n": 33,
+        "median": 0.005047824118363149,
+        "max": 0.19509688746549747
+      },
+      "gains": 2,
+      "losses": 0
+    },
+    "early": {
+      "completed": 27,
+      "physical": 23,
+      "success": 19,
+      "angle": {
+        "n": 27,
+        "median": 0.007960603721884616,
+        "max": 0.1469230805538295
+      },
+      "gains": 9,
+      "losses": 1
+    }
+  },
+  "spatial": {
+    "carrier": 28,
+    "prefix": 27,
+    "repair": 0,
+    "approved": 26,
+    "multiple": 0,
+    "ideal_miss": 2,
+    "actual_miss": 2,
+    "n": 28,
+    "start": {
+      "support": 27,
+      "ordered": 27,
+      "contained": 24,
+      "max_vector_error": {
+        "n": 27,
+        "median": 0.019731984020631078,
+        "max": 0.2372466565413436
+      }
+    },
+    "final": {
+      "support": 27,
+      "ordered": 27,
+      "contained": 23,
+      "max_vector_error": {
+        "n": 27,
+        "median": 0.013852004303884792,
+        "max": 0.13785175528359248
+      }
+    },
+    "stops": [
+      11,
+      12,
+      3
+    ],
+    "disagreement": 0,
+    "ordered": {
+      "completed": 26,
+      "physical": 24,
+      "success": 24,
+      "angle": {
+        "n": 26,
+        "median": 0.005005590618659815,
+        "max": 0.09664206497496663
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "averaged": {
+      "completed": 26,
+      "physical": 2,
+      "success": 2,
+      "angle": {
+        "n": 26,
+        "median": 0.09246730758211241,
+        "max": 0.2095431993613555
+      },
+      "gains": 22,
+      "losses": 0
+    },
+    "linear": {
+      "completed": 26,
+      "physical": 3,
+      "success": 3,
+      "angle": {
+        "n": 26,
+        "median": 0.09448239185515854,
+        "max": 0.21091472147316023
+      },
+      "gains": 21,
+      "losses": 0
+    },
+    "reverse": {
+      "completed": 23,
+      "physical": 0,
+      "success": 0,
+      "angle": {
+        "n": 23,
+        "median": 0.1464885962703507,
+        "max": 0.39276509674300625
+      },
+      "gains": 24,
+      "losses": 0
+    },
+    "magnitude": {
+      "completed": 26,
+      "physical": 22,
+      "success": 22,
+      "angle": {
+        "n": 26,
+        "median": 0.0060626685458132195,
+        "max": 0.19509688746549747
+      },
+      "gains": 2,
+      "losses": 0
+    },
+    "early": {
+      "completed": 27,
+      "physical": 23,
+      "success": 19,
+      "angle": {
+        "n": 27,
+        "median": 0.007960603721884616,
+        "max": 0.1469230805538295
+      },
+      "gains": 2,
+      "losses": 1
+    }
+  },
+  "parallel": {
+    "carrier": 7,
+    "prefix": 7,
+    "repair": 0,
+    "approved": 7,
+    "multiple": 0,
+    "ideal_miss": 0,
+    "actual_miss": 0,
+    "n": 7,
+    "start": {
+      "support": 0,
+      "ordered": 0,
+      "contained": 0,
+      "max_vector_error": {
+        "n": 0
+      }
+    },
+    "final": {
+      "support": 7,
+      "ordered": 7,
+      "contained": 6,
+      "max_vector_error": {
+        "n": 7,
+        "median": 0.009416117788373663,
+        "max": 0.012260713158692357
+      }
+    },
+    "stops": [
+      0,
+      7,
+      0
+    ],
+    "disagreement": 0,
+    "ordered": {
+      "completed": 7,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 7,
+        "median": 0.004721923543567332,
+        "max": 0.0058013061513636135
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "averaged": {
+      "completed": 7,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 7,
+        "median": 0.0026120310981997004,
+        "max": 0.008207531159921667
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "linear": {
+      "completed": 7,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 7,
+        "median": 0.004721961364245898,
+        "max": 0.0058012328399928694
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "reverse": {
+      "completed": 7,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 7,
+        "median": 0.004721749267641662,
+        "max": 0.005801319749945015
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "magnitude": {
+      "completed": 7,
+      "physical": 7,
+      "success": 7,
+      "angle": {
+        "n": 7,
+        "median": 0.004721923543567332,
+        "max": 0.0058013061513636135
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "early": {
+      "completed": 0,
+      "physical": 0,
+      "success": 0,
+      "angle": {
+        "n": 0
+      },
+      "gains": 7,
+      "losses": 0
+    }
+  },
+  "results": [
+    {
+      "seed": 117000,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          10,
+          2,
+          11
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.012260713158692357,
+        "contained": true,
+        "ellipsoid": 1.340420529431233,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117001,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 2,
+      "failure": null,
+      "start": {
+        "chain": [
+          9,
+          6,
+          2,
+          7
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.03407832231283068,
+        "contained": true,
+        "ellipsoid": 1.057503448610294,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          9,
+          6,
+          2,
+          7
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.008169263587034365,
+        "contained": true,
+        "ellipsoid": 0.7494099991809686,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117002,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          0,
+          8,
+          5
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.004662206984501624,
+        "contained": true,
+        "ellipsoid": 0.33730469802602286,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          0,
+          8,
+          5
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.013852004303884792,
+        "contained": true,
+        "ellipsoid": 1.5562659520612285,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117003,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          9,
+          0,
+          5,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.048043745074630724,
+        "contained": true,
+        "ellipsoid": 1.2551321692457704,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          9,
+          0,
+          5,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.016724127945018707,
+        "contained": true,
+        "ellipsoid": 1.1143431744720291,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117004,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          5,
+          7,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.12413534923808893,
+        "contained": true,
+        "ellipsoid": 0.8634176179594594,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          5,
+          7,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.004679435983025496,
+        "contained": true,
+        "ellipsoid": 0.44745244973327064,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117005,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          6,
+          8
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.003887124115518472,
+        "contained": true,
+        "ellipsoid": 0.5456306876233413,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117006,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          3,
+          4,
+          2
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.020895773285642752,
+        "contained": true,
+        "ellipsoid": 1.255848446454161,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          3,
+          4,
+          2
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.020895773285642752,
+        "contained": true,
+        "ellipsoid": 1.255848446454161,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "lost load"
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117007,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          8,
+          0,
+          3,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.013108672189644779,
+        "contained": true,
+        "ellipsoid": 1.4672154518534117,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          8,
+          0,
+          3,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.013108672189644779,
+        "contained": true,
+        "ellipsoid": 1.4672154518534117,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117008,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          3,
+          6,
+          1,
+          11,
+          10,
+          9
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.012737229013751421,
+        "contained": true,
+        "ellipsoid": 1.139225614038604,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          3,
+          6,
+          1,
+          11,
+          10,
+          9
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.00626888041273232,
+        "contained": true,
+        "ellipsoid": 1.01490560187904,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117009,
+      "parallel": false,
+      "carrier": true,
+      "prefix": false,
+      "repair": false,
+      "tilts": 0,
+      "failure": "carrier fit rejected",
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "ordered": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "carrier fit rejected"
+      },
+      "approved": false,
+      "multiple": false,
+      "ideal_miss": null,
+      "actual_miss": null
+    },
+    {
+      "seed": 117010,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          8,
+          9
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.009416117788373663,
+        "contained": true,
+        "ellipsoid": 0.5655787758235419,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117011,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          9,
+          2,
+          11,
+          5,
+          3
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010442177936104349,
+        "contained": true,
+        "ellipsoid": 1.8262361166018286,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          9,
+          2,
+          11,
+          5,
+          3
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010442177936104349,
+        "contained": true,
+        "ellipsoid": 1.8262361166018286,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "lost load"
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117012,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          4,
+          8,
+          10
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.025286082331581763,
+        "contained": true,
+        "ellipsoid": 1.6444428272335982,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          4,
+          8,
+          10
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.025286082331581763,
+        "contained": true,
+        "ellipsoid": 1.6444428272335982,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117013,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          3,
+          8,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.13599278979069365,
+        "contained": false,
+        "ellipsoid": 9.27494659856919,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          3,
+          8,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.13599278979069365,
+        "contained": false,
+        "ellipsoid": 9.27494659856919,
+        "admissible": true
+      },
+      "ordered": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": true,
+      "actual_miss": true
+    },
+    {
+      "seed": 117014,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 2,
+      "failure": null,
+      "start": {
+        "chain": [
+          2,
+          10,
+          5,
+          3
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.015905409396013318,
+        "contained": true,
+        "ellipsoid": 1.0828431992429406,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          2,
+          10,
+          5,
+          3
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.0062868628612456215,
+        "contained": true,
+        "ellipsoid": 0.8177946090429102,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117015,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          8,
+          0,
+          3,
+          2,
+          7
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.0024256136923023713,
+        "contained": true,
+        "ellipsoid": 0.31532487631455197,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117016,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          5,
+          7,
+          10,
+          9
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.01762150468886402,
+        "contained": true,
+        "ellipsoid": 0.7376631583334156,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          5,
+          7,
+          10,
+          9
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.008198316020019025,
+        "contained": true,
+        "ellipsoid": 0.9827191374178464,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117017,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          7,
+          9,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.014700064344184178,
+        "contained": true,
+        "ellipsoid": 1.7521402611920323,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          7,
+          9,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.014700064344184178,
+        "contained": true,
+        "ellipsoid": 1.7521402611920323,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117018,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          7,
+          5,
+          8
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.007786910053306333,
+        "contained": true,
+        "ellipsoid": 0.5559982211011903,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          7,
+          5,
+          8
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.007786910053306333,
+        "contained": true,
+        "ellipsoid": 0.5559982211011903,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117019,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          12,
+          10,
+          11,
+          7
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.2372466565413436,
+        "contained": false,
+        "ellipsoid": 21.86347834739458,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          12,
+          10,
+          11,
+          7
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.13785175528359248,
+        "contained": false,
+        "ellipsoid": 24.137698109236272,
+        "admissible": true
+      },
+      "ordered": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": true,
+      "actual_miss": true
+    },
+    {
+      "seed": 117020,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          5,
+          3,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.008222806405045493,
+        "contained": true,
+        "ellipsoid": 0.9788292908833645,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117021,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 2,
+      "failure": "uncertain transmission",
+      "start": {
+        "chain": [
+          6,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.02113136899692634,
+        "contained": true,
+        "ellipsoid": 0.6152176787064864,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          6,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.01763667601162276,
+        "contained": true,
+        "ellipsoid": 0.8119692501897896,
+        "admissible": true
+      },
+      "ordered": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "uncertain transmission"
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "uncertain transmission"
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "uncertain transmission"
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "uncertain transmission"
+      },
+      "magnitude": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "uncertain transmission"
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": false,
+      "multiple": false,
+      "ideal_miss": null,
+      "actual_miss": null
+    },
+    {
+      "seed": 117022,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          2,
+          7,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.008457836326449884,
+        "contained": true,
+        "ellipsoid": 1.1119462519514969,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          2,
+          7,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.008654429634701796,
+        "contained": true,
+        "ellipsoid": 1.2452447298483045,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117023,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 2,
+      "failure": null,
+      "start": {
+        "chain": [
+          6,
+          5,
+          2
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.12932000875052033,
+        "contained": true,
+        "ellipsoid": 1.28490550548159,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          6,
+          5,
+          2
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.0370299747980752,
+        "contained": true,
+        "ellipsoid": 1.1506793003858944,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117024,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          2,
+          1,
+          10,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.09889850630861549,
+        "contained": true,
+        "ellipsoid": 1.1960514895970866,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          2,
+          1,
+          10,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.004552978804035345,
+        "contained": true,
+        "ellipsoid": 0.6281241670956641,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117030,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          8,
+          7,
+          5
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.01203192264893953,
+        "contained": false,
+        "ellipsoid": 2.0752109113572006,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117031,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          9,
+          8,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.0783313445163456,
+        "contained": true,
+        "ellipsoid": 0.9431978681136248,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          9,
+          8,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.03310932745675201,
+        "contained": true,
+        "ellipsoid": 1.0556546643174811,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117032,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          6,
+          0,
+          4,
+          3,
+          10,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.013343147064196701,
+        "contained": false,
+        "ellipsoid": 2.0736143660805095,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          6,
+          0,
+          4,
+          3,
+          10,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.013343147064196701,
+        "contained": false,
+        "ellipsoid": 2.0736143660805095,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117033,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          6,
+          8,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.09658123810299632,
+        "contained": true,
+        "ellipsoid": 1.7324652265514122,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          6,
+          8,
+          4,
+          1
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.017239609994096253,
+        "contained": true,
+        "ellipsoid": 1.632089375220615,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117034,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          0,
+          1,
+          5,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.05976335966847049,
+        "contained": true,
+        "ellipsoid": 1.203839415491709,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          0,
+          1,
+          5,
+          4
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.039618583188781406,
+        "contained": true,
+        "ellipsoid": 1.0461860272617527,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117035,
+      "parallel": true,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [],
+        "ordered": false,
+        "support": false,
+        "error": null,
+        "contained": false
+      },
+      "final": {
+        "chain": [
+          0,
+          6,
+          3
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.011488330782155033,
+        "contained": true,
+        "ellipsoid": 1.1918998419648108,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "no observed output"
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117036,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 1,
+      "failure": null,
+      "start": {
+        "chain": [
+          4,
+          3,
+          8,
+          0
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.019731984020631078,
+        "contained": true,
+        "ellipsoid": 1.5500923057460123,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          4,
+          3,
+          8,
+          0
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.03207188580837782,
+        "contained": false,
+        "ellipsoid": 2.6664355990101374,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117037,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          1,
+          7,
+          5
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010774328833717685,
+        "contained": true,
+        "ellipsoid": 1.237129018126981,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          1,
+          7,
+          5
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010774328833717685,
+        "contained": true,
+        "ellipsoid": 1.237129018126981,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": false,
+        "failure": "lost load"
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117038,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          8,
+          2,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.014385007018616206,
+        "contained": true,
+        "ellipsoid": 1.944010916559259,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          8,
+          2,
+          6
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.014385007018616206,
+        "contained": true,
+        "ellipsoid": 1.944010916559259,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    },
+    {
+      "seed": 117039,
+      "parallel": false,
+      "carrier": true,
+      "prefix": true,
+      "repair": false,
+      "tilts": 0,
+      "failure": null,
+      "start": {
+        "chain": [
+          4,
+          1,
+          8
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010074034036930921,
+        "contained": true,
+        "ellipsoid": 0.612531886780392,
+        "admissible": true
+      },
+      "final": {
+        "chain": [
+          4,
+          1,
+          8
+        ],
+        "ordered": true,
+        "support": true,
+        "error": 0.010074034036930921,
+        "contained": true,
+        "ellipsoid": 0.612531886780392,
+        "admissible": true
+      },
+      "ordered": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "averaged": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "linear": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "reverse": {
+        "success": false,
+        "physical": false,
+        "completed": true,
+        "failure": null
+      },
+      "magnitude": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "completed": true,
+        "failure": null
+      },
+      "approved": true,
+      "multiple": false,
+      "ideal_miss": false,
+      "actual_miss": false
+    }
+  ]
+}

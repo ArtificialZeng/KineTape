@@ -1,0 +1,217 @@
+{
+  "n": 35,
+  "spatial_excluded": 22,
+  "parallel_excluded": 0,
+  "results": [
+    {
+      "seed": 117000,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117001,
+      "lower": 0.05001146830282436,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117002,
+      "lower": 0.06128539175510912,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117003,
+      "lower": 0.0223470732908612,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117004,
+      "lower": 0.08550499301584812,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117005,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117006,
+      "lower": 0.08230686984112531,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117007,
+      "lower": 0.05191323203432101,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117008,
+      "lower": 0.028700339945091614,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117009,
+      "lower": 0.034744907589483356,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117010,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117011,
+      "lower": 0.04975445976226968,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117012,
+      "lower": 0.04252334867737847,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117013,
+      "lower": 0.0485739439031067,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117014,
+      "lower": 0.03964325945359787,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117015,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117016,
+      "lower": 0.036781218064294185,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117017,
+      "lower": 0.07252483625132608,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117018,
+      "lower": 0.04963924058427806,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117019,
+      "lower": 0.03821235165249883,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117020,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117021,
+      "lower": 0.04535504055869236,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117022,
+      "lower": 0.01768734562999244,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117023,
+      "lower": 0.06214385624949763,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117024,
+      "lower": 0.02850524744055965,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117030,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117031,
+      "lower": 0.03560875800853912,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117032,
+      "lower": 0.03010445511693475,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117033,
+      "lower": 0.02872915296695685,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117034,
+      "lower": 0.0435922811013197,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117035,
+      "lower": 0.0,
+      "excluded": false,
+      "parallel": true
+    },
+    {
+      "seed": 117036,
+      "lower": 0.06145295108685331,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117037,
+      "lower": 0.0739224069399112,
+      "excluded": true,
+      "parallel": false
+    },
+    {
+      "seed": 117038,
+      "lower": 0.02479912265961764,
+      "excluded": false,
+      "parallel": false
+    },
+    {
+      "seed": 117039,
+      "lower": 0.052107819304788444,
+      "excluded": true,
+      "parallel": false
+    }
+  ]
+}
