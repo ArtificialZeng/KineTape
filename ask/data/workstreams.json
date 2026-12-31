@@ -1,0 +1,72 @@
+[
+  {
+    "topic": "01_graph",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "02_impossible",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "03_backlash",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "04_mandatory",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "05_sparse",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "06_batch",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "07_cost",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "08_partial",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "09_bias",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "10_kernels",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  }
+]

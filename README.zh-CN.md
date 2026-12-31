@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 测完第一根弹簧，下一根测哪里？
+
+在一类有八个位置的承重平台上，机器根据读数改变下一步运动，最坏测 **2** 项就能选好支点，任何固定顺序最坏都要测 **9** 项。撤掉标定过的备用方案，有时选好了还要测第 **3** 项才能算出前馈力。另在 48 个随机网格仿真中，主动改序比同样允许早停的固定顺序少测 13.50%，两组都完成全部抬升。
+
+[互动实验](https://artificialzeng.github.io/KineTape/results/ask.html?lang=zh) · [哪一次测量省不掉](https://artificialzeng.github.io/KineTape/results/ask.html?lang=zh#third) · [中文研究说明](docs/ask.zh-CN.md) · [推导](ask/THEORY.md) · [源码与数据](ask/README.md)
+
+[![读取公共支点，动态选择下一根弹簧](docs/ask.png)](https://artificialzeng.github.io/KineTape/results/ask.html?lang=zh)
+
 ## 交接后才公布可用位置，机器能自己选支点吗？
 
 32 对模拟平台中，31 对根据不同刚度变化选了不同的三角形。每个支点只读两个短窗口，在 64 次抬升里 63 次选到筛选范围内的静态最优方案，旧模型选中 2 次。相同闭环控制下两组全部完成抬升。保持期平均最大推力下降 14.70%，交接后整个动作的峰值均值下降 0.66%。

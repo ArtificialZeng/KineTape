@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which spring should move next?
+
+One reading changes the next move in a loaded handoff. On a designed family with eight stations, choosing a support takes at most **two** individual measurements, while every fixed order needs **nine** in the worst case. Remove the calibrated alternatives and a third measurement can be necessary to compute the chosen forces. On 48 separate randomized MuJoCo worlds, adapting the measurement order saved 13.50% of pair splits over fixed priority with the same early stopping rule. Both passed all 48 lifts.
+
+[Try the sliders](https://artificialzeng.github.io/KineTape/results/ask.html?lang=en) · [When a third read is necessary](https://artificialzeng.github.io/KineTape/results/ask.html?lang=en#third) · [Experiments](ask/README.md) · [Proofs](ask/THEORY.md) · [中文](docs/ask.zh-CN.md)
+
+[![One measurement routes the next during a loaded transfer](docs/ask.png)](https://artificialzeng.github.io/KineTape/results/ask.html?lang=en)
+
 ## Which three pads should lift?
 
 After one loaded exchange the robot gets a new list of eligible pads. It chooses a triangle using two response windows per pad. In 32 paired MuJoCo layouts it changed the choice in 31 pairs and matched the screened static optimum in 63 of 64 worlds. An old-model selector matched it twice. Both passed all 64 lifts with identical feedback. Mean maximum effort during the final hold fell 14.70%, while the mean peak over the entire delivery fell 0.66%.
