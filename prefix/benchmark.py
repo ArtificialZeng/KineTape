@@ -9,7 +9,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-
 from work import END, START, Reference, crossings
 
 PIN = "88838bce278e381a830a71af83e27dfbb1dac414"

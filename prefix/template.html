@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>When can an arm tell? · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:25px 0;width:min(1120px,94%);background:#f0f4f6;color:#132a41;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,.bar,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.bar{justify-content:space-between}
+h1,h2,p{margin:0}h1{letter-spacing:-.045em;font-size:clamp(32px,4vw,48px);line-height:1.22;margin:18px 0 8px}h2{font-size:16px}p,footer{color:#415a70}
+a{color:#134eb1;text-decoration:none}a:hover{text-decoration:underline}select,button{background:#fff;color:inherit;border:1px solid #c6d3de;border-radius:8px;padding:8px;font:600 14px/1.25 inherit;cursor:pointer;font-size:15px}
+header strong{letter-spacing:.08em;font:700 14px monospace;color:#186c67}nav{margin:20px 0 14px}label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+main{display:grid;grid-template-columns:2.1fr 1fr;gap:16px}article,aside{border-radius:16px;padding:22px;background:white;min-width:0}article{border:1px solid #d8e4ec}aside{background:#0c263b;color:white;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+small{display:block;font-size:14px}aside small{color:#b3cbdf}aside b{font-size:24px;letter-spacing:-.02em}.yes{color:#6ee2c5}.no{color:#ffb396}section{padding-bottom:14px;border-bottom:1px solid #ffffff30}
+svg{display:block;width:100%;margin:12px 0}svg text{font:14px system-ui;fill:#456078} .slider{display:flex;align-items:center;gap:16px}input{flex:1;min-width:0;accent-color:#2061da}output{font:bold 18px monospace;color:#1257cb}#legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;font-size:14px}#legend span:before{content:"";display:inline-block;width:16px;height:4px;background:currentColor;vertical-align:middle;margin-right:5px}
+footer{padding:18px 2px;font-size:14px;line-height:1.75}.tag{display:inline-block;font-size:13px;background:#e5f0f8;color:#174878;padding:4px 10px;border-radius:5px}#why{margin:16px 0 4px;background:#fff;border-radius:10px;padding:14px 18px;border-left:4px solid #d37c43;font-size:15px}
+@media(max-width:805px){main{grid-template-columns:1fr}article,aside{padding:14px}header strong{font-size:12px}svg text{font-size:19px}nav{gap:8px}#legend{font-size:13px;gap:8px}header{gap:6px}}
+</style>
+<header><strong>KINETAPE &nbsp; / &nbsp; FRANKA PANDA</strong><div><a id="paper" href="https://github.com/ArtificialZeng/KineTape/tree/main/prefix"></a> &nbsp; <button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav><label><span id="pick"></span><select id="trial"></select></label><label><span id="budget"></span><select id="eps"><option>40 mJ</option><option selected>80 mJ</option><option>160 mJ</option></select></label><button id="fail"></button><button id="wait"></button></nav>
+<main><article>
+<div class="bar"><h2 id="mass"></h2><span id="truth" class="tag"></span></div>
+<div id="legend"></div>
+<svg id="chart" viewBox="0 0 680 305" role="img"></svg>
+<div class="slider"><label id="phase" for="slider"></label><input id="slider" type="range" min="0" max="16" step="1" value="9"><output id="percent"></output></div>
+<div class="row" style="margin-top:12px"><small id="interval"></small><b id="point"></b></div>
+</article><aside id="readout" aria-live="polite"></aside></main>
+<div id="why"></div><footer id="note"></footer>
+<script>
+const data=/*RECORDS*/;
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh");
+const tr=(a,b)=>zh?a:b, colors=["#1458c6","#b65123","#067567","#24364b"];
+data.forEach((r,i)=>$("trial").add(new Option(r.file+(r.dup?" *":""),i)));
+function selectFile(key){$("trial").value=data.findIndex(r=>r.file===key);$("eps").selectedIndex=1;$("slider").value=9;render()}
+function render(){
+ document.documentElement.lang=zh?"zh":"en";
+ put("lang",tr("English","中文"));put("paper",tr("研究说明 ↗","Study ↗"));
+ $("paper").href="https://github.com/ArtificialZeng/KineTape/"+tr("blob/main/docs/prefix.zh-CN.md","tree/main/prefix");
+ put("title",tr("拿起多重的东西，何时能知道？","How early can the arm tell?"));
+ put("sub",tr("两次已知重量的抓举作为参考。回放真机记录，只从关节角和力矩估计重量，预测接下来要做的功。","Two reference lifts. Replay measured angles and torques to estimate payload mass and forecast remaining joint work."));
+ put("pick",tr("记录","Trial"));put("budget",tr("误差假设","Assumed error"));put("fail",tr("过早确信","Early mistake"));put("wait",tr("拒绝判断","Abstention"));
+ const a=data[+$("trial").value],j=$("eps").selectedIndex,k=+$("slider").value,series=a.series;
+ const e=["0.04","0.08","0.16"][j],b=series[k], [lo,hi]=b[4+j], pct=10+5*k;
+ put("mass",tr("估计质量 · 克","Estimated mass · g"));put("truth",tr("实际标称 ","Nominal ")+a.g+" g");
+ $("legend").innerHTML=[tr("闭合做功","Closed work"),tr("直接相减","Open work"),tr("条件区间","Conditional range"),tr("标称值","Label")].map((s,i)=>`<span style="color:${colors[i]}">${s}</span>`).join("");
+ put("phase",tr("路径进度","Progress"));put("percent",pct+"%");
+ const range=(l,h)=>l>h?tr("约束冲突","Conflict"):l.toFixed(1)+" – "+h.toFixed(1)+" g";
+ put("interval",tr("条件区间  ","Range  ")+range(lo,hi));put("point",tr("点估计  ","Point  ")+b[0].toFixed(1)+" g");
+ const x=i=>60+i*37.5, low=Math.min(0,Math.floor(Math.min(...series.flatMap(v=>v.slice(0,2)))/200)*200), high=Math.max(800,Math.ceil(Math.max(...series.flatMap(v=>v.slice(0,2)))/200)*200),y=m=>260-(m-low)*236/(high-low);
+ let art='<defs><clipPath id="crop"><rect x="55" y="22" width="610" height="240"/></clipPath></defs>';
+ for(let m=low;m<=high;m+=200)art+=`<path d="M60 ${y(m)}H660" stroke="#deE7ee"/><text x="48" y="${y(m)+5}" text-anchor="end">${m}</text>`;
+ for(let i=0;i<17;i+=4)art+=`<text x="${x(i)}" y="289" text-anchor="middle">${10+5*i}%</text>`;
+ art+='<g clip-path="url(#crop)">';
+ const band=series.map(v=>v[4+j]).filter(v=>v[0]<=v[1]);
+ const line=(arr,c)=>arr.map((v,i)=>x(i)+","+y(v[c]));
+ art+='<polygon points="'+line(band,0).concat(line(band,1).reverse()).join(" ")+'" fill="#aae9da" fill-opacity=".8"/>';
+ art+='<path d="M60 '+y(a.g)+'H660" stroke="#24364b" stroke-width="2.5" stroke-dasharray="8 5"/>';
+ for(let c of [1,0])art+='<polyline fill="none" stroke="'+colors[c]+'" stroke-width="3.5" stroke-linejoin="round" points="'+line(series,c).join(" ")+'"/>';
+ art+='<rect x="'+x(k)+'" y="20" width="'+(660-x(k))+'" height="250" fill="white" opacity=".69"/><path d="M'+x(k)+' 20 V261" stroke="#1458c6" stroke-width="1.8"/><circle cx="'+x(k)+'" cy="'+y(b[0])+'" r="6" fill="#1458c6" stroke="white" stroke-width="2"/></g>';
+ $("chart").innerHTML=art;$("chart").setAttribute("aria-label",$("point").textContent+" / "+$("interval").textContent);
+ $("readout").innerHTML=a.events[e].map((d,i)=>{
+  let name=i?tr("精度达到 ±50 克？","Within ±50 g?"):tr("是否超过 350 克？","Above 350 g?");
+  const ready=d.s!=null&&Math.round(100*d.s)<=pct, done=ready&&d.lo!=null;
+  let result=ready?(done?(i?((d.lo+d.hi)/2).toFixed(1)+" g":d.lo>350?tr("超过","Above"):tr("低于","Below")):tr("约束冲突","Conflict")):(k===16?tr("拒答","Abstained"):tr("继续观察","Waiting"));
+  let label=done?(d.reason==="pass"?tr("正确","Correct"):tr("误判","Wrong")):tr("未决定","Open");
+  return '<section><small>'+name+'</small><div class="row"><b>'+result+'</b><span class="'+(d.reason==="pass"&&done?"yes":"no")+'">'+label+'</span></div><small>'+(ready?Math.round(d.s*100)+"% · "+(done?range(d.lo,d.hi):"—"):tr("尚未给出答案","No answer yet"))+'</small></section>';
+ }).join("")+'<div><small>'+tr("到 95% 进度还要做的功","Net work left to 95%")+'</small><b>'+b[2].toFixed(3)+' J</b><small>'+tr("实测 ","Measured ")+b[3].toFixed(3)+' J</small></div>';
+ put("why",a.file==="test/300_001.csv"&&j===1?tr("这次实际为 300 克。40% 时区间已缩至 341–431 克，过早给出了错误的精度判断。80% 时才判断低于 350 克，此时区间仍漏掉了真值。","The label is 300 g. At 40% the interval shrinks to 341–431 g and the precision task fails. At 80% the threshold answer is correct even though the interval still misses the truth."):tr("两道问题分别在各自第一次满足条件时停止。图中淡色部分是此后才会读到的记录。区间依赖误差假设，越窄也可能错得越多。","The two decisions stop separately. Faded traces show later readings. A narrow interval can miss the truth if its error assumption fails."));
+ $("note").innerHTML=tr("NAD · 公开真机数据离线分析，未下发控制指令。33 个评估文件中标 * 的两份内容相同。进度按参考姿态连线计算，超出纵轴的区间已裁剪。","Offline NAD hardware traces, no robot commands. Two of 33 evaluation files (*) are identical. Progress is projected onto the reference chord. Bands are clipped to the plot.")+' &nbsp; <a href="https://huggingface.co/datasets/frankzydou/NAD/tree/88838bce278e381a830a71af83e27dfbb1dac414/data/franka/lift_hold">Dou et al. · NAD ↗</a>';
+}
+$("fail").onclick=()=>selectFile("test/300_001.csv");$("wait").onclick=()=>{selectFile("train/400_002.csv");$("slider").value=16;render()};
+$("lang").onclick=()=>{zh=!zh;render()};for(let key of ["trial","eps","slider"])$(key).oninput=render;
+selectFile("test/300_001.csv");
+</script>
+</html>
