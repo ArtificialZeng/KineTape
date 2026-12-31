@@ -1,0 +1,72 @@
+[
+  {
+    "topic": "01_adjacent",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "02_admissible",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "03_interval",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "04_sparse",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "05_loss",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "06_mass",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "07_graph",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "08_search",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "09_dynamic",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "topic": "10_resistance",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "fallback_metadata": true
+  }
+]

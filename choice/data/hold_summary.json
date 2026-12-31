@@ -1,0 +1,81 @@
+{
+  "empty": [],
+  "integrate": {
+    "passed": 37,
+    "reused": 0,
+    "failures": [
+      76000,
+      76005,
+      76007,
+      76011,
+      76015,
+      76026,
+      76029,
+      76034,
+      76036,
+      76037,
+      76043
+    ],
+    "high_inertia": 14,
+    "high_inertia_failures": 11,
+    "exact": 47,
+    "max_regret_N": 0.014371695194007827,
+    "mean_held_N": 11.125028544665463,
+    "mean_peak_N": 15.738471476451531,
+    "median_height_mm": 0.044317302567615374,
+    "max_height_mm": 0.614822847524028,
+    "max_tilt_deg": 0.6779263869551219,
+    "max_abs_hold_error_N": 4.8988928917763825
+  },
+  "prior_delta": {
+    "passed": 46,
+    "reused": 0,
+    "failures": [
+      76036,
+      76037
+    ],
+    "high_inertia": 14,
+    "high_inertia_failures": 2,
+    "exact": 47,
+    "max_regret_N": 0.014371695194007827,
+    "mean_held_N": 10.450735669491984,
+    "mean_peak_N": 14.84094403925585,
+    "median_height_mm": 0.04190018615851318,
+    "max_height_mm": 0.08533526057736239,
+    "max_tilt_deg": 0.23844705455004278,
+    "max_abs_hold_error_N": 0.034808226744244664
+  },
+  "measured": {
+    "passed": 46,
+    "reused": 0,
+    "failures": [
+      76036,
+      76037
+    ],
+    "high_inertia": 14,
+    "high_inertia_failures": 2,
+    "exact": 47,
+    "max_regret_N": 0.014371695194007827,
+    "mean_held_N": 10.440437267839695,
+    "mean_peak_N": 14.84094403925585,
+    "median_height_mm": 0.04190018615851318,
+    "max_height_mm": 0.08486141555861214,
+    "max_tilt_deg": 0.23847762794711866,
+    "max_abs_hold_error_N": 0.0291424232642985
+  },
+  "prior_pick": {
+    "passed": 48,
+    "reused": 4,
+    "failures": [],
+    "high_inertia": 11,
+    "high_inertia_failures": 0,
+    "exact": 4,
+    "max_regret_N": 4.894189545620222,
+    "mean_held_N": 12.332746688347555,
+    "mean_peak_N": 14.944141878621368,
+    "median_height_mm": 0.04300676626401226,
+    "max_height_mm": 0.05528400939047717,
+    "max_tilt_deg": 0.061859326958303706,
+    "max_abs_hold_error_N": 0.03849016523611404
+  }
+}

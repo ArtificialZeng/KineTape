@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which three pads should lift?
+
+After one loaded exchange the robot gets a new list of eligible pads. It chooses a triangle using two response windows per pad. In 32 paired MuJoCo layouts it changed the choice in 31 pairs and matched the screened static optimum in 63 of 64 worlds. An old-model selector matched it twice. Both passed all 64 lifts with identical feedback. Mean maximum effort during the final hold fell 14.70%, while the mean peak over the entire delivery fell 0.66%.
+
+[Explore all pairs](https://artificialzeng.github.io/KineTape/results/choice.html?lang=en) · [Evidence and limitations](choice/README.md) · [Proof and counterexample](choice/THEORY.md) · [中文](docs/choice.zh-CN.md)
+
+[![Two different support triangles after a loaded exchange](docs/choice.png)](https://artificialzeng.github.io/KineTape/results/choice.html?lang=en)
+
 ## What can a robot learn in one handoff?
 
 A loaded array completes one required exchange with no additional sensing stroke. Reassigning the same three motion profiles preserves each row and column's command histogram. Aligned, shuffled and separated timings all passed the first exchange on 48 simulated layouts. On the subsequent open-loop lift they passed **0, 28 and 48**. In a new task-aware study the next goal stayed achievable on 48/48 layouts with a 2.81% reduction in aggregate positive mechanical work relative to full identification.
