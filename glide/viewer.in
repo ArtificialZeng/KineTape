@@ -1,0 +1,85 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KineTape | First flight · 中途断开反馈</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f3f6f8;color:#14243b;margin:auto;padding:20px 4%;max-width:1500px}
+header,nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line{justify-content:space-between}
+header{border-bottom:1px solid #d6e0eb;padding:0 0 12px}button,select{border:1px solid #cbd8e7;background:white;color:inherit;border-radius:8px;padding:7px 12px;font:14px inherit;cursor:pointer}
+a{font-weight:600;color:#1261cc;text-decoration:none}
+small{font:12px/1.6 ui-monospace,monospace;letter-spacing:.045em;color:#546b86}
+h1{font-size:clamp(27px,3.4vw,50px);margin:20px 0 4px;letter-spacing:-.04em;line-height:1.18}
+p{margin:7px 0 16px;color:#4b607a}main{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:16px 0}
+section{border:1px solid #d7e1ed;border-radius:15px;background:white;padding:18px;min-width:0}section.dark{background:#0c213a;border-color:#193958;color:white}
+.dark small{color:#b9cee6}.dark button{background:#173650;color:white;border-color:#355678}
+svg{display:block;width:100%}input{min-width:0;accent-color:#48dbbe}
+#time{flex:1}#angle{max-width:110px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px}
+.val{font-weight:600;font-size:clamp(20px,2.1vw,34px);line-height:1.2;font-variant-numeric:tabular-nums}
+#decision{margin-top:15px;border-top:1px solid #dce5ed;padding-top:10px;font-size:14px}
+#decision div{margin:6px 0;color:#5b708c}#decision b{display:inline-block;width:72px;color:#123766}
+#status{color:#176f5d;background:#d9f2e9;border-radius:8px;padding:5px 10px;font-weight:650}
+footer{font-size:13px;color:#5a6e84;margin-top:12px}.caption{font-size:13px;color:#49627c;margin-top:5px}
+@media(max-width:800px){main{grid-template-columns:1fr}body{padding:14px}section{padding:12px}select{max-width:220px}}
+</style>
+<header><nav><b>KineTape</b><small> / &nbsp;10 &nbsp;FIRST FLIGHT</small></nav><nav><a id="study"></a><button id="lang"></button></nav></header>
+<h1 id="title"></h1><p id="sub"></p>
+<div class="line"><nav><select id="seed" aria-label="Case"></select><button id="prev">←</button><button id="next">→</button></nav><span id="status"></span></div>
+<main><section class="dark"><div class="line"><small id="view"></small><nav><small id="az"></small><input id="angle" type="range" min="-180" max="180" value="27" aria-label="Rotate"></nav></div>
+<div id="scene"></div><nav><button id="play">▶</button><input id="time" type="range" min="0" step="1" aria-label="Time"><small id="clock"></small></nav></section>
+<section><div id="cards"></div><div class="line"><small id="effort"></small><select id="motor" aria-label="Motor"></select></div><div id="chart"></div><div id="legend" class="caption"></div><div id="decision"></div></section></main>
+<p id="summary"></p><footer id="foot"></footer>
+<script>
+const rows=DATA_HERE;
+const $=id=>document.getElementById(id),t=(en,cn)=>zh?cn:en;
+let zh=new URLSearchParams(location.search).get('lang')==='zh',index=21,timer,motor=0;
+function scene(){
+ const r=rows[index],path=r.trace,frame=+$('time').value,angle=+$('angle').value*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+ function project([x,y,z]){return [c*x-s*y,.54*(s*x+c*y)-.84*z]}
+ const pts=[...path.map(p=>p[1]),r.goal].map(project);
+ const lim=[0,1].map(i=>{let a=pts.map(p=>p[i]);return [Math.min(...a),Math.max(...a)]});
+ const scale=Math.min(512/(lim[0][1]-lim[0][0]+1e-6),280/(lim[1][1]-lim[1][0]+1e-6));
+ const ps=pts.map(p=>p.map((x,i)=>[300,175][i]+scale*(x-(lim[i][0]+lim[i][1])/2)));
+ const color=a=>r.commit&&a>=r.commit-1e-6?'#ffc067':r.steer&&a>=r.steer-1e-6?'#5edfc7':'#78adff';
+ let h='<svg viewBox="0 0 600 375"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#1b3856" stroke-width="1.5"/></pattern></defs><rect width="600" height="342" fill="url(#grid)"/>';
+ for(let i=1;i<path.length;i++)h+='<path d="M'+ps[i-1]+'L'+ps[i]+'" stroke-linecap="round" stroke-width="4" stroke="'+color(path[i-1][0])+'" opacity="'+(i<=frame?1:.23)+'"/>';
+ function ring([x,y],rad,stroke,fill){h+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" stroke="'+stroke+'" stroke-width="2" fill="'+fill+'"/>'}
+ ring(ps[0],6,'#77acfc','#10243a');
+ if(r.commit){let k=path.findIndex(p=>p[0]>=r.commit-1e-6);ring(ps[k],10,'#ffc067','#0c213a');ring(ps[k],3,'#ffc067','#ffc067')}
+ ring(ps.at(-1),13,'white','none');ring(ps[frame],6,'white',color(path[frame][0]));
+ [t('Explore','辨识'),t('Steer + measure','接近并测量'),t('Feedback off','断开反馈'),t('Goal','目标')].forEach((v,i)=>{let x=[15,155,330,508][i];h+='<circle cx="'+x+'" cy="359" r="5" fill="'+['#78adff','#5edfc7','#ffc067','white'][i]+'"/><text x="'+(x+12)+'" y="364" fill="#c9ddf2" font-size="14">'+v+'</text>'});
+ $('scene').innerHTML=h+'</svg>';$('clock').textContent=path[frame][0].toFixed(2)+' s';
+}
+function chart(){
+ const r=rows[index];if(!r.forces){$('chart').innerHTML='';return}
+ const a=r.forces.map(line=>line.map(pt=>pt[motor])),lo=Math.min(...a.flat()),hi=Math.max(...a.flat());
+ const line=y=>y.map((z,i)=>(8+i*404/(y.length-1))+','+(124-94*(z-lo)/(hi-lo+1e-10))).join(" ");
+ $('chart').innerHTML='<svg viewBox="0 0 420 150"><rect x="327" y="22" width="85" height="108" fill="#e9f4f2"/><path d="M8 124H412M8 77H412M8 30H412" stroke="#e1e9ef"/><polyline points="'+line(a[1])+'" stroke="#f19636" stroke-width="5" fill="none"/><polyline points="'+line(a[0])+'" stroke="#13469e" stroke-width="2" fill="none"/><g font-size="12" fill="#53657c"><text x="8" y="16">'+lo.toFixed(2)+' … '+hi.toFixed(2)+'</text><text x="8" y="145">0 ms</text><text x="323" y="145">750</text><text x="389" y="145">940</text></g></svg>';
+}
+function draw(){
+ const r=rows[index];document.documentElement.lang=zh?'zh-CN':'en';
+ $('lang').textContent=t('中文','EN');$('study').textContent=t('Study ↗','研究说明 ↗');
+ $('study').href='https://github.com/ArtificialZeng/KineTape/'+t('tree/main/glide','blob/main/docs/glide.zh-CN.md');
+ $('title').textContent=t('Finish with feedback switched off','还在运动，就断开反馈');
+ $('sub').textContent=t('The controller commits to every motor command for the next 950 ms. The last 200 ms test whether it can hold the goal.','机器人在运动中一次提交未来 950 毫秒的全部电机指令，自己到达目标，并在最后 200 毫秒保持位置。');
+ $('view').textContent=t('MEASURED POINT PATH','实际任务点轨迹');$('az').textContent=t('ROTATE','旋转');
+ $('seed').innerHTML=rows.map(x=>'<option value="'+x.seed+'">'+x.name+' · '+x.seed+' · '+(x.cohort==='main'?t('Main','主组'):t('Stress','速度加噪'))+'</option>').join('');
+ $('seed').value=r.seed;$('status').textContent=r.passed?t('Passed','通过'):t('Declined','拒绝执行');
+ $('status').style.color=r.passed?'#176f5d':'#915125';$('status').style.background=r.passed?'#d9f2e9':'#fee7d7';
+ $('time').max=r.trace.length-1;$('time').value=r.trace.length-1;
+ let last=r.attempts.at(-1);
+ $('cards').innerHTML=[[t('Commit time','断开时间'),r.commit?Math.round(r.commit*1000)+' ms':'—'],[t('Distance left','断开时剩余距离'),r.commit?(r.remaining*1000).toFixed(1)+' mm':'—'],[t('Peak hold error','最大保持误差'),r.commit?(r.hold*1000).toFixed(4)+' mm':'—'],[t('Rank / coefficients','秩 / 系数数目'),last.rank?last.rank+' / '+last.parameters:'—']].map(([k,v])=>'<div><small>'+k+'</small><div class="val">'+v+'</div></div>').join('');
+ $('effort').textContent=r.forces?t('MOTOR EFFORT','电机指令与标称真值'):t('NO COMMAND RELEASED','未下发开环动作');
+ $('motor').hidden=!r.forces;$('motor').innerHTML=Array.from({length:r.n},(_,i)=>'<option value="'+i+'">M'+i+'</option>').join('');$('motor').value=motor;
+ $('legend').textContent=r.forces?t('Blue command over orange reference. Peak error across all motors ','蓝线为指令，橙线为标称真值。所有电机的最大误差为 ')+r.max_error.toFixed(6):t('The controller kept sensing until its observation budget expired.','机器人继续测量，直到用完观测预算。');
+ $('decision').innerHTML=r.attempts.map(d=>'<div><b>'+Math.round(d.time*1000)+' ms</b> '+d.clouds+t(' clouds · ',' 帧 · ')+d.rows+t(' samples · ',' 次测量 · ')+(d.stop==='commit'?t('commit','提交动作'):d.rank?t('keep measuring','继续测量'):t('unresolved match','匹配未解'))+'</div>').join('');
+ $('summary').textContent=t('48 of 48 primary runs passed. With velocity perturbations, 6 of 16 passed and 10 declined. The white ring marks the goal. An orange ring marks the feedback cutoff.','48 次主实验全部通过。速度加噪组 16 次中 6 次通过，10 次拒绝。白圈为目标，橙圈为断开反馈的位置。');
+ $('foot').textContent=t('Eight modified MuJoCo Menagerie models. Synthetic points, fixed gravity, exact servo encoders, no contacts or computation latency. The viewer samples the recorded path every 20 ms and commands every 10 ms.','8 种改造的 MuJoCo Menagerie 机构。合成点云、固定重力、伺服编码器精确、无接触、仿真计算延迟为零。轨迹每 20 毫秒展示一个记录点，指令每 10 毫秒取样。');
+ scene();chart();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶'}
+function pick(i){stop();index=(i+rows.length)%rows.length;motor=0;draw()}
+$('play').onclick=()=>{if(timer)return stop();if(+$('time').value>=+$('time').max)$('time').value=0;$('play').textContent='Ⅱ';scene();timer=setInterval(()=>{$('time').value=+$('time').value+1;scene();if(+$('time').value===+$('time').max)stop()},55)};
+$('lang').onclick=()=>{stop();zh=!zh;draw()};$('time').oninput=()=>{stop();scene()};$('angle').oninput=scene;
+$('motor').onchange=e=>{motor=+e.target.value;chart()};$('seed').onchange=e=>pick(rows.findIndex(x=>x.seed===+e.target.value));
+$('prev').onclick=()=>pick(index-1);$('next').onclick=()=>pick(index+1);draw()
+</script></html>

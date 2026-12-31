@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Finish with feedback switched off
+
+An unfamiliar body gets a point goal. During its first motion the controller locks every motor command for the final 950 ms. All 48 main simulations passed, while velocity jitter led to 6 passes and 10 refusals in a separate cohort. A separate derivation gives a sharp ten-vector query bound for exact inverse dynamics in a specified model class.
+
+[View paths](https://artificialzeng.github.io/KineTape/results/glide.html?lang=en) · [Study](glide/README.md) · [Proof and exact witness](glide/THEORY.md) · [中文](docs/glide.zh-CN.md)
+
+[![Finish with feedback switched off](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=en)
+
 ## Three incomplete views of an unfamiliar robot
 
 Each pair of views shares only two points per link. Combining three reveals all 15 distances. On eight modified MuJoCo Menagerie mechanisms, the solver recovered the correspondences, motor tree and holding law to task tolerance in 32/32 exact cases. With 5 µm point error there were 17 complete passes, 12 refusals and three excess force errors. Static placement precedes the simulated hold.
