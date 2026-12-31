@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 同样的读数，两件不同的载荷
+
+一条陌生机械臂，先认识自己的身体，再搬起未知物体。静止承重和起步读数相同的两件物体，能否用同一组指令搬稳？只限制终点姿态与约束全路径都搬好了最初的 28 对物体。全路径方案的事前放行数由 21 提高到 28，两个难例还能构造出让旧指令超差的物体。
+
+[切换动作](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh) · [中文说明](docs/transport.zh-CN.md) · [数学推导](transport/THEORY.md) · [11 页研究稿](transport/unknown-loads.pdf) · [复现](transport/README.md)
+
+[![同样的读数，两件不同的载荷](docs/transport.png)](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh)
+
 ## 同一具陌生身体，三个不同的出手时间
 
 给机器人同一段探测记录，只改变要移动的点。16 具固定基座仿真身体全部给出了相同的结果，三个独立支路分别在第 5、8、10 次高层观测后出手。可以逐次查看它还缺什么信息，为什么选择等待。

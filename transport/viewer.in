@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KineTape · Two loads, one motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3f4;color:#152d40;font:15px/1.5 system-ui,sans-serif}main{width:min(1140px,93%);margin:auto}.row,header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{height:62px;border-bottom:1px solid #ccd7dd}strong{font:bold 23px Arial;letter-spacing:-1px}button,select{font:inherit;font-weight:600;padding:7px 13px;border-radius:8px;background:white;border:1px solid #ccd7dd;color:inherit;cursor:pointer}button:hover{border-color:#158775}a{color:#08766a;text-decoration:none;font-weight:600}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3.2vw,40px);line-height:1.2;letter-spacing:-.035em;margin:6px 0 8px}h2{font-size:17px}p,footer{font-size:13px;color:#526a7c}.intro{margin:20px 0}.intro p{font-size:15px}.tag{font:600 12px ui-monospace,monospace;letter-spacing:1.4px;color:#087363}section{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}article{background:white;border-radius:16px;padding:19px;min-width:0}.dark{background:#10283b;color:#f9fdff}.dark p{color:#b9cedd}svg{width:100%;display:block}
+#facts,#measured{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.val{font:650 23px ui-monospace,monospace;letter-spacing:-1px;margin:3px 0 6px}.caption{font-size:13px;color:#547180}#facts>div,#measured>div{border-top:1px solid #dce4e6;padding-top:7px}#methods{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}#methods button{font-size:13px;flex:1;padding:8px;background:#eaf1f4;border-color:transparent;white-space:nowrap}#methods [aria-pressed=true]{background:#0a736b;color:white}#outcome{border-radius:9px;background:#e8f4ef;padding:12px 15px;color:#11584e;font-size:14px;min-height:62px}
+#table{margin:15px 0 12px}.th,.tr{display:grid;grid-template-columns:1.35fr repeat(4,1fr);font-size:14px;text-align:right;align-items:center;gap:10px;border-top:1px solid #e5ebee;padding:8px 6px}.th{color:#637689;font-size:12px;margin-top:10px}.tr b,.th span:first-child{text-align:left}.tr:last-of-type{background:#e7f4f0;border-top:0;color:#09685f}.sectionNote{margin-top:10px;font-size:13px}footer{padding:4px 0 20px}.dark h2{font-size:16px}.detail{margin-top:12px}.accent{font-weight:700;color:#08776a}#case{max-width:100%}.limit{font:600 12px ui-monospace,monospace;color:#f8c881}
+@media(max-width:850px){section{grid-template-columns:1fr}header{height:56px}strong{font-size:19px}.intro p{font-size:14px}article{padding:13px}button,select{padding:6px 9px;font-size:13px}#case{width:100%}.th,.tr{font-size:11px;gap:5px;padding:7px 0}.val{font-size:19px}#methods button{font-size:12px}.tag{font-size:11px}}
+</style>
+<main>
+<header><strong>KineTape</strong><div class="row"><a id="study" href="https://github.com/ArtificialZeng/KineTape/tree/main/transport"></a><button id="lang"></button></div></header>
+<div class="intro row"><div><div class="tag">FIRST CONTACT &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 28 PICKUPS</div><h1 id="title"></h1><p id="intro"></p></div><select id="case" aria-label="Record"></select></div>
+<section><article class="dark">
+<div class="row"><h2 id="chartTitle"></h2><span class="limit" id="threshold"></span></div>
+<svg id="bars" viewBox="0 0 580 165" role="img" aria-label="Worst possible nominal motor effort error, logarithmic scale"></svg>
+<p id="barNote"></p>
+<div class="row detail"><h2 id="timeTitle"></h2></div>
+<svg id="plot" viewBox="0 0 580 145" role="img" aria-label="Minimax radius across the motion"></svg>
+<p id="plotNote"></p>
+</article>
+<article><h2 id="pairTitle"></h2><div id="facts"></div><h2 id="selectTitle"></h2><div id="methods"></div>
+<div id="measured"></div><p id="outcome" aria-live="polite"></p><p class="detail" id="caseNote"></p></article></section>
+<article id="table"><div class="row"><h2 id="overview"></h2><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/transport/THEORY.md"></a></div><div id="data"></div><p id="note" class="sectionNote"></p></article>
+<footer><span id="scope"></span><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/transport-1" id="download"></a></footer>
+</main>
+<script>
+const data=@DATA@,$=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),at=data.findIndex(a=>a.seed===103017),mode=2;
+const T=(c,e)=>zh?c:e,colors=['#f2a667','#94bafb','#50dfbd'],names=()=>[T('直接规划','Free IK'),T('只约束终点','End pose'),T('约束全路径','Full path')],num=x=>x<.0001?x.toExponential(2):x.toFixed(5);
+const L=(x,y,u,v,c,w=1,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>',S=(x,y,t,c='#bcd3e2',size=13,a='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="'+size+'" font-family="system-ui,sans-serif">'+t+'</text>',cards=items=>items.map(([n,v])=>'<div><span class="caption">'+n+'</span><div class="val">'+v+'</div></div>').join('');
+$('case').innerHTML=data.map((r,i)=>'<option value="'+i+'">'+r.seed+'　/　'+r.arm+'</option>').join('');$('case').value=at;
+function render(){
+ let r=data[at],n=names(),g=r.modes[mode];document.documentElement.lang=zh?'zh':'en';
+ put('lang',T('English','中文'));put('study',T('研究说明 ↗','Study ↗'));$('study').href='https://github.com/ArtificialZeng/KineTape/'+T('blob/main/docs/transport.zh-CN.md','tree/main/transport');
+ put('title',T('同样的读数，两件不同的载荷','Same readings. Two different loads.'));
+ put('intro',T('测一次承重，走出第一步。机器人能改换动作，让未知惯量不再妨碍搬运吗？','After support and one step, can the arm change its motion to avoid the unknown inertia?'));
+ put('threshold',T('容差 0.055','LIMIT 0.055'));put('chartTitle',T('最坏情况下，力矩误差最低能到多少？','Least possible worst effort error'));
+ let minima=r.modes.map(m=>m.radius),low=Math.min(-5,Math.floor(Math.log10(Math.min(...minima)))),x=v=>115+340*(Math.log10(v)-low)/(-low);
+ let o='';
+ for(let i=low;i<=0;i++){let a=x(10**i);o+=L(a,15,a,133,'#325069')+S(a,154,'1e'+i,'#adbfce',12,'middle')}
+ let limit=x(.055);
+ minima.forEach((v,i)=>{let y=31+42*i; o+=S(3,y+5,n[i],colors[i],15)+L(115,y,x(v),y,colors[i],mode===i?15:8)+S(566,y+5,num(v),colors[i],15,'end')});
+ o+=L(limit,6,limit,133,'#ffda86',1.8,'stroke-dasharray="4 3"');$('bars').innerHTML=o;
+ put('barNote',T('横轴为对数。对每条路径，在所有相容载荷中求最小的最坏误差。超过黄线，沿这条路径换任何一组指令都无法保证力矩达标。','Log scale. Above the yellow line, no fixed commands can meet the nominal tolerance on that path for all compatible loads.'));
+ put('timeTitle',T('哪段运动最依赖未知惯量？','When does the missing inertia matter?'));
+ let y=v=>12+103*Math.min(1,Math.max(0,-Math.log10(Math.max(1e-10,v))/9));
+ let graph='';for(let i of [0,-3,-6,-9])graph+=S(0,y(10**i)+4,'1e'+i,'#acc1d4',12)+L(37,y(10**i),565,y(10**i),'#325069');
+ graph+=L(37,y(.055),565,y(.055),'#ffda86',1.4,'stroke-dasharray="4 3"');
+ r.modes.forEach((v,i)=>graph+='<polyline fill="none" stroke="'+colors[i]+'" opacity="'+(i===mode?1:.68)+'" stroke-width="'+(i===mode?3:1.6)+'" points="'+v.profile.map((t,j)=>(37+j*528/95)+','+y(t)).join(' ')+'"/>');
+ for(let j of [0,250,500,750,950])graph+=S(37+j/950*528,137,j+' ms','#acc1d4',12,j===950?'end':j?'middle':'start');
+ $('plot').innerHTML=graph;
+ put('plotNote',T('每 10 毫秒显示一次，低于 10⁻⁹ 的值贴底。上图峰值取全程 1,900 步。','Every 10 ms, floored at 1e−9. Peaks above use all 1,900 ticks.'));
+ put('pairTitle',T('两件载荷共用同一串指令','One program for both loads'));
+ $('facts').innerHTML=cards([[T('共同质量','Shared mass'),r.mass.toFixed(3)+' kg'],[T('惯量差的范数','Inertia difference'),r.delta.toFixed(3)+' kg·m²']]);
+ put('selectTitle',T('查看两件载荷的实际保持误差','Inspect the actual peak hold errors'));
+ $('methods').innerHTML=n.map((v,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===mode)+'">'+v+'</button>').join('');
+ $('methods').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.i;render()});
+ $('measured').innerHTML=cards([[T('原始载荷','Original'),num(g.original)+' mm'],[T('等读数载荷','Alternative'),num(g.twin)+' mm']]);
+ put('outcome',(g.allow?T('事前放行。','Admitted. '):T('事前拒绝，另做强制仿真。','Declined, then forced in simulation. '))+(g.both?T('两件都通过。','Both passed. '):T('至少一件未通过。','At least one failed. '))+T('该路径最难确定的指令在第 '+g.tick+' 步，电机 '+g.port+'。','Widest interval at tick '+g.tick+', motor '+g.port+'.'));
+ put('caseNote',T('此处两件载荷是原始物体和沿起步轴分开的两份半质量物体。左图还考虑半径 0.52 米以内的所有相容质量分布。','This pair uses the original and two displaced half-mass copies. The chart considers all consistent distributions within 0.52 m.'));
+ put('overview',T('28 组配对仿真 · 七种机械臂','28 paired trials · Seven arms'));put('proof',T('推导与极端载荷 ↗','Derivation and witnesses ↗'));
+ let labels=zh?['动作设计','事前放行','双载荷通过','原指令覆盖全部载荷','最优指令覆盖全部载荷']:['Plan','Admitted','Both passed','Universal, original','Universal, optimal'];
+ $('data').innerHTML='<div class="th">'+labels.map(t=>'<span>'+t+'</span>').join('')+'</div>'+n.map((k,i)=>{let ms=data.map(r=>r.modes[i]);return '<div class="tr"><b>'+k+'</b>'+[m=>m.allow,m=>m.both,m=>m.worst<=.055,m=>m.radius<=.055].map(test=>'<span>'+ms.filter(test).length+' / 28</span>').join('')+'</div>'}).join('');
+ put('note',T('双载荷通过要求实际位置误差不超过 2 毫米，计划轨迹的力矩误差不超过 0.055。最后两列是事后力矩分析，不能保证任意载荷的实际位置。','Both loads must pass 2 mm in simulation and 0.055 in nominal motor error. The last two columns are retrospective nominal force results only.'));
+ put('scope',T('MuJoCo · 理想读数 · 停靠装载 · 无接触与计算延迟','MuJoCo · Exact sensors · Docked pickup · No contact or compute delay'));put('download',T('下载研究包 ↗','Download research pack ↗'));
+}
+$('case').onchange=()=>{at=+$('case').value;render()};$('lang').onclick=()=>{zh=!zh;render()};render();
+</script></html>
