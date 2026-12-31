@@ -1,0 +1,7802 @@
+[
+  {
+    "seed": 62000,
+    "L": 8,
+    "mass": 0.921782537058644,
+    "com": [
+      0.007232377131680824,
+      0.0036696911317637185
+    ],
+    "supports": [
+      [
+        10,
+        15,
+        62,
+        48
+      ],
+      [
+        17,
+        22,
+        55,
+        56
+      ],
+      [
+        1,
+        7,
+        54,
+        50
+      ],
+      [
+        8,
+        5,
+        53,
+        49
+      ]
+    ],
+    "links": 101,
+    "survey": {
+      "height_mm": 0.017972290334657137,
+      "tilt_deg": 0.006155887759612704,
+      "min_contacts": 9,
+      "peak_command": 22.23686405020969,
+      "min_normal_N": 7.4592748669254325,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002764529295835594,
+      "max_edge_or_diag_error": 4.627884952396926,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05382454612717219,
+        "tilt_deg": 0.022729463025902494,
+        "min_contacts": 4,
+        "peak_command": 18.675850975655678,
+        "min_normal_N": 8.92526881299296,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.088640607950422,
+        "tilt_deg": 1.1946646154734708,
+        "min_contacts": 4,
+        "peak_command": 13.511276473946948,
+        "min_normal_N": 8.264351519823913,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.6015402186870253,
+        "tilt_deg": 0.8201475682181695,
+        "min_contacts": 3,
+        "peak_command": 18.222310434771796,
+        "min_normal_N": 8.304037110938358,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007459245498636635,
+        "tilt_deg": 0.0018221900681970663,
+        "min_contacts": 4,
+        "peak_command": 18.68527746690201,
+        "min_normal_N": 9.034537795492517,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62001,
+    "L": 8,
+    "mass": 0.9410073312935252,
+    "com": [
+      0.007841442934078176,
+      0.002501999635146285
+    ],
+    "supports": [
+      [
+        10,
+        13,
+        63,
+        48
+      ],
+      [
+        8,
+        23,
+        62,
+        40
+      ],
+      [
+        9,
+        21,
+        61,
+        57
+      ],
+      [
+        16,
+        6,
+        46,
+        58
+      ]
+    ],
+    "links": 94,
+    "survey": {
+      "height_mm": 0.017890929420130708,
+      "tilt_deg": 0.005917405595832153,
+      "min_contacts": 8,
+      "peak_command": 19.493823761274367,
+      "min_normal_N": 8.451543636495993,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002741009489266588,
+      "max_edge_or_diag_error": 2.8820665637696266,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03525852890472192,
+        "tilt_deg": 0.03179854104988523,
+        "min_contacts": 4,
+        "peak_command": 14.994449743574263,
+        "min_normal_N": 9.157993122027118,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.6320415158883188,
+        "tilt_deg": 1.3563541572655617,
+        "min_contacts": 4,
+        "peak_command": 10.955641758298965,
+        "min_normal_N": 6.616224643949047,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9185322307883187,
+        "tilt_deg": 0.9693725656262917,
+        "min_contacts": 4,
+        "peak_command": 15.372724739982212,
+        "min_normal_N": 7.420532118482326,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.0072697022863513205,
+        "tilt_deg": 0.0018909509966149023,
+        "min_contacts": 4,
+        "peak_command": 14.997686863175986,
+        "min_normal_N": 9.222790263683699,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62002,
+    "L": 8,
+    "mass": 0.8134638057409148,
+    "com": [
+      0.003417264689592467,
+      0.010569630025840436
+    ],
+    "supports": [
+      [
+        17,
+        7,
+        62,
+        48
+      ],
+      [
+        10,
+        5,
+        53,
+        49
+      ],
+      [
+        16,
+        21,
+        45,
+        42
+      ],
+      [
+        9,
+        14,
+        61,
+        57
+      ]
+    ],
+    "links": 101,
+    "survey": {
+      "height_mm": 0.01442538751150746,
+      "tilt_deg": 0.00632207234069898,
+      "min_contacts": 8,
+      "peak_command": 23.93820430355626,
+      "min_normal_N": 7.4003715631970834,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00028286581483194517,
+      "max_edge_or_diag_error": 3.4721458552579634,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.02501919881525011,
+        "tilt_deg": 0.02403297121218743,
+        "min_contacts": 4,
+        "peak_command": 16.398122831421396,
+        "min_normal_N": 7.930484692357787,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.5622217721650236,
+        "tilt_deg": 0.98723220674565,
+        "min_contacts": 4,
+        "peak_command": 13.55247525309799,
+        "min_normal_N": 6.0877650247835025,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.0794336161856557,
+        "tilt_deg": 0.3995450799626007,
+        "min_contacts": 4,
+        "peak_command": 16.876927870033967,
+        "min_normal_N": 7.598098348584813,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006016372243983215,
+        "tilt_deg": 0.0018281215528922223,
+        "min_contacts": 4,
+        "peak_command": 16.40508787193179,
+        "min_normal_N": 7.972342492836042,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62003,
+    "L": 8,
+    "mass": 0.8658290057172131,
+    "com": [
+      -0.0005902016056947148,
+      0.009495788618587638
+    ],
+    "supports": [
+      [
+        16,
+        21,
+        45,
+        50
+      ],
+      [
+        1,
+        22,
+        53,
+        48
+      ],
+      [
+        2,
+        14,
+        62,
+        41
+      ],
+      [
+        17,
+        7,
+        46,
+        40
+      ]
+    ],
+    "links": 99,
+    "survey": {
+      "height_mm": 0.015034042838008022,
+      "tilt_deg": 0.0042905344992186685,
+      "min_contacts": 10,
+      "peak_command": 17.170028525611436,
+      "min_normal_N": 7.655153536596262,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002452354178139604,
+      "max_edge_or_diag_error": 2.8008917629392727,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.04173062501895003,
+        "tilt_deg": 0.018108014500406777,
+        "min_contacts": 4,
+        "peak_command": 13.877152733605126,
+        "min_normal_N": 8.437358314180111,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.272864441123853,
+        "tilt_deg": 0.8465215358514205,
+        "min_contacts": 3,
+        "peak_command": 12.375435433909814,
+        "min_normal_N": 6.285559848650571,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9274224741425974,
+        "tilt_deg": 0.7662227357562826,
+        "min_contacts": 4,
+        "peak_command": 13.284981602892195,
+        "min_normal_N": 7.261247781423766,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00691345893766987,
+        "tilt_deg": 0.002261108546795738,
+        "min_contacts": 4,
+        "peak_command": 13.834183910410383,
+        "min_normal_N": 8.484634841179975,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62004,
+    "L": 8,
+    "mass": 1.131412803878453,
+    "com": [
+      -0.0042613962242779285,
+      0.003492779519583833
+    ],
+    "supports": [
+      [
+        16,
+        15,
+        54,
+        50
+      ],
+      [
+        8,
+        6,
+        63,
+        57
+      ],
+      [
+        10,
+        22,
+        46,
+        40
+      ],
+      [
+        0,
+        13,
+        47,
+        41
+      ]
+    ],
+    "links": 95,
+    "survey": {
+      "height_mm": 0.020597753098254568,
+      "tilt_deg": 0.007817055440343276,
+      "min_contacts": 12,
+      "peak_command": 16.497017388095966,
+      "min_normal_N": 9.088990387340464,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00024532268288735004,
+      "max_edge_or_diag_error": 3.1944868736187573,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.033095174167496744,
+        "tilt_deg": 0.03014688193267376,
+        "min_contacts": 4,
+        "peak_command": 13.328132589492718,
+        "min_normal_N": 11.00646548488886,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.2169455456995877,
+        "tilt_deg": 1.1847383147485178,
+        "min_contacts": 4,
+        "peak_command": 11.997662957906707,
+        "min_normal_N": 9.982569301466073,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.0684016013275537,
+        "tilt_deg": 0.6980236097821283,
+        "min_contacts": 4,
+        "peak_command": 13.527273609518222,
+        "min_normal_N": 9.419617630019603,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00845575102228352,
+        "tilt_deg": 0.0015744873017815117,
+        "min_contacts": 4,
+        "peak_command": 13.320496672759312,
+        "min_normal_N": 11.08962558220173,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62005,
+    "L": 8,
+    "mass": 1.0245939566571878,
+    "com": [
+      0.004638942132971062,
+      0.017500002978011495
+    ],
+    "supports": [
+      [
+        1,
+        22,
+        46,
+        49
+      ],
+      [
+        2,
+        6,
+        63,
+        42
+      ],
+      [
+        10,
+        23,
+        53,
+        56
+      ],
+      [
+        8,
+        15,
+        54,
+        48
+      ]
+    ],
+    "links": 95,
+    "survey": {
+      "height_mm": 0.01939381680889779,
+      "tilt_deg": 0.006904347803790888,
+      "min_contacts": 7,
+      "peak_command": 15.360903486537117,
+      "min_normal_N": 8.249018560704018,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003059787626751298,
+      "max_edge_or_diag_error": 3.6147104956236262,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05462750066198563,
+        "tilt_deg": 0.0306993930575167,
+        "min_contacts": 4,
+        "peak_command": 12.785866126976789,
+        "min_normal_N": 9.984481536340466,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.7614202099413774,
+        "tilt_deg": 1.2081265154457075,
+        "min_contacts": 4,
+        "peak_command": 12.587780446327379,
+        "min_normal_N": 7.311069439886267,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.1842907759241768,
+        "tilt_deg": 0.9227808219213128,
+        "min_contacts": 4,
+        "peak_command": 12.721918348234897,
+        "min_normal_N": 8.94161541092551,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007828059216077876,
+        "tilt_deg": 0.0015701542778721888,
+        "min_contacts": 4,
+        "peak_command": 12.83244304852931,
+        "min_normal_N": 10.039570111723304,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62006,
+    "L": 8,
+    "mass": 0.8678584640734731,
+    "com": [
+      0.009619153940915028,
+      -0.014337492329431226
+    ],
+    "supports": [
+      [
+        8,
+        15,
+        53,
+        50
+      ],
+      [
+        2,
+        13,
+        46,
+        57
+      ],
+      [
+        9,
+        7,
+        47,
+        40
+      ],
+      [
+        16,
+        23,
+        45,
+        48
+      ]
+    ],
+    "links": 102,
+    "survey": {
+      "height_mm": 0.02287917386933208,
+      "tilt_deg": 0.022259390847647192,
+      "min_contacts": 7,
+      "peak_command": 19.33173885198576,
+      "min_normal_N": 7.047432738029963,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002992908683980833,
+      "max_edge_or_diag_error": 4.841206153762187,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.02139978777838253,
+        "tilt_deg": 0.014673051527446555,
+        "min_contacts": 4,
+        "peak_command": 18.07374996097658,
+        "min_normal_N": 8.426967488820928,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.7631633368103357,
+        "tilt_deg": 1.5309194296837925,
+        "min_contacts": 3,
+        "peak_command": 12.4680633686818,
+        "min_normal_N": 6.643875681033688,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.4522528901066145,
+        "tilt_deg": 0.580805902962779,
+        "min_contacts": 3,
+        "peak_command": 17.14836495251084,
+        "min_normal_N": 7.226764027406542,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.0068295997400560915,
+        "tilt_deg": 0.0017995278712040826,
+        "min_contacts": 4,
+        "peak_command": 18.102320787408882,
+        "min_normal_N": 8.505782130405471,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62007,
+    "L": 8,
+    "mass": 0.8696224314881237,
+    "com": [
+      0.017241680140604388,
+      -0.0058627019390042
+    ],
+    "supports": [
+      [
+        0,
+        7,
+        61,
+        50
+      ],
+      [
+        9,
+        23,
+        55,
+        58
+      ],
+      [
+        1,
+        21,
+        47,
+        42
+      ],
+      [
+        17,
+        22,
+        63,
+        57
+      ]
+    ],
+    "links": 96,
+    "survey": {
+      "height_mm": 0.018813417835335244,
+      "tilt_deg": 0.009266805930687752,
+      "min_contacts": 8,
+      "peak_command": 19.319855114603886,
+      "min_normal_N": 6.711451181565317,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00020157058394620897,
+      "max_edge_or_diag_error": 3.7312244984809695,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.06036457047171179,
+        "tilt_deg": 0.029713437914880965,
+        "min_contacts": 4,
+        "peak_command": 15.243345014837983,
+        "min_normal_N": 8.426256376079422,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.7004476667601556,
+        "tilt_deg": 1.8617645781971772,
+        "min_contacts": 4,
+        "peak_command": 11.711007376849633,
+        "min_normal_N": 5.460539326123392,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.374915131102522,
+        "tilt_deg": 0.9050242230966876,
+        "min_contacts": 4,
+        "peak_command": 14.549014703207813,
+        "min_normal_N": 6.14670615934781,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007222275316340343,
+        "tilt_deg": 0.003866006164244946,
+        "min_contacts": 4,
+        "peak_command": 15.25796636034938,
+        "min_normal_N": 8.525051228084505,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62008,
+    "L": 8,
+    "mass": 0.9333609589880016,
+    "com": [
+      -0.009364587806238113,
+      0.012212166681660004
+    ],
+    "supports": [
+      [
+        17,
+        6,
+        47,
+        40
+      ],
+      [
+        9,
+        13,
+        63,
+        42
+      ],
+      [
+        16,
+        15,
+        45,
+        50
+      ],
+      [
+        2,
+        14,
+        53,
+        56
+      ]
+    ],
+    "links": 101,
+    "survey": {
+      "height_mm": 0.017071847113664385,
+      "tilt_deg": 0.0069936013363900325,
+      "min_contacts": 10,
+      "peak_command": 16.69771549739357,
+      "min_normal_N": 8.183546339677378,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00021114376043751548,
+      "max_edge_or_diag_error": 3.299394351360661,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03836465527939925,
+        "tilt_deg": 0.027419177133861806,
+        "min_contacts": 4,
+        "peak_command": 17.062322015933,
+        "min_normal_N": 9.080801767431474,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.4743062477530002,
+        "tilt_deg": 2.057052831668342,
+        "min_contacts": 4,
+        "peak_command": 13.233920352895936,
+        "min_normal_N": 6.905124334163478,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.8553894912816038,
+        "tilt_deg": 0.8322016155810386,
+        "min_contacts": 4,
+        "peak_command": 16.26939646210838,
+        "min_normal_N": 8.073232188879302,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006887727510888897,
+        "tilt_deg": 0.001112945299143608,
+        "min_contacts": 4,
+        "peak_command": 17.082522289567923,
+        "min_normal_N": 9.146135346132985,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62009,
+    "L": 8,
+    "mass": 0.7399750410158372,
+    "com": [
+      -0.006126911632860885,
+      0.015099759208998156
+    ],
+    "supports": [
+      [
+        17,
+        22,
+        54,
+        48
+      ],
+      [
+        16,
+        6,
+        47,
+        57
+      ],
+      [
+        8,
+        23,
+        63,
+        49
+      ],
+      [
+        18,
+        7,
+        61,
+        42
+      ]
+    ],
+    "links": 101,
+    "survey": {
+      "height_mm": 0.02121885186155692,
+      "tilt_deg": 0.013276371460399158,
+      "min_contacts": 5,
+      "peak_command": 20.59549661073486,
+      "min_normal_N": 6.543203261439927,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0005477598806684636,
+      "max_edge_or_diag_error": 3.3163535407904874,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.024752449515261232,
+        "tilt_deg": 0.020573941778946694,
+        "min_contacts": 4,
+        "peak_command": 14.35479445428937,
+        "min_normal_N": 7.208182665641679,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.1033578620125717,
+        "tilt_deg": 1.3564361808264285,
+        "min_contacts": 3,
+        "peak_command": 12.324396932577303,
+        "min_normal_N": 4.285142164688247,
+        "matches": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.43155044914951896,
+        "tilt_deg": 0.5364143515096002,
+        "min_contacts": 3,
+        "peak_command": 14.623134026404081,
+        "min_normal_N": 6.500237575533552,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.005928699089642608,
+        "tilt_deg": 0.0015776723033265523,
+        "min_contacts": 4,
+        "peak_command": 14.351286662442375,
+        "min_normal_N": 7.2512836308359825,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62010,
+    "L": 8,
+    "mass": 1.1119935416843854,
+    "com": [
+      -0.0018217189087182028,
+      0.016281768060221212
+    ],
+    "supports": [
+      [
+        18,
+        6,
+        62,
+        48
+      ],
+      [
+        10,
+        15,
+        61,
+        50
+      ],
+      [
+        0,
+        14,
+        46,
+        41
+      ],
+      [
+        9,
+        5,
+        54,
+        57
+      ]
+    ],
+    "links": 101,
+    "survey": {
+      "height_mm": 0.01932148095836611,
+      "tilt_deg": 0.009952244648633682,
+      "min_contacts": 11,
+      "peak_command": 16.334500113243045,
+      "min_normal_N": 8.970316096523826,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00028608646437966456,
+      "max_edge_or_diag_error": 4.246808634161994,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.027791070751924385,
+        "tilt_deg": 0.02576551557480198,
+        "min_contacts": 4,
+        "peak_command": 13.939327883209556,
+        "min_normal_N": 10.853446480299166,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.3621902514933462,
+        "tilt_deg": 0.7458026405126416,
+        "min_contacts": 4,
+        "peak_command": 14.135872489549753,
+        "min_normal_N": 9.901215820371956,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.6849845633285223,
+        "tilt_deg": 0.49069807108051555,
+        "min_contacts": 4,
+        "peak_command": 14.339491432079429,
+        "min_normal_N": 8.76647578937943,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008558018918858323,
+        "tilt_deg": 0.0018265690753277196,
+        "min_contacts": 4,
+        "peak_command": 13.94201123941412,
+        "min_normal_N": 10.897085371478939,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62011,
+    "L": 8,
+    "mass": 1.0577764424266491,
+    "com": [
+      0.008336611358354331,
+      0.010864510057304261
+    ],
+    "supports": [
+      [
+        16,
+        14,
+        62,
+        48
+      ],
+      [
+        17,
+        22,
+        47,
+        49
+      ],
+      [
+        2,
+        13,
+        54,
+        42
+      ],
+      [
+        9,
+        5,
+        45,
+        40
+      ]
+    ],
+    "links": 102,
+    "survey": {
+      "height_mm": 0.024849382470611137,
+      "tilt_deg": 0.005441118396997525,
+      "min_contacts": 8,
+      "peak_command": 17.9970227840272,
+      "min_normal_N": 8.835561200421239,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.000683394640013768,
+      "max_edge_or_diag_error": 4.9805634760800785,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.032721869992390074,
+        "tilt_deg": 0.026048816182067457,
+        "min_contacts": 4,
+        "peak_command": 13.930449036550415,
+        "min_normal_N": 10.287698287389887,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.249994077431899,
+        "tilt_deg": 1.322139656061148,
+        "min_contacts": 4,
+        "peak_command": 12.691988238802375,
+        "min_normal_N": 6.979877259686903,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.1487224078606182,
+        "tilt_deg": 0.5738930431879743,
+        "min_contacts": 4,
+        "peak_command": 14.756731803621127,
+        "min_normal_N": 9.334328334621453,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.010754139936952622,
+        "tilt_deg": 0.004486105496885893,
+        "min_contacts": 4,
+        "peak_command": 13.935027284400128,
+        "min_normal_N": 10.366469136572512,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62012,
+    "L": 8,
+    "mass": 1.0907803277318224,
+    "com": [
+      -0.0013601760669973823,
+      -0.012928077338886863
+    ],
+    "supports": [
+      [
+        8,
+        7,
+        46,
+        58
+      ],
+      [
+        10,
+        5,
+        61,
+        56
+      ],
+      [
+        9,
+        23,
+        54,
+        48
+      ],
+      [
+        16,
+        21,
+        53,
+        40
+      ]
+    ],
+    "links": 100,
+    "survey": {
+      "height_mm": 0.02024373133226176,
+      "tilt_deg": 0.006907039180828775,
+      "min_contacts": 9,
+      "peak_command": 20.72902196974856,
+      "min_normal_N": 8.739125217420785,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00022898572350760205,
+      "max_edge_or_diag_error": 3.696733469127139,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.054148456390727684,
+        "tilt_deg": 0.0345719079488757,
+        "min_contacts": 4,
+        "peak_command": 12.805287138909405,
+        "min_normal_N": 10.623289021186357,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.4832348495392464,
+        "tilt_deg": 1.4382395563673755,
+        "min_contacts": 4,
+        "peak_command": 12.665778701372055,
+        "min_normal_N": 9.003332236530545,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.1652231725389415,
+        "tilt_deg": 0.7911743936657322,
+        "min_contacts": 4,
+        "peak_command": 13.499229155359956,
+        "min_normal_N": 9.3677918262781,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008399812986163713,
+        "tilt_deg": 0.0018543312843083124,
+        "min_contacts": 4,
+        "peak_command": 12.821596457777419,
+        "min_normal_N": 10.690643817889267,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62013,
+    "L": 8,
+    "mass": 0.8662301832476701,
+    "com": [
+      -0.010432819738321343,
+      0.005428879390227517
+    ],
+    "supports": [
+      [
+        8,
+        13,
+        45,
+        48
+      ],
+      [
+        2,
+        23,
+        47,
+        40
+      ],
+      [
+        10,
+        15,
+        63,
+        57
+      ],
+      [
+        16,
+        5,
+        53,
+        58
+      ]
+    ],
+    "links": 100,
+    "survey": {
+      "height_mm": 0.029619385144195876,
+      "tilt_deg": 0.011125940103853437,
+      "min_contacts": 6,
+      "peak_command": 17.05008820329539,
+      "min_normal_N": 7.770804373378986,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.000340548316340783,
+      "max_edge_or_diag_error": 3.01358125146794,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.02057565020276847,
+        "tilt_deg": 0.0177275415681146,
+        "min_contacts": 4,
+        "peak_command": 13.599763892148765,
+        "min_normal_N": 8.442930636675115,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 6.567602400875019,
+        "tilt_deg": 1.7149208228767783,
+        "min_contacts": 1,
+        "peak_command": 12.708700657421486,
+        "min_normal_N": 5.066284111804702,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.4047381100773457,
+        "tilt_deg": 0.5343339961318138,
+        "min_contacts": 4,
+        "peak_command": 12.654582959882875,
+        "min_normal_N": 7.527612914473216,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007662798464119769,
+        "tilt_deg": 0.001887137367853797,
+        "min_contacts": 4,
+        "peak_command": 13.607933690315155,
+        "min_normal_N": 8.489284316120816,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62014,
+    "L": 8,
+    "mass": 1.0965968276086029,
+    "com": [
+      0.012082670980579227,
+      -0.015861585892758483
+    ],
+    "supports": [
+      [
+        16,
+        5,
+        55,
+        42
+      ],
+      [
+        2,
+        7,
+        53,
+        41
+      ],
+      [
+        9,
+        13,
+        46,
+        49
+      ],
+      [
+        18,
+        15,
+        63,
+        48
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.02030809483297147,
+      "tilt_deg": 0.006793919202295842,
+      "min_contacts": 7,
+      "peak_command": 20.26424231146279,
+      "min_normal_N": 8.703519281717917,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002498391322272031,
+      "max_edge_or_diag_error": 3.477731512563878,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05383551530590419,
+        "tilt_deg": 0.027163083314158842,
+        "min_contacts": 4,
+        "peak_command": 11.894297947679247,
+        "min_normal_N": 10.697418642484985,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.1902108215678187,
+        "tilt_deg": 1.0210057789793718,
+        "min_contacts": 4,
+        "peak_command": 13.262018194843291,
+        "min_normal_N": 8.75878962936915,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9411035766886677,
+        "tilt_deg": 0.591359826566797,
+        "min_contacts": 4,
+        "peak_command": 12.352839447869123,
+        "min_normal_N": 9.863055610168,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008383924550540989,
+        "tilt_deg": 0.001913659344219227,
+        "min_contacts": 4,
+        "peak_command": 11.903941909715087,
+        "min_normal_N": 10.746928162071923,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62015,
+    "L": 8,
+    "mass": 1.1467600897822294,
+    "com": [
+      0.001831046287524534,
+      0.009312763861835846
+    ],
+    "supports": [
+      [
+        1,
+        21,
+        54,
+        50
+      ],
+      [
+        0,
+        13,
+        47,
+        58
+      ],
+      [
+        9,
+        15,
+        53,
+        48
+      ],
+      [
+        10,
+        5,
+        61,
+        49
+      ]
+    ],
+    "links": 100,
+    "survey": {
+      "height_mm": 0.022123894198429472,
+      "tilt_deg": 0.006858953195334234,
+      "min_contacts": 11,
+      "peak_command": 22.18675447424677,
+      "min_normal_N": 9.086040662700682,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00034512386395602057,
+      "max_edge_or_diag_error": 3.338076937599908,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.018188576978606097,
+        "tilt_deg": 0.019211903353472056,
+        "min_contacts": 4,
+        "peak_command": 14.991146639635899,
+        "min_normal_N": 11.198728738802744,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.499497069283513,
+        "tilt_deg": 1.9801345740866048,
+        "min_contacts": 4,
+        "peak_command": 13.399747643831828,
+        "min_normal_N": 9.350318307963054,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.7736180403126874,
+        "tilt_deg": 1.092563255496802,
+        "min_contacts": 4,
+        "peak_command": 14.788951860282374,
+        "min_normal_N": 9.420063735674718,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00832713506573185,
+        "tilt_deg": 0.002225573548975677,
+        "min_contacts": 4,
+        "peak_command": 14.992022399435859,
+        "min_normal_N": 11.238157828023574,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62016,
+    "L": 8,
+    "mass": 0.9611964027885747,
+    "com": [
+      -0.002517950816933857,
+      0.013381220616247606
+    ],
+    "supports": [
+      [
+        16,
+        7,
+        53,
+        49
+      ],
+      [
+        10,
+        14,
+        54,
+        42
+      ],
+      [
+        2,
+        23,
+        55,
+        41
+      ],
+      [
+        18,
+        15,
+        63,
+        56
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.01852127949731469,
+      "tilt_deg": 0.006509664397834804,
+      "min_contacts": 7,
+      "peak_command": 23.033697555221636,
+      "min_normal_N": 7.3230277849357,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003495809118858606,
+      "max_edge_or_diag_error": 2.620496236926556,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.0768373875206993,
+        "tilt_deg": 0.026954726629107445,
+        "min_contacts": 4,
+        "peak_command": 17.26153917545998,
+        "min_normal_N": 9.351180557492404,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.249798062872692,
+        "tilt_deg": 1.519555867930894,
+        "min_contacts": 4,
+        "peak_command": 14.238883295639274,
+        "min_normal_N": 8.021476704380913,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 2.2930102226665916,
+        "tilt_deg": 0.8305843025908498,
+        "min_contacts": 4,
+        "peak_command": 17.867595331083887,
+        "min_normal_N": 8.707758151607983,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007337853184449794,
+        "tilt_deg": 0.0013379770913360416,
+        "min_contacts": 4,
+        "peak_command": 17.26146147501018,
+        "min_normal_N": 9.421928395307127,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62017,
+    "L": 8,
+    "mass": 1.138197612218907,
+    "com": [
+      0.007251678503101731,
+      -0.007425547692677391
+    ],
+    "supports": [
+      [
+        17,
+        6,
+        53,
+        49
+      ],
+      [
+        0,
+        14,
+        54,
+        58
+      ],
+      [
+        2,
+        15,
+        61,
+        41
+      ],
+      [
+        8,
+        21,
+        55,
+        57
+      ]
+    ],
+    "links": 94,
+    "survey": {
+      "height_mm": 0.021700129192309126,
+      "tilt_deg": 0.003449971917932099,
+      "min_contacts": 10,
+      "peak_command": 23.111950943212634,
+      "min_normal_N": 9.368984751679339,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00042061058163045395,
+      "max_edge_or_diag_error": 3.247888428624833,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.06262662622154996,
+        "tilt_deg": 0.044630011682565786,
+        "min_contacts": 4,
+        "peak_command": 14.582499558835908,
+        "min_normal_N": 11.036761672619473,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.36626957616843,
+        "tilt_deg": 1.322062337394074,
+        "min_contacts": 4,
+        "peak_command": 12.092744391947644,
+        "min_normal_N": 9.543895542431494,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2606370281160808,
+        "tilt_deg": 0.7503576584528197,
+        "min_contacts": 4,
+        "peak_command": 14.74570923630957,
+        "min_normal_N": 10.652743555988993,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008161725799447905,
+        "tilt_deg": 0.0010294883857107017,
+        "min_contacts": 4,
+        "peak_command": 14.578558789233483,
+        "min_normal_N": 11.155115757816619,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62018,
+    "L": 8,
+    "mass": 0.9831821370945779,
+    "com": [
+      2.585921983340622e-05,
+      0.013100238506848631
+    ],
+    "supports": [
+      [
+        10,
+        7,
+        54,
+        40
+      ],
+      [
+        18,
+        21,
+        63,
+        42
+      ],
+      [
+        17,
+        14,
+        55,
+        41
+      ],
+      [
+        8,
+        6,
+        45,
+        49
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.024655068633069877,
+      "tilt_deg": 0.007504187318463445,
+      "min_contacts": 12,
+      "peak_command": 18.984780661883022,
+      "min_normal_N": 7.149417883513623,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00015172396074381034,
+      "max_edge_or_diag_error": 5.77754700207754,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03503655188601823,
+        "tilt_deg": 0.027503438199375025,
+        "min_contacts": 4,
+        "peak_command": 15.403556950832305,
+        "min_normal_N": 9.52558236274299,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.2108902950044853,
+        "tilt_deg": 0.9410762840425998,
+        "min_contacts": 3,
+        "peak_command": 12.982002532977079,
+        "min_normal_N": 8.500225252120604,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9005893534775113,
+        "tilt_deg": 0.5430116451838848,
+        "min_contacts": 4,
+        "peak_command": 14.989197153835525,
+        "min_normal_N": 6.475718314018558,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00767110555374706,
+        "tilt_deg": 0.0020248418078969207,
+        "min_contacts": 4,
+        "peak_command": 15.416518231642357,
+        "min_normal_N": 9.636048353579639,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62019,
+    "L": 8,
+    "mass": 1.0193033365822588,
+    "com": [
+      0.009262914689217633,
+      0.004854176292537532
+    ],
+    "supports": [
+      [
+        16,
+        7,
+        53,
+        48
+      ],
+      [
+        9,
+        21,
+        54,
+        58
+      ],
+      [
+        2,
+        14,
+        46,
+        56
+      ],
+      [
+        8,
+        5,
+        62,
+        50
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.018328873744040408,
+      "tilt_deg": 0.006329447177173689,
+      "min_contacts": 8,
+      "peak_command": 17.792027472647458,
+      "min_normal_N": 8.17143456398071,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00024777749400306526,
+      "max_edge_or_diag_error": 3.7500828312038266,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.021411858774592063,
+        "tilt_deg": 0.017317834630456323,
+        "min_contacts": 4,
+        "peak_command": 12.117054019429935,
+        "min_normal_N": 9.954126456119045,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.6563974997939184,
+        "tilt_deg": 1.0660841246901556,
+        "min_contacts": 4,
+        "peak_command": 12.226918636189069,
+        "min_normal_N": 7.9617670425723075,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2090986032432804,
+        "tilt_deg": 0.5515978729356668,
+        "min_contacts": 4,
+        "peak_command": 11.532383886332843,
+        "min_normal_N": 9.333126017234292,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007912201531096175,
+        "tilt_deg": 0.0014372311831497145,
+        "min_contacts": 4,
+        "peak_command": 12.115127009304272,
+        "min_normal_N": 9.988972116543412,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62020,
+    "L": 8,
+    "mass": 0.7962667179548917,
+    "com": [
+      0.01518722724709118,
+      -0.017165613166787427
+    ],
+    "supports": [
+      [
+        2,
+        14,
+        55,
+        58
+      ],
+      [
+        16,
+        15,
+        54,
+        50
+      ],
+      [
+        8,
+        22,
+        45,
+        49
+      ],
+      [
+        9,
+        6,
+        47,
+        56
+      ]
+    ],
+    "links": 95,
+    "survey": {
+      "height_mm": 0.013236117616680088,
+      "tilt_deg": 0.00998847179850022,
+      "min_contacts": 9,
+      "peak_command": 21.400468947617863,
+      "min_normal_N": 7.246092072913662,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00027570117041864073,
+      "max_edge_or_diag_error": 3.275802914698943,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.029199177569126655,
+        "tilt_deg": 0.02626530376889128,
+        "min_contacts": 4,
+        "peak_command": 17.533095251986662,
+        "min_normal_N": 7.7591909393338,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.7742126783961223,
+        "tilt_deg": 1.260152038821457,
+        "min_contacts": 3,
+        "peak_command": 13.328537855987472,
+        "min_normal_N": 4.719006738324282,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.3476678686847667,
+        "tilt_deg": 0.6958855453048419,
+        "min_contacts": 3,
+        "peak_command": 18.0151308656263,
+        "min_normal_N": 6.679694034625854,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006760437525760166,
+        "tilt_deg": 0.0022775354442076752,
+        "min_contacts": 4,
+        "peak_command": 17.5235785850751,
+        "min_normal_N": 7.804756915411347,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62021,
+    "L": 8,
+    "mass": 0.8843141337407594,
+    "com": [
+      0.01228144232440623,
+      0.0036186873731342247
+    ],
+    "supports": [
+      [
+        0,
+        7,
+        45,
+        50
+      ],
+      [
+        17,
+        21,
+        53,
+        49
+      ],
+      [
+        18,
+        14,
+        62,
+        42
+      ],
+      [
+        1,
+        13,
+        61,
+        56
+      ]
+    ],
+    "links": 94,
+    "survey": {
+      "height_mm": 0.015553713114013767,
+      "tilt_deg": 0.008282260815949427,
+      "min_contacts": 8,
+      "peak_command": 22.62034127351845,
+      "min_normal_N": 7.87499105963281,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003243590360499926,
+      "max_edge_or_diag_error": 3.77611794270814,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.022974616549036042,
+        "tilt_deg": 0.03948493521478906,
+        "min_contacts": 4,
+        "peak_command": 13.53622347648203,
+        "min_normal_N": 8.622281186130035,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.012861063207915,
+        "tilt_deg": 1.4048688432412828,
+        "min_contacts": 4,
+        "peak_command": 11.560882259190729,
+        "min_normal_N": 7.450921428734856,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.98881346389907,
+        "tilt_deg": 0.8173792273374332,
+        "min_contacts": 4,
+        "peak_command": 13.148318052335334,
+        "min_normal_N": 8.337585049337187,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007195635740135653,
+        "tilt_deg": 0.0015846451253040453,
+        "min_contacts": 4,
+        "peak_command": 13.51827372212767,
+        "min_normal_N": 8.665440458291867,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62022,
+    "L": 8,
+    "mass": 0.7755937510638236,
+    "com": [
+      -0.0041557402696857405,
+      0.00030032676710966963
+    ],
+    "supports": [
+      [
+        16,
+        21,
+        55,
+        56
+      ],
+      [
+        8,
+        7,
+        61,
+        48
+      ],
+      [
+        10,
+        13,
+        46,
+        50
+      ],
+      [
+        9,
+        6,
+        45,
+        42
+      ]
+    ],
+    "links": 96,
+    "survey": {
+      "height_mm": 0.012919196936723998,
+      "tilt_deg": 0.004899403766867678,
+      "min_contacts": 8,
+      "peak_command": 18.27800676248702,
+      "min_normal_N": 6.683595050910991,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00019946553667460343,
+      "max_edge_or_diag_error": 2.847836224710875,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.032983228628567784,
+        "tilt_deg": 0.034285514289775006,
+        "min_contacts": 4,
+        "peak_command": 12.637691840219043,
+        "min_normal_N": 7.550986694813565,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.7900787475671058,
+        "tilt_deg": 1.4130936388220097,
+        "min_contacts": 4,
+        "peak_command": 12.000334906887817,
+        "min_normal_N": 3.4446368322882925,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.174610217195421,
+        "tilt_deg": 0.5321841523656038,
+        "min_contacts": 4,
+        "peak_command": 12.689834466514634,
+        "min_normal_N": 6.490622647645672,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006641491637718322,
+        "tilt_deg": 0.0016756480892180729,
+        "min_contacts": 4,
+        "peak_command": 12.640765984825787,
+        "min_normal_N": 7.60240048161352,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62023,
+    "L": 8,
+    "mass": 0.964029921493162,
+    "com": [
+      -0.01283386344761944,
+      0.0008893440920400416
+    ],
+    "supports": [
+      [
+        1,
+        15,
+        63,
+        42
+      ],
+      [
+        0,
+        14,
+        45,
+        41
+      ],
+      [
+        17,
+        22,
+        54,
+        49
+      ],
+      [
+        9,
+        13,
+        53,
+        57
+      ]
+    ],
+    "links": 99,
+    "survey": {
+      "height_mm": 0.019255453330417616,
+      "tilt_deg": 0.006650289297618387,
+      "min_contacts": 11,
+      "peak_command": 22.772290685322698,
+      "min_normal_N": 7.7595483478996075,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00029676209569307055,
+      "max_edge_or_diag_error": 2.8123173079258095,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.01784626912009618,
+        "tilt_deg": 0.025303191581262312,
+        "min_contacts": 4,
+        "peak_command": 17.264839477087957,
+        "min_normal_N": 9.405124265305751,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.4818437035851797,
+        "tilt_deg": 1.4332240846016329,
+        "min_contacts": 4,
+        "peak_command": 13.830292685044393,
+        "min_normal_N": 7.708507591674043,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9371845527846312,
+        "tilt_deg": 0.9715948012567767,
+        "min_contacts": 4,
+        "peak_command": 16.963267795686214,
+        "min_normal_N": 9.027305778713236,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007630156640722752,
+        "tilt_deg": 0.0022754783127237,
+        "min_contacts": 4,
+        "peak_command": 17.255750459160534,
+        "min_normal_N": 9.449351236488614,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62024,
+    "L": 12,
+    "mass": 0.7267710128445295,
+    "com": [
+      -0.0017055089933824927,
+      0.007522675446211187
+    ],
+    "supports": [
+      [
+        16,
+        20,
+        139,
+        87
+      ],
+      [
+        36,
+        8,
+        118,
+        120
+      ],
+      [
+        13,
+        44,
+        94,
+        121
+      ],
+      [
+        40,
+        47,
+        107,
+        123
+      ]
+    ],
+    "links": 225,
+    "survey": {
+      "height_mm": 0.013746499055979078,
+      "tilt_deg": 0.0014528481447817917,
+      "min_contacts": 9,
+      "peak_command": 22.68879531703629,
+      "min_normal_N": 6.611596578892388,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00028160700666224336,
+      "max_edge_or_diag_error": 3.328596222123906,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.028694271734436283,
+        "tilt_deg": 0.029826527308642898,
+        "min_contacts": 4,
+        "peak_command": 13.236624626994072,
+        "min_normal_N": 7.0734600486693315,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 5.0729597542227625,
+        "tilt_deg": 1.0158040253443883,
+        "min_contacts": 0,
+        "peak_command": 13.856456012519647,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.244274018643049,
+        "tilt_deg": 0.5333129473580672,
+        "min_contacts": 4,
+        "peak_command": 13.149169880332952,
+        "min_normal_N": 6.197482878948381,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.0064027706630359615,
+        "tilt_deg": 0.001298350599618411,
+        "min_contacts": 4,
+        "peak_command": 13.232844012561738,
+        "min_normal_N": 7.122828468927526,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62025,
+    "L": 12,
+    "mass": 1.1045551087334862,
+    "com": [
+      0.005971743044615121,
+      -0.008308063927423432
+    ],
+    "supports": [
+      [
+        2,
+        56,
+        139,
+        134
+      ],
+      [
+        14,
+        23,
+        92,
+        110
+      ],
+      [
+        1,
+        58,
+        105,
+        133
+      ],
+      [
+        38,
+        11,
+        94,
+        85
+      ]
+    ],
+    "links": 233,
+    "survey": {
+      "height_mm": 0.00993677095815354,
+      "tilt_deg": 0.0019105538357338005,
+      "min_contacts": 14,
+      "peak_command": 20.751384559584647,
+      "min_normal_N": 10.078636634747365,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00025840204512594944,
+      "max_edge_or_diag_error": 3.0747608071726518,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03753617312571289,
+        "tilt_deg": 0.021224909752550165,
+        "min_contacts": 4,
+        "peak_command": 16.544790827798636,
+        "min_normal_N": 10.74805692440886,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.457397882064922,
+        "tilt_deg": 1.234953184399352,
+        "min_contacts": 4,
+        "peak_command": 14.09165283402175,
+        "min_normal_N": 6.2972553398243,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.1438575678901914,
+        "tilt_deg": 0.7573784926725009,
+        "min_contacts": 4,
+        "peak_command": 16.44095047594891,
+        "min_normal_N": 9.35555642970299,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00919081305616326,
+        "tilt_deg": 0.0021584425745404825,
+        "min_contacts": 4,
+        "peak_command": 16.553135835551004,
+        "min_normal_N": 10.824018295606246,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62026,
+    "L": 12,
+    "mass": 1.1051016711329373,
+    "com": [
+      -0.006228071523412278,
+      -0.002708822338785817
+    ],
+    "supports": [
+      [
+        40,
+        20,
+        127,
+        124
+      ],
+      [
+        52,
+        7,
+        119,
+        97
+      ],
+      [
+        16,
+        43,
+        139,
+        135
+      ],
+      [
+        3,
+        46,
+        142,
+        87
+      ]
+    ],
+    "links": 238,
+    "survey": {
+      "height_mm": 0.015695275164727407,
+      "tilt_deg": 0.0034639203552002612,
+      "min_contacts": 12,
+      "peak_command": 21.7252580226245,
+      "min_normal_N": 10.254754789746672,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00032368234438329146,
+      "max_edge_or_diag_error": 4.178166918294096,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03761094358174788,
+        "tilt_deg": 0.027733762297517492,
+        "min_contacts": 4,
+        "peak_command": 15.699065875526525,
+        "min_normal_N": 10.741860430864559,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.367625975645716,
+        "tilt_deg": 2.804615767361971,
+        "min_contacts": 2,
+        "peak_command": 13.80873351320008,
+        "min_normal_N": 5.829011793700808,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.3405059136443256,
+        "tilt_deg": 0.9665880072448976,
+        "min_contacts": 4,
+        "peak_command": 16.446939955140728,
+        "min_normal_N": 6.306241759871989,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008909342063087577,
+        "tilt_deg": 0.0021746878521528745,
+        "min_contacts": 4,
+        "peak_command": 15.698823654679277,
+        "min_normal_N": 10.826747959199833,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62027,
+    "L": 12,
+    "mass": 0.8920406667770517,
+    "com": [
+      0.012585682567267343,
+      -0.007595102914454977
+    ],
+    "supports": [
+      [
+        24,
+        8,
+        93,
+        97
+      ],
+      [
+        27,
+        45,
+        115,
+        124
+      ],
+      [
+        40,
+        33,
+        117,
+        84
+      ],
+      [
+        16,
+        47,
+        92,
+        86
+      ]
+    ],
+    "links": 234,
+    "survey": {
+      "height_mm": 0.01832987287513077,
+      "tilt_deg": 0.002217840040388479,
+      "min_contacts": 10,
+      "peak_command": 21.83696644162984,
+      "min_normal_N": 8.139935488548998,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00034959284480384767,
+      "max_edge_or_diag_error": 4.69021085426175,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.031026067598617646,
+        "tilt_deg": 0.014591506112970299,
+        "min_contacts": 4,
+        "peak_command": 15.232410049206116,
+        "min_normal_N": 8.679483313945015,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.1909960583418195,
+        "tilt_deg": 1.5119723974627544,
+        "min_contacts": 0,
+        "peak_command": 14.191405355166806,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.7977478752344003,
+        "tilt_deg": 0.6549244104357078,
+        "min_contacts": 4,
+        "peak_command": 15.414838050436277,
+        "min_normal_N": 5.688533705845366,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008339893928593911,
+        "tilt_deg": 0.0020064611950044195,
+        "min_contacts": 4,
+        "peak_command": 15.223968095924198,
+        "min_normal_N": 8.742581759674788,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62028,
+    "L": 12,
+    "mass": 0.9252933370441117,
+    "com": [
+      0.012125995057307368,
+      -0.0071737989746037826
+    ],
+    "supports": [
+      [
+        14,
+        31,
+        104,
+        134
+      ],
+      [
+        16,
+        58,
+        142,
+        100
+      ],
+      [
+        25,
+        43,
+        107,
+        87
+      ],
+      [
+        27,
+        56,
+        92,
+        120
+      ]
+    ],
+    "links": 229,
+    "survey": {
+      "height_mm": 0.029337638238112473,
+      "tilt_deg": 0.003425378524568659,
+      "min_contacts": 10,
+      "peak_command": 22.799320891738006,
+      "min_normal_N": 8.490103955198775,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.000327159285568257,
+      "max_edge_or_diag_error": 3.7792954142514645,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03787484925180801,
+        "tilt_deg": 0.034640451376158614,
+        "min_contacts": 4,
+        "peak_command": 18.995687553281623,
+        "min_normal_N": 8.994632356818187,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.9150078230435197,
+        "tilt_deg": 1.0451640184263165,
+        "min_contacts": 3,
+        "peak_command": 14.084449508578645,
+        "min_normal_N": 6.857277252106436,
+        "matches": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.3784713353851286,
+        "tilt_deg": 0.5937656641606444,
+        "min_contacts": 4,
+        "peak_command": 18.601650009786454,
+        "min_normal_N": 5.690468948219534,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008316246601657029,
+        "tilt_deg": 0.002606937003008587,
+        "min_contacts": 4,
+        "peak_command": 18.998207390554846,
+        "min_normal_N": 9.06683784077116,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62029,
+    "L": 12,
+    "mass": 0.9799567164030079,
+    "com": [
+      0.009553993309126544,
+      0.017939971105417462
+    ],
+    "supports": [
+      [
+        1,
+        34,
+        115,
+        136
+      ],
+      [
+        16,
+        7,
+        104,
+        87
+      ],
+      [
+        49,
+        32,
+        103,
+        124
+      ],
+      [
+        13,
+        44,
+        129,
+        123
+      ]
+    ],
+    "links": 232,
+    "survey": {
+      "height_mm": 0.01874581569446393,
+      "tilt_deg": 0.0037213514719886664,
+      "min_contacts": 7,
+      "peak_command": 20.05514018756387,
+      "min_normal_N": 9.02434030748552,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00030814572131654394,
+      "max_edge_or_diag_error": 4.868992003302196,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.043993069656689254,
+        "tilt_deg": 0.020873272821425006,
+        "min_contacts": 4,
+        "peak_command": 16.40535968010947,
+        "min_normal_N": 9.543305962804606,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.4729389294563253,
+        "tilt_deg": 0.8526566663470474,
+        "min_contacts": 4,
+        "peak_command": 13.109617756269008,
+        "min_normal_N": 7.2955818477866465,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.7638624734433241,
+        "tilt_deg": 0.6022224078567121,
+        "min_contacts": 4,
+        "peak_command": 15.831426779606684,
+        "min_normal_N": 8.698302943774783,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00834947477022785,
+        "tilt_deg": 0.0018963732498833532,
+        "min_contacts": 4,
+        "peak_command": 16.373006794645168,
+        "min_normal_N": 9.604430376980948,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62030,
+    "L": 12,
+    "mass": 0.8601263310953798,
+    "com": [
+      -0.0011357303668650487,
+      0.009687931568163673
+    ],
+    "supports": [
+      [
+        49,
+        8,
+        129,
+        108
+      ],
+      [
+        0,
+        46,
+        139,
+        120
+      ],
+      [
+        24,
+        10,
+        91,
+        122
+      ],
+      [
+        50,
+        32,
+        103,
+        109
+      ]
+    ],
+    "links": 230,
+    "survey": {
+      "height_mm": 0.014757336671007704,
+      "tilt_deg": 0.004322275529538734,
+      "min_contacts": 12,
+      "peak_command": 21.792294189369187,
+      "min_normal_N": 7.861552560805293,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.000314503897107965,
+      "max_edge_or_diag_error": 4.473878227276032,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.04015005212514022,
+        "tilt_deg": 0.023488331486047946,
+        "min_contacts": 4,
+        "peak_command": 15.251151608879669,
+        "min_normal_N": 8.356605941562991,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.3282801486493874,
+        "tilt_deg": 0.6757812287735746,
+        "min_contacts": 2,
+        "peak_command": 13.7708264250064,
+        "min_normal_N": 4.396487692730571,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2087032156306299,
+        "tilt_deg": 0.3373564883787575,
+        "min_contacts": 4,
+        "peak_command": 15.83631437098052,
+        "min_normal_N": 4.614250822088753,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.0070087030021800945,
+        "tilt_deg": 0.0014072965170921757,
+        "min_contacts": 4,
+        "peak_command": 15.244067350821911,
+        "min_normal_N": 8.428177983561511,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62031,
+    "L": 12,
+    "mass": 0.8991344478741795,
+    "com": [
+      0.015181114438414432,
+      -0.010711004047200944
+    ],
+    "supports": [
+      [
+        3,
+        31,
+        94,
+        109
+      ],
+      [
+        26,
+        32,
+        127,
+        87
+      ],
+      [
+        0,
+        55,
+        140,
+        120
+      ],
+      [
+        25,
+        9,
+        106,
+        122
+      ]
+    ],
+    "links": 224,
+    "survey": {
+      "height_mm": 0.01919505242876235,
+      "tilt_deg": 0.003066293740009589,
+      "min_contacts": 8,
+      "peak_command": 21.458953473257665,
+      "min_normal_N": 8.173152142837655,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00029832387964146,
+      "max_edge_or_diag_error": 3.3456466994588254,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.02964634678417899,
+        "tilt_deg": 0.015540457101014283,
+        "min_contacts": 4,
+        "peak_command": 19.52143293283435,
+        "min_normal_N": 8.729582206041464,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.3072822078358675,
+        "tilt_deg": 0.5553177788475797,
+        "min_contacts": 2,
+        "peak_command": 13.21466365959323,
+        "min_normal_N": 3.9231283646731203,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.5165243396240424,
+        "tilt_deg": 0.5332856046797027,
+        "min_contacts": 4,
+        "peak_command": 18.867595242211504,
+        "min_normal_N": 6.622402996880189,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007774675341895576,
+        "tilt_deg": 0.001304443719431062,
+        "min_contacts": 4,
+        "peak_command": 19.51202405999067,
+        "min_normal_N": 8.809054692521638,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62032,
+    "L": 12,
+    "mass": 0.8967098162320679,
+    "com": [
+      -0.011845595321647643,
+      0.01596005885110735
+    ],
+    "supports": [
+      [
+        37,
+        43,
+        139,
+        100
+      ],
+      [
+        50,
+        19,
+        131,
+        108
+      ],
+      [
+        1,
+        10,
+        119,
+        133
+      ],
+      [
+        24,
+        47,
+        103,
+        111
+      ]
+    ],
+    "links": 225,
+    "survey": {
+      "height_mm": 0.012539053187182736,
+      "tilt_deg": 0.0041473337171654195,
+      "min_contacts": 11,
+      "peak_command": 22.90535565899748,
+      "min_normal_N": 8.108018449887286,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00028484565782527227,
+      "max_edge_or_diag_error": 4.174871153491949,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03773595992671852,
+        "tilt_deg": 0.014603198369842725,
+        "min_contacts": 4,
+        "peak_command": 15.091190405967174,
+        "min_normal_N": 8.720005856677837,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.367786275652421,
+        "tilt_deg": 1.1429667057322035,
+        "min_contacts": 3,
+        "peak_command": 12.566341357172824,
+        "min_normal_N": 5.026148256601516,
+        "matches": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.8932606890934072,
+        "tilt_deg": 0.562231036393275,
+        "min_contacts": 3,
+        "peak_command": 14.546266626407188,
+        "min_normal_N": 5.147069071064484,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.009225509294774614,
+        "tilt_deg": 0.00434460298535507,
+        "min_contacts": 4,
+        "peak_command": 15.080107619431017,
+        "min_normal_N": 8.785410269360213,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62033,
+    "L": 12,
+    "mass": 0.9235171503248301,
+    "com": [
+      -0.01696028994056135,
+      0.01546530171380449
+    ],
+    "supports": [
+      [
+        2,
+        10,
+        103,
+        110
+      ],
+      [
+        48,
+        56,
+        128,
+        99
+      ],
+      [
+        25,
+        57,
+        139,
+        86
+      ],
+      [
+        50,
+        58,
+        107,
+        132
+      ]
+    ],
+    "links": 231,
+    "survey": {
+      "height_mm": 0.011972352228675764,
+      "tilt_deg": 0.0019332798034832745,
+      "min_contacts": 12,
+      "peak_command": 21.376491207136965,
+      "min_normal_N": 8.499821826822602,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00027238858967781887,
+      "max_edge_or_diag_error": 5.173027988390004,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.08069567329690996,
+        "tilt_deg": 0.016729027534018604,
+        "min_contacts": 4,
+        "peak_command": 16.640416420762154,
+        "min_normal_N": 8.943254908947031,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.0931535271227077,
+        "tilt_deg": 1.2069554556393687,
+        "min_contacts": 2,
+        "peak_command": 13.289766314340403,
+        "min_normal_N": 5.170301140102796,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.53719015092664,
+        "tilt_deg": 0.5930341913340939,
+        "min_contacts": 3,
+        "peak_command": 16.287990150098707,
+        "min_normal_N": 7.062442364715567,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.009410022346841018,
+        "tilt_deg": 0.0038625513585954134,
+        "min_contacts": 4,
+        "peak_command": 16.64567363611443,
+        "min_normal_N": 9.050130773777578,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62034,
+    "L": 12,
+    "mass": 0.7745697818940775,
+    "com": [
+      -0.01705825299259306,
+      -0.010946771074485755
+    ],
+    "supports": [
+      [
+        28,
+        23,
+        91,
+        134
+      ],
+      [
+        2,
+        8,
+        127,
+        132
+      ],
+      [
+        24,
+        58,
+        105,
+        135
+      ],
+      [
+        4,
+        20,
+        106,
+        133
+      ]
+    ],
+    "links": 228,
+    "survey": {
+      "height_mm": 0.016105940237064187,
+      "tilt_deg": 0.0027205247199518006,
+      "min_contacts": 10,
+      "peak_command": 24.487867065520597,
+      "min_normal_N": 7.1139498021940994,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00032845267819348045,
+      "max_edge_or_diag_error": 4.717404348501873,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.0376726705020522,
+        "tilt_deg": 0.012184494159900834,
+        "min_contacts": 4,
+        "peak_command": 18.711252317806373,
+        "min_normal_N": 7.4969789623724505,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.292346616090736,
+        "tilt_deg": 1.0127804327188286,
+        "min_contacts": 3,
+        "peak_command": 12.963311747879692,
+        "min_normal_N": 1.455868538567135,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.8992751135056959,
+        "tilt_deg": 0.46216807514560976,
+        "min_contacts": 3,
+        "peak_command": 18.940535163119467,
+        "min_normal_N": 4.313721391571803,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.005960653105693825,
+        "tilt_deg": 0.0014530159239206431,
+        "min_contacts": 4,
+        "peak_command": 18.704652758019044,
+        "min_normal_N": 7.588607314796638,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62035,
+    "L": 12,
+    "mass": 1.0849667770202662,
+    "com": [
+      -0.015284936976470903,
+      0.0014848256557074414
+    ],
+    "supports": [
+      [
+        0,
+        56,
+        106,
+        99
+      ],
+      [
+        52,
+        31,
+        139,
+        122
+      ],
+      [
+        50,
+        20,
+        131,
+        84
+      ],
+      [
+        4,
+        44,
+        93,
+        86
+      ]
+    ],
+    "links": 229,
+    "survey": {
+      "height_mm": 0.015794529013658798,
+      "tilt_deg": 0.0015947752444225858,
+      "min_contacts": 13,
+      "peak_command": 21.07203474360759,
+      "min_normal_N": 9.977026778936072,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003779638527054985,
+      "max_edge_or_diag_error": 3.490903509597615,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.046602706760545676,
+        "tilt_deg": 0.017800475426784857,
+        "min_contacts": 4,
+        "peak_command": 17.123783413226736,
+        "min_normal_N": 10.559097755396909,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.5672341112619534,
+        "tilt_deg": 1.3194389347112447,
+        "min_contacts": 3,
+        "peak_command": 14.07907292642295,
+        "min_normal_N": 7.5289393381392,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.1500498329234665,
+        "tilt_deg": 0.522126488619132,
+        "min_contacts": 4,
+        "peak_command": 16.141913352510215,
+        "min_normal_N": 6.817134556077243,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00881670181119426,
+        "tilt_deg": 0.001526901755853109,
+        "min_contacts": 4,
+        "peak_command": 17.1238072780523,
+        "min_normal_N": 10.629883243807125,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62036,
+    "L": 12,
+    "mass": 0.9338928552336054,
+    "com": [
+      0.006084484410980645,
+      0.008694167919023783
+    ],
+    "supports": [
+      [
+        50,
+        11,
+        127,
+        100
+      ],
+      [
+        48,
+        10,
+        105,
+        97
+      ],
+      [
+        51,
+        43,
+        95,
+        123
+      ],
+      [
+        15,
+        23,
+        128,
+        87
+      ]
+    ],
+    "links": 234,
+    "survey": {
+      "height_mm": 0.013478185699571099,
+      "tilt_deg": 0.002578615565466927,
+      "min_contacts": 10,
+      "peak_command": 19.66634961159178,
+      "min_normal_N": 8.602224513412718,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00027902067348573034,
+      "max_edge_or_diag_error": 3.9988843825371987,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05592970141266723,
+        "tilt_deg": 0.014185021282497427,
+        "min_contacts": 4,
+        "peak_command": 16.6449440216882,
+        "min_normal_N": 9.065850144533801,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.5581728624749926,
+        "tilt_deg": 1.0719327731352128,
+        "min_contacts": 3,
+        "peak_command": 14.357011500395092,
+        "min_normal_N": 3.760948754441648,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9853901550866893,
+        "tilt_deg": 0.6134154972605164,
+        "min_contacts": 4,
+        "peak_command": 16.800028357189525,
+        "min_normal_N": 7.9438059040605165,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006868515641099415,
+        "tilt_deg": 0.001174100070329621,
+        "min_contacts": 4,
+        "peak_command": 16.65077181853954,
+        "min_normal_N": 9.151438520699486,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62037,
+    "L": 12,
+    "mass": 1.059446617785756,
+    "com": [
+      0.017429897478616806,
+      -0.003853999457286386
+    ],
+    "supports": [
+      [
+        15,
+        56,
+        91,
+        135
+      ],
+      [
+        25,
+        44,
+        107,
+        109
+      ],
+      [
+        51,
+        57,
+        106,
+        98
+      ],
+      [
+        3,
+        45,
+        141,
+        87
+      ]
+    ],
+    "links": 225,
+    "survey": {
+      "height_mm": 0.009949064909392513,
+      "tilt_deg": 0.003145399120143702,
+      "min_contacts": 11,
+      "peak_command": 22.427837705872538,
+      "min_normal_N": 9.67007818070847,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00032360521769492223,
+      "max_edge_or_diag_error": 4.038066346296205,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.04172211847389834,
+        "tilt_deg": 0.046064061421378505,
+        "min_contacts": 4,
+        "peak_command": 14.068072927767362,
+        "min_normal_N": 10.28671933399108,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.093277265037094,
+        "tilt_deg": 1.3045598134189371,
+        "min_contacts": 4,
+        "peak_command": 11.84885725721044,
+        "min_normal_N": 7.892305101568719,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.3362644440000349,
+        "tilt_deg": 0.5683134437237325,
+        "min_contacts": 4,
+        "peak_command": 13.424795721354599,
+        "min_normal_N": 8.107333289497461,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007615905935072498,
+        "tilt_deg": 0.0017064940224164966,
+        "min_contacts": 4,
+        "peak_command": 14.085939798963647,
+        "min_normal_N": 10.381550069928139,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62038,
+    "L": 12,
+    "mass": 0.8261823008523602,
+    "com": [
+      -0.007120140964373591,
+      0.012125964218388201
+    ],
+    "supports": [
+      [
+        40,
+        21,
+        92,
+        132
+      ],
+      [
+        13,
+        9,
+        140,
+        88
+      ],
+      [
+        50,
+        10,
+        116,
+        109
+      ],
+      [
+        28,
+        58,
+        95,
+        87
+      ]
+    ],
+    "links": 229,
+    "survey": {
+      "height_mm": 0.018057319382487613,
+      "tilt_deg": 0.0030973078179256405,
+      "min_contacts": 10,
+      "peak_command": 21.651200303137127,
+      "min_normal_N": 7.612645976721752,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003358651831644188,
+      "max_edge_or_diag_error": 4.973067149922713,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05024322443137469,
+        "tilt_deg": 0.015697526797118916,
+        "min_contacts": 4,
+        "peak_command": 16.262576084985323,
+        "min_normal_N": 7.994371128774294,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.8839716842653043,
+        "tilt_deg": 1.7366573312801783,
+        "min_contacts": 2,
+        "peak_command": 14.379138982029861,
+        "min_normal_N": 5.097485401244526,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.3063476687390914,
+        "tilt_deg": 0.7370571003207504,
+        "min_contacts": 4,
+        "peak_command": 15.674604600748419,
+        "min_normal_N": 5.537436448780102,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006973430996974617,
+        "tilt_deg": 0.001493516087719033,
+        "min_contacts": 4,
+        "peak_command": 16.26190852442244,
+        "min_normal_N": 8.095206031060599,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62039,
+    "L": 12,
+    "mass": 1.0118300436799483,
+    "com": [
+      -0.0005327160806369705,
+      0.012875838194584566
+    ],
+    "supports": [
+      [
+        26,
+        55,
+        141,
+        121
+      ],
+      [
+        15,
+        43,
+        92,
+        85
+      ],
+      [
+        36,
+        21,
+        116,
+        112
+      ],
+      [
+        4,
+        47,
+        106,
+        132
+      ]
+    ],
+    "links": 227,
+    "survey": {
+      "height_mm": 0.0217444383727311,
+      "tilt_deg": 0.003495158301203303,
+      "min_contacts": 12,
+      "peak_command": 20.560793994359017,
+      "min_normal_N": 9.237966602769818,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002977231985179518,
+      "max_edge_or_diag_error": 3.839530693728193,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.07261946620616688,
+        "tilt_deg": 0.026214859517027542,
+        "min_contacts": 4,
+        "peak_command": 16.133724209542102,
+        "min_normal_N": 9.838012992390329,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.9961747942165293,
+        "tilt_deg": 0.764104938060893,
+        "min_contacts": 3,
+        "peak_command": 12.370746380841963,
+        "min_normal_N": 7.083627793102981,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9689296908341818,
+        "tilt_deg": 0.4724199876469346,
+        "min_contacts": 3,
+        "peak_command": 15.903084108139732,
+        "min_normal_N": 8.165543283511534,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.009282180788466876,
+        "tilt_deg": 0.0022405570406103517,
+        "min_contacts": 4,
+        "peak_command": 16.136418056317577,
+        "min_normal_N": 9.916496767627747,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62040,
+    "L": 16,
+    "mass": 0.8343127146233296,
+    "com": [
+      0.010546516925321379,
+      -0.003633622341122935
+    ],
+    "supports": [
+      [
+        17,
+        93,
+        250,
+        198
+      ],
+      [
+        82,
+        28,
+        173,
+        145
+      ],
+      [
+        18,
+        25,
+        237,
+        166
+      ],
+      [
+        69,
+        43,
+        236,
+        213
+      ]
+    ],
+    "links": 424,
+    "survey": {
+      "height_mm": 0.01589145251167795,
+      "tilt_deg": 0.0022763472439757816,
+      "min_contacts": 12,
+      "peak_command": 24.522001307030784,
+      "min_normal_N": 7.65019377405951,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00029359881782164976,
+      "max_edge_or_diag_error": 4.311573508575009,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.058200150236525916,
+        "tilt_deg": 0.027681095634781504,
+        "min_contacts": 4,
+        "peak_command": 18.408644745946027,
+        "min_normal_N": 8.07352779669072,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 6.4603963407942615,
+        "tilt_deg": 1.0021495151982014,
+        "min_contacts": 0,
+        "peak_command": 12.85295656369485,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2334373834043955,
+        "tilt_deg": 0.46592735684211034,
+        "min_contacts": 2,
+        "peak_command": 18.19434276561737,
+        "min_normal_N": 1.3393694174253885,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006727042654662563,
+        "tilt_deg": 0.0013137999889479425,
+        "min_contacts": 4,
+        "peak_command": 18.410580087826332,
+        "min_normal_N": 8.176685946392093,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62041,
+    "L": 16,
+    "mass": 1.101462032653987,
+    "com": [
+      0.008790051356484228,
+      -0.014353989890790704
+    ],
+    "supports": [
+      [
+        38,
+        9,
+        155,
+        165
+      ],
+      [
+        98,
+        47,
+        156,
+        182
+      ],
+      [
+        35,
+        31,
+        191,
+        194
+      ],
+      [
+        66,
+        60,
+        188,
+        229
+      ]
+    ],
+    "links": 417,
+    "survey": {
+      "height_mm": 0.02593309842842395,
+      "tilt_deg": 0.003577173817701457,
+      "min_contacts": 14,
+      "peak_command": 22.03831651501146,
+      "min_normal_N": 10.016042011226348,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003613495380432319,
+      "max_edge_or_diag_error": 4.155774204357613,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03639189279414784,
+        "tilt_deg": 0.023477571182496913,
+        "min_contacts": 4,
+        "peak_command": 16.203349854989597,
+        "min_normal_N": 10.702971951252064,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.238689655673006,
+        "tilt_deg": 0.780408375057549,
+        "min_contacts": 0,
+        "peak_command": 13.618241885598088,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.400612135697872,
+        "tilt_deg": 0.5166337980038831,
+        "min_contacts": 3,
+        "peak_command": 15.781389623184364,
+        "min_normal_N": 4.50104625717105,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.011448357553296706,
+        "tilt_deg": 0.0024088419584856876,
+        "min_contacts": 4,
+        "peak_command": 16.171041705416492,
+        "min_normal_N": 10.791635181385136,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62042,
+    "L": 16,
+    "mass": 0.7686773104802959,
+    "com": [
+      0.004993399921981718,
+      0.0026031173844149945
+    ],
+    "supports": [
+      [
+        70,
+        75,
+        189,
+        162
+      ],
+      [
+        54,
+        109,
+        219,
+        145
+      ],
+      [
+        69,
+        93,
+        191,
+        176
+      ],
+      [
+        66,
+        92,
+        188,
+        229
+      ]
+    ],
+    "links": 422,
+    "survey": {
+      "height_mm": 0.020693837483570787,
+      "tilt_deg": 0.0022041497530499135,
+      "min_contacts": 10,
+      "peak_command": 23.305836611848495,
+      "min_normal_N": 6.979654554092829,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002721209967595506,
+      "max_edge_or_diag_error": 4.111563770466319,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.044513600814366505,
+        "tilt_deg": 0.014945721986963399,
+        "min_contacts": 4,
+        "peak_command": 16.75247968911338,
+        "min_normal_N": 7.444710175875219,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.497365889712251,
+        "tilt_deg": 0.7522862357427391,
+        "min_contacts": 0,
+        "peak_command": 13.62598200894977,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2001771489263402,
+        "tilt_deg": 0.41783272151296735,
+        "min_contacts": 4,
+        "peak_command": 16.669387400088134,
+        "min_normal_N": 4.078899980915617,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00556032600912415,
+        "tilt_deg": 0.0004538060836888966,
+        "min_contacts": 4,
+        "peak_command": 16.756295426421403,
+        "min_normal_N": 7.532648162370491,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62043,
+    "L": 16,
+    "mass": 0.8533268513299171,
+    "com": [
+      -0.010814341304400975,
+      -0.0077555038108253075
+    ],
+    "supports": [
+      [
+        67,
+        108,
+        174,
+        192
+      ],
+      [
+        49,
+        110,
+        153,
+        177
+      ],
+      [
+        69,
+        91,
+        252,
+        197
+      ],
+      [
+        3,
+        25,
+        249,
+        161
+      ]
+    ],
+    "links": 414,
+    "survey": {
+      "height_mm": 0.022741902409820214,
+      "tilt_deg": 0.003073959392779667,
+      "min_contacts": 12,
+      "peak_command": 21.37025266855145,
+      "min_normal_N": 7.788919366016619,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00021399250500930833,
+      "max_edge_or_diag_error": 4.088486270227236,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05591998569232787,
+        "tilt_deg": 0.012424690042810842,
+        "min_contacts": 4,
+        "peak_command": 17.591163435727147,
+        "min_normal_N": 8.240853190082104,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 5.623931909830036,
+        "tilt_deg": 0.6163329334046385,
+        "min_contacts": 0,
+        "peak_command": 13.892913277963737,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.4244649402651923,
+        "tilt_deg": 0.5500151171746621,
+        "min_contacts": 4,
+        "peak_command": 17.395871474545196,
+        "min_normal_N": 2.5269882461232616,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007988829907476513,
+        "tilt_deg": 0.0014892607818515584,
+        "min_contacts": 4,
+        "peak_command": 17.61836378925121,
+        "min_normal_N": 8.359608292194364,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62044,
+    "L": 16,
+    "mass": 0.8842858948124314,
+    "com": [
+      -0.010115237772492524,
+      -0.006988087226606714
+    ],
+    "supports": [
+      [
+        83,
+        26,
+        187,
+        179
+      ],
+      [
+        6,
+        77,
+        185,
+        182
+      ],
+      [
+        34,
+        43,
+        189,
+        176
+      ],
+      [
+        101,
+        93,
+        157,
+        244
+      ]
+    ],
+    "links": 425,
+    "survey": {
+      "height_mm": 0.017085682215624287,
+      "tilt_deg": 0.003119429019744708,
+      "min_contacts": 12,
+      "peak_command": 21.078026738808,
+      "min_normal_N": 8.056415966065096,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00043746454271476054,
+      "max_edge_or_diag_error": 4.271683606135525,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.06166695827918012,
+        "tilt_deg": 0.0192301319359221,
+        "min_contacts": 4,
+        "peak_command": 17.793866637207334,
+        "min_normal_N": 8.566828711605917,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.461149954599459,
+        "tilt_deg": 0.8626351882115665,
+        "min_contacts": 0,
+        "peak_command": 13.982252504908264,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.055465396651474,
+        "tilt_deg": 0.3972445712666389,
+        "min_contacts": 3,
+        "peak_command": 17.230622426097675,
+        "min_normal_N": 3.4928259778659343,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.009760276395445744,
+        "tilt_deg": 0.003051416687838385,
+        "min_contacts": 4,
+        "peak_command": 17.798617794413367,
+        "min_normal_N": 8.662586553818947,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62045,
+    "L": 16,
+    "mass": 0.9008292076754478,
+    "com": [
+      -0.012394325120607627,
+      0.013336614898475412
+    ],
+    "supports": [
+      [
+        96,
+        90,
+        234,
+        213
+      ],
+      [
+        83,
+        15,
+        188,
+        180
+      ],
+      [
+        98,
+        58,
+        169,
+        211
+      ],
+      [
+        102,
+        107,
+        201,
+        210
+      ]
+    ],
+    "links": 407,
+    "survey": {
+      "height_mm": 0.021792159522408816,
+      "tilt_deg": 0.0017698806332716612,
+      "min_contacts": 11,
+      "peak_command": 20.391537072510697,
+      "min_normal_N": 8.283529041310151,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003628989558825957,
+      "max_edge_or_diag_error": 4.968769815709891,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.06981229096878622,
+        "tilt_deg": 0.021359593329604184,
+        "min_contacts": 4,
+        "peak_command": 14.87597874325579,
+        "min_normal_N": 8.701830044591064,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.66054596968328,
+        "tilt_deg": 0.6743979463504853,
+        "min_contacts": 0,
+        "peak_command": 13.607458935524704,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.2700025885082207,
+        "tilt_deg": 0.4324287407621143,
+        "min_contacts": 3,
+        "peak_command": 14.788674123698371,
+        "min_normal_N": 4.060659260666004,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.011247244669512768,
+        "tilt_deg": 0.0028594415260859633,
+        "min_contacts": 4,
+        "peak_command": 14.869650129510566,
+        "min_normal_N": 8.825006083588885,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62046,
+    "L": 16,
+    "mass": 0.9130061302018905,
+    "com": [
+      -0.008576445969345944,
+      0.010857430425752958
+    ],
+    "supports": [
+      [
+        38,
+        111,
+        250,
+        144
+      ],
+      [
+        101,
+        75,
+        249,
+        208
+      ],
+      [
+        33,
+        10,
+        157,
+        214
+      ],
+      [
+        81,
+        30,
+        221,
+        161
+      ]
+    ],
+    "links": 415,
+    "survey": {
+      "height_mm": 0.015150739437648497,
+      "tilt_deg": 0.002513266594680817,
+      "min_contacts": 14,
+      "peak_command": 23.005746715937807,
+      "min_normal_N": 8.274725074596434,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00032856409176784673,
+      "max_edge_or_diag_error": 4.873348633610931,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05932035999345331,
+        "tilt_deg": 0.010379812990394338,
+        "min_contacts": 4,
+        "peak_command": 18.843457211054,
+        "min_normal_N": 8.877719731155214,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.4658885808402857,
+        "tilt_deg": 0.6799945065825397,
+        "min_contacts": 0,
+        "peak_command": 13.215640055364592,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.075098041032757,
+        "tilt_deg": 0.3528952813560469,
+        "min_contacts": 4,
+        "peak_command": 17.956476511587585,
+        "min_normal_N": 3.7678932527975944,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007836272817175749,
+        "tilt_deg": 0.00099421414619737,
+        "min_contacts": 4,
+        "peak_command": 18.8289896439735,
+        "min_normal_N": 8.947125036646117,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62047,
+    "L": 16,
+    "mass": 1.123321856944413,
+    "com": [
+      0.008593214913707365,
+      0.0178686601061564
+    ],
+    "supports": [
+      [
+        52,
+        111,
+        235,
+        150
+      ],
+      [
+        38,
+        25,
+        155,
+        228
+      ],
+      [
+        35,
+        10,
+        223,
+        145
+      ],
+      [
+        34,
+        92,
+        219,
+        165
+      ]
+    ],
+    "links": 422,
+    "survey": {
+      "height_mm": 0.02993245350763757,
+      "tilt_deg": 0.0018113708858314272,
+      "min_contacts": 13,
+      "peak_command": 24.64444828012303,
+      "min_normal_N": 10.063925850003558,
+      "roles": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003243726682362613,
+      "max_edge_or_diag_error": 4.102262706219221,
+      "changed_at": 0.18,
+      "scan_end": 1.6699999999999269,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.0356108480275355,
+        "tilt_deg": 0.014574624809556885,
+        "min_contacts": 4,
+        "peak_command": 16.853821153103066,
+        "min_normal_N": 10.93998435977941,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 5.557457397472598,
+        "tilt_deg": 0.9974867361648129,
+        "min_contacts": 0,
+        "peak_command": 12.647857231227874,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.084767780349674,
+        "tilt_deg": 0.506080998859905,
+        "min_contacts": 4,
+        "peak_command": 16.966234368232158,
+        "min_normal_N": 5.226435215877715,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008926341486970024,
+        "tilt_deg": 0.0019266436813273641,
+        "min_contacts": 4,
+        "peak_command": 16.850000395742267,
+        "min_normal_N": 11.007846581130735,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 90
+  },
+  {
+    "seed": 62048,
+    "L": 8,
+    "mass": 0.7558378373636179,
+    "com": [
+      -0.015225775529307001,
+      0.016377978690955218
+    ],
+    "supports": [
+      [
+        8,
+        23,
+        45,
+        57
+      ],
+      [
+        10,
+        5,
+        55,
+        48
+      ],
+      [
+        9,
+        14,
+        46,
+        40
+      ],
+      [
+        2,
+        6,
+        54,
+        50
+      ]
+    ],
+    "links": 98,
+    "survey": {
+      "height_mm": 0.014802379294499846,
+      "tilt_deg": 0.008540424750692202,
+      "min_contacts": 3,
+      "peak_command": 20.463614833591212,
+      "min_normal_N": 3.3186289839321566,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002556161073543617,
+      "max_edge_or_diag_error": 3.068543988843203,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.05039886204998012,
+        "tilt_deg": 0.023358593161635084,
+        "min_contacts": 4,
+        "peak_command": 15.266742435228737,
+        "min_normal_N": 7.346449997090161,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.5452740297573424,
+        "tilt_deg": 1.2746261758479356,
+        "min_contacts": 3,
+        "peak_command": 11.275709021727684,
+        "min_normal_N": 5.6335630504954155,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.0764508973578613,
+        "tilt_deg": 0.6195380325708322,
+        "min_contacts": 4,
+        "peak_command": 16.325681180177295,
+        "min_normal_N": 6.647223177714438,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.005256295145736334,
+        "tilt_deg": 0.000974936878727885,
+        "min_contacts": 4,
+        "peak_command": 15.270485738524467,
+        "min_normal_N": 7.409374543182388,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62049,
+    "L": 8,
+    "mass": 0.9955828286058763,
+    "com": [
+      0.0007000783047429153,
+      -0.012397331201024833
+    ],
+    "supports": [
+      [
+        16,
+        14,
+        45,
+        42
+      ],
+      [
+        0,
+        6,
+        61,
+        48
+      ],
+      [
+        8,
+        7,
+        53,
+        41
+      ],
+      [
+        9,
+        23,
+        46,
+        40
+      ]
+    ],
+    "links": 91,
+    "survey": {
+      "height_mm": 0.017499572078180647,
+      "tilt_deg": 0.027458200229896285,
+      "min_contacts": 6,
+      "peak_command": 20.173301450666266,
+      "min_normal_N": 7.943385104421772,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002950433520585438,
+      "max_edge_or_diag_error": 3.188374574131217,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.040355035889651225,
+        "tilt_deg": 0.024451585171872004,
+        "min_contacts": 4,
+        "peak_command": 14.048602651673331,
+        "min_normal_N": 9.66529031096696,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.8700027376199606,
+        "tilt_deg": 1.5646874112304596,
+        "min_contacts": 4,
+        "peak_command": 11.827842414781124,
+        "min_normal_N": 6.376804764276601,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.9821572997121136,
+        "tilt_deg": 0.9200589319652873,
+        "min_contacts": 4,
+        "peak_command": 13.908793467948808,
+        "min_normal_N": 8.383861153266603,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.0072937813002660334,
+        "tilt_deg": 0.0012567718857582082,
+        "min_contacts": 4,
+        "peak_command": 14.079256320829348,
+        "min_normal_N": 9.754202797690114,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62050,
+    "L": 8,
+    "mass": 1.089811581921852,
+    "com": [
+      -0.013893405875579254,
+      0.017387317937583448
+    ],
+    "supports": [
+      [
+        18,
+        13,
+        47,
+        58
+      ],
+      [
+        8,
+        14,
+        46,
+        48
+      ],
+      [
+        1,
+        5,
+        63,
+        40
+      ],
+      [
+        16,
+        21,
+        62,
+        42
+      ]
+    ],
+    "links": 100,
+    "survey": {
+      "height_mm": 0.035370134123885455,
+      "tilt_deg": 0.014157083318674936,
+      "min_contacts": 8,
+      "peak_command": 19.661731217727862,
+      "min_normal_N": 7.15543184077805,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00031790707624645975,
+      "max_edge_or_diag_error": 4.378925454018372,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.06282507502510665,
+        "tilt_deg": 0.0320461252385451,
+        "min_contacts": 4,
+        "peak_command": 15.500512506360156,
+        "min_normal_N": 10.632616074599834,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.7181133216744104,
+        "tilt_deg": 1.8653977883884751,
+        "min_contacts": 4,
+        "peak_command": 14.001691362392407,
+        "min_normal_N": 7.399492240951435,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.5526817344106011,
+        "tilt_deg": 0.4900361435510447,
+        "min_contacts": 4,
+        "peak_command": 14.776475569946028,
+        "min_normal_N": 8.900627295050048,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.009184730588890355,
+        "tilt_deg": 0.005597248955339867,
+        "min_contacts": 4,
+        "peak_command": 15.511459890746359,
+        "min_normal_N": 10.680691755714562,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62051,
+    "L": 8,
+    "mass": 0.7576638035803182,
+    "com": [
+      -0.012813334653663432,
+      0.00010446876572369179
+    ],
+    "supports": [
+      [
+        16,
+        15,
+        61,
+        48
+      ],
+      [
+        17,
+        13,
+        45,
+        49
+      ],
+      [
+        10,
+        5,
+        54,
+        56
+      ],
+      [
+        0,
+        21,
+        46,
+        40
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.01707450231494545,
+      "tilt_deg": 0.006336774360856788,
+      "min_contacts": 3,
+      "peak_command": 17.160874233514743,
+      "min_normal_N": 1.7465398093624196,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002476436030414142,
+      "max_edge_or_diag_error": 3.7127188539275267,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03823313312106141,
+        "tilt_deg": 0.020154156619992765,
+        "min_contacts": 4,
+        "peak_command": 10.452392570922271,
+        "min_normal_N": 7.394517602041061,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.980738428523623,
+        "tilt_deg": 1.105510640560396,
+        "min_contacts": 4,
+        "peak_command": 12.344602786480548,
+        "min_normal_N": 5.619785364336226,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.0045525542624543,
+        "tilt_deg": 0.7588126043931103,
+        "min_contacts": 4,
+        "peak_command": 10.750944531612634,
+        "min_normal_N": 6.966689977573405,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.005724092537039149,
+        "tilt_deg": 0.0010753492311813986,
+        "min_contacts": 4,
+        "peak_command": 10.431215840035984,
+        "min_normal_N": 7.426235660206454,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62052,
+    "L": 8,
+    "mass": 1.076936716087685,
+    "com": [
+      -0.0014376281642572797,
+      -0.00966490454636296
+    ],
+    "supports": [
+      [
+        10,
+        15,
+        55,
+        56
+      ],
+      [
+        8,
+        6,
+        63,
+        50
+      ],
+      [
+        2,
+        5,
+        54,
+        48
+      ],
+      [
+        17,
+        22,
+        61,
+        49
+      ]
+    ],
+    "links": 97,
+    "survey": {
+      "height_mm": 0.020743637539795412,
+      "tilt_deg": 0.007553234201292529,
+      "min_contacts": 6,
+      "peak_command": 20.20191836563363,
+      "min_normal_N": 4.427423885623019,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00027687660660213886,
+      "max_edge_or_diag_error": 3.053270563639103,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.043883052711551906,
+        "tilt_deg": 0.022642006767959997,
+        "min_contacts": 4,
+        "peak_command": 13.032709212010722,
+        "min_normal_N": 10.472159582346604,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 1.477862989528407,
+        "tilt_deg": 1.0365186155726278,
+        "min_contacts": 4,
+        "peak_command": 12.226347628578102,
+        "min_normal_N": 9.24483749082135,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.33035151320203,
+        "tilt_deg": 0.5472676700451324,
+        "min_contacts": 4,
+        "peak_command": 13.074109944484231,
+        "min_normal_N": 8.81266741442683,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008304644532483585,
+        "tilt_deg": 0.00187349391506595,
+        "min_contacts": 4,
+        "peak_command": 13.051991209166008,
+        "min_normal_N": 10.554085331375141,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62053,
+    "L": 8,
+    "mass": 0.9065036969981584,
+    "com": [
+      0.01683513545768267,
+      -0.016907756534730645
+    ],
+    "supports": [
+      [
+        1,
+        22,
+        62,
+        50
+      ],
+      [
+        2,
+        21,
+        54,
+        48
+      ],
+      [
+        8,
+        5,
+        45,
+        57
+      ],
+      [
+        17,
+        13,
+        61,
+        56
+      ]
+    ],
+    "links": 99,
+    "survey": {
+      "height_mm": 0.014819230866908173,
+      "tilt_deg": 0.012820145335600643,
+      "min_contacts": 7,
+      "peak_command": 21.400903806459127,
+      "min_normal_N": 7.207681763026962,
+      "roles": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00028313537150648216,
+      "max_edge_or_diag_error": 3.105215422266383,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.0557853327229213,
+        "tilt_deg": 0.019975795910585986,
+        "min_contacts": 4,
+        "peak_command": 13.764169360520036,
+        "min_normal_N": 8.808165573477549,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 3.1011871627247207,
+        "tilt_deg": 1.05886649073906,
+        "min_contacts": 4,
+        "peak_command": 12.882123306372746,
+        "min_normal_N": 6.549744446961177,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.936476242569797,
+        "tilt_deg": 0.8062994020663093,
+        "min_contacts": 4,
+        "peak_command": 14.181063217532442,
+        "min_normal_N": 7.881796352752252,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006596432209494962,
+        "tilt_deg": 0.001876217480880417,
+        "min_contacts": 4,
+        "peak_command": 13.75509374128807,
+        "min_normal_N": 8.885130587907557,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62054,
+    "L": 12,
+    "mass": 1.0630891344814983,
+    "com": [
+      0.01028975257673684,
+      -0.0018461702642520485
+    ],
+    "supports": [
+      [
+        25,
+        10,
+        92,
+        84
+      ],
+      [
+        38,
+        56,
+        129,
+        109
+      ],
+      [
+        51,
+        9,
+        140,
+        108
+      ],
+      [
+        16,
+        31,
+        119,
+        88
+      ]
+    ],
+    "links": 222,
+    "survey": {
+      "height_mm": 0.019871828102126232,
+      "tilt_deg": 0.004033031100622562,
+      "min_contacts": 1,
+      "peak_command": 19.933805510897688,
+      "min_normal_N": 1.7471820503338789,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003667967308982334,
+      "max_edge_or_diag_error": 3.55605890038089,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.050591186579698744,
+        "tilt_deg": 0.02040329688806604,
+        "min_contacts": 4,
+        "peak_command": 14.332050540378402,
+        "min_normal_N": 10.351746755113295,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 2.4795962545780053,
+        "tilt_deg": 0.7947801278021592,
+        "min_contacts": 3,
+        "peak_command": 13.712863293413786,
+        "min_normal_N": 5.5683111440381055,
+        "matches": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.176740659719462,
+        "tilt_deg": 0.6746917720836919,
+        "min_contacts": 3,
+        "peak_command": 14.849584914621728,
+        "min_normal_N": 8.742476529170343,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.011971198020474527,
+        "tilt_deg": 0.00487647766317639,
+        "min_contacts": 4,
+        "peak_command": 14.310266676590166,
+        "min_normal_N": 10.414676964165382,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62055,
+    "L": 12,
+    "mass": 1.0540610561931576,
+    "com": [
+      -0.010462776110505872,
+      0.013521994087985382
+    ],
+    "supports": [
+      [
+        2,
+        58,
+        127,
+        84
+      ],
+      [
+        16,
+        23,
+        116,
+        134
+      ],
+      [
+        48,
+        8,
+        95,
+        99
+      ],
+      [
+        28,
+        10,
+        106,
+        97
+      ]
+    ],
+    "links": 222,
+    "survey": {
+      "height_mm": 0.026743422215258494,
+      "tilt_deg": 0.0047329265372016375,
+      "min_contacts": 0,
+      "peak_command": 18.640045109856462,
+      "min_normal_N": 0.0,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002687358652051497,
+      "max_edge_or_diag_error": 3.17847616267386,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": false
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.04826308119319778,
+        "tilt_deg": 0.014298163512986,
+        "min_contacts": 4,
+        "peak_command": 14.762721356675444,
+        "min_normal_N": 10.252262988157144,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      },
+      "stale": {
+        "height_mm": 3.8750440885775146,
+        "tilt_deg": 0.7895553376335172,
+        "min_contacts": 1,
+        "peak_command": 13.301600929136308,
+        "min_normal_N": 2.903742903378943,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.7293903249486061,
+        "tilt_deg": 0.577370558637536,
+        "min_contacts": 4,
+        "peak_command": 14.727218477143909,
+        "min_normal_N": 9.02356995424933,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00819176425817525,
+        "tilt_deg": 0.0009520566991233621,
+        "min_contacts": 4,
+        "peak_command": 14.774480065091593,
+        "min_normal_N": 10.329453293518867,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62056,
+    "L": 12,
+    "mass": 0.7587290500747023,
+    "com": [
+      -0.004413909017482244,
+      -0.0032781953928988365
+    ],
+    "supports": [
+      [
+        12,
+        23,
+        92,
+        87
+      ],
+      [
+        39,
+        58,
+        105,
+        132
+      ],
+      [
+        36,
+        20,
+        129,
+        88
+      ],
+      [
+        28,
+        11,
+        130,
+        111
+      ]
+    ],
+    "links": 242,
+    "survey": {
+      "height_mm": 0.03347559749775075,
+      "tilt_deg": 0.005149962925618253,
+      "min_contacts": 0,
+      "peak_command": 25.298435760910014,
+      "min_normal_N": 0.0,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00026865486048732734,
+      "max_edge_or_diag_error": 3.8489267130040616,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": false
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.02398748638136189,
+        "tilt_deg": 0.013355069034671457,
+        "min_contacts": 4,
+        "peak_command": 17.09506831129567,
+        "min_normal_N": 7.382239250110028,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      },
+      "stale": {
+        "height_mm": 5.2733665946266,
+        "tilt_deg": 1.18206282938757,
+        "min_contacts": 0,
+        "peak_command": 13.356288845376794,
+        "min_normal_N": 0.0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 0.7922858161874338,
+        "tilt_deg": 0.3217771250425283,
+        "min_contacts": 3,
+        "peak_command": 17.072279274672464,
+        "min_normal_N": 6.3999665460357535,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.006772550842110148,
+        "tilt_deg": 0.0014549987946857724,
+        "min_contacts": 4,
+        "peak_command": 17.0957958420732,
+        "min_normal_N": 7.434558779876042,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62057,
+    "L": 12,
+    "mass": 1.0193022768571125,
+    "com": [
+      0.010848394625701963,
+      0.01606643858148579
+    ],
+    "supports": [
+      [
+        50,
+        45,
+        118,
+        84
+      ],
+      [
+        52,
+        43,
+        92,
+        132
+      ],
+      [
+        37,
+        22,
+        94,
+        97
+      ],
+      [
+        16,
+        59,
+        107,
+        112
+      ]
+    ],
+    "links": 227,
+    "survey": {
+      "height_mm": 0.01897617427450149,
+      "tilt_deg": 0.003725690893089751,
+      "min_contacts": 0,
+      "peak_command": 21.606158345601134,
+      "min_normal_N": 0.0,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.00021451372049607897,
+      "max_edge_or_diag_error": 4.336101828881851,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": false
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.08013512352475494,
+        "tilt_deg": 0.04147249211146875,
+        "min_contacts": 4,
+        "peak_command": 19.54901150498886,
+        "min_normal_N": 9.857856007113815,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      },
+      "stale": {
+        "height_mm": 2.158824357344706,
+        "tilt_deg": 0.46957454233176754,
+        "min_contacts": 4,
+        "peak_command": 13.627922304376707,
+        "min_normal_N": 7.471965865547749,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.192837402549121,
+        "tilt_deg": 0.6170779406713757,
+        "min_contacts": 4,
+        "peak_command": 19.247482742114848,
+        "min_normal_N": 6.012441802136654,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.00901869358524432,
+        "tilt_deg": 0.0019370838798427883,
+        "min_contacts": 4,
+        "peak_command": 19.54248844490682,
+        "min_normal_N": 9.986959185027484,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62058,
+    "L": 12,
+    "mass": 1.016015664213022,
+    "com": [
+      -0.017989992412787946,
+      -0.01667442600292399
+    ],
+    "supports": [
+      [
+        39,
+        58,
+        107,
+        87
+      ],
+      [
+        14,
+        31,
+        103,
+        86
+      ],
+      [
+        40,
+        21,
+        118,
+        133
+      ],
+      [
+        4,
+        44,
+        140,
+        110
+      ]
+    ],
+    "links": 226,
+    "survey": {
+      "height_mm": 0.01996668888211428,
+      "tilt_deg": 0.003095375212252419,
+      "min_contacts": 1,
+      "peak_command": 21.127683762083546,
+      "min_normal_N": 1.0368175496028897,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0003296611224694601,
+      "max_edge_or_diag_error": 4.179379665741635,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": true
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.03708074408389356,
+        "tilt_deg": 0.01775915037323561,
+        "min_contacts": 4,
+        "peak_command": 15.30279230808345,
+        "min_normal_N": 9.887967639815658,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      },
+      "stale": {
+        "height_mm": 4.308543616646176,
+        "tilt_deg": 1.442788782620727,
+        "min_contacts": 2,
+        "peak_command": 12.837020348257518,
+        "min_normal_N": 5.7516830036295525,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.0422942826075963,
+        "tilt_deg": 0.8596786765799074,
+        "min_contacts": 3,
+        "peak_command": 15.749747014843418,
+        "min_normal_N": 7.0536387986313205,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.008782768563496413,
+        "tilt_deg": 0.0016928781686563062,
+        "min_contacts": 4,
+        "peak_command": 15.293019664047973,
+        "min_normal_N": 9.955967282458579,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": true
+      }
+    },
+    "ramp_steps": 0
+  },
+  {
+    "seed": 62059,
+    "L": 12,
+    "mass": 0.7423919662190193,
+    "com": [
+      0.014059611385231834,
+      -0.00045185462063919776
+    ],
+    "supports": [
+      [
+        0,
+        56,
+        139,
+        96
+      ],
+      [
+        48,
+        10,
+        107,
+        97
+      ],
+      [
+        2,
+        45,
+        115,
+        123
+      ],
+      [
+        3,
+        7,
+        131,
+        133
+      ]
+    ],
+    "links": 220,
+    "survey": {
+      "height_mm": 0.02553693785070643,
+      "tilt_deg": 0.0028390771362609853,
+      "min_contacts": 0,
+      "peak_command": 21.682403519035706,
+      "min_normal_N": 0.0,
+      "roles": [
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "contaminated": 0,
+      "max_pose_error": 0.0002651861806250988,
+      "max_edge_or_diag_error": 4.589595411838673,
+      "changed_at": 0.18,
+      "scan_end": 1.5799999999999368,
+      "pass": false
+    },
+    "outcomes": {
+      "updated": {
+        "height_mm": 0.04184001211390842,
+        "tilt_deg": 0.009752179708620776,
+        "min_contacts": 4,
+        "peak_command": 16.982359166432513,
+        "min_normal_N": 7.216271253021386,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      },
+      "stale": {
+        "height_mm": 2.0385314423129324,
+        "tilt_deg": 1.0181016031611578,
+        "min_contacts": 3,
+        "peak_command": 13.700523742154123,
+        "min_normal_N": 5.004650604961863,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "edge_oracle": {
+        "height_mm": 1.391196290143365,
+        "tilt_deg": 0.39219481578388465,
+        "min_contacts": 4,
+        "peak_command": 16.450132009449547,
+        "min_normal_N": 6.020439236160226,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": false,
+        "full_pass": false
+      },
+      "oracle": {
+        "height_mm": 0.007041065879703767,
+        "tilt_deg": 0.001359463980356875,
+        "min_contacts": 4,
+        "peak_command": 16.97719953534756,
+        "min_normal_N": 7.276160460843045,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "task_pass": true,
+        "full_pass": false
+      }
+    },
+    "ramp_steps": 0
+  }
+]

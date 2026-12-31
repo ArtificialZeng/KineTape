@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore three robot fleet experiments in your browser. Change dispatch targets, optimize crossing routes and replay MuJoCo braking waves.">
+<meta name="description" content="Explore loaded system identification and robot fleet experiments. Change dispatch targets, optimize crossing routes and replay MuJoCo braking waves.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>KineTape · Robot fleet experiments</title>
+<title>KineTape · Physical AI</title>
 <script>document.documentElement.lang=navigator.language.toLowerCase().startsWith("zh")?"zh":"en"</script>
 <style>
 *{box-sizing:border-box}
@@ -33,6 +33,23 @@ KineTape</div>
 <nav><a href="https://github.com/ArtificialZeng/KineTape">GitHub</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0"><span lang="zh">下载</span><span lang="en">Download</span></a><button onclick="document.documentElement.lang=document.documentElement.lang==='zh'?'en':'zh'"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
 </header>
 <section>
+<div><div class="tag">PHYSICAL AI &nbsp; · &nbsp; LOADED IDENTIFICATION</div>
+<div lang="en"><h1>Keep holding.<br>Learn the springs.</h1><p>Each actuator carries the load in turn. Discard its force reading while it supports the plate. The other channels reveal how the machine has changed.</p><a class="primary" href="results/carried.html?lang=en">Explore the experiment →</a></div>
+<div lang="zh"><h1>托着刚板，<br>读懂自己的身体</h1><p>64 个支点轮流承重。丢掉承重时的力读数，机器能否在不停下托举的情况下，辨认弹簧刚度的变化？</p><a class="primary" href="results/carried.html?lang=zh">打开带载实验 →</a></div>
+</div>
+<a href="results/carried.html" class="preview"><img src="docs/carried.png" width="1320" height="1107" alt="Loaded identification"></a>
+</section>
+<div class="grid">
+<article><a href="results/relay.html"><img src="docs/relay.png" alt="Relay"></a>
+<div class="info"><div class="tag">RELAY · CALIBRATION</div>
+<div lang="en"><h2>Two poses after damage</h2><p>Compare a stale controller against a two-pose update after a matching of weakened links.</p><a href="results/relay.html">Open Relay (中文) →</a></div>
+<div lang="zh"><h2>两次探测，找回平衡</h2><p>16 条连接松动。切换同一台平台上的新旧模型，对比两次空载探测的效果。</p><a href="results/relay.html">打开 Relay →</a></div></div></article>
+<article><a href="carried/loaded.pdf"><img src="docs/carried.png" alt="Loaded trials"></a>
+<div class="info"><div class="tag">RESEARCH · METHODS</div>
+<div lang="en"><h2>Four poses, three heights</h2><p>Read the proof and both standby experiments, including support losses under sudden shifts.</p><a href="carried/loaded.pdf">Read the paper →</a></div>
+<div lang="zh"><h2>四次测量，三个高度</h2><p>查看测量下限的证明，以及停驻时突发刚度变化导致失托的反例。</p><a href="carried/loaded.pdf">阅读研究稿 →</a></div></div></article>
+</div>
+<section>
 <div><div class="tag">01 / DISPATCH &nbsp; · &nbsp; v0.1.0</div>
 <div lang="en"><h1>64 robots.<br>Who should slow down?</h1>
 <p>Change one robot’s delivery target and watch the fleet replan. A 4,016-byte table of outcomes from one fixed MuJoCo scenario lets your browser solve new assignments without running physics again.</p><a class="primary" href="results/dispatch.html">Try dispatch →</a></div>
@@ -55,8 +72,8 @@ KineTape</div>
 </div></article>
 </div>
 <aside>
-<div lang="en"><strong>What was tested</strong><p>All three demos run locally and have Chinese controls. The 4,016 bytes cover only the fixed task table. The C solver adds a 657-byte Wasm module. Cart wheels interact with the ground while neighboring carts respond through sensors. Physical vehicles and embedded boards have not been tested.</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/docs/validation.md">Review evidence and limits →</a></div>
-<div lang="zh"><strong>如何理解实验结果</strong><p>三个实验均可下载后离线运行。4,016 字节只含固定场景的结果表，C 求解器编译成 WebAssembly 后另占 657 字节。MuJoCo 仿真计算车轮与地面接触，车间通过测距反馈联动。尚未进行实车和实体开发板测试。</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/README.zh-CN.md">阅读中文技术说明 →</a></div>
+<div lang="en"><strong>What was tested</strong><p>The demos run locally and have Chinese controls. The 4,016 bytes cover only the fixed task table. The C solver adds a 657-byte Wasm module. Cart wheels interact with the ground while neighboring carts respond through sensors. Physical vehicles and embedded boards have not been tested.</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/docs/validation.md">Review evidence and limits →</a></div>
+<div lang="zh"><strong>如何理解实验结果</strong><p>这些实验均可下载后离线运行。4,016 字节只含固定场景的结果表，C 求解器编译成 WebAssembly 后另占 657 字节。MuJoCo 仿真计算车轮与地面接触，车间通过测距反馈联动。尚未进行实车和实体开发板测试。</p><a href="https://github.com/ArtificialZeng/KineTape/blob/main/README.zh-CN.md">阅读中文技术说明 →</a></div>
 </aside>
 <footer><span>KineTape · ArtificialZeng</span><nav><a href="https://github.com/ArtificialZeng/KineTape#readme">README</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/README.zh-CN.md">中文说明</a><a href="https://github.com/ArtificialZeng/KineTape/issues">Issues</a></nav></footer>
 </main></html>

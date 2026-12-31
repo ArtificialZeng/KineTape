@@ -2,13 +2,21 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can a machine learn its mechanics without setting the load down?
+
+Each pad takes a turn supporting a rigid plate. Its effort reading is discarded while it carries. Four full-field poses and three heights suffice for stable static identification on an open square spring grid. A signed variant passed 48/48 gradual-change trials in MuJoCo. Sudden changes exposed support loss and motivated two paired standby experiments.
+
+[Interactive study](https://artificialzeng.github.io/KineTape/results/carried.html?lang=en) · [Six-page PDF](carried/loaded.pdf) · [Proof](carried/THEORY.md) · [Data and source](carried/README.md) · [中文](docs/carried.zh-CN.md)
+
+[![Loaded identification and paired standby experiments](docs/carried.png)](https://artificialzeng.github.io/KineTape/results/carried.html?lang=en)
+
 ## How many times must a machine probe its own body?
 
 On a grounded grid of vertical actuators, three full-field poses identify a planar model without noise. Four are necessary and sufficient for a worst-case stability bound independent of grid size. After a restricted class of changes, two more poses localized all 544 weakened links across 24 simulated platforms. The updated controller passed 24/24 transfers with three handoffs each. The stale controller passed 0/24.
 
-[Offline paired replay](results/relay.html) · [Research draft PDF](relay/relay.pdf) · [Proof and counterexamples](relay/PROOF.md) · [Methods and data](relay/README.md) · [中文](docs/relay.zh-CN.md)
+[Offline paired replay](https://artificialzeng.github.io/KineTape/results/relay.html) · [Research draft PDF](relay/relay.pdf) · [Proof and counterexamples](relay/PROOF.md) · [Methods and data](relay/README.md) · [中文](docs/relay.zh-CN.md)
 
-[![KineTape Relay paired platform replay](docs/relay.png)](results/relay.html)
+[![KineTape Relay paired platform replay](docs/relay.png)](https://artificialzeng.github.io/KineTape/results/relay.html)
 
 ## When local predictions agree and fleet risks diverge
 
