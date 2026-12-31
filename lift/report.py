@@ -112,3 +112,6 @@ if __name__ == "__main__":
     more = read(DATA / "pose")
     assert len(more) == 28
     (DATA / "pose/summary.json").write_text(json.dumps(paired(more), indent=2) + "\n")
+    last = read(DATA / "robust")
+    assert len(last) == 28
+    (DATA / "robust/summary.json").write_text(json.dumps(paired(last), indent=2) + "\n")
