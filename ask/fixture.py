@@ -20,11 +20,11 @@ X0 = 1.0
 Y = 0.125
 
 
-def geometry():
+def geometry(q_table=Q):
     # Per station, two fallback contacts, two test contacts and a passive mate.
     xy = [(0.0, Y), (0.02, Y)]
     ground = [G0, G0]
-    for a, q in zip(P, Q, strict=True):
+    for a, q in zip(P, q_table, strict=True):
         y = -Y * a / (WEIGHT - a)
         xy.extend([(x, y) for x in [-0.185, 0.185, -0.15, 0.15, -0.13]])
         b = q - (WEIGHT - a) / 2
@@ -35,8 +35,8 @@ def geometry():
     return np.asarray(xy), np.asarray(ground) / HEIGHT
 
 
-def adapter(g, x):
-    xy, anchors = geometry()
+def adapter(g, x, q_table=Q):
+    xy, anchors = geometry(q_table)
     tips = np.r_[0, 4 + np.arange(M) * 5]
     mates = tips + np.r_[1, np.full(M, 2)]
     weights = np.r_[g - G0, x + X0] / HEIGHT
@@ -67,8 +67,8 @@ def terminal(station, test, n):
 
 
 class Fixture(Plant):
-    def __init__(self, g, x, seed):
-        self.m, xy, self.anchors, self.tips, self.partners = adapter(g, x)
+    def __init__(self, g, x, seed, q_table=Q):
+        self.m, xy, self.anchors, self.tips, self.partners = adapter(g, x, q_table)
         self.n = n = len(xy)
         self.b = np.arange(n) < n - 4
         self.p = np.zeros(n)
