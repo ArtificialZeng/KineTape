@@ -1,0 +1,10 @@
+{
+  "side": 12,
+  "tied": 60,
+  "difference_per_tied_N_m": 100,
+  "transfer_reading_difference_N_m": 5.684341886080802e-14,
+  "corners_force_difference_N": 0.0,
+  "changed_target_difference_N": 1.7999999999999998,
+  "rejection": "unobserved spring (1, 2) changes the action",
+  "temporal_condition": 7.079844824972866
+}

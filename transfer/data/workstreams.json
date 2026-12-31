@@ -1,0 +1,92 @@
+[
+  {
+    "name": "01_history",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 103.01,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": true
+  },
+  {
+    "name": "02_information",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 145.08,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": true
+  },
+  {
+    "name": "03_effort",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 101.16,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": false
+  },
+  {
+    "name": "04_goal",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 104.08,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": false
+  },
+  {
+    "name": "05_orientation",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 149.2,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": false
+  },
+  {
+    "name": "06_bias",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 139.33,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": false
+  },
+  {
+    "name": "07_width",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 151.4,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": true
+  },
+  {
+    "name": "08_loss",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 142.17,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": true
+  },
+  {
+    "name": "09_anytime",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 123.23,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": true
+  },
+  {
+    "name": "10_balance",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 201.56,
+    "exit": 0,
+    "fallback_metadata": true,
+    "skill_sync_warning": false
+  }
+]

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape · One Transfer / 一次交接</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07141c;color:#e6f2f6;font:14px/1.55 -apple-system,system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}
+:root{--a:#ffb680;--b:#75f3cc;--line:#25404b;--sub:#9db3bf;--mono:ui-monospace,Consolas,monospace}
+main{max-width:1300px;margin:auto;padding:20px 34px 34px}header,.row,nav,.labels,.timeline,.stage,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--line);padding:0 1px 13px}.logo{font-size:19px;font-weight:700}
+.logo span{font-weight:400;color:var(--sub)}.logo i{display:inline-block;width:6px;height:14px;background:var(--b);box-shadow:9px 0 0 #41acab,18px 0 0 #257789;transform:skew(-22deg);margin:0 25px 0 3px}
+a{color:var(--b);text-decoration:none}button{background:transparent;border:1px solid var(--line);border-radius:7px;color:#d2e0e6;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#1b3947;border-color:#416371;color:white}
+nav{font-size:13px}.stage{margin:19px 0 17px}.flex{gap:6px}
+h1{font-size:clamp(24px,2.5vw,36px);margin:0 0 5px;line-height:1.25}h2{font-size:17px;margin:0}
+p{margin:0;color:var(--sub)}.twins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article,.box{background:#0d202b;border-radius:14px;border:1px solid var(--line);overflow:hidden;min-width:0}
+article .row{padding:14px 18px 3px}.a{color:var(--a)}.b{color:var(--b)}small{font:11px var(--mono);color:var(--sub);letter-spacing:.4px}
+canvas{display:block;width:100%;height:100%}.scene{height:clamp(282px,26vw,340px);position:relative;background:radial-gradient(ellipse 68% 65% at 50% 43%,#1d4052,#0d202b)}
+.scene>canvas{cursor:grab;touch-action:pan-y}.scene>canvas:active{cursor:grabbing}
+.inset{position:absolute;top:12px;left:16px;width:68px;height:68px;pointer-events:none}
+.labels{border-top:1px solid var(--line);font-size:12px;color:var(--sub);padding:11px 16px}.labels strong{font:15px var(--mono);margin-left:6px;color:white}
+.box{margin-top:14px;padding:17px 20px}.timeline{gap:15px;margin-bottom:13px}
+#play{font-size:13px;background:var(--b);color:#081b23;width:34px;height:34px;line-height:1;border-radius:50%;padding:0;flex:none}
+input{min-width:30px;flex:1;accent-color:var(--b);cursor:pointer}#time{font:13px var(--mono)}
+#graph{height:123px;cursor:crosshair;touch-action:pan-y}.legend{display:flex;gap:16px;font:12px var(--mono)}.metric{font-weight:600}.chartTitle{font-size:14px}
+#hint{font-size:12px;margin-top:3px}.note{color:var(--sub);font-size:12px;margin-top:13px}
+.certificate{display:grid;grid-template-columns:1fr 146px 190px;align-items:center;gap:22px}.certificate p{margin:6px 0 12px;max-width:680px;font-size:13px}
+#plan{height:146px;width:146px}#value{font:32px var(--mono);margin:3px 0;color:var(--b)}#desc{font-size:12px;color:var(--sub)}#audit{margin:13px 0 0}
+@media(max-width:980px){main{padding:14px}.stage{flex-wrap:wrap}.labels{padding:10px;font-size:11px;gap:5px}.labels strong{display:block;font-size:13px;margin:3px 0 0}.scene{height:25vw}.inset{width:44px;height:44px}.logo span{display:none}.certificate{grid-template-columns:1fr 128px 148px;gap:15px}#plan{height:128px;width:128px}}
+@media(max-width:700px){main{padding:12px}.twins{gap:7px}.scene{height:34vw}article .row{padding:9px;flex-wrap:wrap;gap:1px}article h2{font-size:14px}.inset{display:none}.labels{display:grid;grid-template-columns:1fr 1fr}.labels div:nth-child(3){display:none}
+.labels strong{font-size:11px}.labels{font-size:10px}.box{padding:12px}small{font-size:9px}.timeline{gap:8px}.timeline button{padding:5px 6px}#time{font-size:11px}.row{flex-wrap:wrap;gap:6px}.chartTitle{font-size:13px}.legend{gap:10px;font-size:10px}
+#graph{height:114px}.certificate{grid-template-columns:1fr 1fr}.certificate>div:first-child{grid-column:1/-1}.logo{font-size:16px}nav{gap:9px}.stage{margin:14px 0}.stage p{font-size:13px}button{font-size:12px;padding:6px 8px}#value{font-size:24px}}
+</style>
+<main>
+<header><div class="logo"><i></i>KineTape <span>/ One Transfer</span></div><nav><a href="../transfer/one-transfer.pdf">PDF ↗</a><a href="https://github.com/ArtificialZeng/KineTape/tree/main/transfer">GitHub ↗</a><button id="lang"></button></nav></header>
+<div class="stage"><div><h1 id="title"></h1><p id="subtitle"></p></div>
+<div class="flex"><button id="phaseA"></button><button id="phaseB"></button></div></div>
+<div class="twins">
+<article><div class="row"><h2 class="a" id="left"></h2><small id="lstatus"></small></div>
+<div class="scene"><canvas id="v0" aria-label="Aligned replay"></canvas><div class="inset"><canvas id="m0"></canvas></div></div><div class="labels" id="s0"></div></article>
+<article><div class="row"><h2 class="b" id="right"></h2><small id="rstatus"></small></div>
+<div class="scene"><canvas id="v1" aria-label="Separated replay"></canvas><div class="inset"><canvas id="m1"></canvas></div></div><div class="labels" id="s1"></div></article>
+</div>
+<div class="box">
+<div class="timeline"><button id="play" aria-label="Play or pause">▶</button><input id="seek" aria-label="Time" type="range" min="0" max="495" step="1"><span id="time"></span><button id="speed">0.25×</button></div>
+<div class="row"><div class="chartTitle" id="plotname"></div><div class="legend"><span class="a" id="old"></span><span class="b" id="new"></span></div></div>
+<canvas id="graph" aria-label="Plate tilt in degrees over time"></canvas><p id="hint"></p>
+</div>
+<div class="box certificate">
+<div><h2 id="q"></h2><p id="details"></p><div class="flex" style="justify-content:flex-start"><button id="corners"></button><button id="move"></button></div></div>
+<canvas id="plan" aria-label="60 ambiguous links and four target pads on the 12 by 12 example"></canvas>
+<div><small id="label"></small><div id="value"></div><span id="desc"></span></div></div>
+<div class="note" id="credit"></div>
+</main>
+<script>
+const dataset=/* DATA */;
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t,orange='#ffb680',cyan='#75f3cc',tau=2*Math.PI
+let en=new URLSearchParams(location.search).get('lang')==='en'||(!location.search&&!navigator.language.startsWith('zh')),t=59,az=-.68,moved=false,speed=.25,playing=false,raf,last
+const tr=(a,b)=>en?b:a,select=(k,p)=>$(k).setAttribute('aria-pressed',!!p)
+/* PROJECTION */
+function map(side){
+ const [c,w,h]=setup('m'+side)
+ if(!w)return
+ const r=w/9
+ for(let i=0;i<81;i++){
+  const k=(Math.floor(i/9)+dataset.offsets[side][i%9])%3
+  c.fillStyle=['#93cbff','#73c3a6','#8875bd'][k];c.fillRect((i%9)*r,Math.floor(i/9)*r,r-1,r-1)
+ }
+}
+function plot(){
+ const [c,w,h]=setup('graph'),x=i=>34+(w-50)*i/495,y=a=>5+(h-28)*(.31-a)/.32
+ c.font='11px ui-monospace,monospace';c.textAlign='right'
+ for(const j of [0,.1,.2,.3]){
+  line(c,[x(0),y(j)],[x(495),y(j)],j===.1?'#a54b49':'#2d4855')
+  c.fillStyle='#92aeba';c.fillText(j.toFixed(1),26,y(j)+4)
+ }
+ c.textAlign='center'
+ for(const u of [.0,.64,1.28,2,2.4]){
+  line(c,[x(u*200),6],[x(u*200),h-21],u===1.28?'#93b2c7':'#314851')
+  c.fillStyle='#a0b7c6';c.fillText(u.toFixed(2),x(u*200),h-4)
+ }
+ dataset.tracks.forEach((a,j)=>{
+ const color=j?cyan:orange
+ poly(c,a.map((v,i)=>[x(i),y(v[2])]),null,color,1.9,false)
+ oval(c,x(t),y(a[t][2]),3.5,3.5,color)
+ });line(c,[x(t),4],[x(t),h-21],'#effcffc7',1.1)
+}
+function example(){
+ select('move',moved);select('corners',!moved)
+ const [c,w,h]=setup('plan'),s=w/12,point=i=>[(i%12+.5)*s,(Math.floor(i/12)+.5)*s]
+ for(let i=0;i<144;i++){
+  const on=[moved?1:0,11,132,143].includes(i)
+  if(i%12%2===1&&i%12<11)line(c,point(i),point(i+1),i===1&&moved?orange:'#58768e',i===1&&moved?4:2)
+  oval(c,...point(i),on?4:1.5,on?4:1.5,on?cyan:'#819fae')
+ }
+ put('value',moved?'1.80 N':'0.00 N');$('value').style.color=moved?orange:cyan
+ put('desc',moved?tr('第 1、2 号支点之间的弹簧会改变指令。','Spring 1–2 changes the command.'):tr('所有未辨认连接的两端同高。','All hidden links have level endpoints.'))
+}
+function draw(){
+ const sec=(t+1)/200
+ put('time',sec.toFixed(3)+' s');$('seek').value=t;select('phaseA',t<256);select('phaseB',t>=256)
+ dataset.tracks.forEach((a,j)=>{
+ const v=a[t];render(v,'v'+j);map(j)
+ const metrics=[[tr('高度误差','Error'),v[1].toFixed(3)+' mm'],[tr('倾角','Tilt'),v[2].toFixed(3)+'°'],[tr('接触点','Contacts'),v[3]+' / 81']]
+ $('s'+j).innerHTML=metrics.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')
+ const phase=sec<=.64?tr('接近','Approach'):sec<=1.28?tr('撤回','Retract'):sec<=2?tr('切换至四点','Recruit four'):sec<=2.24?tr('抬升','Lift'):tr('保持','Hold')
+ put(j?'rstatus':'lstatus',phase)
+ });plot()
+}
+function words(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ const labels={title:['同样一次交接，学到的身体却不同','One handoff, two different lessons'],subtitle:['三种动作曲线，只换执行它们的支点。两组在 1.28 秒后都要用四个新支点把板抬高 6 毫米。','Reassign the same three motions. At 1.28 s both systems recruit four pads and lift the plate another 6 mm.'],phaseA:['第一次交接','Handoff'],phaseB:['下一步抬升','Next lift'],left:['相邻支点同步','Adjacent pads aligned'],right:['相邻支点错开','Adjacent pads staggered'],plotname:['刚板倾角 · 红线为 0.1° 上限','Plate tilt · red limit at 0.1°'],old:['同步组峰值 0.285°','Aligned peak 0.285°'],new:['错开组峰值 0.004°','Staggered peak 0.004°'],hint:['拖动滑块或点选曲线。两幅图可同步旋转。青色亮点表示接触，左上角色块表示分配给各支点的运动曲线。','Scrub the timeline or click the graph. Drag to rotate. Glowing tips touch the plate. The inset maps the three motion profiles.'],q:['还需要知道每一根弹簧有多硬吗？','Must every spring be known?'],details:['独立的 12 × 12 数学示例中，两台机器有 60 根弹簧刚度相差 100 N/m，第一次交接的有效读数完全一致。换一个目标，看看所需的力能差多少。','Separate 12 × 12 example. Two models differ by 100 N/m on 60 links but give identical handoff data. Change the 18 mm target below.'],corners:['四角抬升 18 mm','Lift corners'],move:['左上角右移一格','Move one pad'],label:['最大指令力差','Peak force difference'],credit:['MuJoCo 4.2 · 首台平台 73000 · 每 5 毫秒一帧。刚板与球心来自仿真，底座为示意。下方为独立静态力计算。','MuJoCo 4.2 · First case 73000 · 5 ms frames. Plate and tip centers from simulation, illustrative base. Lower panel uses separate static forces.']}
+ Object.entries(labels).forEach(([k,p])=>put(k,tr(...p)));put('lang',en?'中文':'EN');draw();example()
+}
+function run(on){cancelAnimationFrame(raf);playing=on;put('play',on?'Ⅱ':'▶');if(on){last=performance.now();raf=requestAnimationFrame(frame)}}
+function frame(now){const n=Math.floor((now-last)*speed/5);if(n>0){t=(t+n)%496;last+=n*5/speed;draw()}if(playing)raf=requestAnimationFrame(frame)}
+function jump(i){run(false);t=Math.max(0,Math.min(495,i));draw()}
+$('play').onclick=()=>run(!playing)
+$('seek').oninput=e=>jump(+e.target.value)
+$('speed').onclick=()=>{speed=speed===1?.125:speed*2;put('speed',speed+'×')}
+$('phaseA').onclick=()=>jump(59);$('phaseB').onclick=()=>jump(446)
+$('graph').onpointerdown=e=>jump(Math.round((e.offsetX-34)*495/($('graph').clientWidth-50)))
+$('lang').onclick=()=>{en=!en;words()}
+$('move').onclick=()=>{moved=true;example()};$('corners').onclick=()=>{moved=false;example()}
+for(const k of ['v0','v1']){
+ let anchor
+ $(k).onpointerdown=e=>{anchor=[az,e.clientX];$(k).setPointerCapture(e.pointerId)}
+ $(k).onpointermove=e=>{if(anchor){az=anchor[0]+(e.clientX-anchor[1])*.008;draw()}}
+ $(k).onlostpointercapture=()=>anchor=null
+}
+window.onresize=()=>{draw();example()}
+words()
+</script>
+</html>
