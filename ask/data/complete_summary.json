@@ -1,0 +1,30 @@
+{
+  "crossings": {
+    "total": 12,
+    "score_two": 12,
+    "executable_two": 0,
+    "deferred": 6,
+    "queries": 30,
+    "three": 6,
+    "all_relevant": 91,
+    "passed": 12,
+    "certified": 12,
+    "exact": 12,
+    "max_bound_N": 0.14263354494641506,
+    "max_excess_N": 0.0
+  },
+  "uniform": {
+    "total": 12,
+    "score_two": 12,
+    "executable_two": 0,
+    "deferred": 9,
+    "queries": 26,
+    "three": 2,
+    "all_relevant": 86,
+    "passed": 12,
+    "certified": 12,
+    "exact": 11,
+    "max_bound_N": 0.14264403541487974,
+    "max_excess_N": 0.0005322904526305905
+  }
+}
