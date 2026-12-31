@@ -90,6 +90,9 @@ class Predictor:
         q, v, a, y = map(np.asarray, zip(*rows, strict=True))
         X = regressor(body, q, v, a).reshape(-1, 13 * body.n)
         y = y.ravel()
+        self.factor(body, X, y, meter)
+
+    def factor(self, body, X, y, meter):
         u, s, vt = np.linalg.svd(X, full_matrices=False)
         rank = int(np.sum(s > max(s[0] * 1e-10, 1e-11)))
         self.rank = rank
