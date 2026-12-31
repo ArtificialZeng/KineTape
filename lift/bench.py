@@ -56,7 +56,7 @@ def score(b, path, commands, orientation):
         return {"passed": False, "error": str(exc)}
 
 
-def trial(root, i, seed):
+def trial(root, i, seed, *, sensitive=False):
     rng = np.random.default_rng(seed * 77)
     b = Scene(root, i, seed, 0.0)
     R0 = b.d.xmat[b.bodies[-1]].reshape(3, 3).copy()
@@ -100,6 +100,10 @@ def trial(root, i, seed):
         path, commands, note = planner.after_one(a1)
         r.update(one=note, reads=1)
         if note["allow"]:
+            if sensitive:
+                from .risk import screen
+
+                r["screen"] = screen(planner.s, path, commands)
             axis = R0.T @ planner.s.R.T @ planner.s.axis
             change = mass * 0.25**2 * (np.eye(3) - np.outer(axis, axis))
             load_mass(twin, mass, c, I + change)
@@ -113,6 +117,35 @@ def trial(root, i, seed):
             one = score(b, path, commands, target)
             two = score(twin, path, commands, target)
             note.update(base=one, twin=two, both=one["passed"] and two["passed"])
+            if not sensitive or r["screen"]["accept"]:
+                return r, p
+            # The old plan was evaluated on forks. The second observation
+            # can now distinguish these SAME loads, so plan each separately.
+            r.update(chosen="decline", reads=2, changed=True)
+            u2 = planner.second()
+            a2 = push(b, u2)
+            t2 = push(twin, u2)
+            p.update(u2=u2, a2=a2, other_a2=t2)
+            alt = copy.deepcopy(planner)
+            r.update(planner.identify(a2))
+            alt.identify(t2)
+            name, options = planner.choose()
+            other, choices = alt.choose()
+            r.update(other_choice=other, second_separation=float(max(abs(t2 - a2))))
+            if "decline" in (name, other):
+                return r, p
+            path, u, diag = options[name]
+            path2, v, extra = choices[other]
+            a = score(b, path, u, target)
+            d = score(twin, path2, v, target)
+            r["chosen"] = name
+            r[name] = {
+                **diag,
+                "base": a,
+                "twin": d,
+                "other_gap": extra["gap"],
+                "both": a["passed"] and d["passed"],
+            }
             return r, p
         u2 = planner.second()
         a2 = push(b, u2)
@@ -147,13 +180,14 @@ def trial(root, i, seed):
 
 
 if __name__ == "__main__":
-    root, dest = map(Path, sys.argv[1:])
+    root, dest = map(Path, sys.argv[1:3])
+    sensitive = sys.argv[3:] == ["--pose"]
     (dest / "packets").mkdir(parents=True, exist_ok=True)
     with (dest / "results.jsonl").open("w") as f:
         for i in [0, 1, 2, 3, 4, 6, 7]:
             for k in range(4):
-                seed = 105000 + 4 * i + k
-                r, p = trial(root, i, seed)
+                seed = (106000 if sensitive else 105000) + 4 * i + k
+                r, p = trial(root, i, seed, sensitive=sensitive)
                 np.savez_compressed(dest / "packets" / str(seed), **p)
                 print(dump(r), file=f, flush=True)
                 print(
