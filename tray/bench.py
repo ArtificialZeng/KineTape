@@ -48,13 +48,13 @@ class Session:
         self.q = list(b.positions[-2:])
         self.u = []
 
-    def execute(self, motion, count, start=0, kick=False, test=False):
+    def execute(self, motion, count, start=0, kick=False, test=False, origin=0):
         b = self.b
         errors = []
         for i in range(start, start + count):
             force = motion.action(i, self.q[-1], self.q[-2])
             if kick:
-                arrival = round(b.impact / DT)
+                arrival = round(b.impact / DT) - origin
                 if arrival <= i < 40 + arrival:
                     b.d.xfrc_applied[b.block, :3] = b.hit * b.mass / (40 * DT)
                 elif i == 40 + arrival:

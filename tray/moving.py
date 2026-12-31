@@ -113,6 +113,10 @@ def adjust(body, tip, theta, nominal, at, goal, first, local):
 
 
 def least_squares_point(z, y):
+    return point_fit(z, y)[0]
+
+
+def point_fit(z, y):
     from scipy.optimize import lsq_linear
 
     H = np.column_stack([y, -z[:, 1:]])
@@ -121,4 +125,4 @@ def least_squares_point(z, y):
     )
     if not out.success:
         raise ValueError("point fit")
-    return out.x[1:3]
+    return out.x[1:3], float(np.max(abs(out.fun)) / out.x[0])

@@ -26,3 +26,17 @@ One intervention at most. Smoothly change which point on the tray goes to the de
 4. Use the adaptive interval decision above.
 
 Check correct body graph, point identities and ≤2 mm loading error. From the instant of arrival through 200 ms of hold score every tick. Require the Euclidean norm of the two horizontal errors of the **object center** and the tray top height error to be ≤5 mm throughout. Check emergency loss, warnings, nominal effort and coordinate limits in code. Only the evaluator sees object trajectory, disturbance and physical parameters. Log the location error and whether the actual center lies inside the proposed bounds. These are conditional estimates, never unconditional guarantees. No force or computation advantage is assumed.
+
+## Reopen a decision after a later change
+
+The primary study had two timeouts and a fixed late point estimate passed two more pairs. Its disturbances always ended before the first check. For a new matched timing challenge retain that same inverse-mass bounded least-squares point estimator on every strategy using a new measurement. The 6503 development case revealed a 3.09 mm apparent shift on quiet transport. Use a common 5 mm displacement trigger for all strategies.
+
+Freeze before 109000 + 3i + j for the same seven source indices and j = 0..2. Each shared prefix has three alternatives. No disturbance, the earlier distribution, and the same force at a later time uniformly distributed on 0.93–1.23 s by rescaling the original draw. Force control, startup and deadline are unchanged. All methods get at most one trajectory amendment. The simulator always applies the disturbance at its original absolute time, even when a method acts prematurely. The arms do not get its clock, force, timing class, occurrence or the outcome. Report each denominator including every failure, plus triples that passed all three. Retain all windows along nominal motion for audit. A method that acts may never access subsequent nominal windows.
+
+- No update. Use initial load location.
+- Fixed at 1060 ms. Correct if the point fit differs from the initial estimate by more than 5 mm.
+- Fixed at 1420 ms. Same rule, less time to move.
+- Reactive. Use the same fit every 90 ms from 340 to 1510 ms inclusive, intervening on the first shift above 5 mm.
+- Monitor. Same clock and shift. Require the maximum unnormalized residual of the fitted load equations over the five weighted windows to be at most 0.009 port units. Re-evaluate earlier keep decisions until intervention or the last clock. If still waiting at the last check continue the initial trajectory. Count the actual delivery, and report cases where the last check is unresolved separately. This is a change to the primary refusal rule.
+
+The residual check is empirical and can miss slow, compensating or later changes. A small error is not proof of sticking. The comparison isolates whether it helps to wait for agreement with rigid motion before spending one correction. The high-level monitor can use more computation and windows than either fixed rule. We make no optimality claim over fixed intervention times.
