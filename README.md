@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Any pose before complete identification
+
+A fully actuated free body can reach any pose after measuring the action of its inertia on a plane. One inertia entry remains unknown. On 36 paired turning tasks, the constructed motion passed both objects in 36 cases and a direct shortest turn in two. The new path uses more angular travel.
+
+[Replay both objects](https://artificialzeng.github.io/KineTape/results/turn.html?lang=en) · [Study](turn/README.md) · [Derivation](turn/THEORY.md) · [14-page research note](turn/action-and-prediction.pdf) · [中文](docs/turn.zh-CN.md)
+
+[![Any pose before complete identification](docs/turn.png)](https://artificialzeng.github.io/KineTape/results/turn.html?lang=en)
+
 ## Two loads, one motor program
 
 A newly discovered serial arm takes one loaded step. Two different objects give the same readings. Changing the whole path made all 28 plans admissible, up from 21 with a final orientation constraint. Both methods passed on the original 28 pairs. Two endpoint-only paths fail the subsequent worst-case effort test.
