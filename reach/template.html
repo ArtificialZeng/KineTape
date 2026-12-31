@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Learning during a reach</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f2;color:#142e34;font:16px/1.5 -apple-system,system-ui,sans-serif;margin:22px auto;width:min(1180px,94%)}header,nav,.line,.tune,.scrub,.left,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,nav,.tune{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #c2d6d3}b.brand{font:700 14px monospace;letter-spacing:.1em;color:#097260}h1{font-size:clamp(31px,4.6vw,54px);letter-spacing:-.048em;line-height:1.15;margin:22px 0 12px}h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.04em}h3{font-size:16px}p,small,footer{color:#4a666b}small{font-size:13px}a{color:#087768;text-decoration:none}a:hover{text-decoration:underline}button,select{border:1px solid #bad0ca;border-radius:8px;background:white;color:#163c40;font:600 14px system-ui;padding:8px 12px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#278d78}button[aria-pressed=true],#play{background:#123c40;color:white;border-color:#123c40}nav{margin:18px 0 16px}article{border-radius:18px;border:1px solid #cadbd7;overflow:hidden;background:#fff}main{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}article{min-width:0;padding:20px 22px}article.views{background:#0a2630;color:white;border-color:#0a2630}article.views small{color:#b0c9cb}canvas{width:100%;height:auto;display:block}#map{cursor:grab;touch-action:pan-y}#play{background:#9eedd7;color:#083932;padding:7px 15px}.key{font-size:14px;font-weight:600}.tag{font:600 13px monospace;letter-spacing:.05em;color:#8cdbcc}.scrub input{flex:1;min-width:45px}input{accent-color:#3fa594}output{font:600 14px monospace}#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}#choices button{text-align:left;font-weight:500}#choices strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;margin:10px 0}td,th{padding:9px 0;border-bottom:1px solid #dde8e5;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}td{font-weight:600}th{color:#637b81;font-weight:500}aside{padding:15px 18px;background:#e2f1ec;border-radius:12px;margin:16px 0 10px}#readout{line-height:1.7;background:#f0f5f4;font-size:14px;padding:11px 14px;border-radius:9px}section{margin-top:28px}#budget{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:24px;margin-top:14px}.tune{margin:15px 0}.tune input{flex:1;min-width:30px}.tune output{width:75px;text-align:right}.tune label{min-width:92px;font-size:14px}#bound{font-size:23px;font-weight:650;color:#096955}.off{display:none}.controls{margin-top:10px;font-size:13px;color:#bcced3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}footer{font-size:14px;margin:19px 0}label{cursor:pointer}
+@media(max-width:850px){main,#budget{grid-template-columns:1fr}body{margin-top:14px}article{padding:15px}button,select{padding:8px;font-size:13px}nav,.left,header{gap:7px}.key{font-size:13px}header b.brand{font-size:12px}table{font-size:13px}}
+</style>
+<header><b class="brand">KINETAPE &nbsp; / &nbsp; REACH</b><div><a id="study"></a> &nbsp; <button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav><div class="left"><select id="trial" aria-label="Scene"></select><button id="miss"></button><button id="decline"></button></div><a id="jump" href="#math"></a></nav>
+<main>
+<article class="views">
+<div class="line"><div class="key"><span style="color:#64f8d9" id="k1"></span><span style="color:#ffbb76" id="k2"></span></div><span class="tag">50 Hz · XYZ</span></div>
+<canvas width="1280" height="660" id="map" aria-label="Recorded tray paths, drag to rotate"></canvas>
+<div class="scrub"><button id="play"></button><input type="range" min="0" id="time" aria-label="Playback"><output id="clock"></output></div>
+<div class="controls"><label><input id="all" type="checkbox"> <span id="paths"></span></label><span id="rotation"></span></div>
+</article>
+<article>
+<div class="line"><h3 id="lead"></h3><small id="choose"></small></div>
+<div style="height:12px"></div><div id="choices"></div>
+<table id="metrics"></table>
+<div id="readout"></div>
+</article>
+</main>
+<aside id="summary"></aside>
+<small id="boundary"></small>
+<section id="math">
+<h2 id="question"></h2><p id="assume"></p>
+<article id="budget">
+<div id="inputs">
+<div class="tune"><label id="lab1" for="distance"></label><input type="range" min="30" max="150" value="80" id="distance"><output id="dd"></output></div>
+<div class="tune"><label id="lab2" for="error"></label><input type="range" min="1" max="20" value="10" id="error"><output id="ee"></output></div>
+<div class="tune"><label id="lab3" for="tol"></label><input type="range" min="1" max="20" value="5" id="tol"><output id="tt"></output></div>
+<label><input id="offset" type="checkbox" checked> <span id="bias"></span></label>
+<div style="margin-top:18px" id="bound"></div><small id="price"></small>
+</div>
+<canvas id="diagram" width="1100" height="504" aria-label="Shortest two-segment lift and required sideways movement"></canvas>
+</article>
+</section>
+<footer id="note"></footer>
+<script>
+const rows=/*ROWS*/;
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh");
+const tr=(z,e)=>zh?z:e;
+let scene,index=3,playing=false,origin,drag,yaw=-.53;
+const methods=()=>zh?["边接近边辨识","固定探索","只追目标","重排电机 *"]:["During reach","Fixed wave","Greedy","Rewired *"];
+const color=["#64f8d9","#ffbb76","#ec9abb","#bcb2ff"];
+function graphics(id){
+ const cv=$(id),ctx=cv.getContext("2d"),w=cv.width/2,h=cv.height/2;
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);ctx.lineCap="round";ctx.lineJoin="round";
+ function path(points,c,width=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=c;points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}
+ function dot([x,y],c,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+ function text([x,y],label,c,size=14,align="left"){ctx.font="600 "+size+"px system-ui";ctx.fillStyle=c;ctx.textAlign=align;ctx.fillText(label,x,y)}
+ return {path,dot,text,w,h}
+}
+function draw(){
+ const {path,dot,text,w,h}=graphics("map"),i=+$("time").value;
+ const legend=$("k2");legend.replaceChildren();
+ for(let k of ($("all").checked?[1,2,3]:[index])){const el=document.createElement("span");el.style.color=color[k];el.textContent="● "+methods()[k]+"  ";legend.append(el)}
+ const keys=$("all").checked?[1,2,3,0]:[index,0];
+ const co=Math.cos(yaw),si=Math.sin(yaw);
+ const flat=([x,y,z])=>[co*x-si*y,.46*(si*x+co*y)-.888*z];
+ const loc=[[0,0],...keys.flatMap(k=>scene.branches[k].xyz.map(flat))];
+ const range=[0,1].map(k=>[Math.min(...loc.map(p=>p[k])),Math.max(...loc.map(p=>p[k]))]);
+ const s=Math.min(546/(range[0][1]-range[0][0]+20),252/(range[1][1]-range[1][0]+20));
+ const px=p=>flat(p).map((v,j)=>(v-(range[j][0]+range[j][1])/2)*s+[w/2,h/2][j]);
+ const unit=s>3?10:s>1?25:50;
+ for(let t=-20;t<=20;t++){
+   path([px([-1200,t*unit,0]),px([1200,t*unit,0])],"#60999a26");
+   path([px([t*unit,-1200,0]),px([t*unit,1200,0])],"#60999a26");
+ }
+ const p0=px(scene.branches[0].xyz[0]),g=px([0,0,0]);
+ path([p0,g],"#c1d8dc",1.5,[3,4]);dot(g,"#ffffff24",14);dot(g,"#fff",5);dot(p0,"#bcd4d8",4);
+ for(let k of keys){
+    const points=scene.branches[k].xyz.map(px),c=color[k];
+    path(points,c+"22",1);path(points.slice(0,i+1),c+(k?"b8":"f5"),k?1.5:2.5);
+    dot(points[i],c+"3a",10);dot(points[i],c,5);dot(points[i],"#072933",2);
+ }
+ const right=g[0]<470;
+ const label=[g[0]+(right?66:-66),g[1]>100?g[1]-68:g[1]+68];
+ path([g,label],"#ffffffcc",1);text([label[0]+(right?5:-5),label[1]+4],tr("接货点","Pickup"),"#fff",15,right?"left":"right");
+ path([[18,307],[18+s*unit,307]],"#e0efec",2);text([18+s*unit+9,312],unit+" mm","#e0efec",14);
+ put("clock",(i*.02).toFixed(2)+" / "+((scene.branches[0].xyz.length-1)*.02).toFixed(2)+" s");
+}
+function budget(){
+ const d=+$("distance").value,e=+$("error").value/20,t=+$("tol").value,b=$("offset").checked;
+ const r=e*d/t,l=b?2*r:r,L=Math.hypot(30,2*l);
+ put("dd",d+" mm");put("ee",e.toFixed(2)+" mm");put("tt",t+" mm");
+ put("bound",tr("最短路径 ","Minimum travel ")+L.toFixed(2)+" mm");
+ put("price",tr("图示中点的横向偏移为 ","Sideways step in this construction ")+l.toFixed(2)+" mm");
+ const {path,dot,text}=graphics("diagram");
+ const s=Math.min(6,367/l),left=75,mid=124;
+ const p=[left,mid+15*s],q=[left+l*s,mid],v=[left,mid-15*s];
+ path([p,v],"#7f9899",1.5,[5,6]);path([p,q,v],"#008571",4);
+ dot(p,"#1b3348",6);dot(v,"#1b3348",6);dot(q,"#ff8a45",6);
+ text([p[0],p[1]+25],tr("起点","Start"),"#153c46",17,"center");text([v[0],v[1]-13],tr("接货点","Pickup"),"#153c46",17,"center");
+ path([[left,mid],q],"#ea8542",1.5,[5,4]);text([q[0]+14,mid+5],l.toFixed(2)+" mm","#a3420a",16);
+ text([8,mid+6],"30 mm","#415967",16);text([534,25],tr("理想几何模型","IDEAL MODEL"),"#60818b",13,"right");
+}
+function render(reset=false){
+ scene=rows[+$("trial").value];const a=scene.branches[0],b=scene.branches[index],names=methods();
+ document.documentElement.lang=zh?"zh":"en";put("lang",tr("English","中文"));
+ put("study",tr("研究说明 ↗","Study ↗"));$("study").href="https://github.com/ArtificialZeng/KineTape/"+tr("blob/main/docs/reach.zh-CN.md","tree/main/reach");
+ put("title",tr("一边伸手，一边认识自己的身体","Learning the arm during a reach"));
+ put("sub",tr("只跟踪托盘中心一个点。每 80 毫秒重选动作，在靠近接货点的同时辨识隐藏的关节。","Track a single point on the tray. Choose a new movement every 80 ms to approach pickup while identifying the hidden joints."));
+ put("miss",tr("误判","Miss"));put("decline",tr("拒答","Decline"));put("jump",tr("横向最少要走多远？ ↓","How far sideways? ↓"));
+ put("paths",tr("显示全部路径","Show all paths"));put("rotation",tr("拖动画面旋转 · 仿真记录","Drag to rotate · Simulation"));
+ put("k1","● "+names[0]);
+ put("lead",tr("辨识阶段的托盘路程","Tray travel while sensing"));put("choose",tr("选择对照组","Select a control"));
+ $("choices").replaceChildren();
+ names.forEach((name,k)=>{
+    let el=document.createElement("button");el.innerHTML=name+"<strong>"+scene.branches[k].meters.toFixed(3)+" m</strong>";
+    el.setAttribute("aria-pressed",k===index);if(!k){el.disabled=true;el.style.color="#0b7260";el.style.background="#def7ed"}
+    el.onclick=()=>{index=k;render()};$("choices").append(el);
+ });
+ const fields=[[tr("完整轨迹统计","Full interval"),names[0],names[index]],[tr("正功估计","Positive work"),... [a,b].map(v=>v.work.toFixed(1)+" J")],
+ [tr("关节顺序","Port order"),...[a,b].map(v=>v.order?.join("")===scene.truth.join("")?tr("正确","Correct"):tr("未恢复","Missed"))],
+ [tr("送达偏差","Delivery"),...[a,b].map(v=>v.error==null?"—":(1000*v.error).toFixed(2)+" mm")],
+ [tr("任务结果","Outcome"),...[a,b].map(v=>v.declined?tr("拒答","Declined"):v.success?tr("通过","Pass"):tr("失败","Fail"))]];
+ $("metrics").innerHTML=fields.map((f,i)=>"<tr>"+f.map(v=>i===0?"<th>"+v+"</th>":"<td>"+v+"</td>").join("")+"</tr>").join("");
+ put("readout",tr("辨识检查  ","Checks  ")+a.checks.map(h=>h[0].toFixed(2)+"s "+(h[1]?"✓":"×")).join(" · ")+"  "+(a.declined?tr("拒答行的误差来自强制执行。","Error shown for a decline uses forced launch."):tr("估重 / 真值 ","Mass / label ")+a.grams.toFixed(1)+" / "+(scene.mass*1000).toFixed(1)+" g"));
+ put("summary",tr("28 个场景中，新方法均找对了关节顺序。按原规则完成 20 次、拒答 5 次、放行后失败 3 次。固定探索完成 24 次。若取消拒答，两种方法均完成同样的 24 次。","All 28 orders recovered. Direct passed 20 times, declined 5 and missed 3 after launch. The fixed wave passed 24. Forced launch produced the same 24 successes in both groups."));
+ put("boundary",tr("* 追加对照保留指令序列和时长，重新分配电机。图中是每秒 50 帧的仿真真值。路程和正功只计入辨识阶段。装载后关闭视觉。","* Post hoc control reassigns the archived waypoint sequences to different ports. Curves use 50 Hz simulation truth. Travel and positive work cover sensing only. Vision closes before loading."));
+ put("question",tr("竖直接货，为什么还要横向移动？","Why move sideways on a vertical lift?"));
+ put("assume",tr("独立的理想模型。已知局部运动，未知底座朝向。竖直提升 30 毫米后关闭相机，再向水平方向送货。","Separate ideal model. Local motion is exact, yaw unknown. Lift 30 mm, close vision, then make a horizontal transfer."));
+ put("lab1",tr("送货距离","Transfer"));put("lab2",tr("测量误差上界","Error bound"));put("lab3",tr("送达容差","Tolerance"));put("bias",tr("存在未知的固定传感器偏移","Unknown constant sensor offset"));
+ $("note").innerHTML=tr("几何下界仅适用于上述简化条件。","The geometric bound applies only to the reduced assumptions.")+' <a href="https://github.com/ArtificialZeng/KineTape/blob/main/reach/THEORY.md">'+tr("证明与反例 ↗","Proof and witnesses ↗")+"</a>";
+ $("time").max=a.xyz.length-1;if(reset)$("time").value=a.xyz.length-1;put("play",playing?tr("暂停","Pause"):tr("播放","Play"));draw();budget();
+}
+rows.forEach((r,i)=>$("trial").add(new Option(r.seed+" · "+r.source.split("/").at(-1).replace(".xml",""),i)));
+function stop(){playing=false;put("play",tr("播放","Play"))}
+function jump(seed){stop();$("trial").value=rows.findIndex(x=>x.seed===seed);render(true)}
+function tick(now){if(!playing)return;let v=Math.max(0,Math.floor((now-origin)/20));$("time").value=v;draw();if(v>=+$("time").max)stop();else requestAnimationFrame(tick)}
+$("play").onclick=()=>{if(playing)return stop();let start=+$("time").value;if(start===+$("time").max)start=0;playing=true;origin=performance.now()-20*start;put("play",tr("暂停","Pause"));requestAnimationFrame(tick)};
+$("miss").onclick=()=>jump(111011);$("decline").onclick=()=>jump(111017);$("time").oninput=()=>{stop();draw()};$("trial").onchange=()=>{stop();render(true)};$("lang").onclick=()=>{zh=!zh;render()};
+$("all").oninput=draw;
+for(let k of ["offset","tol","distance","error"])$(k).oninput=budget;
+const cv=$("map");cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,yaw]};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw=drag[1]+(e.clientX-drag[0])*.012;draw()}};
+jump(111002);
+</script>
+</html>

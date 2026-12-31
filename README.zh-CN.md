@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 一边伸手，一边认识自己的身体
+
+去掉预先指定的 2.2 秒探索动作。新控制器在全部 28 个仿真场景恢复了电机顺序，辨识阶段托盘中心路程中位数从 4.22 米降至 0.83 米。新策略完成 20 次，固定探索完成 24 次。查看拒答、误判和横向移动的几何下界。
+
+[回放与路径计算器](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh) · [中文说明](docs/reach.zh-CN.md) · [数学推导](reach/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/reach-1)
+
+[![一边伸手，一边认识自己的身体](docs/reach.png)](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh)
+
 ## 只看一个点，能认出自己的手臂吗？
 
 一个托盘中心点加关节读数，21 次仿真初次接触都排对了电机顺序。主动策略放行 17 次，全部完成，拒答 4 次。等时对照成功 19 次。另给出单点辨识的四阶边界和反例。

@@ -1,0 +1,7 @@
+# Additional intervention after examining the primary results
+
+Direct used less tip travel than the continuing multisine in every scene. Amplitudes, frequency content and other differences make this a weak control for the role of body-specific coordination. Freeze one additional replay before running it. Keep the 28 archived Direct command sequences, goals, plants and sensor noise. Reassign each port's entire sequence by one fixed, randomly relabeled cyclic permutation with no fixed port. The permutation is determined by 81 × scene seed. Apply these waypoints open loop at the high level, with the same low-level position feedback, identification checkpoints and time budget. Force the same final continuation where possible. Each branch still identifies its own body from what happened.
+
+This preserves planned per-tick command norms, total command travel and the set of per-channel scalar waveforms. It changes the relationship between the commands and the plant. It removes adaptation to subsequent observations too. It need not preserve realized port travel, energy, physical target error or final performance. This is a within-scene mechanism check. It receives the original action sequence and time budget, so it is not an independently deployable alternative to Direct.
+
+Report all outcomes, first comparing the ratio of Direct's measured tip travel to the shuffled branch at matched time for each scene, then actual port travel, work proxy, pickup distance, graph and forced task successes. No primary metric changes.
