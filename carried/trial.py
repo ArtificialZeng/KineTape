@@ -116,9 +116,17 @@ def survey(
     n = len(old)
     P = design(meta["L"])
     ref = H * (np.ones(n) if park else P[:, 0])
+    if park == "corners":
+        ref = H - np.full(n, 0.00010)
+        L = meta["L"]
+        ref[[0, L - 1, n - L, n - 1]] = H
     d.qpos[:n] = ref
     d.qpos[n + 2] = 0.021 + H - 2e-6
     servo = split(meta, ref == H)
+    if park == "corners":
+        xy = geometry(L)[ref == H]
+        force = meta["mass"] * 9.81
+        servo[ref == H] = force * np.prod(1 + np.array(meta["com"]) / xy, axis=1) / 4
     meter = Meter(n, record)
     xbars = []
     ybars = []
@@ -152,10 +160,14 @@ def survey(
         # Controller follows the same schedule without knowing the jump time.
         for _ in range(360 - jump):
             regulate(ref)
-        origin = ref
-        for j in range(1, MOVE + 1):
-            a = smooth(j / MOVE)
-            regulate((1 - a) * origin + a * H * P[:, 0])
+        transitions = [(H * P[:, 0], MOVE)]
+        if park == "corners":
+            transitions = [(np.maximum(ref, H * P[:, 0]), 40), (H * P[:, 0], MOVE - 40)]
+        for end, duration in transitions:
+            origin = ref
+            for j in range(1, duration + 1):
+                a = smooth(j / duration)
+                regulate((1 - a) * origin + a * end)
     for k, mask in enumerate((P == 1).T):
         goal = H * P[:, k]
         if k:

@@ -29,7 +29,7 @@ def arm(seed, park):
         0,
         park=park,
         jump=jump,
-        correlated=seed >= 64032,
+        correlated=seed % 1000 >= 32,
     )
     script, checks = program(updated, meta, pressures)
     met = Meter(len(old))
@@ -53,7 +53,7 @@ def arm(seed, park):
         "seed": seed,
         "L": L,
         "jump": jump,
-        "correlated": seed >= 64032,
+        "correlated": seed % 1000 >= 32,
         "park": park,
         "survey": scan,
         "task": task,
@@ -62,15 +62,18 @@ def arm(seed, park):
 
 
 def pair(seed):
-    return [arm(seed, False), arm(seed, True)]
+    return [arm(seed, False), arm(seed, True if seed < 65000 else "corners")]
 
 
 if __name__ == "__main__":
     dest = Path(sys.argv[1])
     dest.mkdir(parents=True, exist_ok=True)
+    start = 65000 if "--corners" in sys.argv else 64000
     with ProcessPoolExecutor(5) as pool:
-        pairs = list(pool.map(pair, range(64000, 64040)))
-    (dest / "guard.json").write_text(json.dumps(pairs, indent=2) + "\n")
+        pairs = list(pool.map(pair, range(start, start + 40)))
+    (dest / ("guard.json" if start == 64000 else "corners.json")).write_text(
+        json.dumps(pairs, indent=2) + "\n"
+    )
     for cases in [pairs[:32], pairs[32:]]:
         for group in zip(*cases):
             print(
