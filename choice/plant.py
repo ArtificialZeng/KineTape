@@ -14,11 +14,12 @@ def colors(L):
     return np.indices((L, L)).sum(axis=0).ravel() % 2 == 1
 
 
-def servo(d, integ, x, v, y, p):
+def servo(d, integ, x, v, y, p, frozen=None):
     n = len(y)
     nv = (y - x) / DT
     e = x - d.qpos[:n]
-    integ += (DT * 1.26e6) * e
+    if frozen is None:
+        integ += (DT * 1.26e6) * e
     u = (
         200 * x
         + p
@@ -28,6 +29,9 @@ def servo(d, integ, x, v, y, p):
         + 34 * (v - d.qvel[:n])
         + integ
     )
+    if frozen is not None:
+        active, slope = frozen
+        u[active] += (slope[active] - 200) * (x[active] - H)
     return u, nv
 
 
@@ -91,7 +95,7 @@ def exchange(seed, L, world):
     return (m, d, integ), meta, old, truth.diagonal(), est, metrics, np.asarray(sample)
 
 
-def deliver(state, meta, load):
+def deliver(state, meta, load, slope=None):
     m, source, mem = state
     d = copy.copy(source)
     integ = mem.copy()
@@ -116,13 +120,14 @@ def deliver(state, meta, load):
     ):
         origin = x
         start = z
+        frozen = (drive, slope) if k >= 3 and slope is not None else None
         for j in range(1, LEG + 1):
             a = smooth(j / LEG)
             y = origin + a * (target - origin)
             zz = start + a * (h - start)
             nz = (zz - z) / DT
             pressure = (p + a * (q - p)) * (1 + (nz - vz) / DT / 9.81)
-            u, v = servo(d, integ, x, v, y, pressure)
+            u, v = servo(d, integ, x, v, y, pressure, frozen)
             meter.step(m, d, u)
             meter.rows[-1][1] -= 1000 * (zz - H)
             x, z, vz = y, zz, nz
