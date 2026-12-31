@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KineTape · A first loaded reach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#142d42;font:15px/1.5 system-ui,sans-serif}main{width:min(1140px,94%);margin:auto}.row,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{height:63px;border-bottom:1px solid #c5d3dc}strong{font:bold 23px Arial;letter-spacing:-1px}button,select{font:600 14px system-ui;color:inherit;cursor:pointer;background:white;border-radius:8px;border:1px solid #c5d4df;padding:7px 13px}a{color:#00746b;font-weight:600;text-decoration:none}.title{margin:20px 0}h1,h2,p{margin:0}h1{font-size:clamp(27px,3.2vw,40px);line-height:1.24;margin:6px 0;letter-spacing:-.04em}h2{font-size:17px}p,footer,small{color:#50687b;font-size:13px}.title p{font-size:15px}.tag{color:#08776a;font:600 12px ui-monospace,monospace;letter-spacing:1.5px}section{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}article{background:white;border-radius:16px;padding:18px;min-width:0}.dark{color:white;background:radial-gradient(ellipse at 50% 50%,#20455b,#0c2033 90%)}.dark p,.dark small{color:#bcd4e3}.dark button{background:#18384d;color:#d8eaf3;border-color:#456376}.dark button[aria-pressed=true]{background:#b7efe2;color:#0d3a46}canvas{width:100%;display:block;aspect-ratio:1.95;cursor:grab;touch-action:pan-y}.scrub{display:flex;align-items:center;gap:12px;margin-bottom:9px}input{flex:1;min-width:40px;accent-color:#5de3c5}.step{border-top:1px solid #d6e3e7;margin-top:14px;padding-top:12px}.step b{font-size:15px;color:#08776a}.step p{margin-top:5px}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.values b{font:600 19px ui-monospace,monospace;letter-spacing:-.8px;display:block;margin-top:4px}.bottom{margin:16px 0}.result{border-radius:9px;background:#e6f4f1;color:#07695f;padding:11px 13px}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:12px}.counts div{border-top:1px solid #d6e3e7;padding-top:8px}.counts b{font-size:21px;margin-right:10px}footer{padding:0 0 20px}.mono{font:600 14px ui-monospace,monospace}
+@media(max-width:825px){section,.counts{grid-template-columns:1fr;gap:10px}.title p{font-size:14px}article{padding:13px}strong{font-size:20px}header{height:54px}.title{margin:16px 0}button,select{font-size:12px;padding:6px 8px}#case{width:100%}.values b{font-size:16px}h2{font-size:15px}.dark .row{gap:7px}.dark button{font-size:11px}canvas{aspect-ratio:1.65}}
+</style>
+<main><header><strong>KineTape</strong><div class="row"><a id="doc"></a><button id="lang"></button></div></header>
+<div class="row title"><div><div class="tag">FIRST CONTACT &nbsp; / &nbsp; 04 &nbsp; · &nbsp; MUJOCO</div><h1 id="title"></h1><p id="sub"></p></div><select id="case" aria-label="Arm trial"></select></div>
+<section><article class="dark"><div class="row"><h2 id="arm"></h2><div class="row"><button id="raw"></button><button id="plan"></button></div></div>
+<canvas id="canvas" width="1200" height="610" aria-label="Projected reconstructed arm landmarks and observed tool path"></canvas>
+<div class="scrub"><button id="play">▶</button><input type="range" id="time" min="0" max="75" value="28" aria-label="Plan time"><span class="mono" id="now"></span></div><p id="caption"></p></article>
+<article><div class="row"><h2 id="right"></h2><span class="tag" id="model"></span></div>
+<div id="steps"></div><div class="values" id="values"></div><p class="result" id="score"></p></article></section>
+<article class="bottom"><div class="row"><h2 id="all"></h2><a id="data" href="https://github.com/ArtificialZeng/KineTape/tree/main/lift/data"></a></div><div class="counts" id="counts"></div></article>
+<footer><span id="note"></span><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/lift-1" id="download"></a></footer></main>
+<script>
+const rows=@DATA@,$=k=>document.getElementById(k),put=(id,t)=>$(id).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),ix=rows.findIndex(r=>r.seed===107027),raw=false,yaw=.63,tilt=.37,drag=null,timer;
+const T=(c,e)=>zh?c:e,R=()=>rows[ix],cv=$('canvas'),g=cv.getContext('2d'),n=x=>x<.001?x.toExponential(2):x.toFixed(4);
+function draw(){
+ let r=R(),t=+$('time').value;put('now',raw?'0 ms':(t*12.5)+' ms');
+ let vec=([x,y,z])=>[x*Math.cos(yaw)-y*Math.sin(yaw),Math.sin(tilt)*(x*Math.sin(yaw)+y*Math.cos(yaw))-Math.cos(tilt)*z];
+ let group=(raw?r.home:[...r.pos.flat(),...r.observed,r.target]).map(vec),X=group.map(v=>v[0]),Y=group.map(v=>v[1]),x=(Math.min(...X)+Math.max(...X))/2,y=(Math.min(...Y)+Math.max(...Y))/2;
+ let scale=Math.min(940/(Math.max(...X)-Math.min(...X)),440/(Math.max(...Y)-Math.min(...Y)));
+ let P=v=>{let q=vec(v);return [600+scale*(q[0]-x),288+scale*(q[1]-y)]};
+ function line(v,color,w,dash=[]){g.beginPath();g.strokeStyle=color;g.lineWidth=w;g.setLineDash(dash);v.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.stroke();g.setLineDash([])}
+ function circle(a,k,color){g.fillStyle=color;g.beginPath();g.arc(...a,k,0,2*Math.PI);g.fill()}
+ function label(a,k,color,sz=22){g.fillStyle=color;g.font='600 '+sz+'px monospace';g.fillText(k,...a)}
+ g.clearRect(0,0,1200,610);g.lineJoin=g.lineCap='round';
+ for(let i=0;i<21;i++)line([[i*60,16],[i*60,540]],'#ffffff0d',1);
+ for(let i=0;i<10;i++)line([[0,30+i*56],[1200,30+i*56]],'#ffffff0d',1);
+ if(raw)r.home.forEach((q,j)=>{circle(P(q),10,'#82dbc8');let [a,b]=P(q);label([a+14,b-13],j,'#adc8d7')});
+ else{
+  let q=r.pos[t].map(P);
+  for(let j of [0,60]){let h=r.pos[j].map(P);line(h,'#87bace6e',6,[9,11]);h.forEach(p=>circle(p,7,'#7398ad'))}
+  line(r.observed.map(P),'#ffb74d',6);line(r.observed.slice(0,t+1).map(P),'#ffdf92',8);
+  line(q,'#091e2b',23);line(q,'#5bd8ba',15);line(q,'#bcffeb',3);
+  q.forEach(([a,b],j)=>{circle([a,b],19,'#0b2234');circle([a,b],14,j?'#60ebcb':'#91b6e3');circle([a,b],6,'#0b2234');label([a+19,b-16],j?'M'+r.ports[j-1]:'B','#e3fcff',21)});
+  let finish=P(r.target);circle(finish,20,'#ffbb56');circle(finish,13,'#11344c');circle(finish,6,'#ffbb56');label([finish[0]+25,finish[1]+25],T('目标','GOAL'),'#ffcc80',24)
+ }
+ line([[33,562],[33+scale*.1,562]],'#bfd7e4',4);label([32,593],'100 mm','#bfd7e4',20);label([872,590],T('拖动图形旋转视角','DRAG TO ROTATE'),'#9fb9ca',21)
+}
+function render(){
+ document.documentElement.lang=zh?'zh':'en';let r=R();put('lang',T('English','中文'));put('doc',T('研究说明 ↗','Study ↗'));$('doc').href='https://github.com/ArtificialZeng/KineTape/'+T('blob/main/docs/lift.zh-CN.md','tree/main/lift');
+ put('title',T('陌生机械臂的第一次搬运','A first lift with an unknown arm'));put('sub',T('发现身体，接起未知载荷，再用一次或两次带载观测决定如何到达指定位置和朝向。','Discover the arm, pick up an unknown load and reach the requested position and orientation.'));
+ $('case').innerHTML=rows.map((a,i)=>'<option value="'+i+'">'+a.seed+'　/　'+a.model+'</option>').join('');$('case').value=ix;
+ put('arm',T('三维投影','3D projection'));put('raw',T('初始点云','Home cloud'));put('plan',T('搬运动作','Carry'));$('raw').setAttribute('aria-pressed',raw);$('plan').setAttribute('aria-pressed',!raw);put('caption',raw?T('初始观测由每根连杆的一个点和随机干扰点组成。画面编号仅表示当前帧顺序。','One point per moving link plus clutter. Indices show this frame’s input order only.'):T('绿色是按计划还原的连杆标记点，虚线是首尾姿态。橙色是仿真器记录的第一件载荷轨迹。连线仅表示父子关系。','Green shows planned landmarks with dashed start and finish. Orange shows simulated marker travel on load A. Links indicate parent relations.'));
+ put('right',T('它何时停止测量？','When did it stop?'));put('model',r.model.toUpperCase());
+ let s=[[T('01　发现身体','01　Discover'),T('3 帧点云，10 次空臂高层观测。恢复 '+r.ports.length+' 个关节，开环到达装载点。','Three clouds and ten planner observations. Recovered '+r.ports.length+' joints and reached the dock.')],[T('02　承重与起步','02　Support and first step'),T('静止承重后迈出 0.5 毫秒。预计力矩误差半径为 '+n(r.gap1)+'，门槛 0.055。','One static effort reading and 0.5 ms of motion. Estimated effort radius '+n(r.gap1)+', limit 0.055.')],[r.reads===1?T('03　一次就够','03　Commit after one'):T('03　再测一次','03　Measure once more'),r.reads===1?T('通过力矩与位姿检查，提前锁定后续 1,900 条指令。','Effort and pose screens passed. Committed to 1,900 commands.'):r.changed?T('位姿检查要求补测。第二次读数区分了载荷，分别规划指令。','The pose check requested another read. The loads became distinguishable and received separate plans.'):T('按目标转向选择第二次驱动。修正路径后，估计力矩误差半径为 '+n(r.gap)+'。','The goal determines the next pulse. Estimated radius after path correction '+n(r.gap)+'.')]];
+ $('steps').innerHTML=s.map(([a,b])=>'<div class="step"><b>'+a+'</b><p>'+b+'</p></div>').join('');
+ $('values').innerHTML=[[T('载荷','Load'),r.mass.toFixed(2)+' kg'],[T('目标位移','Distance'),(1000*r.remaining).toFixed(1)+' mm'],[T('目标转角','Turn'),r.rot.toFixed(1)+'°']].map(([a,b])=>'<div><span class="small">'+a+'</span><b>'+b+'</b></div>').join('');
+ put('score',T('两件均通过。保持期最大偏差为 '+n(r.peak)+' 毫米、'+n(r.angle)+' 度。','Both passed. Peak errors during hold were '+n(r.peak)+' mm and '+n(r.angle)+'°.'));
+ put('all',T('三批不同的任务 · 上方可切换最后一批','Three separate cohorts · Explore the last above'));put('data',T('全部记录 ↗','All records ↗'));
+ $('counts').innerHTML=[['24 / 28',T('只检查力矩','Effort screen'),T('4 次过早出手，全部发生在只测一次的任务。','Four early launches missed tolerance.')],['25 / 28',T('增加位姿检查','Add pose check'),T('同批对照为 24 组通过。多测两次，挽回一组，另有三组拒绝执行。','The matched control passed 24. One miss was recovered. Three tasks declined.')],['28 / 28',T('保留求解器修正','With solver fallbacks'),T('同批对照也通过 28 组。新检查改变两次决策，没有增加通过数。','The matched control also passed 28. Two changed decisions, no added passes.')]].map(([a,b,c])=>'<div><b>'+a+'</b>'+b+'<p>'+c+'</p></div>').join('');
+ put('note',T('七种改造的 MuJoCo 机械臂 · 理想感知 · 停靠装载 · 不计计算延迟','Seven modified MuJoCo arms · Exact sensing · Docked pickup · Zero compute latency'));put('download',T('下载研究包 ↗','Research pack ↗'));draw()
+}
+$('case').onchange=()=>{ix=+$('case').value;render()};$('lang').onclick=()=>{zh=!zh;render()};$('raw').onclick=()=>{raw=true;render()};$('plan').onclick=()=>{raw=false;render()};$('time').oninput=()=>{if(raw){raw=false;render()}else draw()};
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;put('play','▶');return}raw=false;render();put('play','Ⅱ');timer=setInterval(()=>{$('time').value=(+$('time').value+1)%76;draw()},42)};
+cv.onpointerdown=e=>{drag=[yaw,tilt,e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[0]+(e.clientX-drag[2])*.012;tilt=drag[1]+(e.clientY-drag[3])*.012;draw()}};cv.onlostpointercapture=()=>drag=null;render();
+</script></html>

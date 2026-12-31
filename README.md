@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## The first lift with an unfamiliar arm
+
+Three shuffled point clouds, an unknown load and a decision to measure again. Seven modified arms carried both physical alternatives to a requested pose in all 28 latest simulated tasks. Disabling the added pose check also passed 28. The first two cohorts include four misses and three refusals.
+
+[Replay 28 tasks](https://artificialzeng.github.io/KineTape/results/lift.html?lang=en) · [Study](lift/README.md) · [16-page note](lift/first-lift.pdf) · [Protocol](lift/protocol.md) · [All data](lift/data) · [中文](docs/lift.zh-CN.md)
+
+[![The first lift with an unfamiliar arm](docs/lift.png)](https://artificialzeng.github.io/KineTape/results/lift.html?lang=en)
+
 ## Any pose before complete identification
 
 A fully actuated free body can reach any pose after measuring the action of its inertia on a plane. One inertia entry remains unknown. On 36 paired turning tasks, the constructed motion passed both objects in 36 cases and a direct shortest turn in two. The new path uses more angular travel.
