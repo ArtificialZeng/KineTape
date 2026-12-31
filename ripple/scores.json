@@ -1,0 +1,3652 @@
+{
+  "identification": {
+    "ripple": {
+      "depth": 32,
+      "mask": 33,
+      "tree": 33,
+      "median_effort_rms": 44.761482624026,
+      "effort_n": 35
+    },
+    "pooled": {
+      "depth": 32,
+      "mask": 33
+    },
+    "slow": {
+      "depth": 0,
+      "mask": 5,
+      "tree": 0,
+      "median_effort_rms": 36.86200879171938,
+      "effort_n": 34
+    },
+    "plain": {
+      "depth": 0,
+      "mask": 0,
+      "tree": 0,
+      "median_effort_rms": 28.661714706775996,
+      "effort_n": 34
+    }
+  },
+  "statistics": {
+    "seconds": {
+      "n": 35,
+      "median": 2.56,
+      "max": 4.48
+    },
+    "total_id_seconds": {
+      "n": 34,
+      "median": 3.52,
+      "max": 7.040000000000001
+    },
+    "last_mm": {
+      "n": 35,
+      "median": 8.788774639166173,
+      "max": 22.467984503109285
+    },
+    "worst_gain_fraction": {
+      "n": 34,
+      "median": 0.0061101754567399694,
+      "max": 0.15125581214031245
+    },
+    "mass_g": {
+      "n": 34,
+      "median": 0.39126995783067553,
+      "max": 32.66566835974327
+    },
+    "model_rms": {
+      "n": 34,
+      "median": 0.00796722036252136,
+      "max": 0.4506352367878376
+    }
+  },
+  "initial_order": 34,
+  "switch": 33,
+  "closer": 35,
+  "support": 34,
+  "order": 33,
+  "tree": 33,
+  "comparable": 33,
+  "depth": 32,
+  "pickup": 34,
+  "mass": 34,
+  "prefix": 33,
+  "ready": 33,
+  "sufficient": 32,
+  "accept": 32,
+  "n": 35,
+  "policy": {
+    "cut": {
+      "count": 84,
+      "tracking": 32,
+      "delivery": 31,
+      "joint": 31,
+      "credited": 82,
+      "scored": 32,
+      "median_mm": 0.7653887762036609,
+      "max_mm": 24.035017456937794,
+      "within_effort_budget": 12,
+      "residual_n": 32
+    },
+    "random": {
+      "count": 84,
+      "tracking": 31,
+      "delivery": 9,
+      "joint": 9,
+      "credited": 21,
+      "scored": 31,
+      "median_mm": 29.936561429172986,
+      "max_mm": 171.31421896358793,
+      "within_effort_budget": 4,
+      "residual_n": 32
+    },
+    "weak": {
+      "count": 84,
+      "tracking": 32,
+      "delivery": 21,
+      "joint": 21,
+      "credited": 51,
+      "scored": 32,
+      "median_mm": 2.4322820611827822,
+      "max_mm": 96.13954455948047,
+      "within_effort_budget": 4,
+      "residual_n": 32
+    },
+    "all": {
+      "count": 131,
+      "tracking": 30,
+      "delivery": 4,
+      "joint": 4,
+      "credited": 13,
+      "scored": 30,
+      "median_mm": 46.743978005924035,
+      "max_mm": 162.02689399712747,
+      "within_effort_budget": 0,
+      "residual_n": 32
+    },
+    "quiet": {
+      "count": 0,
+      "tracking": 0,
+      "delivery": 31,
+      "joint": 0,
+      "credited": 0,
+      "scored": 32,
+      "median_mm": 0.7642626524760807,
+      "max_mm": 24.236603685022608,
+      "within_effort_budget": 12,
+      "residual_n": 32
+    },
+    "trim_delivery": 4
+  },
+  "forced": {
+    "cut": {
+      "count": 84,
+      "tracking": 32,
+      "delivery": 32,
+      "joint": 31,
+      "credited": 82,
+      "scored": 33,
+      "median_mm": 0.7205507940675295,
+      "max_mm": 24.035017456937794,
+      "within_effort_budget": 12,
+      "residual_n": 34
+    },
+    "random": {
+      "count": 84,
+      "tracking": 31,
+      "delivery": 10,
+      "joint": 9,
+      "credited": 21,
+      "scored": 32,
+      "median_mm": 28.70497448759633,
+      "max_mm": 171.31421896358793,
+      "within_effort_budget": 4,
+      "residual_n": 34
+    },
+    "weak": {
+      "count": 84,
+      "tracking": 32,
+      "delivery": 22,
+      "joint": 21,
+      "credited": 51,
+      "scored": 33,
+      "median_mm": 2.2526083963917505,
+      "max_mm": 96.13954455948047,
+      "within_effort_budget": 4,
+      "residual_n": 34
+    },
+    "all": {
+      "count": 141,
+      "tracking": 31,
+      "delivery": 4,
+      "joint": 4,
+      "credited": 13,
+      "scored": 31,
+      "median_mm": 47.868890324608806,
+      "max_mm": 162.02689399712747,
+      "within_effort_budget": 0,
+      "residual_n": 34
+    },
+    "quiet": {
+      "count": 0,
+      "tracking": 0,
+      "delivery": 32,
+      "joint": 0,
+      "credited": 0,
+      "scored": 33,
+      "median_mm": 0.7312785861157355,
+      "max_mm": 24.236603685022608,
+      "within_effort_budget": 12,
+      "residual_n": 34
+    },
+    "trim_delivery": 4
+  },
+  "contrasts": {
+    "weak": {
+      "win": 10,
+      "loss": 0,
+      "tied": 22,
+      "two_sided": 0.001953125
+    },
+    "random": {
+      "win": 22,
+      "loss": 0,
+      "tied": 10,
+      "two_sided": 4.76837158203125e-07
+    }
+  },
+  "results": [
+    {
+      "seed": 114000,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0012181426690437943,
+        "miss": 0.0012385487320227568,
+        "failure": null,
+        "residual": 0.036091167224890044
+      },
+      "random": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.08007638427590733,
+        "miss": 0.0800502852517017,
+        "failure": null,
+        "residual": 1.2053917260795834
+      },
+      "weak": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0012181426690437943,
+        "miss": 0.0012385487320227568,
+        "failure": null,
+        "residual": 0.036091167224890044
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 6,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.08007024020572286,
+        "miss": 0.08004394428361188,
+        "failure": null,
+        "residual": 1.2053408278628759
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0012177364827312205,
+        "miss": 0.0012380026941979153,
+        "failure": null,
+        "residual": 0.03602690406846911
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 8.502160546706916,
+      "worst_gain_fraction": 0.004839440914714017,
+      "model_rms": 0.006692208013942887,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.5511722142085285,
+      "depth_truth": [
+        6,
+        1,
+        6,
+        1,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114001,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0012182896995240264,
+        "miss": 0.0011569954938852824,
+        "failure": null,
+        "residual": 0.056059621392160384
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.014554430036974335,
+        "miss": 0.014821661539443285,
+        "failure": null,
+        "residual": 0.4854255006281849
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0012182896995240264,
+        "miss": 0.0011569954938852824,
+        "failure": null,
+        "residual": 0.056059621392160384
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.014390595010010263,
+        "miss": 0.014658613751834094,
+        "failure": null,
+        "residual": 0.4853075002752537
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0012505204193337589,
+        "miss": 0.0011990596677172415,
+        "failure": null,
+        "residual": 0.05621737900366854
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 13.105331447668062,
+      "worst_gain_fraction": 0.005130157926249507,
+      "model_rms": 0.0060619535032561895,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.14642991259816718,
+      "depth_truth": [
+        6,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114002,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0026119557259738136,
+        "miss": 0.0026257599800091724,
+        "failure": null,
+        "residual": 0.04052430640581716
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0026119557259738136,
+        "miss": 0.0026257599800091724,
+        "failure": null,
+        "residual": 0.04052430640581716
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0026119557259738136,
+        "miss": 0.0026257599800091724,
+        "failure": null,
+        "residual": 0.04052430640581716
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.13398124781658938,
+        "miss": 0.21577376113410812,
+        "failure": null,
+        "residual": 3.075796776325269
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.002615803480209214,
+        "miss": 0.0026275170222590243,
+        "failure": null,
+        "residual": 0.04054093937985504
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 2.3798267944514797,
+      "worst_gain_fraction": 0.003471468876880097,
+      "model_rms": 0.00788906816407755,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.08452437382555633,
+      "depth_truth": [
+        1,
+        1,
+        7
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114003,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0011287611615581246,
+        "miss": 0.0010992092589774667,
+        "failure": null,
+        "residual": 0.07230027482119926
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0011287611615581246,
+        "miss": 0.0010992092589774667,
+        "failure": null,
+        "residual": 0.07230027482119926
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0011287611615581246,
+        "miss": 0.0010992092589774667,
+        "failure": null,
+        "residual": 0.07230027482119926
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.14042304784485232,
+        "miss": 0.14177992438646506,
+        "failure": null,
+        "residual": 2.0054310839027325
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0012052100718375337,
+        "miss": 0.0011763354149520171,
+        "failure": null,
+        "residual": 0.07288758327363148
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 7.0482358332078245,
+      "worst_gain_fraction": 0.00969691064695933,
+      "model_rms": 0.010640087750835569,
+      "total_id_seconds": 3.52,
+      "mass_g": 2.7033873759880755,
+      "depth_truth": [
+        2,
+        7,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114004,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00042115356224062034,
+        "miss": 0.000499209866079882,
+        "failure": null,
+        "residual": 0.01193820024244744
+      },
+      "random": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.002049452162093125,
+        "miss": 0.0021253174390715277,
+        "failure": null,
+        "residual": 0.058026855784086236
+      },
+      "weak": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00042115356224062034,
+        "miss": 0.000499209866079882,
+        "failure": null,
+        "residual": 0.01193820024244744
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.11593104965779012,
+        "miss": 0.11842491018446223,
+        "failure": null,
+        "residual": 3.6744552537643163
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.00042576917420928886,
+        "miss": 0.0005040435919194089,
+        "failure": null,
+        "residual": 0.012148878736448916
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 6.304776603210451,
+      "worst_gain_fraction": 0.0017323580562948727,
+      "model_rms": 0.011619162721846312,
+      "total_id_seconds": 3.52,
+      "mass_g": 2.1840459874731266,
+      "depth_truth": [
+        7,
+        1,
+        1,
+        1,
+        7
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114005,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006054869141119509,
+        "miss": 0.0005102089766165817,
+        "failure": null,
+        "residual": 0.014446078866085853
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.012063949773508276,
+        "miss": 0.011961882265864435,
+        "failure": null,
+        "residual": 0.1964883429313054
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006054869141119509,
+        "miss": 0.0005102089766165817,
+        "failure": null,
+        "residual": 0.014446078866085853
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.02148943415127743,
+        "miss": 0.021390739182082657,
+        "failure": null,
+        "residual": 0.21403713638829377
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0005903327331888396,
+        "miss": 0.000497669811776883,
+        "failure": null,
+        "residual": 0.01437173128007773
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 4.48,
+      "switch": false,
+      "last_mm": 2.597029187583591,
+      "worst_gain_fraction": 0.007490236836149409,
+      "model_rms": 0.049277873798820634,
+      "total_id_seconds": 7.040000000000001,
+      "mass_g": 1.1626571439447009,
+      "depth_truth": [
+        1,
+        1,
+        7
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114006,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0013285397540929774,
+        "miss": 0.0012724761410027859,
+        "failure": null,
+        "residual": 0.012938154494164373
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.05122864032183114,
+        "miss": 0.051378754615440475,
+        "failure": null,
+        "residual": 1.0101209276736958
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0013285397540929774,
+        "miss": 0.0012724761410027859,
+        "failure": null,
+        "residual": 0.012938154494164373
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.1133704323670308,
+        "failure": "correction excursion",
+        "residual": 1.086813340104152
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.001301899110579393,
+        "miss": 0.0012451757923328697,
+        "failure": null,
+        "residual": 0.012863720134386308
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 10.95257433353457,
+      "worst_gain_fraction": 0.01244135377284154,
+      "model_rms": 0.02011020740441311,
+      "total_id_seconds": 4.16,
+      "mass_g": 0.18078647784952606,
+      "depth_truth": [
+        7,
+        7,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114007,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0014693292600324185,
+        "miss": 0.001458847228769312,
+        "failure": null,
+        "residual": 0.011339849509243115
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.17131421896358792,
+        "miss": 0.18146304639215208,
+        "failure": null,
+        "residual": 1.6509282692928204
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0014693292600324185,
+        "miss": 0.001458847228769312,
+        "failure": null,
+        "residual": 0.011339849509243115
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.10983806556673201,
+        "miss": 0.11417897433268569,
+        "failure": null,
+        "residual": 0.7819225258669145
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.00147167305964574,
+        "miss": 0.0014614420250473332,
+        "failure": null,
+        "residual": 0.011352330230295206
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 3.52,
+      "switch": true,
+      "last_mm": 9.32545437202752,
+      "worst_gain_fraction": 0.0038044485779730633,
+      "model_rms": 0.003550608543094318,
+      "total_id_seconds": 4.48,
+      "mass_g": 0.03473331105485755,
+      "depth_truth": [
+        6,
+        1,
+        1,
+        7
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114008,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.024035017456937795,
+        "miss": 0.03423925031816619,
+        "failure": null,
+        "residual": 0.3711731914304744
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.0636175066483623,
+        "miss": 0.08062748733967987,
+        "failure": null,
+        "residual": 0.9089738031537624
+      },
+      "weak": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.024035017456937795,
+        "miss": 0.03423925031816619,
+        "failure": null,
+        "residual": 0.3711731914304744
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.06409370501351015,
+        "miss": 0.08106697516408985,
+        "failure": null,
+        "residual": 0.909876799347787
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": 0.024236603685022607,
+        "miss": 0.0344272458446348,
+        "failure": null,
+        "residual": 0.36900784550863014
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 5.2265122202451595,
+      "worst_gain_fraction": 0.004227843123074675,
+      "model_rms": 0.006988758837077572,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.22931048621621652,
+      "depth_truth": [
+        1,
+        7,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114009,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00030351097338896416,
+        "miss": 0.0002815103213608264,
+        "failure": null,
+        "residual": 0.010522962199249596
+      },
+      "random": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007161340816263885,
+        "miss": 0.00719555970380137,
+        "failure": null,
+        "residual": 0.28689610618202516
+      },
+      "weak": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.004023219710329121,
+        "miss": 0.0039327840777517095,
+        "failure": null,
+        "residual": 0.18007055569817595
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007150351964918166,
+        "miss": 0.007184828636054435,
+        "failure": null,
+        "residual": 0.2867450236105133
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.00028600010837091024,
+        "miss": 0.0002611995142997082,
+        "failure": null,
+        "residual": 0.010472273418914602
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 3.52,
+      "switch": true,
+      "last_mm": 9.356646740420441,
+      "worst_gain_fraction": 0.002830784122957702,
+      "model_rms": 0.004416078019702845,
+      "total_id_seconds": 4.48,
+      "mass_g": 0.2168140705833821,
+      "depth_truth": [
+        1,
+        1,
+        6,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114010,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.001008585667674857,
+        "miss": 0.0009979628410113498,
+        "failure": null,
+        "residual": 0.016247990966362917
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.013171433644546652,
+        "miss": 0.013127838639174648,
+        "failure": null,
+        "residual": 0.6671995879137632
+      },
+      "weak": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.001008585667674857,
+        "miss": 0.0009979628410113498,
+        "failure": null,
+        "residual": 0.016247990966362917
+      },
+      "trim_delivery": true,
+      "all": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0016301187325298216,
+        "miss": 0.0016368505470738357,
+        "failure": null,
+        "residual": 0.20011786066997944
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0010214249808061392,
+        "miss": 0.001005250904530992,
+        "failure": null,
+        "residual": 0.01626395374225653
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 13.9369303404325,
+      "worst_gain_fraction": 0.0021423123281759044,
+      "model_rms": 0.004129473147825527,
+      "total_id_seconds": 3.52,
+      "mass_g": 1.4942153212302856,
+      "depth_truth": [
+        1,
+        6,
+        1,
+        0
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114011,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0026019465884741886,
+        "miss": 0.0026285293816267915,
+        "failure": null,
+        "residual": 0.03393066760128188
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.027473387546019672,
+        "miss": 0.027536036943641515,
+        "failure": null,
+        "residual": 0.2794297328601316
+      },
+      "weak": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.018759836902037204,
+        "miss": 0.018839819017670324,
+        "failure": null,
+        "residual": 0.2804320930725466
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.08184937439822862,
+        "miss": 0.08227376978183891,
+        "failure": null,
+        "residual": 0.6267199618610249
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.002428390512426504,
+        "miss": 0.002459268426247303,
+        "failure": null,
+        "residual": 0.03232984267348549
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 16.248511286158777,
+      "worst_gain_fraction": 0.007699260756522709,
+      "model_rms": 0.021986100015082857,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.7262688117276594,
+      "depth_truth": [
+        6,
+        6,
+        6,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114012,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0008136859128709697,
+        "miss": 0.0007717650663064871,
+        "failure": null,
+        "residual": 0.01914745250840519
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.06298063736103807,
+        "miss": 0.06281304849751873,
+        "failure": null,
+        "residual": 1.5364773614840483
+      },
+      "weak": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.012040066213735153,
+        "miss": 0.012060935344414351,
+        "failure": null,
+        "residual": 0.7643107534164566
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.06416954439482102,
+        "miss": 0.06392151711371585,
+        "failure": null,
+        "residual": 1.565124024912895
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007972467188364259,
+        "miss": 0.0007564619705542515,
+        "failure": null,
+        "residual": 0.018849157548128836
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 8.788774639166173,
+      "worst_gain_fraction": 0.0056859655021391006,
+      "model_rms": 0.005309451250536953,
+      "total_id_seconds": 3.52,
+      "mass_g": 1.766293076789438,
+      "depth_truth": [
+        6,
+        1,
+        7,
+        0,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114013,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.000352257001333359,
+        "miss": 0.00034640915127308043,
+        "failure": null,
+        "residual": 0.00584490723103307
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.030459437176492896,
+        "miss": 0.03042322521672154,
+        "failure": null,
+        "residual": 0.6561099472552343
+      },
+      "weak": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.000352257001333359,
+        "miss": 0.00034640915127308043,
+        "failure": null,
+        "residual": 0.00584490723103307
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.009825224697438038,
+        "miss": 0.009842719577007735,
+        "failure": null,
+        "residual": 0.17477660647554225
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0003154615104758253,
+        "miss": 0.00030992571871478507,
+        "failure": null,
+        "residual": 0.005731521187886446
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 10.807635587781526,
+      "worst_gain_fraction": 0.0018156829388450034,
+      "model_rms": 0.003605609122870465,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.9276893698220157,
+      "depth_truth": [
+        2,
+        7,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114014,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0022526083963917503,
+        "miss": 0.0021524783650160766,
+        "failure": null,
+        "residual": 0.02837412656484941
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0022526083963917503,
+        "miss": 0.0021524783650160766,
+        "failure": null,
+        "residual": 0.02837412656484941
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0022526083963917503,
+        "miss": 0.0021524783650160766,
+        "failure": null,
+        "residual": 0.02837412656484941
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.16202689399712747,
+        "miss": 0.1675063948412147,
+        "failure": null,
+        "residual": 4.0785558348114055
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.002250514553674455,
+        "miss": 0.0021505225866732315,
+        "failure": null,
+        "residual": 0.02833596635799908
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 4.84466507962954,
+      "worst_gain_fraction": 0.002982864637845241,
+      "model_rms": 0.018054539002304266,
+      "total_id_seconds": 3.52,
+      "mass_g": 1.0470561483786334,
+      "depth_truth": [
+        7,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114015,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00041233273035964425,
+        "miss": 0.00035407304003137724,
+        "failure": null,
+        "residual": 0.006235261281449462
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.05183839105650202,
+        "miss": 0.05184493197880477,
+        "failure": null,
+        "residual": 1.3051194226907163
+      },
+      "weak": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.04822297384976047,
+        "miss": 0.048204734152443265,
+        "failure": null,
+        "residual": 1.2466315973457842
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007790692595813446,
+        "miss": 0.007816985498457102,
+        "failure": null,
+        "residual": 0.1971918299968844
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0003698969176730252,
+        "miss": 0.0003175653193710154,
+        "failure": null,
+        "residual": 0.006643697973819227
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 11.240960006091802,
+      "worst_gain_fraction": 0.004146243042769525,
+      "model_rms": 0.023362914562705304,
+      "total_id_seconds": 3.52,
+      "mass_g": 1.5064205512312911,
+      "depth_truth": [
+        2,
+        6,
+        6,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114016,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006519818949109815,
+        "miss": 0.0007236068004504164,
+        "failure": null,
+        "residual": 0.007764349817237004
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006519818949109815,
+        "miss": 0.0007236068004504164,
+        "failure": null,
+        "residual": 0.007764349817237004
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.004757918810723443,
+        "miss": 0.004646583301877282,
+        "failure": null,
+        "residual": 0.3318069134454003
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00476503252380409,
+        "miss": 0.004647876824822798,
+        "failure": null,
+        "residual": 0.331828155300614
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0005832596234251764,
+        "miss": 0.0006548877148239751,
+        "failure": null,
+        "residual": 0.00721110103687351
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 6.703632408704365,
+      "worst_gain_fraction": 0.018924786149553185,
+      "model_rms": 0.004533501589774184,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.2500559629072807,
+      "depth_truth": [
+        6,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114017,
+      "support": true,
+      "order": true,
+      "tree": false,
+      "comparable": false,
+      "depth": false,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006742911644046835,
+        "miss": 0.0006361835744250967,
+        "failure": null,
+        "residual": 0.0059200800303385636
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006742911644046835,
+        "miss": 0.0006361835744250967,
+        "failure": null,
+        "residual": 0.0059200800303385636
+      },
+      "weak": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.011958092492296976,
+        "miss": 0.01198157322106906,
+        "failure": null,
+        "residual": 0.16801209980790405
+      },
+      "trim_delivery": true,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.010808964993141636,
+        "miss": 0.010819710385048283,
+        "failure": null,
+        "residual": 0.18480236885594337
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0006648058502384567,
+        "miss": 0.0006359837450868814,
+        "failure": null,
+        "residual": 0.005827967380433175
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 11.070733328359644,
+      "worst_gain_fraction": 0.007077064878553768,
+      "model_rms": 0.005392921815431502,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.25374459599381005,
+      "depth_truth": [
+        2,
+        2,
+        7
+      ],
+      "ripple": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "pooled": {
+        "depth": false,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114018,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0010730970500901116,
+        "miss": 0.001079712039986724,
+        "failure": null,
+        "residual": 0.006187413763313259
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.029936561429172986,
+        "miss": 0.029896249093175925,
+        "failure": null,
+        "residual": 0.1746526228148524
+      },
+      "weak": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.030189849096570673,
+        "miss": 0.030157193355487555,
+        "failure": null,
+        "residual": 0.17572160392025243
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.06520225930302453,
+        "miss": 0.0640570711977119,
+        "failure": null,
+        "residual": 0.4446319831758657
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0009868933507666516,
+        "miss": 0.0009953020850558085,
+        "failure": null,
+        "residual": 0.005637222683890972
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 14.77119159567043,
+      "worst_gain_fraction": 0.011489571179939135,
+      "model_rms": 0.016954650723749076,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.3909139424911334,
+      "depth_truth": [
+        6,
+        2,
+        6,
+        4,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114019,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00037793725708721025,
+        "miss": 0.0003566476257084279,
+        "failure": null,
+        "residual": 0.0021317788286497517
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.11052493828851197,
+        "miss": 0.11137181865847945,
+        "failure": null,
+        "residual": 0.7182923489543928
+      },
+      "weak": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00037793725708721025,
+        "miss": 0.0003566476257084279,
+        "failure": null,
+        "residual": 0.0021317788286497517
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.11033450870468772,
+        "miss": 0.11183609856838365,
+        "failure": null,
+        "residual": 0.7180025270228685
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0004556105197464373,
+        "miss": 0.0004229109123935183,
+        "failure": null,
+        "residual": 0.0024879510580875816
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 16.152938385085186,
+      "worst_gain_fraction": 0.004896123496994639,
+      "model_rms": 0.0029740356908940987,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.21672168063269215,
+      "depth_truth": [
+        1,
+        7,
+        1,
+        4
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114020,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00025079191638789806,
+        "miss": 0.0002515183101226342,
+        "failure": null,
+        "residual": 0.001748191553192182
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00025079191638789806,
+        "miss": 0.0002515183101226342,
+        "failure": null,
+        "residual": 0.001748191553192182
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0049057402108807525,
+        "miss": 0.004934963307568526,
+        "failure": null,
+        "residual": 0.125643511098655
+      },
+      "trim_delivery": true,
+      "all": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.004905756274687736,
+        "miss": 0.004937235047818409,
+        "failure": null,
+        "residual": 0.12563998130408294
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0002497042265900214,
+        "miss": 0.00024737293199867365,
+        "failure": null,
+        "residual": 0.0017734696761944823
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 4.558877300026699,
+      "worst_gain_fraction": 0.010304602176745246,
+      "model_rms": 0.0022695375606854563,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.13212336335299835,
+      "depth_truth": [
+        6,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114021,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0003746200993704368,
+        "miss": 0.00040199721406119365,
+        "failure": null,
+        "residual": 0.0034409211621595787
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.05818124780097659,
+        "miss": 0.05818449537791389,
+        "failure": null,
+        "residual": 0.6642009736438818
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0003746200993704368,
+        "miss": 0.00040199721406119365,
+        "failure": null,
+        "residual": 0.0034409211621595787
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.14311142611893157,
+        "failure": "correction excursion",
+        "residual": 0.7403109258350948
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.00037575374510942814,
+        "miss": 0.00040297685581263017,
+        "failure": null,
+        "residual": 0.0034331099826458407
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 5.059247916316623,
+      "worst_gain_fraction": 0.004361362054165449,
+      "model_rms": 0.006968674976486499,
+      "total_id_seconds": 4.16,
+      "mass_g": 0.09494023085987457,
+      "depth_truth": [
+        1,
+        6,
+        6,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114022,
+      "support": true,
+      "order": false,
+      "tree": false,
+      "comparable": false,
+      "ready": false,
+      "sufficient": false,
+      "pickup": false,
+      "mass": false,
+      "prefix": false,
+      "accept": false,
+      "cut": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": null,
+        "failure": null
+      },
+      "random": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": null,
+        "failure": null
+      },
+      "weak": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": null,
+        "failure": null
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": null,
+        "failure": null
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": null,
+        "failure": null
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 5.477663836229914
+    },
+    {
+      "seed": 114023,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0004746213209472079,
+        "miss": 0.0005548537385514764,
+        "failure": null,
+        "residual": 0.0129858510672775
+      },
+      "random": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0004746213209472079,
+        "miss": 0.0005548537385514764,
+        "failure": null,
+        "residual": 0.0129858510672775
+      },
+      "weak": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.006336535040185942,
+        "miss": 0.006287399560324962,
+        "failure": null,
+        "residual": 0.21516073571716512
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.010479881881629875,
+        "miss": 0.010507560445281504,
+        "failure": null,
+        "residual": 0.4866651902725542
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0004363292854037429,
+        "miss": 0.0005083046900031216,
+        "failure": null,
+        "residual": 0.012835311550145074
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 6.097299505245037,
+      "worst_gain_fraction": 0.007348385589392002,
+      "model_rms": 0.0033737902984696875,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.2912969697441703,
+      "depth_truth": [
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114024,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.002009977422173652,
+        "miss": 0.0020769991393193975,
+        "failure": null,
+        "residual": 0.01966239943849089
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.7810005972980298,
+        "failure": "unreachable level pose",
+        "residual": 5.0334064245936005
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.002009977422173652,
+        "miss": 0.0020769991393193975,
+        "failure": null,
+        "residual": 0.01966239943849089
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 6,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.0818700573219405,
+        "miss": 0.07979768654968572,
+        "failure": null,
+        "residual": 2.3208169964325847
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0020074502258430023,
+        "miss": 0.0020739460443548637,
+        "failure": null,
+        "residual": 0.019653519900443096
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 7.78963023372847,
+      "worst_gain_fraction": 0.01403827428990026,
+      "model_rms": 0.06065312890352828,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.10657796836788247,
+      "depth_truth": [
+        5,
+        6,
+        1,
+        1,
+        5,
+        6
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114030,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0022524412487356085,
+        "miss": 0.0021591400686250526,
+        "failure": null,
+        "residual": 0.021747437507976
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.06409863443006117,
+        "miss": 0.06401160750200287,
+        "failure": null,
+        "residual": 1.102740913068054
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0022524412487356085,
+        "miss": 0.0021591400686250526,
+        "failure": null,
+        "residual": 0.021747437507976
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.04786889032460881,
+        "miss": 0.047724662323138455,
+        "failure": null,
+        "residual": 0.8477417785937044
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0022447588684311893,
+        "miss": 0.002152943914143067,
+        "failure": null,
+        "residual": 0.021472095299971024
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 13.546244188001404,
+      "worst_gain_fraction": 0.005496019131455557,
+      "model_rms": 0.009229500496372337,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.39162597317021763,
+      "depth_truth": [
+        2,
+        2,
+        5
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114031,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": false,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": false,
+      "cut": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007205507940675295,
+        "miss": 0.0006684600531228318,
+        "failure": null,
+        "residual": 0.02343774580531891
+      },
+      "random": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007205507940675295,
+        "miss": 0.0006684600531228318,
+        "failure": null,
+        "residual": 0.02343774580531891
+      },
+      "weak": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007205507940675295,
+        "miss": 0.0006684600531228318,
+        "failure": null,
+        "residual": 0.02343774580531891
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.07059157847512408,
+        "miss": 0.07012896604901596,
+        "failure": null,
+        "residual": 0.5228575206994951
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007205507940675295,
+        "miss": 0.0006684600531228318,
+        "failure": null,
+        "residual": 0.02343774580531891
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 8.88126594221531,
+      "worst_gain_fraction": 0.004526317609825602,
+      "model_rms": 0.002759611870804276,
+      "total_id_seconds": 3.52,
+      "mass_g": 1.159369989581549,
+      "depth_truth": [
+        5,
+        1,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114032,
+      "support": false,
+      "order": false,
+      "tree": true,
+      "comparable": true,
+      "depth": false,
+      "ready": false,
+      "sufficient": false,
+      "pickup": true,
+      "mass": true,
+      "prefix": false,
+      "accept": false,
+      "cut": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.8705935938717378,
+        "failure": "unreachable level pose",
+        "residual": 9.540216653202437
+      },
+      "random": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.8705935938717378,
+        "failure": "unreachable level pose",
+        "residual": 9.540216653202437
+      },
+      "weak": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.8705935938717378,
+        "failure": "unreachable level pose",
+        "residual": 9.540216653202437
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 7,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 2.4371357588212206,
+        "failure": "unreachable level pose",
+        "residual": 9.501105786098607
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": false,
+        "tracking": false,
+        "joint": false,
+        "error": null,
+        "miss": 0.8705935938717378,
+        "failure": "unreachable level pose",
+        "residual": 9.540216653202437
+      },
+      "initial_order": false,
+      "closer": true,
+      "seconds": 4.48,
+      "switch": false,
+      "last_mm": 22.467984503109285,
+      "worst_gain_fraction": 0.15125581214031245,
+      "model_rms": 0.4506352367878376,
+      "total_id_seconds": 7.040000000000001,
+      "mass_g": 32.66566835974327,
+      "depth_truth": [
+        1,
+        1,
+        5,
+        1,
+        6,
+        1
+      ],
+      "ripple": {
+        "depth": false,
+        "mask": false,
+        "tree": true
+      },
+      "pooled": {
+        "depth": false,
+        "mask": false
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114033,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0010572168935287095,
+        "miss": 0.000988297764877438,
+        "failure": null,
+        "residual": 0.010722926812222588
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.11101031782285758,
+        "miss": 0.11397836891718442,
+        "failure": null,
+        "residual": 0.38062687081539964
+      },
+      "weak": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.08188095677483766,
+        "miss": 0.086149404881616,
+        "failure": null,
+        "residual": 0.2672872776235746
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 6,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.11068277444752095,
+        "miss": 0.12634571954301693,
+        "failure": null,
+        "residual": 0.5985547569978655
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0011282859849334674,
+        "miss": 0.0010156143467639775,
+        "failure": null,
+        "residual": 0.01123290462713674
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 17.76647365108521,
+      "worst_gain_fraction": 0.013239198438246072,
+      "model_rms": 0.010449185156461595,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.2853703728736279,
+      "depth_truth": [
+        5,
+        5,
+        2,
+        0,
+        6,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114034,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0004444547961350389,
+        "miss": 0.0003620372853506274,
+        "failure": null,
+        "residual": 0.0157504613745007
+      },
+      "random": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007353363887513538,
+        "miss": 0.007297729789043789,
+        "failure": null,
+        "residual": 0.14050428128447076
+      },
+      "weak": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007353363887513538,
+        "miss": 0.007297729789043789,
+        "failure": null,
+        "residual": 0.14050428128447076
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.007608740841931262,
+        "miss": 0.0075359385480754945,
+        "failure": null,
+        "residual": 0.13799397261050714
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0005286287059817581,
+        "miss": 0.00027439412373155513,
+        "failure": null,
+        "residual": 0.01732244906346346
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 21.431659079812295,
+      "worst_gain_fraction": 0.005861246387429044,
+      "model_rms": 0.010027005158251424,
+      "total_id_seconds": 3.52,
+      "mass_g": 3.1060863720786536,
+      "depth_truth": [
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114035,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0010072508405224577,
+        "miss": 0.0009815095831678603,
+        "failure": null,
+        "residual": 0.03243573242956128
+      },
+      "random": {
+        "count": 2,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.05085758764627884,
+        "miss": 0.05057307383438461,
+        "failure": null,
+        "residual": 0.939994980377811
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0010072508405224577,
+        "miss": 0.0009815095831678603,
+        "failure": null,
+        "residual": 0.03243573242956128
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.05081502666442246,
+        "miss": 0.05052986396136449,
+        "failure": null,
+        "residual": 0.9399289152941828
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0009985470641935047,
+        "miss": 0.0009783588293536204,
+        "failure": null,
+        "residual": 0.03232485795466091
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 8.232835945763686,
+      "worst_gain_fraction": 0.007489817815681446,
+      "model_rms": 0.01614982403016956,
+      "total_id_seconds": 3.52,
+      "mass_g": 6.740312899708112,
+      "depth_truth": [
+        1,
+        6,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114036,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 4,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.000598138885359649,
+        "miss": 0.0005628188715541141,
+        "failure": null,
+        "residual": 0.004210831987468805
+      },
+      "random": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.049666423607749026,
+        "miss": 0.049514948247193415,
+        "failure": null,
+        "residual": 0.7279887580105561
+      },
+      "weak": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.04988921373753728,
+        "miss": 0.049743480975508084,
+        "failure": null,
+        "residual": 0.7276533488739383
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 5,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.045619065687239266,
+        "miss": 0.04558603983488084,
+        "failure": null,
+        "residual": 0.7051415903080986
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.000527354396289941,
+        "miss": 0.0004989052407028009,
+        "failure": null,
+        "residual": 0.004032378673985784
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 6.5289465159690705,
+      "worst_gain_fraction": 0.006359104526050895,
+      "model_rms": 0.0033125661589557456,
+      "total_id_seconds": 4.16,
+      "mass_g": 0.06656070298971528,
+      "depth_truth": [
+        1,
+        3,
+        1,
+        6,
+        1
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114037,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0006158314431213714,
+        "miss": 0.0005892598482825873,
+        "failure": null,
+        "residual": 0.005270214014759988
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.09604748706834855,
+        "miss": 0.09808137016097888,
+        "failure": null,
+        "residual": 0.34516277056022016
+      },
+      "weak": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.09613954455948047,
+        "miss": 0.09744204336988818,
+        "failure": null,
+        "residual": 0.34519891167487265
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.03588050795732226,
+        "miss": 0.03574883135164183,
+        "failure": null,
+        "residual": 0.12185626455131739
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0005761938175895023,
+        "miss": 0.0005780221670524949,
+        "failure": null,
+        "residual": 0.0048901899620084266
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 11.623319867377148,
+      "worst_gain_fraction": 0.012453171628521102,
+      "model_rms": 0.008417389596437803,
+      "total_id_seconds": 3.52,
+      "mass_g": 2.9434881361702914,
+      "depth_truth": [
+        4,
+        1,
+        1,
+        6
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114038,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.000717091639536352,
+        "miss": 0.0007816771904109698,
+        "failure": null,
+        "residual": 0.0042100756348153485
+      },
+      "random": {
+        "count": 3,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.04707144858574069,
+        "miss": 0.04698918712854175,
+        "failure": null,
+        "residual": 0.2116719027423481
+      },
+      "weak": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.000717091639536352,
+        "miss": 0.0007816771904109698,
+        "failure": null,
+        "residual": 0.0042100756348153485
+      },
+      "trim_delivery": true,
+      "all": {
+        "count": 4,
+        "delivery": false,
+        "tracking": true,
+        "joint": false,
+        "error": 0.024045262264036974,
+        "miss": 0.023994118473211586,
+        "failure": null,
+        "residual": 0.103579916232231
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0007312785861157355,
+        "miss": 0.0007878430420591937,
+        "failure": null,
+        "residual": 0.003982800104035397
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 7.982211670877643,
+      "worst_gain_fraction": 0.020902343512644358,
+      "model_rms": 0.015895845600188356,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.29868716637238,
+      "depth_truth": [
+        4,
+        5,
+        2,
+        2
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": true,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    },
+    {
+      "seed": 114039,
+      "support": true,
+      "order": true,
+      "tree": true,
+      "comparable": true,
+      "depth": true,
+      "ready": true,
+      "sufficient": true,
+      "pickup": true,
+      "mass": true,
+      "prefix": true,
+      "accept": true,
+      "cut": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0005653381140153332,
+        "miss": 0.0002076355562635764,
+        "failure": null,
+        "residual": 0.0029193479495632307
+      },
+      "random": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0005653381140153332,
+        "miss": 0.0002076355562635764,
+        "failure": null,
+        "residual": 0.0029193479495632307
+      },
+      "weak": {
+        "count": 2,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.00276081339519972,
+        "miss": 0.0029614081039906572,
+        "failure": null,
+        "residual": 0.11923209648513587
+      },
+      "trim_delivery": false,
+      "all": {
+        "count": 3,
+        "delivery": true,
+        "tracking": true,
+        "joint": true,
+        "error": 0.0019802004890366372,
+        "miss": 0.0023664126898562733,
+        "failure": null,
+        "residual": 0.23738249246634957
+      },
+      "quiet": {
+        "count": 0,
+        "delivery": true,
+        "tracking": false,
+        "joint": false,
+        "error": 0.0005074820204609764,
+        "miss": 0.00014008647119685447,
+        "failure": null,
+        "residual": 0.0022919423458096643
+      },
+      "initial_order": true,
+      "closer": true,
+      "seconds": 2.56,
+      "switch": true,
+      "last_mm": 8.190560130025851,
+      "worst_gain_fraction": 0.011210670384358577,
+      "model_rms": 0.008045372560965174,
+      "total_id_seconds": 3.52,
+      "mass_g": 0.6396089049354181,
+      "depth_truth": [
+        2,
+        2,
+        6
+      ],
+      "ripple": {
+        "depth": true,
+        "mask": true,
+        "tree": true
+      },
+      "pooled": {
+        "depth": true,
+        "mask": true
+      },
+      "slow": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      },
+      "plain": {
+        "depth": false,
+        "mask": false,
+        "tree": false
+      }
+    }
+  ]
+}
