@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import OptimizeWarning, least_squares, linprog
 
+from .inflight import Moving, dynamic
 from .sense import detect, norm
 
 
@@ -41,10 +42,16 @@ def targets(body, tips, goal, previous):
 class Evidence:
     def __init__(self, body, frames):
         self.body = body
-        data = [body.forces(f.q, body.measure(f)) for f in frames]
-        self.X = np.vstack([x for x, _ in data])
-        self.d = np.hstack([b + body.lim.hold for _, b in data])
-        self.y = np.hstack([f.u for f in frames])
+        if isinstance(frames[0], Moving):
+            rows = [dynamic(body, f) for f in frames]
+            self.X = np.vstack([x for x, _, _ in rows])
+            self.d = np.hstack([d for _, d, _ in rows])
+            self.y = np.hstack([y for _, _, y in rows])
+        else:
+            data = [body.forces(f.q, body.measure(f)) for f in frames]
+            self.X = np.vstack([x for x, _ in data])
+            self.d = np.hstack([b + body.lim.hold for _, b in data])
+            self.y = np.hstack([f.u for f in frames])
         self.lo = np.repeat([0.04, 0.10], body.n)
         self.hi = np.repeat([0.26, 1.40], body.n)
         self.mid = (self.lo + self.hi) / 2

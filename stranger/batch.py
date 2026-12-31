@@ -20,7 +20,7 @@ def limits(noise):
 
 
 def frame(f):
-    return {"q": f.q, "R": f.R, "p": f.p, "u": f.u}
+    return vars(f).copy()
 
 
 def observed(b, pi):
