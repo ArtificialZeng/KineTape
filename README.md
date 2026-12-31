@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Turn gravity. Will it hold?
+
+The robot learns with markers mounted away from the centers of mass. A scoring program picks the worst direction of gravity after the controller has committed to a holding law. In 24 noisy simulations, upright-only sensing certified four transfers. Fixed cycling and adaptive changes of direction each completed all 24 in 77 readings. The latter two arms have an extra intervention. All 24 also passed the easier upright-only task.
+
+[Change gravity](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=en) · [Experiments](moment/README.md) · [Three-pose theorem and limits](moment/THEORY.md) · [中文](docs/gravity.zh-CN.md)
+
+[![Predicted and true motor efforts for a new gravity direction](docs/gravity.png)](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=en)
+
 ## A body it has never seen
 
 On 36 new simulated robots the controller recovered the joint tree, types and motor assignments from two moving observations, then decided whether it had enough information to reach and hold. Only 12 could commit at that point. All 36 completed the task with active feedback disabled for the final 400 ms. A separate tenfold-noise experiment triggered eight refusals in 12 bodies. The model assumes precise encoders and tracked centers of mass.

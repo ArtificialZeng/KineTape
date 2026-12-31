@@ -1,0 +1,96 @@
+{
+  "fixed": {
+    "count": 24,
+    "passed": 4,
+    "stops": {
+      "budget": 20,
+      "committed": 4
+    },
+    "total_reads": 191,
+    "committed_counts": {
+      "2": 1,
+      "3": 3,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "worst_error": 0.00246080390120754,
+    "worst_bound": 0.021855775446297493,
+    "max_hold_mm": 0.009165971821610858,
+    "held_without_switch": 1,
+    "held_prior": 4,
+    "wide_mass": 0,
+    "min_slack": 0.00031983907317523794
+  },
+  "cycle": {
+    "count": 24,
+    "passed": 24,
+    "stops": {
+      "committed": 24
+    },
+    "total_reads": 77,
+    "committed_counts": {
+      "2": 1,
+      "3": 17,
+      "4": 6,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "worst_error": 0.004610337359385501,
+    "worst_bound": 0.04160872695803658,
+    "max_hold_mm": 0.015365689749410657,
+    "held_without_switch": 7,
+    "held_prior": 20,
+    "wide_mass": 20,
+    "min_slack": 0.0003125587835118794
+  },
+  "active": {
+    "count": 24,
+    "passed": 24,
+    "stops": {
+      "committed": 24
+    },
+    "total_reads": 77,
+    "committed_counts": {
+      "2": 1,
+      "3": 17,
+      "4": 6,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "worst_error": 0.004893970825305355,
+    "worst_bound": 0.03925532509854449,
+    "max_hold_mm": 0.01615901550528514,
+    "held_without_switch": 5,
+    "held_prior": 20,
+    "wide_mass": 20,
+    "min_slack": 0.0002880529183486688
+  },
+  "vertical": {
+    "count": 24,
+    "passed": 24,
+    "stops": {
+      "committed": 24
+    },
+    "total_reads": 69,
+    "committed_counts": {
+      "2": 5,
+      "3": 17,
+      "4": 2,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    }
+  }
+}

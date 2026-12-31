@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Turn gravity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112a3e;background:#f2f5f5;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;width:94%;margin:auto;padding-bottom:30px}header,.row,footer,.btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header,footer{border-bottom:1px solid #c6d5d8;padding:16px 0;margin-bottom:21px}header b{font:800 23px Arial;letter-spacing:-1px}a{text-decoration:none;color:#006a78;font-weight:650}button,select{font:600 14px system-ui;background:white;border:1px solid #c1d1d6;color:#163949;cursor:pointer;border-radius:9px;padding:8px 12px}button:hover,select:hover{border-color:#008a90}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-.04em;line-height:1.2;margin:12px 0}h2{font-size:18px;margin:0}p{margin:7px 0;color:#486577}.tag{font:700 12px ui-monospace,monospace;color:#00756b;letter-spacing:1px}.grid,.numbers{display:grid;grid-template-columns:1fr 1.18fr;gap:16px;margin:18px 0}.card{padding:18px 20px;border-radius:16px;background:white;border:1px solid #d0dfe2;min-width:0}.dark{color:white;background:radial-gradient(ellipse at top,#1d465b,#081e2d);border:none}.dark small{color:#bed1d7}svg{display:block;margin:0 auto;width:100%;max-height:305px}.slider{margin:6px 0}.slider input{display:block;width:100%;accent-color:#69ddc4}label{font-size:14px}.btns{justify-content:start;gap:7px;margin-top:15px}.btns button{background:#254858;color:white;border:1px solid #557485}.btns button:first-child{background:#7ae8d0;color:#0d3245}small,footer{font-size:14px;color:#536e7e}.legend{font-size:14px;display:flex;gap:13px;margin:10px 0;flex-wrap:wrap}i{display:inline-block;width:10px;height:10px;margin-right:5px}.track{position:relative;height:21px;border-radius:3px;background:#f2f5f7}.track:before{position:absolute;content:'';height:100%;left:50%;border-left:1px solid #97adba}.fill{position:absolute;height:7px;left:50%;border-radius:1px}.port{display:grid;align-items:center;grid-template-columns:32px 1fr 72px;gap:8px;font-size:13px;margin:7px 0}.port b{text-align:right;font-size:12px}.summary{background:#ebf5f3;border-radius:12px;padding:13px 15px;margin-top:14px}.summary strong{font-size:24px;color:#007164}.summary p{font-size:14px}.numbers{grid-template-columns:repeat(3,1fr)}.numbers .card{padding:15px 19px}.numbers b{display:block;font-size:24px}footer{margin:12px auto}.mono{font:600 13px ui-monospace,monospace}.warn{color:#964914}#note{font-size:14px}
+@media(max-width:800px){.grid,.numbers{grid-template-columns:1fr}.card{padding:14px}body{font-size:14px}.row{gap:5px}.btns button{font-size:13px;padding:6px 9px}header b{font-size:20px}h2{font-size:16px}}
+</style>
+<main>
+<header><b>⌁ KineTape</b><div class="row"><a id="study"></a><button id="lang"></button></div></header>
+<div class="tag">PHYSICAL AI &nbsp; / &nbsp; 08 &nbsp; · &nbsp; GRAVITY</div>
+<div class="row"><h1 id="title"></h1><select id="seed" aria-label="Body"></select></div>
+<p id="intro"></p>
+<div class="grid"><div class="card dark">
+<div class="row"><h2 id="gravity"></h2><small id="units"></small></div>
+<svg viewBox="0 0 440 292" role="img" aria-label="Gravity direction">
+<defs><radialGradient id="ball" cx=".32" cy=".26" r=".85"><stop stop-color="#3a7183"/><stop offset="1" stop-color="#0b2334"/></radialGradient><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#ffbf6b"/></marker></defs>
+<circle cx="218" cy="145" r="117" fill="url(#ball)" stroke="#6fa7b8"/>
+<g id="globe"></g></svg>
+<div class="slider"><div class="row"><label id="a" for="yaw"></label><b id="yawval"></b></div><input id="yaw" type="range" min="-180" max="180" step=".01"></div>
+<div class="slider"><div class="row"><label id="b" for="incl"></label><b id="inclval"></b></div><input id="incl" type="range" min="0" max="180" step=".01"></div>
+<div class="btns"><button id="worst"></button><button id="up"></button><button id="side"></button><button id="down"></button></div>
+</div>
+<div class="card"><div class="row"><h2 id="force"></h2><span class="tag" id="body"></span></div>
+<div class="legend"><span id="l1"></span><span id="l2"></span></div><div id="bars"></div>
+<div class="summary"><div class="row"><span id="max"></span><strong id="value"></strong></div><p id="bounds"></p></div><p id="note"></p>
+</div></div>
+<div class="row"><h2 id="audit"></h2><small id="fixed"></small></div><div class="numbers" id="scores"></div>
+<p id="caveat"></p><footer><a href="https://github.com/ArtificialZeng/KineTape/blob/main/moment/THEORY.md" id="theory"></a><span id="scope"></span><a href="https://github.com/ArtificialZeng/KineTape/tree/main/moment/data" id="files"></a></footer>
+</main>
+<script>
+const records=__CASES__,params=new URLSearchParams(location.search),$=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v;
+let zh=(params.get('lang')||navigator.language).startsWith('zh'),tr=(a,b)=>zh?a:b,r=records.find(d=>''+d[0]===params.get('seed'))||records[23],z;
+const rad=Math.PI/180;
+function vector(a,i){return [Math.cos(a*rad)*Math.sin(i*rad),Math.sin(a*rad)*Math.sin(i*rad),Math.cos(i*rad)]}
+function project([x,y,z]){return [218+117*(.8*x-.6*y),145+117*(.36*x+.48*y-.8*z)]}
+const pt=(a,i)=>project(vector(a,i)).join(",");
+function draw(){
+ let s='<g stroke="#91c4d6" stroke-width=".9" fill="none" opacity=".41">';
+ for(let i=15;i<180;i+=15)s+='<polyline points="'+Array.from({length:73},(_,k)=>pt(k*5,i)).join(' ')+'"/>';
+ for(let a=-180;a<180;a+=20)s+='<polyline points="'+Array.from({length:37},(_,k)=>pt(a,k*5)).join(' ')+'"/>';
+ s+='</g>';
+ for(let [axis,lab] of [[[1,0,0],"X"],[[0,1,0],"Y"],[[0,0,1],"Z"]]){
+  let [x,y]=project(axis.map(t=>t*1.38));s+='<path d="M218 145L'+x+' '+y+'" stroke="#9ccfdb" stroke-dasharray="3 5"/><text x="'+x+'" y="'+(y-3)+'" fill="white" font-size="13">'+lab+'</text>'
+ }
+ let [x,y]=project(z.map(v=>-1.16*v));s+='<line x1="218" y1="145" x2="'+x+'" y2="'+y+'" stroke="#ffbf6b" stroke-width="5" marker-end="url(#tip)"/><circle cx="218" cy="145" r="5" fill="#fff"/>';
+ $('globe').innerHTML=s;
+ put('yawval',(+ $('yaw').value).toFixed(1)+'°');put('inclval',(+ $('incl').value).toFixed(1)+'°');
+ const evaluate=matrix=>matrix[0].map((v,i)=>v+z.reduce((a,t,j)=>a+t*matrix[j+1][i],0));
+ let p=evaluate(r[4]),t=evaluate(r[5]),range=Math.max(.025,...p.map(Math.abs),...t.map(Math.abs));
+ const rect=(v,top,color)=>'<span class="fill" style="width:'+48*Math.abs(v)/range+'%;top:'+top+'px;left:'+(50+48*Math.min(v,0)/range)+'%;background:'+color+'"></span>';
+ $('bars').innerHTML=p.map((v,j)=>'<div class="port"><span class="mono">'+String(j).padStart(2,'0')+'</span><div class="track">'+rect(v,2,'#00877c')+rect(t[j],12,'#e59b47')+'</div><b>'+v.toFixed(4)+'</b></div>').join('');
+ put('value',Math.max(...p.map((v,i)=>Math.abs(v-t[i]))).toFixed(6));
+ put('bounds',tr('所有方向的误差上界 ','All-direction error bound ')+Math.max(...r[7]).toFixed(5)+tr('，任务上限 0.045。',' · task limit 0.045.'));
+}
+function set(v){z=v;$('yaw').value=Math.atan2(v[1],v[0])/rad;$('incl').value=Math.acos(v[2])/rad;draw()}
+function show(){
+ document.documentElement.lang=zh?'zh':'en';
+ put('study',tr('研究说明','Study'));$('study').href="https://github.com/ArtificialZeng/KineTape/"+tr("blob/main/docs/gravity.zh-CN.md","tree/main/moment");
+ put('title',tr('换个重力方向，还能托住吗？','Turn gravity. Will it hold?'));put('lang',tr('English','中文'));
+ put('intro',tr('测量结束后，机器只允许根据新的重力方向计算保持力。改变滑块，看预测值与模拟器真值相差多少。','The controller has finished sensing. Move the sliders to compare its frozen holding law with the simulator at any gravity direction.'));
+ $('seed').innerHTML=records.map(d=>'<option value="'+d[0]+'">'+d[0]+' · '+d[2]+tr(' 关节',' joints')+'</option>').join('');$('seed').value=r[0];
+ put('gravity',tr('重力加速度方向','Gravity vector'));put('units','9.81 m/s²');put('a',tr('上方向的方位角','Up-vector azimuth'));put('b',tr('偏离竖直的角度','Tilt from upright'));
+ put('worst',tr('误差最大方向','Worst direction'));put('up',tr('竖直','Upright'));put('side',tr('侧向','Sideways'));put('down',tr('倒置','Inverted'));
+ put('force',tr('各电机的标称保持力','Nominal motor effort'));put('body',r[3]+tr(' 次测量',' READS'));
+ $('l1').innerHTML='<i style="background:#00877c"></i>'+tr('控制器预测','Predicted');$('l2').innerHTML='<i style="background:#e59b47"></i>'+tr('MuJoCo 真值','MuJoCo truth');
+ put('max',tr('当前最大绝对误差','Largest error now'));put('note',tr('右侧数字是各端口的预测值，单位为电机广义力。颜色相近的两条等长横线表示预测准确。','Numbers at right give predicted generalized effort by motor. Matching lengths indicate agreement.'));
+ put('audit',tr('关闭位置反馈后的 0.4 秒','400 ms without active feedback'));put('fixed',tr('固定记录 · 只在标称力误差最大的方向执行','Logged once at the worst nominal effort direction'));
+ $('scores').innerHTML=[[r[8],tr('使用已提交的受力公式','Frozen holding law')],[r[9],tr('保持原来的竖直指令','Unchanged upright efforts')],[.002,tr('标记点的允许偏差','Marker tolerance')]].map(([v,n])=>'<div class="card"><b class="'+(v>.002?'warn':'')+'">'+(v*1000).toFixed(4)+' mm</b><small>'+n+'</small></div>').join('');
+ put('caveat',tr('24 台机器人使用随机安装的标记。自选测量方向和固定轮换两组均全部通过，各用 77 次测量。只允许竖直测量时，4 台能证明适应全部方向。改变重力向量是仿真提供的额外能力。','24 robots with off-center markers. Both chosen directions and fixed cycling passed all cases in 77 readings each. Upright-only sensing certified full transfer on four. Changing gravity during sensing is an extra simulation capability.'));
+ put('theory',tr('理论推导 ↗','Theory ↗'));put('scope',tr('MuJoCo 静力学与动态记录','MuJoCo statics and recorded dynamics'));put('files',tr('实验数据 ↗','Data ↗'));set(z||r[6])
+}
+$('yaw').oninput=$('incl').oninput=()=>{z=vector(+$('yaw').value,+$('incl').value);draw()};
+$('worst').onclick=()=>set(r[6]);$('up').onclick=()=>set([0,0,1]);$('side').onclick=()=>set([1,0,0]);$('down').onclick=()=>set([0,0,-1]);
+$('seed').onchange=()=>{r=records.find(s=>s[0]===+$('seed').value);z=r[6];show()};$('lang').onclick=()=>{zh=!zh;show()};show()
+</script></html>
