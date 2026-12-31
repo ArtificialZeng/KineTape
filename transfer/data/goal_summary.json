@@ -1,0 +1,45 @@
+{
+  "full": {
+    "passed": 48,
+    "reused": 0,
+    "partially_unidentified": 0,
+    "unidentified_links": 0,
+    "risk_now": 0,
+    "risk_other": 0,
+    "link_rmse_median": 0.4062331585285752,
+    "height_median": 0.009898102195461944,
+    "height_max": 0.033844203169545395,
+    "positive_J": 79.71802640479983
+  },
+  "goal": {
+    "passed": 48,
+    "reused": 4,
+    "partially_unidentified": 44,
+    "unidentified_links": 563,
+    "risk_now": 0,
+    "risk_other": 61,
+    "link_rmse_median": 17.678933577458857,
+    "height_median": 0.010002500862785535,
+    "height_max": 0.02336694405384865,
+    "positive_J": 77.47530539258794
+  },
+  "cost_only": {
+    "passed": 0,
+    "reused": 0,
+    "partially_unidentified": 48,
+    "unidentified_links": 2009,
+    "risk_now": 48,
+    "risk_other": 144,
+    "link_rmse_median": 35.016514117041666,
+    "height_median": 0.685062145778133,
+    "height_max": 3.656345399978955,
+    "positive_J": 71.22562919274039
+  },
+  "goal_vs_full": {
+    "lower": 44,
+    "same": 4,
+    "higher": 0,
+    "median_reduction": 0.029851669889882138,
+    "aggregate_reduction": 0.028133172801137807
+  }
+}
