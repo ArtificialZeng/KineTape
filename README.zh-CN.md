@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 知道哪些轴带动箱子，还能排出先后吗？
+
+用伸手时的惯性反应加上接货后的承重力矩，回看已有记录。15 条多轴传动路径顺序全部匹配。35 例中有 14 例能唯一确定整个同轴传动结构。切换候选结构，查看两具空载时无法区分的身体。
+
+[切换候选结构](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh) · [研究说明](docs/arbor.zh-CN.md) · [数学证明](arbor/THEORY.md) · [English](arbor/README.md)
+
+[![空载和接货后，传动轴的候选结构如何改变](docs/arbor.png)](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh)
+
 ## 转动之前，先让重力找出传动轴
 
 机器人把手中的箱子稍稍倾斜，同时辨认多根轴的作用。35 具仿真身体中，按载荷选方向通过 34 例，包含全部 15 例多轴传动。方向固定通过 29 例。选好方向后首次就执行，35 次搬运全部达标，其中一次认错关节顺序。
