@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Arbor</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto 65px;width:min(1152px,93%);color:#142938;background:#f2f4f4;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,.line,footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header{padding:16px 0;border-bottom:1px solid #b9cbce}header b,.tag{font:700 14px ui-monospace,monospace;letter-spacing:1px}nav,.line{justify-content:flex-start;gap:6px}a{color:#046853;font-weight:600;text-underline-offset:4px}button,select{cursor:pointer;font:600 14px system-ui;color:inherit;border-radius:8px;border:1px solid #b6c5c7;padding:8px 12px;background:transparent}button:hover{border-color:#0ba280}.active{background:#173347;color:white}h1{font-size:clamp(30px,4.3vw,50px);line-height:1.19;letter-spacing:-.04em;margin:25px 0 10px}h2,h3,p{margin:0}p{margin-bottom:16px;color:#46596a}h2{font-size:19px}h3{font-size:17px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}article,aside,details{border:1px solid #dae1e3;background:white;padding:20px;border-radius:17px;min-width:0}article p,aside p,details p{font-size:14px;margin:10px 0 0}
+.night{color:#f1fafa;background:#10293b;border-color:#10293b}.night p{color:#c2d4dd}.night button{border-color:#5b7383}.night button.active{color:#10293b;background:#6ee1bd}
+svg{width:100%;height:auto;display:block;margin:10px 0}.tag{color:#0a7e6e}.night .tag{color:#6ee1bd}.hint{min-height:43px}#sequence{font-weight:700;color:#09765e}
+#bars{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}#bars div{min-width:110px;flex:1}i{display:block;height:9px;border-radius:4px;margin-top:5px;background:#0b937b}
+#foot{font-size:14px;margin:12px 0 18px}footer{font-size:14px;margin-top:21px}summary{cursor:pointer;font-weight:700}.twin{font:700 19px/1.7 ui-monospace,monospace;color:#006e63;padding:10px 0}
+@media(max-width:780px){main{grid-template-columns:1fr}article,aside,details{padding:14px}button,select{font-size:13px;padding:6px 8px}.row{gap:6px}#bars div{min-width:86px}.hint{min-height:0}#sequence{font-size:14px}}
+</style>
+<header><b>KINETAPE　/　ARBOR</b><div class="line"><a id="study"></a><button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="row"><nav id="quick"></nav><div class="line"><label class="tag" for="trial">ID</label><select id="trial"></select></div></div>
+<main>
+<article><div class="row"><h2 id="left"></h2><span class="tag" id="lc"></span></div><div id="g0"></div><nav id="pick0"></nav><p class="hint" id="m0"></p></article>
+<article class="night"><div class="row"><h2 id="right"></h2><span class="tag" id="rc"></span></div><div id="g1"></div><nav id="pick1"></nav><p class="hint" id="m1"></p></article>
+</main>
+<aside><div class="row"><h3 id="rank"></h3><span id="sequence"></span></div><div id="bars"></div><p id="note"></p></aside>
+<p id="foot"></p>
+<details><summary id="summary"></summary><p id="twins"></p><div id="t0" class="twin"></div><div id="t1" class="twin"></div><p id="test"></p></details>
+<footer><a id="prev"></a><a id="raw" href="https://github.com/ArtificialZeng/KineTape/tree/main/arbor"></a></footer>
+<script>
+const rows=/*records*/,pair=/*twins*/;
+const $=k=>document.getElementById(k),say=(k,t)=>$(k).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),r=null,pick=[0,0];
+const tr=(a,b)=>zh?a:b;
+function graph(j){
+ const trees=j?r.loaded:r.empty,parents=trees[pick[j]],dark='#10293b',green='#72e5bf';
+ say(j?'rc':'lc',trees.length+tr(' 种候选',' POSSIBLE'));
+ let children=new Map([-1,...r.ports].map(x=>[x,[]]));
+ parents.forEach((p,i)=>children.get(p).push(r.ports[i]));
+ const size=x=>Math.max(1,children.get(x).map(size).reduce((a,b)=>a+b,0)),height=x=>1+Math.max(0,...children.get(x).map(height));
+ let layout=new Map();
+ function put(x,y,lo,hi){
+    layout.set(x,[lo+(hi-lo)/2,35+226*y/(height(-1)-1)]);
+    let a=lo;
+    for(let k of children.get(x)){let b=a+(hi-lo)*size(k)/size(x);put(k,y+1,a,b);a=b}
+ }
+ put(-1,0,0,518);
+ const active=x=>j&&(x===-1||r.chain.includes(x));
+ const changed=x=>trees.some(t=>t[r.ports.indexOf(x)]!==parents[r.ports.indexOf(x)]);
+ let svg='<svg viewBox="0 0 518 302" role="img" aria-label="'+tr('法兰与各轴的候选连接','Candidate connections from flange to shafts')+'">';
+ for(let [v,[x,y]] of layout){
+    if(v===-1)continue;
+    let [a,b]=layout.get(parents[r.ports.indexOf(v)]),color=active(v)?green:changed(v)?'#e48941':j?'#7790a2':'#9aaeb7';
+    svg+='<path d="M'+a+' '+b+' C'+a+' '+(b+y)/2+' '+x+' '+(b+y)/2+' '+x+' '+y+'" fill="none" stroke="'+color+'" stroke-width="3.2" '+(changed(v)?'stroke-dasharray="5,4"':'')+'/>';
+ }
+ for(let [v,[x,y]] of layout){
+    let fill=active(v)?green:changed(v)?'#ffd7a0':j?'#46627a':'#dae5ea',fg=j&&!active(v)&&!changed(v)?'#fff':dark;
+    let w=v===-1?94:63;
+    svg+='<rect x="'+(x-w/2)+'" y="'+(y-17)+'" width="'+w+'" height="34" rx="10" fill="'+fill+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+fg+'">'+(v===-1?tr('法兰','Flange'):'P'+v)+'</text>';
+ }
+ $('g'+j).innerHTML=svg+'</svg>';
+ $('pick'+j).innerHTML=trees.map((a,i)=>'<button class="'+(i===pick[j]?'active':'')+'" data-index="'+i+'">'+tr('候选 ','Tree ')+(i+1)+'</button>').join('');
+ let exact=JSON.stringify(parents)===JSON.stringify(r.expected);
+ say('m'+j,(exact?tr('与仿真结构一致。','Matches simulator. '):tr('与仿真结构不同。','Differs from simulator. '))+(j?tr('绿色标出传动路径。其他候选若存在，工作路径相同。','Green marks the working path. It is shared by every remaining candidate.'):tr('橙色虚线标出连接仍有歧义的轴。可切换候选查看。','Dashed orange links mark unresolved attachments. Select another tree to compare.')))
+}
+function render(){
+ document.documentElement.lang=zh?'zh':'en';say('lang',zh?'English':'中文');
+ $('study').href=zh?'https://github.com/ArtificialZeng/KineTape/blob/main/docs/arbor.zh-CN.md':'https://github.com/ArtificialZeng/KineTape/tree/main/arbor';say('study',tr('研究说明','Study'));
+ say('title',tr('知道哪几根轴在转，还能排出先后吗？','Which shaft comes first?'));
+ say('intro',tr('把伸手时的惯性反应与接货后的承重力矩结合起来。回看 35 份记录，工作路径顺序全部匹配，完整轴系有 14 例得到唯一解。','Combine inertia during the reach with holding effort after pickup. Across 35 archived runs, all active paths matched. Fourteen shaft forests had a unique answer.'));
+ $('quick').innerHTML=[[116020,tr('五轴串联','Five in series')],[116010,tr('另一条分支','Hidden branch')],[116015,tr('四种可能','Four options')],[116032,tr('曾拒绝转动','Refused turn')]].map(([id,s])=>'<button data-id="'+id+'" class="'+(id===r.seed?'active':'')+'">'+s+'</button>').join('');
+ say('left',tr('空载伸手 · 只看惯性','Unloaded · inertia only'));say('right',tr('接货倾斜 · 加上承重力矩','Loaded · add holding effort'));
+ graph(0);graph(1);
+ say('rank',tr('沿传动路径，所带动的总惯量逐级下降','Subtree inertia decreases along the drive path'));
+ say('sequence',r.chain.map(i=>'P'+i).join(' → '));
+ const values=r.chain.map(x=>{let i=r.ports.indexOf(x);return 1000*r.c[i]/r.gain[i]});
+ $('bars').innerHTML=r.chain.map((x,i)=>'<div>P'+x+'　'+values[i].toFixed(2)+'<i style="width:'+100*values[i]/values[0]+'%"></i></div>').join('');
+ say('note',tr('估计轴向惯量，单位 10⁻³ kg·m²。空载耦合系数除以承重测出的传动比，消去电机增益。','Estimated axial inertia in 10⁻³ kg·m². Dividing unloaded coupling by the signed transmission gain cancels motor scaling.'));
+ say('foot',r.declined?tr('本例的承重关节顺序错误，原控制器拒绝转动。此处使用拒绝前的暂估值。','The carrier order was wrong. This uses provisional values before the controller declined the turn.'):tr('图中只画法兰后的同轴传动。沿用原有仿真数据，事后分析，不计为新搬运试验。','Only the shafts after the flange are shown. Retrospective analysis of existing simulation packets.'));
+ say('summary',tr('两具内部顺序相反的身体，空载时能一模一样吗？','Can two reversed shaft orders look identical when empty?'));
+ say('twins',tr('独立仿真实验。两具身体接受同样的驱动力矩，共 4,096 步，端口位置最大差异 ','Separate simulation. Same torques for 4,096 ticks. Maximum port difference ')+pair.max_encoder_difference.toExponential(2));
+ pair.worlds.forEach((w,i)=>say('t'+i,(i?'B　':'A　')+w.inferred.map(x=>'P'+x).join(' → ')+'　Δu = ('+w.delta.map(x=>x.toFixed(5)).join(', ')+')'));
+ say('test',tr('再用同一个静态偏心点载荷计算承重力矩。两个端口的变化量对调，先后顺序由此显现。','A separate static eccentric point force swaps the effort differences, resolving the order.'));
+ $('prev').href='fulcrum.html?lang='+(zh?'zh':'en');say('prev',tr('回看原始搬运任务','Open the original transfers'));say('raw',tr('源码和记录','Source and records'))
+}
+function choose(id){r=rows.find(a=>a.seed===+id);pick=[0,0];$('trial').value=id;render()}
+$('trial').innerHTML=rows.map(a=>'<option>'+a.seed+'</option>').join('');
+$('trial').onchange=e=>choose(e.target.value);$('lang').onclick=()=>{zh=!zh;render()};
+$('quick').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
+for(let j of [0,1])$('pick'+j).onclick=e=>{if(e.target.dataset.index!=null){pick[j]=+e.target.dataset.index;graph(j)}};
+choose(116020);
+</script>
+</html>

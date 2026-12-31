@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which shaft comes first?
+
+Combine inertial coupling during the reach with holding effort after contact. In a retrospective analysis all 15 multi-drive paths matched, while only 14 of 35 complete shaft forests were uniquely resolved. Try two reversed mechanisms with matching unloaded dynamics.
+
+[Explore the trees](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=en) · [Study](arbor/README.md) · [Proof and contact count](arbor/THEORY.md) · [中文](docs/arbor.zh-CN.md)
+
+[![Unloaded and loaded reconstruction](docs/arbor.png)](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=en)
+
 ## Let gravity reveal the drives before turning
 
 An arm inclines the load it must carry to identify several hidden transmission gains at once. On 35 simulated first encounters, load-directed tilt passed 34 cases including all 15 multi-drive cases. A fixed direction passed 29. Committing after one aligned tilt delivered all 35 loads with one incorrect carrier order.

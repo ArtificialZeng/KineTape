@@ -1,0 +1,27 @@
+{
+  "n": 35,
+  "carrier": 34,
+  "multi": 15,
+  "active_order": 35,
+  "split": 15,
+  "empty": {
+    "candidates": 80,
+    "includes_truth": 35,
+    "unique_correct": 4,
+    "counts": {
+      "1": 4,
+      "2": 24,
+      "4": 7
+    }
+  },
+  "loaded": {
+    "candidates": 60,
+    "includes_truth": 35,
+    "unique_correct": 14,
+    "counts": {
+      "1": 14,
+      "2": 19,
+      "4": 2
+    }
+  }
+}
