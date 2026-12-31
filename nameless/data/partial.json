@@ -1,0 +1,62 @@
+{
+  "exact": {
+    "count": 32,
+    "releases": 32,
+    "stops": {
+      "released": 32
+    },
+    "passed": 32,
+    "all_points": 32,
+    "graph": 32,
+    "position": 32,
+    "position_stats": [
+      2.387346314533549e-07,
+      6.3739692106955955e-06
+    ],
+    "hold": 32,
+    "hold_stats": [
+      2.387346349417017e-07,
+      6.3739692115777964e-06
+    ],
+    "effort": 32,
+    "effort_stats": [
+      5.314880223852759e-13,
+      8.756807471532937e-12
+    ],
+    "gain_stats": [
+      7.605027718682322e-15,
+      3.297362383136715e-14
+    ]
+  },
+  "micro": {
+    "count": 32,
+    "releases": 20,
+    "stops": {
+      "ambiguous bar partition": 4,
+      "ambiguous rigid closure": 8,
+      "released": 20
+    },
+    "passed": 17,
+    "all_points": 20,
+    "graph": 20,
+    "position": 20,
+    "position_stats": [
+      4.677658103522605e-06,
+      2.013513324411171e-05
+    ],
+    "hold": 20,
+    "hold_stats": [
+      1.5975575536340444e-05,
+      0.0015935880461459874
+    ],
+    "effort": 17,
+    "effort_stats": [
+      0.006501163088653167,
+      1.3579048162246306
+    ],
+    "gain_stats": [
+      7.592079693724552e-05,
+      0.00018157384537298427
+    ]
+  }
+}

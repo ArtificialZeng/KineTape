@@ -1,0 +1,66 @@
+{
+  "exact": {
+    "count": 32,
+    "releases": 32,
+    "graph": 32,
+    "all_points": 32,
+    "nearest": 1678,
+    "total": 2784,
+    "passed": 32,
+    "reach": 32,
+    "hold": 32,
+    "effort": 32,
+    "stops": {
+      "released": 32
+    },
+    "position_stats": [
+      2.867565127447382e-07,
+      7.284961891778029e-06
+    ],
+    "hold_stats": [
+      2.867565128107543e-07,
+      7.284961891778029e-06
+    ],
+    "effort_stats": [
+      1.274742068648798e-13,
+      1.0683644895681435e-11
+    ],
+    "gain_stats": [
+      3.7192471324942744e-15,
+      2.5979218776228663e-14
+    ]
+  },
+  "micro": {
+    "count": 32,
+    "releases": 29,
+    "graph": 29,
+    "all_points": 29,
+    "nearest": 1678,
+    "total": 2784,
+    "passed": 27,
+    "reach": 29,
+    "hold": 29,
+    "effort": 27,
+    "stops": {
+      "ambiguous observed groups": 1,
+      "edge or motor ambiguity": 2,
+      "released": 29
+    },
+    "position_stats": [
+      2.22730900061497e-05,
+      0.00010488967232114679
+    ],
+    "hold_stats": [
+      3.739921938946634e-05,
+      0.00022041857284154482
+    ],
+    "effort_stats": [
+      0.01150320561426112,
+      0.13879039474099059
+    ],
+    "gain_stats": [
+      0.00015738091696071432,
+      0.0008596668538737307
+    ]
+  }
+}

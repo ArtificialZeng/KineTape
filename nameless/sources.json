@@ -1,0 +1,10 @@
+{
+  "franka_emika_panda/panda.xml": "8d6feb7165a16f4d01e6851061273d4c20fd9c7394049a0471b01df6d88f53fd",
+  "kinova_gen3/gen3.xml": "ea216fdfac9de568ee1d60640069eb79a35a5c6ae3f4f2b0bbe4ee25f08c5b52",
+  "kuka_iiwa_14/iiwa14.xml": "53b14906f28f8a4f3e15d21c788e86342c91421e1e2b3e419ac975b254d0886c",
+  "rethink_robotics_sawyer/sawyer.xml": "3ea49040cbe801066734eb86add29d98f413fab00cebf839c132c3cf2b4d12ca",
+  "ufactory_lite6/lite6.xml": "01787a9d6d085587834ae08eef3aeebfbc7239c6f899a1228603261f012559fd",
+  "unitree_go2/go2.xml": "554e7b8c08a455487850f3566c96f74f17c6566f636b0a6034e7a87044e6df7b",
+  "universal_robots_ur10e/ur10e.xml": "652f767d62c2c1b1833c17422c95971df0774c204cfadf56d913e60c1cbab4fc",
+  "universal_robots_ur5e/ur5e.xml": "50732681b30c30ff43d4b54cf8706692ba4d51544859436a4d479d4a30e57898"
+}
