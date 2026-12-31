@@ -21,7 +21,7 @@ def design(seed):
     raw = []
     for i in selected:
         for t in [True, False] if fallback else [True]:
-            r = {keys[0]: int(round(P[i] * 100)), keys[1 + i if t else -1]: int(q[i])}
+            r = {keys[0]: round(P[i] * 100), keys[1 + i if t else -1]: int(q[i])}
             raw.append((r, i, t))
     rng.shuffle(raw)
     box = [None] * (M + 2)
@@ -37,15 +37,29 @@ def design(seed):
     )
 
 
-def run(seed):
+def run(seed, complete=False):
     q, keys, rows, box, actions, fallback = design(seed)
     # No key permutation, mechanical state, or station type goes to solve().
     menu = Menu(rows, box, require_terms=True)
     plan = menu.solve()
     plain = Menu(rows, box).solve()
+    extend = complete and plan is None
+    if extend:
+        if fallback:
+            raise ValueError("use the no-reference branch")
+        relaxed = Menu(rows, box, require_terms=True, defer=1)
+        policy = relaxed.solve()
+        if policy is None:
+            raise ValueError("no deferred policy")
     rng = np.random.default_rng(1981 * seed)
     g = rng.uniform(CENTERS.min(), CENTERS.max())
     x = rng.uniform(-DELTA, DELTA, M)
+    if complete and seed < 81024:
+        stations = sorted(j for j, _ in actions)
+        t = int(rng.integers(len(stations) - 1))
+        a, b = stations[t : t + 2]
+        g = q[b] - P[a]
+        x[b] = DELTA if seed % 4 == 1 else -DELTA
     plant = Fixture(g, x, seed, q)
     reads = {}
     bounds = []
@@ -61,7 +75,20 @@ def run(seed):
             reads[k] = float(np.clip(400 * y, a, b))
         steps.append(items)
 
-    if plan is None:
+    if extend:
+        if policy["depth"]:
+            first = policy["first"]
+            measure(0, [first])
+            mode, j = lookup(policy, reads[first])
+            if mode == "read":
+                measure(1, [j])
+        selected = relaxed.winner(reads)
+        if selected is None:
+            raise ValueError("uncertified choice")
+        pending = menu.need[selected].difference(reads)
+        if pending:
+            measure(len(steps), sorted(pending))
+    elif plan is None:
         # Deliberately simple fallback. No claim that this query count is minimal.
         measure(0, sorted(set().union(*menu.need)))
     elif plan["depth"]:
@@ -71,6 +98,11 @@ def run(seed):
         if mode == "read":
             measure(1, [j])
     pick = menu.winner(reads)
+    if extend:
+        # The decision stays committed, the final read only fills in its force.
+        if not menu.need[selected].issubset(reads):
+            raise ValueError("missing force term")
+        pick = selected
     if pick is None:
         raise ValueError("no executable decision")
     s, t = actions[pick]
@@ -85,6 +117,7 @@ def run(seed):
         "keys": keys,
         "actions": actions,
         "first": steps[0],
+        **({"steps": steps, "deferred": extend and bool(pending)} if complete else {}),
         "queries": len(reads),
         "reads": reads,
         "g": g,

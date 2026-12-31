@@ -19,6 +19,7 @@ class Menu:
     box: list
     eps: int = 0
     require_terms: bool = False
+    defer: int = 0
 
     def __post_init__(self):
         numbers = (
@@ -63,7 +64,7 @@ class Menu:
             (
                 a
                 for a, r in enumerate(self.rows)
-                if self.need[a].issubset(observed)
+                if len(self.need[a].difference(observed)) <= self.defer
                 and all(hi[i] + p <= rivals[i] + self.eps for i, p in r.items())
             ),
             None,
