@@ -1,0 +1,82 @@
+[
+  {
+    "name": "01_full",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 172.68,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "02_frame",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 151.33,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "03_hypergraph",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 161.81,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "04_convex",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 124.07,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "05_drift",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 208.51,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "06_tolerance",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 100.38,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "07_effort",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 126.91,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "08_zeros",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 140.65,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "09_diagnostic",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 153.45,
+    "exit": 0,
+    "fallback_metadata": true
+  },
+  {
+    "name": "10_timing",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "elapsed_seconds": 132.26,
+    "exit": 0,
+    "fallback_metadata": true
+  }
+]

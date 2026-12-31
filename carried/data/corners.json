@@ -1,0 +1,4346 @@
+[
+  [
+    {
+      "seed": 65000,
+      "L": 8,
+      "jump": 202,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.017315801882349102,
+        "tilt_deg": 0.008377951885478956,
+        "min_contacts": 6,
+        "peak_command": 17.565149429745976,
+        "min_normal_N": 6.331718152672628,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002528036964764002,
+        "max_edge_or_diag_error": 4.114908973489037,
+        "changed_at": 0.202,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.331718152672628
+      },
+      "task": {
+        "height_mm": 0.0568239777314003,
+        "tilt_deg": 0.033291719186480356,
+        "min_contacts": 4,
+        "peak_command": 11.879575268573525,
+        "min_normal_N": 9.651018272099062,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65000,
+      "L": 8,
+      "jump": 202,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.017071409506415336,
+        "tilt_deg": 0.01181403300252098,
+        "min_contacts": 4,
+        "peak_command": 17.56514851935878,
+        "min_normal_N": 8.480986997461706,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00025280370478242276,
+        "max_edge_or_diag_error": 4.115121215730596,
+        "changed_at": 0.202,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.548107865089783
+      },
+      "task": {
+        "height_mm": 0.056825258052027594,
+        "tilt_deg": 0.033292772082399384,
+        "min_contacts": 4,
+        "peak_command": 11.879575268559927,
+        "min_normal_N": 9.651017814777429,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65001,
+      "L": 12,
+      "jump": 190,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.020679375564019997,
+        "tilt_deg": 0.006844284915889649,
+        "min_contacts": 2,
+        "peak_command": 21.607660888878996,
+        "min_normal_N": 0.7886258809266211,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002224806993120776,
+        "max_edge_or_diag_error": 5.181492597412671,
+        "changed_at": 0.19,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 0.7886258809266211
+      },
+      "task": {
+        "height_mm": 0.022316332110541848,
+        "tilt_deg": 0.019027882582694833,
+        "min_contacts": 4,
+        "peak_command": 13.295058102612836,
+        "min_normal_N": 9.687576712227598,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65001,
+      "L": 12,
+      "jump": 190,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.02771914445977297,
+        "tilt_deg": 0.0036770316660573567,
+        "min_contacts": 4,
+        "peak_command": 19.429945600734293,
+        "min_normal_N": 8.206951331404483,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003996519280362598,
+        "max_edge_or_diag_error": 5.181489855798986,
+        "changed_at": 0.19,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.206951331404483
+      },
+      "task": {
+        "height_mm": 0.022317487051344564,
+        "tilt_deg": 0.019027430449633183,
+        "min_contacts": 4,
+        "peak_command": 13.295058102617077,
+        "min_normal_N": 9.68757729366128,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65002,
+      "L": 8,
+      "jump": 211,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01911278092218971,
+        "tilt_deg": 0.013375096438115597,
+        "min_contacts": 9,
+        "peak_command": 18.753543928128902,
+        "min_normal_N": 8.898925160928139,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00024300912019814547,
+        "max_edge_or_diag_error": 2.417103092450361,
+        "changed_at": 0.211,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.898925160928139
+      },
+      "task": {
+        "height_mm": 0.055312861023532056,
+        "tilt_deg": 0.04042993025987544,
+        "min_contacts": 4,
+        "peak_command": 12.492945406501878,
+        "min_normal_N": 10.372140487729894,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65002,
+      "L": 8,
+      "jump": 211,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.021874036328542457,
+        "tilt_deg": 0.012541268274502507,
+        "min_contacts": 4,
+        "peak_command": 18.753543926682518,
+        "min_normal_N": 8.078949506660862,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00024300923588493895,
+        "max_edge_or_diag_error": 2.417083083752118,
+        "changed_at": 0.211,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.281986302470546
+      },
+      "task": {
+        "height_mm": 0.05531237485643242,
+        "tilt_deg": 0.04042994137676869,
+        "min_contacts": 4,
+        "peak_command": 12.492942814102218,
+        "min_normal_N": 10.372140449395769,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65003,
+      "L": 12,
+      "jump": 275,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.017196216430981348,
+        "tilt_deg": 0.0025455804392872238,
+        "min_contacts": 0,
+        "peak_command": 23.986505362095027,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002768832875690297,
+        "max_edge_or_diag_error": 4.523965013689008,
+        "changed_at": 0.275,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          277
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.04019087869007454,
+        "tilt_deg": 0.01906323299994988,
+        "min_contacts": 4,
+        "peak_command": 13.878561744536047,
+        "min_normal_N": 10.426991071880176,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65003,
+      "L": 12,
+      "jump": 275,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.014058839007652368,
+        "tilt_deg": 0.005252337787403718,
+        "min_contacts": 4,
+        "peak_command": 23.986505340975622,
+        "min_normal_N": 9.242541692694019,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003840608435439208,
+        "max_edge_or_diag_error": 4.5240864206210745,
+        "changed_at": 0.275,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.093676724750523
+      },
+      "task": {
+        "height_mm": 0.04019054457284066,
+        "tilt_deg": 0.019063464164064903,
+        "min_contacts": 4,
+        "peak_command": 13.87856174448684,
+        "min_normal_N": 10.42699142912564,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65004,
+      "L": 8,
+      "jump": 243,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.024216763139621456,
+        "tilt_deg": 0.012593646463179805,
+        "min_contacts": 5,
+        "peak_command": 20.533373791743575,
+        "min_normal_N": 3.9671429260283655,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00018152190541997903,
+        "max_edge_or_diag_error": 3.99117103470428,
+        "changed_at": 0.243,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 3.9671429260283655
+      },
+      "task": {
+        "height_mm": 0.06007464727943168,
+        "tilt_deg": 0.06782288425376223,
+        "min_contacts": 4,
+        "peak_command": 12.945947016617533,
+        "min_normal_N": 7.167650810199322,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65004,
+      "L": 8,
+      "jump": 243,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.016668514364499842,
+        "tilt_deg": 0.014546143594088928,
+        "min_contacts": 4,
+        "peak_command": 19.333942301097885,
+        "min_normal_N": 5.254413041532262,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.000304552504814648,
+        "max_edge_or_diag_error": 3.9911193410205215,
+        "changed_at": 0.243,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.485395039540646
+      },
+      "task": {
+        "height_mm": 0.060074153085634685,
+        "tilt_deg": 0.06782034238962312,
+        "min_contacts": 4,
+        "peak_command": 12.945947791790658,
+        "min_normal_N": 7.167652185233225,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65005,
+      "L": 12,
+      "jump": 182,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.025590597294032624,
+        "tilt_deg": 0.003182241185123783,
+        "min_contacts": 0,
+        "peak_command": 21.396801760978704,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00024111569133999922,
+        "max_edge_or_diag_error": 4.126237029759778,
+        "changed_at": 0.182,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          184
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.053969128556485835,
+        "tilt_deg": 0.01991944945419092,
+        "min_contacts": 4,
+        "peak_command": 16.14049106426395,
+        "min_normal_N": 10.04702709162164,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65005,
+      "L": 12,
+      "jump": 182,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.016676006223660667,
+        "tilt_deg": 0.007698334118951331,
+        "min_contacts": 4,
+        "peak_command": 21.396801760800656,
+        "min_normal_N": 9.508266890455209,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00038049709257093056,
+        "max_edge_or_diag_error": 4.126141161460964,
+        "changed_at": 0.182,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.508266890455209
+      },
+      "task": {
+        "height_mm": 0.053969963819705535,
+        "tilt_deg": 0.01991985470071193,
+        "min_contacts": 4,
+        "peak_command": 16.140491064266236,
+        "min_normal_N": 10.047027153495012,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65006,
+      "L": 8,
+      "jump": 268,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.018982542394171964,
+        "tilt_deg": 0.010084847268999397,
+        "min_contacts": 6,
+        "peak_command": 23.31631557932276,
+        "min_normal_N": 7.612121215716361,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00021198166076485947,
+        "max_edge_or_diag_error": 2.2169123137229008,
+        "changed_at": 0.268,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.612121215716361
+      },
+      "task": {
+        "height_mm": 0.06453787001932387,
+        "tilt_deg": 0.02376819036234655,
+        "min_contacts": 4,
+        "peak_command": 17.202022322673944,
+        "min_normal_N": 9.90360971422931,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65006,
+      "L": 8,
+      "jump": 268,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.019163463168506145,
+        "tilt_deg": 0.011114264799668963,
+        "min_contacts": 4,
+        "peak_command": 23.316315572071424,
+        "min_normal_N": 8.299225667786756,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00021660343583151942,
+        "max_edge_or_diag_error": 2.216991020443402,
+        "changed_at": 0.268,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.492233385739382
+      },
+      "task": {
+        "height_mm": 0.06453780977547924,
+        "tilt_deg": 0.02376839227729057,
+        "min_contacts": 4,
+        "peak_command": 17.202023027621223,
+        "min_normal_N": 9.903610348151473,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65007,
+      "L": 12,
+      "jump": 285,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02319371169082901,
+        "tilt_deg": 0.003629332095552699,
+        "min_contacts": 0,
+        "peak_command": 19.33311754628342,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00025763928691979743,
+        "max_edge_or_diag_error": 4.5493583022833946,
+        "changed_at": 0.28500000000000003,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          287
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.08652939544401272,
+        "tilt_deg": 0.02454398647462029,
+        "min_contacts": 4,
+        "peak_command": 14.419273716651515,
+        "min_normal_N": 8.558641851370266,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65007,
+      "L": 12,
+      "jump": 285,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.008767414936133866,
+        "tilt_deg": 0.0035231996652142442,
+        "min_contacts": 4,
+        "peak_command": 19.333117589308756,
+        "min_normal_N": 8.181279445157164,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002576392867676969,
+        "max_edge_or_diag_error": 4.549315788865897,
+        "changed_at": 0.28500000000000003,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.427176732480262
+      },
+      "task": {
+        "height_mm": 0.08653185020963267,
+        "tilt_deg": 0.024544728703470162,
+        "min_contacts": 4,
+        "peak_command": 14.419273716665744,
+        "min_normal_N": 8.55864093973973,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65008,
+      "L": 8,
+      "jump": 214,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02031423234694074,
+        "tilt_deg": 0.008890678035360618,
+        "min_contacts": 10,
+        "peak_command": 20.98779051715704,
+        "min_normal_N": 9.731385889241913,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019110212753847833,
+        "max_edge_or_diag_error": 2.537344383939285,
+        "changed_at": 0.214,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.01136876019556
+      },
+      "task": {
+        "height_mm": 0.023589482868791034,
+        "tilt_deg": 0.04207222422174065,
+        "min_contacts": 4,
+        "peak_command": 13.619308318458357,
+        "min_normal_N": 11.083603295628066,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65008,
+      "L": 8,
+      "jump": 214,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.02031819142468,
+        "tilt_deg": 0.014447076073156973,
+        "min_contacts": 4,
+        "peak_command": 20.987789016209422,
+        "min_normal_N": 9.748851332240893,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002481314225795117,
+        "max_edge_or_diag_error": 2.5374919685531268,
+        "changed_at": 0.214,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.396967641502128
+      },
+      "task": {
+        "height_mm": 0.023586186889253125,
+        "tilt_deg": 0.0420713873710628,
+        "min_contacts": 4,
+        "peak_command": 13.619308453631144,
+        "min_normal_N": 11.08360338788364,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65009,
+      "L": 12,
+      "jump": 142,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.017318531020313332,
+        "tilt_deg": 0.007598311692713919,
+        "min_contacts": 0,
+        "peak_command": 21.383916984103642,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00028687643640723515,
+        "max_edge_or_diag_error": 2.7385617556340094,
+        "changed_at": 0.14200000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          144
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.05301545709604505,
+        "tilt_deg": 0.04140393075633336,
+        "min_contacts": 4,
+        "peak_command": 14.815005220861405,
+        "min_normal_N": 10.096322939881166,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65009,
+      "L": 12,
+      "jump": 142,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.012642255486638998,
+        "tilt_deg": 0.004623871737788143,
+        "min_contacts": 4,
+        "peak_command": 20.069713436313243,
+        "min_normal_N": 9.25429420497847,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002870088983379926,
+        "max_edge_or_diag_error": 2.738590187567411,
+        "changed_at": 0.14200000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.25429420497847
+      },
+      "task": {
+        "height_mm": 0.05301631974155563,
+        "tilt_deg": 0.041405092927165425,
+        "min_contacts": 4,
+        "peak_command": 14.815004744112835,
+        "min_normal_N": 10.09632316018174,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65010,
+      "L": 8,
+      "jump": 131,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.019945817042961445,
+        "tilt_deg": 0.00801222126599895,
+        "min_contacts": 4,
+        "peak_command": 17.70010235599391,
+        "min_normal_N": 2.869758058276334,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00014553927294325142,
+        "max_edge_or_diag_error": 3.3832438784827445,
+        "changed_at": 0.131,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 2.869758058276334
+      },
+      "task": {
+        "height_mm": 0.025747942133912127,
+        "tilt_deg": 0.03917570884978982,
+        "min_contacts": 4,
+        "peak_command": 11.606664094161042,
+        "min_normal_N": 7.389749733108141,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65010,
+      "L": 8,
+      "jump": 131,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.012974349770655813,
+        "tilt_deg": 0.009815494616335253,
+        "min_contacts": 4,
+        "peak_command": 17.70003521821402,
+        "min_normal_N": 6.374360771923967,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00023645150927209535,
+        "max_edge_or_diag_error": 3.3833416427987686,
+        "changed_at": 0.131,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.355555303928078
+      },
+      "task": {
+        "height_mm": 0.02574893099243497,
+        "tilt_deg": 0.03917631386474682,
+        "min_contacts": 4,
+        "peak_command": 11.606664094195947,
+        "min_normal_N": 7.3897496244080045,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65011,
+      "L": 12,
+      "jump": 280,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01390623666203128,
+        "tilt_deg": 0.00413106159612657,
+        "min_contacts": 9,
+        "peak_command": 23.197078139893247,
+        "min_normal_N": 5.82340267150217,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003167141399122997,
+        "max_edge_or_diag_error": 5.069125721495993,
+        "changed_at": 0.28,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.82340267150217
+      },
+      "task": {
+        "height_mm": 0.025674379727544383,
+        "tilt_deg": 0.022065490282645574,
+        "min_contacts": 4,
+        "peak_command": 15.38503967419033,
+        "min_normal_N": 10.83087550167368,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65011,
+      "L": 12,
+      "jump": 280,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.007435418996393217,
+        "tilt_deg": 0.00623012023849159,
+        "min_contacts": 4,
+        "peak_command": 20.20053334277354,
+        "min_normal_N": 10.31793583032969,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00031668216042235464,
+        "max_edge_or_diag_error": 5.069191197083683,
+        "changed_at": 0.28,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.829452513701389
+      },
+      "task": {
+        "height_mm": 0.025674340553026587,
+        "tilt_deg": 0.0220654626785823,
+        "min_contacts": 4,
+        "peak_command": 15.385039681379283,
+        "min_normal_N": 10.830875802772852,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65012,
+      "L": 8,
+      "jump": 138,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.031137907376833918,
+        "tilt_deg": 0.014967691610575179,
+        "min_contacts": 5,
+        "peak_command": 17.216208434676613,
+        "min_normal_N": 4.894408558075485,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032076192664121095,
+        "max_edge_or_diag_error": 3.3713367985166087,
+        "changed_at": 0.138,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.894408558075485
+      },
+      "task": {
+        "height_mm": 0.06300659975986417,
+        "tilt_deg": 0.0421125172003755,
+        "min_contacts": 4,
+        "peak_command": 13.31896135115688,
+        "min_normal_N": 10.90141212306375,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65012,
+      "L": 8,
+      "jump": 138,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.031137928153762706,
+        "tilt_deg": 0.013603594980737236,
+        "min_contacts": 4,
+        "peak_command": 17.21623395732033,
+        "min_normal_N": 7.397618288619819,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032033933013608795,
+        "max_edge_or_diag_error": 3.371339574139597,
+        "changed_at": 0.138,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.601220297723547
+      },
+      "task": {
+        "height_mm": 0.0630048099189498,
+        "tilt_deg": 0.04211321027898996,
+        "min_contacts": 4,
+        "peak_command": 13.318961351153247,
+        "min_normal_N": 10.901412577915307,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65013,
+      "L": 12,
+      "jump": 227,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.029425940028748876,
+        "tilt_deg": 0.014026707428641611,
+        "min_contacts": 0,
+        "peak_command": 18.74500506025343,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002951777601549743,
+        "max_edge_or_diag_error": 4.290008031030652,
+        "changed_at": 0.227,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          229
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.03846059070708452,
+        "tilt_deg": 0.021682812829687387,
+        "min_contacts": 4,
+        "peak_command": 14.416890793721267,
+        "min_normal_N": 6.973182453779183,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65013,
+      "L": 12,
+      "jump": 227,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.02027015578820457,
+        "tilt_deg": 0.004377152602142772,
+        "min_contacts": 4,
+        "peak_command": 18.74499549261383,
+        "min_normal_N": 6.3120320770497145,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032163053033373856,
+        "max_edge_or_diag_error": 4.290076517226112,
+        "changed_at": 0.227,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.3120320770497145
+      },
+      "task": {
+        "height_mm": 0.038460175205548564,
+        "tilt_deg": 0.02168260500284994,
+        "min_contacts": 4,
+        "peak_command": 14.41689064677299,
+        "min_normal_N": 6.973183190952351,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65014,
+      "L": 8,
+      "jump": 159,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.017491111349000887,
+        "tilt_deg": 0.005668396106965152,
+        "min_contacts": 9,
+        "peak_command": 16.768324710462828,
+        "min_normal_N": 7.211510561590055,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019680378828090817,
+        "max_edge_or_diag_error": 3.4661218370251845,
+        "changed_at": 0.159,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.211510561590055
+      },
+      "task": {
+        "height_mm": 0.030594397721038502,
+        "tilt_deg": 0.022150026082118173,
+        "min_contacts": 4,
+        "peak_command": 12.694493207291062,
+        "min_normal_N": 9.254540574138165,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65014,
+      "L": 8,
+      "jump": 159,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.022172651911053776,
+        "tilt_deg": 0.013036563237331026,
+        "min_contacts": 4,
+        "peak_command": 16.76832471034317,
+        "min_normal_N": 7.660039895812539,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019679215487533597,
+        "max_edge_or_diag_error": 3.46612170288563,
+        "changed_at": 0.159,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.673944271809199
+      },
+      "task": {
+        "height_mm": 0.030594083022285334,
+        "tilt_deg": 0.02214963341607034,
+        "min_contacts": 4,
+        "peak_command": 12.694493563410036,
+        "min_normal_N": 9.2545421589071,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65015,
+      "L": 12,
+      "jump": 188,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.019423768907921024,
+        "tilt_deg": 0.009475887969480571,
+        "min_contacts": 0,
+        "peak_command": 24.899411529223517,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00025086640478111377,
+        "max_edge_or_diag_error": 3.635383357936348,
+        "changed_at": 0.188,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          190
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.04428343274547053,
+        "tilt_deg": 0.024883053813970334,
+        "min_contacts": 4,
+        "peak_command": 13.526259959667657,
+        "min_normal_N": 7.547021616360867,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65015,
+      "L": 12,
+      "jump": 188,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.016025474663422523,
+        "tilt_deg": 0.004261549864798355,
+        "min_contacts": 4,
+        "peak_command": 21.08405375591024,
+        "min_normal_N": 7.012813922614162,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00033326903809705044,
+        "max_edge_or_diag_error": 3.6354196149269455,
+        "changed_at": 0.188,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.479393766373286
+      },
+      "task": {
+        "height_mm": 0.044283141654964664,
+        "tilt_deg": 0.024884051467274484,
+        "min_contacts": 4,
+        "peak_command": 13.526260401134895,
+        "min_normal_N": 7.547021253256546,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65016,
+      "L": 8,
+      "jump": 296,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.016062102345136553,
+        "tilt_deg": 0.010895251237963654,
+        "min_contacts": 5,
+        "peak_command": 22.408556039156018,
+        "min_normal_N": 5.485322364035916,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.000283293685378494,
+        "max_edge_or_diag_error": 3.875470109274545,
+        "changed_at": 0.296,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.485322364035916
+      },
+      "task": {
+        "height_mm": 0.032537550669349546,
+        "tilt_deg": 0.03444987998680412,
+        "min_contacts": 4,
+        "peak_command": 14.742391135152214,
+        "min_normal_N": 7.14849733425398,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65016,
+      "L": 8,
+      "jump": 296,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.016058778465312396,
+        "tilt_deg": 0.010891617244003069,
+        "min_contacts": 4,
+        "peak_command": 22.408556028865263,
+        "min_normal_N": 6.047314824327913,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.000283293618299707,
+        "max_edge_or_diag_error": 3.8753547308375005,
+        "changed_at": 0.296,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.332944142179456
+      },
+      "task": {
+        "height_mm": 0.03253599479292185,
+        "tilt_deg": 0.03444942691311958,
+        "min_contacts": 4,
+        "peak_command": 14.742390912272146,
+        "min_normal_N": 7.148496908815598,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65017,
+      "L": 12,
+      "jump": 152,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.021533037541418554,
+        "tilt_deg": 0.0072478840681409855,
+        "min_contacts": 0,
+        "peak_command": 19.444341449481968,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002657428623358271,
+        "max_edge_or_diag_error": 3.6423921506176384,
+        "changed_at": 0.152,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          154
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.042990748118094946,
+        "tilt_deg": 0.023612462291310227,
+        "min_contacts": 4,
+        "peak_command": 17.22319149035335,
+        "min_normal_N": 9.986660485814703,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65017,
+      "L": 12,
+      "jump": 152,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.028691272263882406,
+        "tilt_deg": 0.003507687664615473,
+        "min_contacts": 4,
+        "peak_command": 19.245776854910517,
+        "min_normal_N": 8.493208332706129,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003630580727460586,
+        "max_edge_or_diag_error": 3.642478337994703,
+        "changed_at": 0.152,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.493208332706129
+      },
+      "task": {
+        "height_mm": 0.042989736398019174,
+        "tilt_deg": 0.023612843153066426,
+        "min_contacts": 4,
+        "peak_command": 17.223191844314297,
+        "min_normal_N": 9.986660395143597,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65018,
+      "L": 8,
+      "jump": 245,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.017905808020385328,
+        "tilt_deg": 0.012102840985995015,
+        "min_contacts": 6,
+        "peak_command": 24.40414839654415,
+        "min_normal_N": 3.172499345987073,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00028302856172612856,
+        "max_edge_or_diag_error": 2.920080878957208,
+        "changed_at": 0.245,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 3.172499345987073
+      },
+      "task": {
+        "height_mm": 0.01859917912576392,
+        "tilt_deg": 0.05264821105926109,
+        "min_contacts": 4,
+        "peak_command": 14.152215253500033,
+        "min_normal_N": 7.974779974284128,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65018,
+      "L": 8,
+      "jump": 245,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.014434590347486842,
+        "tilt_deg": 0.012154920495986371,
+        "min_contacts": 4,
+        "peak_command": 24.40414695994817,
+        "min_normal_N": 6.600167371548386,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00028287869743337524,
+        "max_edge_or_diag_error": 2.919771158207311,
+        "changed_at": 0.245,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.381050378915039
+      },
+      "task": {
+        "height_mm": 0.01859853782743698,
+        "tilt_deg": 0.05264563848441998,
+        "min_contacts": 4,
+        "peak_command": 14.15221584074173,
+        "min_normal_N": 7.974780607856924,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65019,
+      "L": 12,
+      "jump": 282,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02293031631472875,
+        "tilt_deg": 0.0030756389458244764,
+        "min_contacts": 3,
+        "peak_command": 21.018767991133938,
+        "min_normal_N": 2.2166465999692395,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00028872610387331576,
+        "max_edge_or_diag_error": 3.5688791564830353,
+        "changed_at": 0.28200000000000003,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 2.2166465999692395
+      },
+      "task": {
+        "height_mm": 0.029464531236048086,
+        "tilt_deg": 0.03116914903078187,
+        "min_contacts": 4,
+        "peak_command": 18.220694598017623,
+        "min_normal_N": 9.559361464256785,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65019,
+      "L": 12,
+      "jump": 282,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.010184963253147272,
+        "tilt_deg": 0.005711069565284763,
+        "min_contacts": 4,
+        "peak_command": 21.018768008650326,
+        "min_normal_N": 9.069512110882798,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003886881272410214,
+        "max_edge_or_diag_error": 3.568895687764325,
+        "changed_at": 0.28200000000000003,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.361200400067347
+      },
+      "task": {
+        "height_mm": 0.02946485901482443,
+        "tilt_deg": 0.03117260102613356,
+        "min_contacts": 4,
+        "peak_command": 18.22069459801446,
+        "min_normal_N": 9.559361214635915,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65020,
+      "L": 8,
+      "jump": 205,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01362607193566151,
+        "tilt_deg": 0.01729226158391067,
+        "min_contacts": 4,
+        "peak_command": 19.2272308808178,
+        "min_normal_N": 4.295674938373283,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00014273403253617367,
+        "max_edge_or_diag_error": 3.0948427115217783,
+        "changed_at": 0.20500000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.295674938373283
+      },
+      "task": {
+        "height_mm": 0.03444335756404293,
+        "tilt_deg": 0.037275167133871905,
+        "min_contacts": 4,
+        "peak_command": 13.091221882114906,
+        "min_normal_N": 7.657728915651352,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65020,
+      "L": 8,
+      "jump": 205,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.014213290421241642,
+        "tilt_deg": 0.010241633906202977,
+        "min_contacts": 4,
+        "peak_command": 19.227234915414734,
+        "min_normal_N": 6.409091231530659,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00014275200602309468,
+        "max_edge_or_diag_error": 3.094842715401114,
+        "changed_at": 0.20500000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.757300849782958
+      },
+      "task": {
+        "height_mm": 0.03444325048639063,
+        "tilt_deg": 0.037274093999858496,
+        "min_contacts": 4,
+        "peak_command": 13.091221882160509,
+        "min_normal_N": 7.657728817249089,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65021,
+      "L": 12,
+      "jump": 171,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02646220630784374,
+        "tilt_deg": 0.005443162812323004,
+        "min_contacts": 0,
+        "peak_command": 19.748578682212507,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002628158205197906,
+        "max_edge_or_diag_error": 4.019041060363406,
+        "changed_at": 0.171,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          173
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.059538019203282666,
+        "tilt_deg": 0.021775907978333117,
+        "min_contacts": 4,
+        "peak_command": 14.83604403632977,
+        "min_normal_N": 9.154085432843996,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65021,
+      "L": 12,
+      "jump": 171,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.01864012104534768,
+        "tilt_deg": 0.005251980350169776,
+        "min_contacts": 4,
+        "peak_command": 19.748579108227943,
+        "min_normal_N": 8.416977002318204,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00026255895067128776,
+        "max_edge_or_diag_error": 4.019025614746852,
+        "changed_at": 0.171,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.541288956926874
+      },
+      "task": {
+        "height_mm": 0.059538368509789996,
+        "tilt_deg": 0.021776114447604,
+        "min_contacts": 4,
+        "peak_command": 14.836044083607039,
+        "min_normal_N": 9.15408562663982,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65022,
+      "L": 8,
+      "jump": 221,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01309554402877805,
+        "tilt_deg": 0.011336727689422926,
+        "min_contacts": 3,
+        "peak_command": 22.31586238416316,
+        "min_normal_N": 4.427430161705738,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00015025520831823957,
+        "max_edge_or_diag_error": 2.6276978075967463,
+        "changed_at": 0.221,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.427430161705738
+      },
+      "task": {
+        "height_mm": 0.05923453575636117,
+        "tilt_deg": 0.03456421930432073,
+        "min_contacts": 4,
+        "peak_command": 16.144511371873627,
+        "min_normal_N": 7.657348152696266,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65022,
+      "L": 8,
+      "jump": 221,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.01920535361943365,
+        "tilt_deg": 0.010201619019056115,
+        "min_contacts": 4,
+        "peak_command": 22.315863134719223,
+        "min_normal_N": 6.716031597230994,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00023507853478643703,
+        "max_edge_or_diag_error": 2.6277371405201393,
+        "changed_at": 0.221,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.741802050472931
+      },
+      "task": {
+        "height_mm": 0.05923530138257638,
+        "tilt_deg": 0.03456453896023072,
+        "min_contacts": 4,
+        "peak_command": 16.144511240593417,
+        "min_normal_N": 7.657348746411135,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65023,
+      "L": 12,
+      "jump": 276,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.024298205798578554,
+        "tilt_deg": 0.005030346228310456,
+        "min_contacts": 3,
+        "peak_command": 22.382279649038566,
+        "min_normal_N": 2.9190196273670317,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019708697443654444,
+        "max_edge_or_diag_error": 3.569404342600251,
+        "changed_at": 0.276,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 2.9190196273670317
+      },
+      "task": {
+        "height_mm": 0.034496565411622215,
+        "tilt_deg": 0.007494631067421161,
+        "min_contacts": 4,
+        "peak_command": 14.649062216258452,
+        "min_normal_N": 8.962984052213969,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65023,
+      "L": 12,
+      "jump": 276,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.016803578524404728,
+        "tilt_deg": 0.0055787677560128505,
+        "min_contacts": 4,
+        "peak_command": 22.382252007830694,
+        "min_normal_N": 8.243526713691367,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019706543871111926,
+        "max_edge_or_diag_error": 3.569328182913182,
+        "changed_at": 0.276,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.243526713691367
+      },
+      "task": {
+        "height_mm": 0.03449622746975328,
+        "tilt_deg": 0.007495596981390155,
+        "min_contacts": 4,
+        "peak_command": 14.649062229484082,
+        "min_normal_N": 8.962984035717966,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65024,
+      "L": 8,
+      "jump": 279,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02785524409511242,
+        "tilt_deg": 0.018110303261457933,
+        "min_contacts": 4,
+        "peak_command": 19.242085698085766,
+        "min_normal_N": 4.178570509969376,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032109713934524997,
+        "max_edge_or_diag_error": 3.5789049452221207,
+        "changed_at": 0.279,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.178570509969376
+      },
+      "task": {
+        "height_mm": 0.020915806942294057,
+        "tilt_deg": 0.02017504220289965,
+        "min_contacts": 4,
+        "peak_command": 14.002160310392513,
+        "min_normal_N": 7.791941800260529,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65024,
+      "L": 8,
+      "jump": 279,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.01572700140154565,
+        "tilt_deg": 0.010020742869163483,
+        "min_contacts": 4,
+        "peak_command": 19.222592733038002,
+        "min_normal_N": 6.89089309732021,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00033258605791264273,
+        "max_edge_or_diag_error": 3.5788402369169035,
+        "changed_at": 0.279,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.070162995006112
+      },
+      "task": {
+        "height_mm": 0.02091674304828539,
+        "tilt_deg": 0.020174447786397657,
+        "min_contacts": 4,
+        "peak_command": 14.00216050300986,
+        "min_normal_N": 7.791941252929131,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65025,
+      "L": 12,
+      "jump": 289,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01792014912112977,
+        "tilt_deg": 0.005393624513632587,
+        "min_contacts": 1,
+        "peak_command": 22.340703682709012,
+        "min_normal_N": 1.410721965623991,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0001896694308070046,
+        "max_edge_or_diag_error": 4.029869862011083,
+        "changed_at": 0.289,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 1.410721965623991
+      },
+      "task": {
+        "height_mm": 0.05629315783965,
+        "tilt_deg": 0.021448158560322773,
+        "min_contacts": 4,
+        "peak_command": 15.342700813549827,
+        "min_normal_N": 10.559930275561731,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65025,
+      "L": 12,
+      "jump": 289,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.0143878324461999,
+        "tilt_deg": 0.0038106216389512896,
+        "min_contacts": 4,
+        "peak_command": 22.340703712979803,
+        "min_normal_N": 9.762074178279475,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00036929802792018407,
+        "max_edge_or_diag_error": 4.029926518406683,
+        "changed_at": 0.289,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.54348316652965
+      },
+      "task": {
+        "height_mm": 0.05629364862216879,
+        "tilt_deg": 0.021446552037693634,
+        "min_contacts": 4,
+        "peak_command": 15.342700813564607,
+        "min_normal_N": 10.559931136580838,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65026,
+      "L": 8,
+      "jump": 249,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01568781353514237,
+        "tilt_deg": 0.0056454420436695425,
+        "min_contacts": 10,
+        "peak_command": 21.97436399189891,
+        "min_normal_N": 7.343390752680031,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00020144777552455473,
+        "max_edge_or_diag_error": 3.9242495846291376,
+        "changed_at": 0.249,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.124279077030772
+      },
+      "task": {
+        "height_mm": 0.040963761373517815,
+        "tilt_deg": 0.027969771801418387,
+        "min_contacts": 4,
+        "peak_command": 13.048588406505093,
+        "min_normal_N": 8.259719717611704,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65026,
+      "L": 8,
+      "jump": 249,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.017209779830620886,
+        "tilt_deg": 0.011229698479869918,
+        "min_contacts": 4,
+        "peak_command": 21.974364517241764,
+        "min_normal_N": 7.070163220241372,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00021659374843463475,
+        "max_edge_or_diag_error": 3.924284245581134,
+        "changed_at": 0.249,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.261886284940243
+      },
+      "task": {
+        "height_mm": 0.04096297188307951,
+        "tilt_deg": 0.027970144647424144,
+        "min_contacts": 4,
+        "peak_command": 13.048588217096528,
+        "min_normal_N": 8.259720708113118,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65027,
+      "L": 12,
+      "jump": 245,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.026781982684465078,
+        "tilt_deg": 0.004279145189568342,
+        "min_contacts": 0,
+        "peak_command": 22.169473943135866,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003283859970537595,
+        "max_edge_or_diag_error": 4.017959997368166,
+        "changed_at": 0.245,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          247
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.05075945263778581,
+        "tilt_deg": 0.011579067193956561,
+        "min_contacts": 4,
+        "peak_command": 16.292989787353548,
+        "min_normal_N": 10.778899361290817,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65027,
+      "L": 12,
+      "jump": 245,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.012828152384153357,
+        "tilt_deg": 0.0041066157582993435,
+        "min_contacts": 4,
+        "peak_command": 22.16947392878688,
+        "min_normal_N": 10.246932454921371,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003283859969278602,
+        "max_edge_or_diag_error": 4.018095285607274,
+        "changed_at": 0.245,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 10.459484395228761
+      },
+      "task": {
+        "height_mm": 0.05076044516261896,
+        "tilt_deg": 0.011579036290574544,
+        "min_contacts": 4,
+        "peak_command": 16.292989723948132,
+        "min_normal_N": 10.778898939719102,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65028,
+      "L": 8,
+      "jump": 205,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.01586243538354709,
+        "tilt_deg": 0.010583990010923843,
+        "min_contacts": 4,
+        "peak_command": 20.661059141801747,
+        "min_normal_N": 6.856460740127845,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0001944781144154195,
+        "max_edge_or_diag_error": 3.6748405297943236,
+        "changed_at": 0.20500000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.856460740127845
+      },
+      "task": {
+        "height_mm": 0.057599177252266875,
+        "tilt_deg": 0.029207449675249523,
+        "min_contacts": 4,
+        "peak_command": 13.826212988983615,
+        "min_normal_N": 8.42596686338494,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65028,
+      "L": 8,
+      "jump": 205,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.01697305330162352,
+        "tilt_deg": 0.011038286003832458,
+        "min_contacts": 4,
+        "peak_command": 20.66105780136664,
+        "min_normal_N": 7.625444929954366,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00019447805317929223,
+        "max_edge_or_diag_error": 3.674808576327109,
+        "changed_at": 0.20500000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.677481151157032
+      },
+      "task": {
+        "height_mm": 0.057599260457369406,
+        "tilt_deg": 0.0292085873423298,
+        "min_contacts": 4,
+        "peak_command": 13.826213496677282,
+        "min_normal_N": 8.42596721920579,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65029,
+      "L": 12,
+      "jump": 121,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.02478271081022415,
+        "tilt_deg": 0.0052323453723251674,
+        "min_contacts": 0,
+        "peak_command": 19.366240419841315,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00017557172627080675,
+        "max_edge_or_diag_error": 4.134667540525356,
+        "changed_at": 0.121,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          123
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.035846014844222174,
+        "tilt_deg": 0.015529439955527679,
+        "min_contacts": 4,
+        "peak_command": 15.004266693124347,
+        "min_normal_N": 6.897963176699443,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65029,
+      "L": 12,
+      "jump": 121,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.017103876793121697,
+        "tilt_deg": 0.006059025824238315,
+        "min_contacts": 4,
+        "peak_command": 19.298733457552977,
+        "min_normal_N": 6.503314889155921,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00025195636678332356,
+        "max_edge_or_diag_error": 4.134683936966667,
+        "changed_at": 0.121,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.79637830696705
+      },
+      "task": {
+        "height_mm": 0.03584670751904939,
+        "tilt_deg": 0.015529657328123324,
+        "min_contacts": 4,
+        "peak_command": 15.00426669314832,
+        "min_normal_N": 6.897962404775608,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65030,
+      "L": 8,
+      "jump": 160,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.028895040698882768,
+        "tilt_deg": 0.017887022423468086,
+        "min_contacts": 5,
+        "peak_command": 18.742793961953126,
+        "min_normal_N": 4.46791520443388,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002461022232960186,
+        "max_edge_or_diag_error": 3.592666026015536,
+        "changed_at": 0.16,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.46791520443388
+      },
+      "task": {
+        "height_mm": 0.07138087484722527,
+        "tilt_deg": 0.03349980551915785,
+        "min_contacts": 4,
+        "peak_command": 14.979105814165091,
+        "min_normal_N": 9.343978189851663,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65030,
+      "L": 8,
+      "jump": 160,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.021616126844509198,
+        "tilt_deg": 0.01260059112477052,
+        "min_contacts": 4,
+        "peak_command": 18.742793961874035,
+        "min_normal_N": 7.1691282112204755,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002461017781381081,
+        "max_edge_or_diag_error": 3.5928844654105205,
+        "changed_at": 0.16,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.132334649406298
+      },
+      "task": {
+        "height_mm": 0.07138120139993376,
+        "tilt_deg": 0.03349986773967253,
+        "min_contacts": 4,
+        "peak_command": 14.979105785030708,
+        "min_normal_N": 9.343978393290351,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65031,
+      "L": 12,
+      "jump": 219,
+      "correlated": false,
+      "park": false,
+      "survey": {
+        "height_mm": 0.027676840037973993,
+        "tilt_deg": 0.0023805819027881143,
+        "min_contacts": 0,
+        "peak_command": 22.35783098727779,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00022494178720422475,
+        "max_edge_or_diag_error": 3.9133116081189883,
+        "changed_at": 0.219,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          221
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.028497112042363826,
+        "tilt_deg": 0.016044170440035487,
+        "min_contacts": 4,
+        "peak_command": 15.728703733229871,
+        "min_normal_N": 7.534951663929827,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65031,
+      "L": 12,
+      "jump": 219,
+      "correlated": false,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.010261584041111604,
+        "tilt_deg": 0.005766522922863615,
+        "min_contacts": 4,
+        "peak_command": 21.141077883881373,
+        "min_normal_N": 7.1441141945326265,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00026674654283587174,
+        "max_edge_or_diag_error": 3.9132689029657968,
+        "changed_at": 0.219,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.191690793865073
+      },
+      "task": {
+        "height_mm": 0.0284980385636055,
+        "tilt_deg": 0.016044416631623166,
+        "min_contacts": 4,
+        "peak_command": 15.72870373322703,
+        "min_normal_N": 7.534951620985743,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65032,
+      "L": 8,
+      "jump": 203,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.018010194656567502,
+        "tilt_deg": 0.02043282934043057,
+        "min_contacts": 6,
+        "peak_command": 23.34688815843393,
+        "min_normal_N": 7.706125660468951,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002492682184713768,
+        "max_edge_or_diag_error": 3.604277393660709,
+        "changed_at": 0.203,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 7.706125660468951
+      },
+      "task": {
+        "height_mm": 0.05781594511313631,
+        "tilt_deg": 0.03787151228783541,
+        "min_contacts": 4,
+        "peak_command": 19.2765310241737,
+        "min_normal_N": 9.294296168180916,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65032,
+      "L": 8,
+      "jump": 203,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.05024160032172237,
+        "tilt_deg": 0.009894927783550616,
+        "min_contacts": 4,
+        "peak_command": 23.34688816345715,
+        "min_normal_N": 6.181375431937823,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032259466621553656,
+        "max_edge_or_diag_error": 3.6042773788152545,
+        "changed_at": 0.203,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.181375431937823
+      },
+      "task": {
+        "height_mm": 0.05781740241229266,
+        "tilt_deg": 0.03787370700156426,
+        "min_contacts": 4,
+        "peak_command": 19.276531024200317,
+        "min_normal_N": 9.294296727948984,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65033,
+      "L": 12,
+      "jump": 170,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.012908467353571484,
+        "tilt_deg": 0.006980058186947937,
+        "min_contacts": 9,
+        "peak_command": 26.638429603942825,
+        "min_normal_N": 9.237786538114575,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032179848141922207,
+        "max_edge_or_diag_error": 4.533467991473799,
+        "changed_at": 0.17,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 9.237786538114575
+      },
+      "task": {
+        "height_mm": 0.022443150229436992,
+        "tilt_deg": 0.01986068423486682,
+        "min_contacts": 4,
+        "peak_command": 14.8506581953371,
+        "min_normal_N": 11.104373300276324,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65033,
+      "L": 12,
+      "jump": 170,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.047954480938201816,
+        "tilt_deg": 0.005542731439115657,
+        "min_contacts": 4,
+        "peak_command": 26.63842954550278,
+        "min_normal_N": 8.264704593342168,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003217984811272334,
+        "max_edge_or_diag_error": 4.533491389516939,
+        "changed_at": 0.17,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 8.264704593342168
+      },
+      "task": {
+        "height_mm": 0.022443302016630917,
+        "tilt_deg": 0.019860814765308366,
+        "min_contacts": 4,
+        "peak_command": 14.850658343777749,
+        "min_normal_N": 11.104374627284766,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65034,
+      "L": 8,
+      "jump": 208,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.03850339213759546,
+        "tilt_deg": 0.017345595923473733,
+        "min_contacts": 4,
+        "peak_command": 21.787628718998825,
+        "min_normal_N": 5.545421028492751,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002867707912181938,
+        "max_edge_or_diag_error": 3.2176503239184058,
+        "changed_at": 0.20800000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.545421028492751
+      },
+      "task": {
+        "height_mm": 0.023119209157276832,
+        "tilt_deg": 0.030092688985774607,
+        "min_contacts": 4,
+        "peak_command": 13.735615778483117,
+        "min_normal_N": 9.238209624341009,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65034,
+      "L": 8,
+      "jump": 208,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.0503771689654639,
+        "tilt_deg": 0.010984361720868665,
+        "min_contacts": 4,
+        "peak_command": 21.78752189018046,
+        "min_normal_N": 6.176358433758249,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003064789837265991,
+        "max_edge_or_diag_error": 3.217627253329283,
+        "changed_at": 0.20800000000000002,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.176358433758249
+      },
+      "task": {
+        "height_mm": 0.023118616843821604,
+        "tilt_deg": 0.030093059172445844,
+        "min_contacts": 4,
+        "peak_command": 13.735615738281593,
+        "min_normal_N": 9.23821305652388,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65035,
+      "L": 12,
+      "jump": 133,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.020143762239160923,
+        "tilt_deg": 0.004847257606481902,
+        "min_contacts": 4,
+        "peak_command": 28.559867884580697,
+        "min_normal_N": 3.967855272065781,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032642292769180514,
+        "max_edge_or_diag_error": 3.460682322081311,
+        "changed_at": 0.133,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 3.967855272065781
+      },
+      "task": {
+        "height_mm": 0.034930079095538136,
+        "tilt_deg": 0.02769732616682495,
+        "min_contacts": 4,
+        "peak_command": 14.569149701461054,
+        "min_normal_N": 7.446001506883287,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65035,
+      "L": 12,
+      "jump": 133,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.045672000235988386,
+        "tilt_deg": 0.004848055154579883,
+        "min_contacts": 4,
+        "peak_command": 28.559867852763695,
+        "min_normal_N": 4.639410841611914,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00032642292839080156,
+        "max_edge_or_diag_error": 3.4601667003616967,
+        "changed_at": 0.133,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 4.639410841611914
+      },
+      "task": {
+        "height_mm": 0.034930611532479894,
+        "tilt_deg": 0.02769716837637896,
+        "min_contacts": 4,
+        "peak_command": 14.569149701456803,
+        "min_normal_N": 7.446001533739067,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65036,
+      "L": 8,
+      "jump": 164,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.038526570367965196,
+        "tilt_deg": 0.022387026125248254,
+        "min_contacts": 7,
+        "peak_command": 24.73171068552523,
+        "min_normal_N": 5.3974168533264155,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00027712036010152374,
+        "max_edge_or_diag_error": 3.4653992532905704,
+        "changed_at": 0.164,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.3974168533264155
+      },
+      "task": {
+        "height_mm": 0.033328309849152415,
+        "tilt_deg": 0.03589437039450811,
+        "min_contacts": 4,
+        "peak_command": 14.97939327779461,
+        "min_normal_N": 9.46934306525444,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65036,
+      "L": 8,
+      "jump": 164,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.05086915426962685,
+        "tilt_deg": 0.010157228173667597,
+        "min_contacts": 4,
+        "peak_command": 24.7317167780415,
+        "min_normal_N": 6.34086398676161,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0003180127477904193,
+        "max_edge_or_diag_error": 3.465415786337644,
+        "changed_at": 0.164,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.34086398676161
+      },
+      "task": {
+        "height_mm": 0.033328716246880385,
+        "tilt_deg": 0.0358940162964803,
+        "min_contacts": 4,
+        "peak_command": 14.979393270377198,
+        "min_normal_N": 9.469342994125425,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65037,
+      "L": 12,
+      "jump": 170,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.03589153207674001,
+        "tilt_deg": 0.003927497752291601,
+        "min_contacts": 0,
+        "peak_command": 22.6283012626629,
+        "min_normal_N": 0.0,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002154713333850644,
+        "max_edge_or_diag_error": 3.5886929285372844,
+        "changed_at": 0.17,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [
+          172
+        ],
+        "jump_min_N": 0.0
+      },
+      "task": {
+        "height_mm": 0.04206544652959887,
+        "tilt_deg": 0.009356525158096152,
+        "min_contacts": 4,
+        "peak_command": 17.98876266305066,
+        "min_normal_N": 8.552118510608697,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": false
+    },
+    {
+      "seed": 65037,
+      "L": 12,
+      "jump": 170,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.052844757551691324,
+        "tilt_deg": 0.003667496353004975,
+        "min_contacts": 4,
+        "peak_command": 22.62827676057304,
+        "min_normal_N": 5.316517738935023,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002559545754772241,
+        "max_edge_or_diag_error": 3.5886969756347753,
+        "changed_at": 0.17,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.316517738935023
+      },
+      "task": {
+        "height_mm": 0.042065171466480755,
+        "tilt_deg": 0.009356279763918129,
+        "min_contacts": 4,
+        "peak_command": 17.988762218923352,
+        "min_normal_N": 8.5521193228139,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65038,
+      "L": 8,
+      "jump": 161,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.03145831620066791,
+        "tilt_deg": 0.017823999791065966,
+        "min_contacts": 5,
+        "peak_command": 20.19056179617063,
+        "min_normal_N": 6.768381821047362,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00024143136247256614,
+        "max_edge_or_diag_error": 4.070051147429126,
+        "changed_at": 0.161,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.768381821047362
+      },
+      "task": {
+        "height_mm": 0.025256250750810283,
+        "tilt_deg": 0.02806383244548509,
+        "min_contacts": 4,
+        "peak_command": 15.26422770243249,
+        "min_normal_N": 9.323829739373132,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65038,
+      "L": 8,
+      "jump": 161,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.05874122082737826,
+        "tilt_deg": 0.009719151663450748,
+        "min_contacts": 4,
+        "peak_command": 19.993910621334063,
+        "min_normal_N": 5.5982877386121475,
+        "roles": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.00031703677387273643,
+        "max_edge_or_diag_error": 4.07008873123516,
+        "changed_at": 0.161,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.5982877386121475
+      },
+      "task": {
+        "height_mm": 0.025255319046506297,
+        "tilt_deg": 0.02806347014309166,
+        "min_contacts": 4,
+        "peak_command": 15.264228381718429,
+        "min_normal_N": 9.323829889413396,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ],
+  [
+    {
+      "seed": 65039,
+      "L": 12,
+      "jump": 216,
+      "correlated": true,
+      "park": false,
+      "survey": {
+        "height_mm": 0.011760332147454922,
+        "tilt_deg": 0.005387084096089463,
+        "min_contacts": 9,
+        "peak_command": 22.107907721867107,
+        "min_normal_N": 6.343991380346259,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002721934051261865,
+        "max_edge_or_diag_error": 4.39274814785017,
+        "changed_at": 0.216,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 6.343991380346259
+      },
+      "task": {
+        "height_mm": 0.03861659417388197,
+        "tilt_deg": 0.011958018306742505,
+        "min_contacts": 4,
+        "peak_command": 14.94202660426806,
+        "min_normal_N": 8.83094905213903,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    },
+    {
+      "seed": 65039,
+      "L": 12,
+      "jump": 216,
+      "correlated": true,
+      "park": "corners",
+      "survey": {
+        "height_mm": 0.05695031924076582,
+        "tilt_deg": 0.0032259627641749063,
+        "min_contacts": 4,
+        "peak_command": 19.117984150524393,
+        "min_normal_N": 5.257832569048988,
+        "roles": [
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "contaminated": 0,
+        "max_pose_error": 0.0002721936589553664,
+        "max_edge_or_diag_error": 4.3927777885151045,
+        "changed_at": 0.216,
+        "scan_end": 1.8999999999999015,
+        "lost_ticks": [],
+        "jump_min_N": 5.257832569048988
+      },
+      "task": {
+        "height_mm": 0.038616434720799286,
+        "tilt_deg": 0.011957411077628382,
+        "min_contacts": 4,
+        "peak_command": 14.942026550258417,
+        "min_normal_N": 8.830949157906035,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "success": true
+    }
+  ]
+]

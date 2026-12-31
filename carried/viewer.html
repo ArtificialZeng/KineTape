@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape · 带载自标定 / Loaded identification</title>
+<style>
+/* SHARED */
+:root{--cyan:#70edce;--dim:#a8bac9}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1280px}.logo{letter-spacing:.2px}.logo i{font-size:15px}header{padding-bottom:12px}
+.links{display:flex;align-items:center;gap:18px;font-size:13px}
+h1{font-size:clamp(25px,3vw,36px);margin:0 0 5px}
+.hero{display:flex;align-items:center;justify-content:space-between;margin:22px 0 19px;gap:15px}
+.hero p{font-size:14px}.layout{grid-template-columns:minmax(0,1fr) 344px}
+.stage{min-height:400px}.stage .tag{font-family:inherit}.badge,.tag,.phase{background:#0c1922ba;padding:5px 8px;border-radius:5px}
+.phase{color:var(--cyan);font-size:12px}.badge{top:16px;left:13px}.phase{top:15px;right:14px}.tag{left:13px;bottom:13px}
+#time{font-size:12px}.stats{padding:15px 18px}.stats .segment{margin:0 0 12px}
+#height{font-size:33px}#angle,#touch,#force{font:13px var(--mono)}.line{padding-top:6px}
+.map{padding:15px 18px 12px}.map p{line-height:1.45;margin:8px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.tiles button{padding:6px 5px;border:1px solid var(--line);display:flex;align-items:center;flex-direction:column;font-size:11px;gap:3px}
+.tiles button[aria-pressed=true]{border-color:var(--cyan);background:#143832;color:var(--cyan)}
+.tiles canvas{width:100%;height:auto;aspect-ratio:1}
+#graph{height:122px}.compare{margin-top:14px}.compare .sidehead{font-size:14px}
+#guard{margin-top:16px;padding:18px 22px}
+#guard h2{margin:1px 0 3px;font-size:19px}.bar{margin-top:11px;display:grid;grid-template-columns:130px 1fr 65px;align-items:center;gap:10px;font-size:14px}.cells{display:flex;gap:3px}.cells span{flex:1;height:23px;border-radius:3px;background:#814931}.cells .yes{background:var(--cyan)}.cells span:nth-child(33){margin-left:10px}
+#guard p{font-size:13px}#guard strong{font:16px var(--mono)}
+#lang{border:1px solid var(--line);padding:5px 10px}
+@media(max-width:970px){.layout{grid-template-columns:1fr}.hero{flex-wrap:wrap}.stage{min-height:clamp(330px,58vw,465px)}.tiles button{max-width:85px}.bar{grid-template-columns:120px 1fr 50px}}
+@media(max-width:635px){.layout{grid-template-columns:1fr}.stage{min-height:282px}.phase{font-size:10px}.hero{margin:14px 0}.hero .segment{width:100%}.hero button{flex:1}.hero p{font-size:13px}.stage .tag{font-size:10px}.logo i{display:none}.links{gap:8px}.bar{grid-template-columns:1fr 50px;gap:4px}.cells{grid-row:2;grid-column:1/3;gap:2px}.cells span{height:17px}#guard{padding:13px}#guard .sidehead{flex-wrap:wrap}.segment button{padding:7px 11px}.legend{font-size:10px}.compare .label{font-size:10px}}
+</style>
+<main>
+<header><div class="logo"><b></b>KineTape <i> / Physical AI</i></div><div class="links"><a href="../carried/loaded.pdf">PDF ↗</a><a href="https://github.com/ArtificialZeng/KineTape/tree/main/carried">GitHub ↗</a><button id="lang">EN</button></div></header>
+<div class="hero">
+<div><h1 id="title"></h1><p id="caption"></p></div>
+<div class="segment"><button id="study"></button><button id="task"></button></div>
+</div>
+<div class="layout">
+<section class="panel scene">
+<div class="stage"><canvas id="world" aria-label="Loaded pad array, recorded 3D replay"></canvas>
+<div class="badge">MuJoCo 4.2 &nbsp; / &nbsp; 62000</div><div class="phase" id="phase"></div><div class="tag" id="tag"></div><div class="hint" id="hint"></div></div>
+<div class="controls"><button id="play" aria-label="Play or pause">▶</button><input id="seek" type="range" min="0" max="957" aria-label="Time"><span id="time"></span><button id="speed">0.5×</button></div>
+</section>
+<aside>
+<section class="panel stats">
+<div class="segment"><button id="prev"></button><button id="post"></button></div>
+<div class="line"><span id="errname"></span><span>± 0.1 mm</span></div>
+<div class="data"><span id="height"></span><em>mm</em></div>
+<div class="line"><span id="lname"></span><span id="force"></span></div>
+<div class="line"><span id="aname"></span><span id="angle"></span></div>
+<div class="line"><span id="cname"></span><span id="touch"></span></div>
+</section>
+<section class="panel map">
+<div class="sidehead"><span id="mapname"></span><small>4 × 64</small></div>
+<div class="tiles" id="tiles"></div>
+<p id="explain"></p>
+</section></aside></div>
+<section class="panel compare">
+<div class="sidehead"><div><span id="chartname"></span> <span class="label">mm</span></div><div class="legend"><span class="old" id="oldpeak"></span><span class="new" id="newpeak"></span></div></div>
+<canvas id="graph" aria-label="Signed plate height error versus time"></canvas></section>
+<section class="panel" id="guard">
+<div class="sidehead"><h2 id="gtitle"></h2>
+<div class="segment"><button id="flat"></button><button id="corners"></button></div></div>
+<p id="gcaption"></p>
+<div class="bar"><span id="refname"></span><div class="cells" id="start"></div><strong id="startSum"></strong></div>
+<div class="bar"><span id="altname"></span><div class="cells" id="end"></div><strong id="endSum"></strong></div>
+<p id="note"></p>
+</section>
+<footer><span id="credit"></span><span>ArtificialZeng / KineTape</span></footer>
+</main>
+<script>
+const rec=/* DATA */;
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t, cyan='#77f0cf',orange='#ffae76',tau=2*Math.PI
+const series=[[...rec.survey,...rec.stale],[...rec.survey,...rec.updated]]
+const windows=[.410,.830,1.25,1.67]
+let en=new URLSearchParams(location.search).get('lang')==='en'||(!location.search&&!navigator.language.startsWith('zh')), t=154,az=-.62,mode=1,guard=1,playing=false,speed=.5,last=0
+const tr=(zh,eng)=>en?eng:zh
+function selected(id,on){$(id).setAttribute('aria-pressed',!!on)}
+/* PROJECTION */
+function plot(){
+ const [c,w,h]=setup('graph'),x=i=>33+(w-48)*i/957,y=z=>6+(h-30)*(2.3-z)/3.55
+ c.font='11px ui-monospace,monospace';c.fillStyle='#92adbc';c.textAlign='right'
+ for(const j of [-1,0,1,2]){
+  line(c,[x(0),y(j)],[x(957),y(j)],'#314652');c.fillText(String(j),24,y(j)+3)
+ }
+ c.textAlign='center'
+ for(const u of windows){c.fillStyle='#5edfbe33';c.fillRect(x(u*200-14),4,x(13)-x(0),h-25)}
+ for(const u of [.27,1.67,2.39,3.11,3.83,4.55]){
+  line(c,[x(u*200),4],[x(u*200),h-21],'#425466');c.fillStyle='#a0b7c6'
+  c.fillText(u.toFixed(2),x(u*200),h-4)
+ }
+ series.forEach((a,j)=>{
+ const color=j?cyan:orange;poly(c,a.map((v,i)=>[x(i),y(v[1])]),null,color,1.8,false)
+ oval(c,x(t),y(a[t][1]),3.5,3.5,color)
+ })
+ line(c,[x(t),4],[x(t),h-21],'#f4fbffad',1.15)
+}
+function tile(k){
+ const b=document.createElement('button'),c=document.createElement('canvas')
+ c.width=c.height=144;b.appendChild(c);const ctx=c.getContext('2d')
+ for(let i=0;i<64;i++){const h=rec.P[i][k];ctx.fillStyle=h===1?cyan:h===0?'#354e64':h<0?'#ac7761':'#b3d0e9'
+ ctx.fillRect(i%8*18+1,Math.floor(i/8)*18+1,15,15)}
+ b.append('0'+(k+1));b.onclick=()=>jump(Math.round(200*windows[k])-7);$('tiles').append(b)
+}
+function showGuard(){
+ const pairs=rec.pairs[guard]
+ selected('flat',!guard);selected('corners',guard)
+ put('gtitle',tr('同一场突变，两种停驻姿态','One sudden change, two standby poses'))
+ put('gcaption',tr('每列是同一台平台。前 32 组各弹簧独立变化，最后 8 组接地弹簧同时变硬。青色达标，棕色失败。','Each column pairs one plant. The last eight use a common ground increase. Teal passes, brown fails.'))
+ put('flat',tr('全部顶住','All level'));put('corners',tr('四角承重','Four corners'))
+ put('refname',tr('首组支点停驻','First pose'));put('altname',guard?tr('四角承重','Four corners'):tr('全部顶住','All level'))
+ ;['start','end'].forEach((k,i)=>{
+ $(k).replaceChildren();let n=0;for(const pair of pairs){
+  const [seed,ok,f]=pair[i];const b=document.createElement('span');if(ok){n++;b.className='yes'}
+  b.title='#'+seed+' · '+tr('标定最低支撑力 ','Minimum survey support ')+f.toFixed(3)+' N';$(k).appendChild(b)}
+ put(k+'Sum',n+'/40')
+ })
+ put('note',tr('切换方案会切换到另一批新平台。只在同一列内做配对比较。突变发生在停驻期。','Each tab uses a different fresh batch. Compare within a column. Changes occur during standby only.'))
+}
+function draw(){
+ const v=series[mode][t],s=v[0],k=windows.findIndex(u=>s<=u+.0001&&s>=u-.0631)
+ render(v);plot();$('seek').value=t
+ put('time',s.toFixed(3)+' s')
+ put('phase',s<=.18?tr('带载停驻','Holding'):s<=.27?tr('刚度改变','Stiffness shift'):k>=0?tr('测量窗口 ','Window ')+(k+1)+' / 4':s<=1.67?tr('切换支点','Change supports'):s<=4.55?tr('交接 ','Handoff ')+Math.ceil((s-1.670001)/.72)+' / 4':tr('保持','Hold'))
+ put('tag',tr('● 接触  ','● Contact  ')+v[3]+' / 64')
+ put('height',(v[1]>0?'+':'')+v[1].toFixed(4));$('height').style.color=Math.abs(v[1])>.1?orange:cyan
+ put('force',v[5].toFixed(3)+' N');put('angle',v[2].toFixed(4)+'°');put('touch',v[3]+' / 64')
+ selected('prev',!mode);selected('post',mode);selected('study',s<=1.67);selected('task',s>1.67)
+ Array.from($('tiles').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+}
+function words(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ const labels={title:['托住刚板，同时辨认自己的身体','Learning to support a load without setting it down'],caption:['64 个支点轮流承重。丢弃承重时的力读数，利用其余读数识别弹簧刚度。','64 pads take turns carrying a plate. Discard each pad’s loaded force reading and infer the springs from the rest.'],study:['四次带载测量','Four windows'],task:['后续交接','Handoffs'],prev:['沿用旧模型','Stale model'],post:['带载更新','Updated model'],errname:['高度误差','Height error'],lname:['总支撑力','Normal force'],aname:['倾角','Tilt'],cname:['接触支点','Contacts'],mapname:['点击查看各组承重支点','Inspect each group'],explain:['青色格为当次剔除的承重通道。切换模型可对比 1.67 秒后的开环控制。','Teal cells mark discarded carrier readings. Switch models to compare open-loop control after 1.67 s.'],chartname:['高度误差与测量窗口','Height error and sensing windows'],hint:['拖动旋转','Drag to rotate'],credit:['主图为 48 台渐变平台中的第 1 台，每 5 ms 一帧。底座与活塞为示意。下方为独立的突变实验。','First ramp trial, 5 ms frames. The base and shafts are illustrative. Standby results use separate step trials.']}
+ Object.entries(labels).forEach(([k,v])=>put(k,tr(...v)))
+ put('lang',en?'中文':'EN')
+ ;['stale','updated'].forEach((name,i)=>put(i?'newpeak':'oldpeak','━ '+$(i?'post':'prev').textContent+' '+tr('峰值 ','peak ')+rec.layout.outcomes[name].height_mm.toFixed(3)))
+ showGuard();draw()
+}
+let raf=0
+function run(on){
+ cancelAnimationFrame(raf);playing=on;put('play',on?'Ⅱ':'▶')
+ if(on){last=performance.now();raf=requestAnimationFrame(frame)}
+}
+function frame(now){
+ const n=Math.floor((now-last)*speed/5);if(n>0){t=(t+n)%958;last+=n*5/speed;draw()}if(playing)raf=requestAnimationFrame(frame)
+}
+function jump(i){run(false);t=Math.max(0,Math.min(957,i));draw()}
+for(let i=0;i<4;i++)tile(i)
+$('play').onclick=()=>run(!playing)
+$('speed').onclick=()=>{speed=speed===1?.125:speed*2;put('speed',speed+'×')}
+$('seek').oninput=e=>jump(+e.target.value)
+$('study').onclick=()=>jump(74);$('task').onclick=()=>jump(643)
+$('lang').onclick=()=>{en=!en;words()}
+$('prev').onclick=()=>{mode=0;jump(t<334?643:t)};$('post').onclick=()=>{mode=1;jump(t<334?643:t)}
+$('flat').onclick=()=>{guard=0;showGuard()};$('corners').onclick=()=>{guard=1;showGuard()}
+$('graph').onpointerdown=e=>jump(Math.round((e.offsetX-33)*957/($('graph').clientWidth-48)))
+let anchor
+$('world').onpointerdown=e=>{anchor=[az,e.clientX];$('world').setPointerCapture(e.pointerId)}
+$('world').onpointermove=e=>{if(anchor){az=anchor[0]+(e.clientX-anchor[1])*.008;draw()}}
+$('world').onlostpointercapture=()=>anchor=null
+window.onresize=draw
+words()
+</script></html>
