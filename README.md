@@ -2,6 +2,22 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can a single range reading tell a follower when to leave more room?
+
+[![Local decisions for multiple simultaneous stops](docs/one-snapshot.png)](results/one-snapshot.html)
+
+At 1.28 s after warm-up, a follower uses one gap reading and its own command bit to decide on extra headway. Continuous driving feedback remains active. Under nominal parameters the training-free selector matches every capped-to-uncapped boundary on 2,048 lane inputs. With independent lanes these compose into 2⁶⁴ assignments. On 2,340 additional healthy and single-cap cases every action was correctly selected, yet one rear contact still occurred.
+
+## A contact intervention in 16 adaptive bits
+
+A dispatcher can give just one follower extra headway. In the fixed simulator and binary sensing model, the exact worst-case cost is **16 adaptive answers with three arbitrary flips**. No fixed comparator schedule works even with all 24 slots.
+
+**Each follower can instead decide locally from one gap reading.** Conditioning on its current command bit increases the optimal readout error radius by a factor of 5.11 on the 27-layout grid. This changes the sensing interface and the decision site.
+
+[Local control demo](results/one-snapshot.html) · [Dispatcher demo](results/one-bit.html) · [Proof and limitations](bitlab/README.md) · [Ten related studies](studies/README.md)
+
+![Adaptive questions and headway intervention](docs/one-bit.png)
+
 ## Research preview · Which robot has a speed cap?
 
 ![64 robots sharing eight speed patterns](docs/probe-en.png)

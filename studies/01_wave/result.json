@@ -1,0 +1,84 @@
+{
+  "model": "one missing boost at tick 0; healthy is an optional extra label",
+  "max_displacement_quadrature_error_m": 0.0,
+  "stress": {
+    "phase": 0.625,
+    "speed_read_error_mps": 0.03125,
+    "gap_read_error_m": 0.03125,
+    "endpoint_drift_per_tick_m": 0.00390625
+  },
+  "checks": [
+    {
+      "n": 64,
+      "ticks_known_one": 6,
+      "ticks_with_healthy": 7,
+      "known_one_exact": 64,
+      "with_healthy_exact": 65,
+      "with_healthy_stress_exact": 65,
+      "extra_presence_bit_at_tick_zero_exact_in_m_ticks": 65,
+      "distinct_faults_at_m_minus_1": 32,
+      "distinct_including_healthy_at_m": 64,
+      "min_distance_with_healthy": 1,
+      "speed_clearance_mps": 0.125,
+      "stress_residual_clearance_mps": 0.005361652351681623,
+      "homogeneous_distinct_faults_at_m_plus_1": 7,
+      "homogeneous_ticks_required_analytic": 64,
+      "homogeneous_first_difference_sites_0_1": 64,
+      "no_relay_distinct_faults": 2,
+      "blind_phase_distinct_faults": 1,
+      "tape": {
+        "forks": 64,
+        "fork_cell_updates": 1478,
+        "full_reruns_byte_equal": 3
+      }
+    },
+    {
+      "n": 256,
+      "ticks_known_one": 8,
+      "ticks_with_healthy": 9,
+      "known_one_exact": 256,
+      "with_healthy_exact": 257,
+      "with_healthy_stress_exact": 257,
+      "extra_presence_bit_at_tick_zero_exact_in_m_ticks": 257,
+      "distinct_faults_at_m_minus_1": 128,
+      "distinct_including_healthy_at_m": 256,
+      "min_distance_with_healthy": 1,
+      "speed_clearance_mps": 0.125,
+      "stress_residual_clearance_mps": 0.005361652351681623,
+      "homogeneous_distinct_faults_at_m_plus_1": 9,
+      "homogeneous_ticks_required_analytic": 256,
+      "homogeneous_first_difference_sites_0_1": 256,
+      "no_relay_distinct_faults": 2,
+      "blind_phase_distinct_faults": 1,
+      "tape": {
+        "forks": 256,
+        "fork_cell_updates": 8084,
+        "full_reruns_byte_equal": 3
+      }
+    },
+    {
+      "n": 1024,
+      "ticks_known_one": 10,
+      "ticks_with_healthy": 11,
+      "known_one_exact": 1024,
+      "with_healthy_exact": 1025,
+      "with_healthy_stress_exact": 1025,
+      "extra_presence_bit_at_tick_zero_exact_in_m_ticks": 1025,
+      "distinct_faults_at_m_minus_1": 512,
+      "distinct_including_healthy_at_m": 1024,
+      "min_distance_with_healthy": 1,
+      "speed_clearance_mps": 0.125,
+      "stress_residual_clearance_mps": 0.005361652351681623,
+      "homogeneous_distinct_faults_at_m_plus_1": 11,
+      "homogeneous_ticks_required_analytic": 1024,
+      "homogeneous_first_difference_sites_0_1": 1024,
+      "no_relay_distinct_faults": 2,
+      "blind_phase_distinct_faults": 1,
+      "tape": {
+        "forks": 1024,
+        "fork_cell_updates": 40786,
+        "full_reruns_byte_equal": 3
+      }
+    }
+  ]
+}

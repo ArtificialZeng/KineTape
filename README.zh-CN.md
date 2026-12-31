@@ -2,6 +2,22 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 后车测一次距离，能找出哪几辆车要留距吗？
+
+[![多车急停实验](docs/one-snapshot.png)](results/one-snapshot.html)
+
+预热后第 1.28 秒，后车读取一次车距，结合自己的快慢指令，独立决定是否额外留距。保留连续跟车反馈，无需训练。在标称参数下，共求解 2,048 种车道输入，规则恰好选中每组限速车后第一台正常车。车道互相独立时，组合覆盖 2⁶⁴ 种限速排列。另测 2,340 个新单车限速或正常场景，选车全对，仍有一次后方接触。
+
+## 16 个是非问题，能否做对一次制动干预？
+
+64 台车中至多一台被持续限速。只允许调度器给一台后车增加跟车距离。限定在预先给定的二元测量族和仿真条件内，即使任意三个回答传错，自适应提问最坏恰好需要 **16 次**。固定提问用完 24 个时段仍不够。
+
+**允许每台后车自行判断时，只需一次测距。** 后车用自己刚收到的快慢指令选择阈值。在 27 组仿真参数里，这一个已知指令位使最优抗测距误差半径提高到原来的 5.11 倍。两种方法使用不同传感器，通信量不能直接换算。
+
+[多车急停](results/one-snapshot.html) · [中央调度](results/one-bit.html) · [结论与边界](docs/one-bit.zh-CN.md) · [英文证明](bitlab/README.md) · [十路对照](studies/README.md)
+
+![二元提问与制动干预](docs/one-bit.png)
+
 ## 研究预览 · 64 台车，谁被限速了？
 
 ![单车限速诊断实验](docs/probe-zh.png)

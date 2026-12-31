@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "critical_labels": 56,
+  "adaptive_lower": {
+    "rejected_budget": 15,
+    "prefix_depth": 6,
+    "states": 2070
+  },
+  "fixed_impossibility": {
+    "pairs": 63,
+    "sum_required": 6999972,
+    "max_weight": 6205967,
+    "by_slot": [
+      4088,
+      32118,
+      74037,
+      69949,
+      223122,
+      227169,
+      248808,
+      246367,
+      312696,
+      335793,
+      318337,
+      317593,
+      286338,
+      294957,
+      353062,
+      355125,
+      287497,
+      292012,
+      292013,
+      259516,
+      321994,
+      341142,
+      343796,
+      368438
+    ]
+  },
+  "adaptive_upper": 16,
+  "checked_corruptions": 45305,
+  "margin": 0.005002409169968469,
+  "lane_action_trials": 3770,
+  "common_floor_trials": 195,
+  "with_contacts": [
+    56,
+    0,
+    0
+  ],
+  "fleet_approach_m": [
+    82.47814594017144,
+    81.87378842646324,
+    67.05912020712016
+  ],
+  "max_travel_disagreement_m": 4.263256414560601e-14,
+  "fraction_of_uniform_penalty_saved": 0.9608044292699541
+}

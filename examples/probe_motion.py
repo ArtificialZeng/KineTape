@@ -48,7 +48,9 @@ def schedule(seed):
     return a
 
 
-def run_lane(arg):
+def run_lane(arg, horizon=T):
+    if not WARM <= horizon <= T:
+        raise ValueError("invalid rollout prefix")
     lane, sch, gap, cap, friction, scale, singles = arg
     car = Fleet()
     car.m.geom_friction[:, 0] *= friction
@@ -69,20 +71,20 @@ def run_lane(arg):
     a[:, :, 1] = lane * 0.8
     a[:, :, 0] = 0.6
     a[WARM:, :, 0] = SPEEDS[sch[:, lane * D : (lane + 1) * D]].repeat(PER, axis=0)
-    tape = Tape(car, start, a)
+    tape = Tape(car, start, a[:horizon])
     calls = 0
     values = []
     for fault in L[:9] if singles else L:
         edits = [
             Edit(t, i, [cap, lane * 0.8])
             for i in fault
-            for t in range(WARM, T)
+            for t in range(WARM, horizon)
             if a[t, i, 0] > cap
         ]
         z = tape.fork(edits)
         calls += z.evaluations
         values.append(z.states[:, :, [0, 1, 5, 6, 7, 8, 9, VEL]])
-    return np.stack(values), calls + T * D
+    return np.stack(values), calls + horizon * D
 
 
 def run(sch, workers=6, gap=0.85, cap=0.48, friction=1.0, scale=1.0, singles=False):

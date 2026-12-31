@@ -37,7 +37,7 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def world():
+def world(count=N):
     """Identical cart XML, one common ground, unmodified collision masks."""
     root = ET.fromstring(XML)
     body = root.find("worldbody")
@@ -46,7 +46,7 @@ def world():
     act = root.find("actuator")
     motors = list(act)
     act.clear()
-    for i in range(N):
+    for i in range(count):
         item = deepcopy(cart)
         for node in item.iter():
             if "name" in node.attrib:
@@ -58,16 +58,16 @@ def world():
             act.append(copy)
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
     require(
-        (model.nq, model.nv, model.nu) == (9 * N, 8 * N, 2 * N),
+        (model.nq, model.nv, model.nu) == (9 * count, 8 * count, 2 * count),
         "unexpected cart layout",
     )
     require(model.opt.timestep == 0.002, "physics timestep mismatch")
     return model
 
 
-def owners(model):
+def owners(model, count=N):
     labels = np.full(model.nbody, -1)
-    for i in range(N):
+    for i in range(count):
         labels[model.body(f"cart_{i}").id] = i
     owner = labels[model.body_rootid[model.geom_bodyid]]
     require(np.count_nonzero(owner < 0) == 1 and owner[0] == -1, "unexpected ground")
@@ -120,7 +120,7 @@ def cart_radius(model, owner):
     return float(np.max(offsets + model.geom_rbound[ids]))
 
 
-def control(q, desired):
+def control(q, desired, lane_y=LANE_Y):
     """Full ordered observer set, independently implemented range feedback."""
     w, x, y, z = q[:, 3:7].T
     yaw = np.array(
@@ -137,7 +137,7 @@ def control(q, desired):
     see = (ahead > 0) & (np.abs(lateral) < 0.27)
     bound = np.where(see, np.maximum(0.0, 4 * (ahead - 0.36)), np.inf)
     speed = np.minimum(desired, bound.min(axis=1))
-    steer = 0.106 * (-4 * yaw - 3 * (q[:, 1] - LANE_Y))
+    steer = 0.106 * (-4 * yaw - 3 * (q[:, 1] - lane_y))
     return np.stack((speed - steer, speed + steer), axis=1) / 0.065
 
 
