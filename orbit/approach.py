@@ -31,8 +31,8 @@ def infer(packet):
     return body, ids, tip, end
 
 
-def trial(root, i, seed):
-    b = Scene(root, i, seed, 0.0)
+def trial(root, i, seed, *, scene=None):
+    b = Scene(root, i, seed, 0.0) if scene is None else scene
     row = {
         "seed": seed,
         "name": list(SOURCES)[i],
