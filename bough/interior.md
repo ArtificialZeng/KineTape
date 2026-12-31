@@ -1,0 +1,7 @@
+# Removing the ideal switch observations
+
+This is an additional offline test designed **after** seeing the primary cohort. Freeze before computing the interior-only scores. Use exactly the same 35 stored drive sequences. Remove all observations at times with more than one sample. Each acceleration switch has at least two. All retained samples are 20 ms apart within a smooth segment. Use only known commanded kinematics and ordinary effort samples. No measurement of the tracked point enters the pairwise tests. The original motion duration can depend on the point.
+
+When joint j moves alone, an incomparable motor has constant effort. Mark pairs comparable if either effort range exceeds twice the noise bound. For each other motor i, compute the best RMS residual of its effort on a constant, acceleration, squared speed, and sine and cosine of the changing joint coordinate at a common trial gain. Use 1321 grid points across 0.75 to 1.08. The gain range is an added assumption. A residual above 0.00030 gives directional evidence for i upstream of j. This grid screen is empirical.
+
+Report false and missed directed ancestor pairs, complete parent maps using directional evidence alone, comparability and attachment depths when given the original inferred task order. Also report completion with the original order. That order already used switch information. Only the directed-only score and comparability test evaluate graph inference with all switch measurements removed. No changes to the primary controller, no new contact simulation or delivery claims.

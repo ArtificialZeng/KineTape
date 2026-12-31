@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 搬箱子时，哪些关节还能做别的事？
+
+一个托盘点和电机读数让机器人识别了 35/35 条任务路径和 34/35 棵完整连接树。根据分支接入位置安排同步运动，双任务成功 32 次，按耦合强弱安排成功 20 次，随机安排成功 12 次。初始辨识采用理想位置驱动，均为仿真。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh) · [中文说明](docs/bough.zh-CN.md) · [数学推导](bough/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/bough-1)
+
+[![隐藏分支与动作分配](docs/bough.png)](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh)
+
 ## 看不见箱子，什么时候能改道？
 
 关掉视觉后，机器人根据第一次伸手时学到的关节响应，判断箱子可能滑到了哪里。侧推与电机偏差同时出现时，自选时机完成 35/42，固定时刻剔除一路完成 34/42，上一轮方法完成 13/42。另附独立的五方向测量下界。

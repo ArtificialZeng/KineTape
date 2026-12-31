@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which invisible limbs can keep moving?
+
+One tracked point and motor readings recovered the task path in 35/35 simulated first encounters and the entire tree in 34. Allocating concurrent side motions by inferred attachment completed both tasks on 32 bodies, compared with 20 by coupling strength and 12 at random. Discovery begins with an ideal position drive.
+
+[Try the allocation](https://artificialzeng.github.io/KineTape/results/bough.html?lang=en) · [Study](bough/README.md) · [Theory](bough/THEORY.md) · [Packets](https://github.com/ArtificialZeng/KineTape/releases/tag/bough-1) · [中文](docs/bough.zh-CN.md)
+
+[![Hidden branches and competing tasks](docs/bough.png)](https://artificialzeng.github.io/KineTape/results/bough.html?lang=en)
+
 ## When is it time to correct course?
 
 A robot uses the joint responses learned during its first reach to bound the position of a box after a hidden push. With an additional drive bias, Adaptive passed 35/42 simulations, fixed trimming 34/42 and the previous method 13/42. Explore the conditional decisions and a separate sharp five-heading result.
