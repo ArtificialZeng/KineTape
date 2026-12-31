@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 交接后才公布可用位置，机器能自己选支点吗？
+
+32 对模拟平台中，31 对根据不同刚度变化选了不同的三角形。每个支点只读两个短窗口，在 64 次抬升里 63 次选到筛选范围内的静态最优方案，旧模型选中 2 次。相同闭环控制下两组全部完成抬升。保持期平均最大推力下降 14.70%，交接后整个动作的峰值均值下降 0.66%。
+
+[中英文互动对照](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh) · [三批实验与局限](docs/choice.zh-CN.md) · [理论和反例](choice/THEORY.md) · [实验源码与数据](choice/README.md)
+
+[![对比同一组平台的选点差异](docs/choice.png)](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh)
+
 ## 只完成一次正常交接，机器能从中学到什么？
 
 同样三种运动曲线、同样的指令行程，不额外停下来标定。相邻同步、随机分配、相邻错开三组都完成了第一次交接，但随后四个支点抬升刚板，全程达标数依次为 **0/48、28/48、48/48**。另一批 48 台模拟平台只保证下一步所需的信息，仍全部达标，较完整辨识少做 2.81% 的总正机械功。
