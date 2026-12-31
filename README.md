@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## What can a robot learn in one handoff?
+
+A loaded array completes one required exchange with no additional sensing stroke. Reassigning the same three motion profiles preserves each row and column's command histogram. Aligned, shuffled and separated timings all passed the first exchange on 48 simulated layouts. On the subsequent open-loop lift they passed **0, 28 and 48**. In a new task-aware study the next goal stayed achievable on 48/48 layouts with a 2.81% reduction in aggregate positive mechanical work relative to full identification.
+
+[Paired replay](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=en) · [Six-page paper](transfer/one-transfer.pdf) · [Theory](transfer/STUDY.md) · [Source and data](transfer/README.md) · [中文](docs/transfer.zh-CN.md)
+
+[![Matched handoff trajectories and the next lift](docs/transfer.png)](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=en)
+
 ## Can a machine learn its mechanics without setting the load down?
 
 Each pad takes a turn supporting a rigid plate. Its effort reading is discarded while it carries. Four full-field poses and three heights suffice for stable static identification on an open square spring grid. A signed variant passed 48/48 gradual-change trials in MuJoCo. Sudden changes exposed support loss and motivated two paired standby experiments.

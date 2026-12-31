@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 只完成一次正常交接，机器能从中学到什么？
+
+同样三种运动曲线、同样的指令行程，不额外停下来标定。相邻同步、随机分配、相邻错开三组都完成了第一次交接，但随后四个支点抬升刚板，全程达标数依次为 **0/48、28/48、48/48**。另一批 48 台模拟平台只保证下一步所需的信息，仍全部达标，较完整辨识少做 2.81% 的总正机械功。
+
+[双画面互动实验](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh) · [中文解读](docs/transfer.zh-CN.md) · [六页英文稿](transfer/one-transfer.pdf) · [数学证明](transfer/STUDY.md) · [实验源码和数据](transfer/README.md)
+
+[![相同行程下的两种交接](docs/transfer.png)](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh)
+
 ## 托着刚板，能否同时辨认自己的身体？
 
 让每个支点轮流承重，丢弃承重时的力读数。理想静态模型中，四次整面测量、三个高度即可稳定恢复整个近邻弹簧网格。带载仿真采用带正负位移的版本，48 台渐变平台全部达标。瞬间突变暴露了短暂失托，促成了两批新的停驻姿态实验。
