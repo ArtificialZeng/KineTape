@@ -43,12 +43,12 @@ def sense(frames, target, rho):
     return body, ids, tip, closure
 
 
-def trajectory(q, v, goal):
+def trajectory(q, v, goal, *, order=3):
     """Semi-implicit Euler collocation. The last sample enters a static hold."""
     n = round(DURATION / DT)
     t = np.arange(n + 1)[:, None] / n
     step = t**3 * (10 + t * (-15 + 6 * t))
-    slope = t * (1 - t) ** 3 * (1 + 3 * t)
+    slope = t * (1 - t) ** order * (1 + order * t)
     pos = q + step * (goal - q) + slope * (n * DT) * v
     pos = np.vstack([pos, np.tile(goal, (round(HOLD / DT), 1))])
     vel = np.vstack([v, np.diff(pos, axis=0) / DT])
