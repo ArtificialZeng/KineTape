@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 陌生机械臂的第一次搬运
+
+从三组打乱的点云辨认身体，去接载，再决定是否需要多测一次。七种改造机械臂在最新 28 组仿真中，全部把两件不同的载荷送到指定位姿。关闭新增位姿检查也通过 28 组。前两批有四次超差和三次拒绝。
+
+[切换 28 组任务](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh) · [中文说明](docs/lift.zh-CN.md) · [16 页研究稿](lift/first-lift.pdf) · [实验方案](lift/protocol.md) · [全部数据](lift/data)
+
+[![陌生机械臂的第一次搬运](docs/lift.png)](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh)
+
 ## 少知道一个惯量参数，仍能转向任意方向
 
 在六维驱动的自由刚体仿真里，静止承重后再测两次起步响应，就能为读数相同的物体规划共同轨迹。36 组转向任务中，最短转向在两件物体上同时通过 2 组，分段转向通过 36 组。代价是转动路程更长。
