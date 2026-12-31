@@ -34,6 +34,7 @@ class Generated(Scene):
         self.gain = rng.choice([-1.0, 1.0], n) * rng.uniform(0.75, 1.08, n)
         self.home = np.zeros(n)
         self.parent = {
+            "mixed": [-1, -1, 1, -1, *range(3, n - 1)],
             "star": [-1] * n,
             "pairs": [-1 if j % 2 == 0 else j - 1 for j in range(n)],
             "planar": list(range(-1, n - 1)),
