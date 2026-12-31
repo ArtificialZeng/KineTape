@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 换个重力方向，还能托住吗？
+
+把传感标记移离质心，先让机器提交保持力公式，再切换到使标称力误差最大的重力方向。24 台模拟装置全都能完成竖直任务。只在竖直方向测量时，4 台能证明自己适应所有方向。允许仿真切换测量方向时，固定轮换和自主选择都用 77 次测量完成了全部任务。
+
+[互动改变重力](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh) · [中文研究说明](docs/gravity.zh-CN.md) · [三姿态推导与反例](moment/THEORY.md) · [源码和数据](moment/README.md)
+
+[![重力切换后的预测力与真值](docs/gravity.png)](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh)
+
 ## 第一次使用这副身体
 
 给出目标坐标，打乱端口和标记编号。36 个模拟身体都在运动中两次取样后辨认出关节树和电机映射，只有 12 个已经能确定保持力。其余机器继续测量，最终全部通过关掉位置反馈后的 0.4 秒保持测试。另在位姿噪声放大十倍的停稳实验中，12 台里有 8 台拒绝执行。当前模型依赖精确编码器与质心位姿跟踪。
