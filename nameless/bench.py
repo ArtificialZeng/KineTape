@@ -174,4 +174,6 @@ if __name__ == "__main__":
                 flush=True,
             )
     (dest / "trials.jsonl").write_text("".join(dump(r) + "\n" for r in rows))
-    (dest / "summary.json").write_text(json.dumps(summarize(rows), indent=2) + "\n")
+    (dest / "summary.json").write_text(
+        json.dumps(json.loads(dump(summarize(rows))), indent=2) + "\n"
+    )
