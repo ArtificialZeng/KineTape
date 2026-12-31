@@ -1,0 +1,72 @@
+[
+  {
+    "topic": "01_one",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "02_alias",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "03_leak",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "04_screw",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": false
+  },
+  {
+    "topic": "05_gravity",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "06_mass",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "07_robust",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "08_active",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "09_cost",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  },
+  {
+    "topic": "10_limits",
+    "requested": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "exit": 0,
+    "model_refresh_error": true
+  }
+]
