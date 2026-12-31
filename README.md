@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Two loads, one motor program
+
+A newly discovered serial arm takes one loaded step. Two different objects give the same readings. Changing the whole path made all 28 plans admissible, up from 21 with a final orientation constraint. Both methods passed on the original 28 pairs. Two endpoint-only paths fail the subsequent worst-case effort test.
+
+[Compare motions](https://artificialzeng.github.io/KineTape/results/transport.html?lang=en) · [Methods](transport/README.md) · [Proof](transport/THEORY.md) · [11-page note](transport/unknown-loads.pdf) · [中文](docs/transport.zh-CN.md)
+
+[![Two loads, one motor program](docs/transport.png)](https://artificialzeng.github.io/KineTape/results/transport.html?lang=en)
+
 ## One unfamiliar body, three decisions
 
 The same first motion supplies the same measurements. Change which point has to move and the controller commits after 5, 8 or 10 observations. All 16 simulated fixed-base bodies gave this pattern. Explore the point matches, remaining ambiguity and 1,900-command continuation.
