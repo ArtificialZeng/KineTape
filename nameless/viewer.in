@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape | Three partial views · 三帧辨形</title>
+<style>
+*{box-sizing:border-box}body{background:#09111e;color:#f4f7ff;margin:auto;max-width:1480px;padding:24px 4%;font:16px/1.56 system-ui,sans-serif}
+header,.line,.bar,.chips{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line{justify-content:space-between}
+header{border-bottom:1px solid #263446;padding-bottom:14px}.small,small{font:12px/1.6 ui-monospace,monospace;color:#96afcc;letter-spacing:.07em}
+b{font-weight:620}a{color:#71e1cc;text-decoration:none}h1{line-height:1.16;letter-spacing:-.035em;font-size:clamp(30px,3.4vw,56px);margin:24px 0 8px}
+p{margin:6px 0 16px;color:#b5c5dd}button,select{background:#132235;border:1px solid #374961;border-radius:8px;color:inherit;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button.on{color:#78ffe6;border-color:#66dfc8;background:#113532}
+select{max-width:100%}main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+article{position:relative;border:1px solid #27374f;border-radius:14px;background:radial-gradient(ellipse at center,#172941,#0c1726);overflow:hidden}
+article .line{padding:12px 15px 0}svg{display:block;width:100%;touch-action:pan-y;cursor:ew-resize}
+.chips{gap:5px}.chips button{padding:4px 9px;font:13px ui-monospace,monospace}
+.cards{display:grid;grid-template-columns:1.25fr repeat(3,1fr);border-block:1px solid #27374f;margin:16px 0;gap:10px;padding:16px 0}.num{font-size:clamp(18px,2vw,34px);font-weight:550;line-height:1.35;font-variant-numeric:tabular-nums}
+#status{font-weight:600}footer{color:#91a8c5;font-size:13px;margin-top:20px}strong{color:#74ecd2}input{accent-color:#79e5d1;max-width:126px}
+@media(max-width:700px){body{padding:14px}main{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.chips{margin:5px auto}.bar{gap:6px}svg{max-height:320px}button,select{font-size:13px}}
+</style>
+<header><div class="bar"><b>KineTape</b><span class="small">/ &nbsp; 09 &nbsp; MOTION LAB</span></div><div class="bar"><a id="study">Study ↗</a><button id="lang">中文</button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<div class="line"><div class="bar"><select id="seed" aria-label="Case"></select><button id="prev">←</button><button id="next">→</button></div>
+<div class="bar"><button id="mode"></button><label class="small" id="rotate" for="yaw"></label><input id="yaw" type="range" min="-180" max="180" value="-32"></div></div>
+<main></main>
+<div class="line"><div id="links" class="chips"></div><span id="status"></span></div>
+<div class="cards" id="cards"></div><p id="explain"></p>
+<footer id="foot"></footer>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id),color=['#77e8ca','#a9a3ff','#f8bb66','#77bdff','#fa819e','#cff585','#62d1ed','#ea9eef','#ff966d','#86e3ff','#f0db88','#b6f9b7'];
+let zh=new URLSearchParams(location.search).get('lang')==='zh',idx=20,focusID=0,identified=true;
+const t=(e,c)=>zh?c:e;
+function scene(item,view){
+ const angle=+$('yaw').value*Math.PI/180,S=Math.sin(angle),C=Math.cos(angle);
+ const map=([x,y,z])=>[C*x-S*y, .45*(S*x+C*y)-.893*z];
+ const all=[...item.clouds.flat(),item.goal].map(map);
+ const bounds=[0,1].map(i=>{let x=all.map(p=>p[i]),a=Math.min(...x),b=Math.max(...x);return [(a+b)/2,b-a]});
+ const scale=302/Math.max(...bounds.map(b=>b[1])),pos=p=>map(p).map((a,i)=>180+(a-bounds[i][0])*scale);
+ const points=item.clouds[view].map(pos),goal=pos(item.goal),show=item.ids&&identified;
+ let svg='<svg viewBox="0 0 360 360"><defs><pattern id="dot'+view+'" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".75" fill="#354863"/></pattern></defs><rect width="360" height="360" fill="url(#dot'+view+')"/>';
+ function line(a,b,c,w=1,dash=''){svg+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+ function dot([x,y],r,c,id=0){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#0b1421" stroke-width="1" data-id="'+id+'"/>'}
+ const [x,y]=goal;
+ svg+='<g stroke="#ffdf84" fill="none" stroke-width="1.6"><circle cx="'+x+'" cy="'+y+'" r="9"/><path d="M'+(x-14)+' '+y+'h28M'+x+' '+(y-14)+'v28"/></g>';
+ if(show){
+ let groups=item.ids[view].map(row=>row.map(i=>points[i]));
+ const center=groups.map(g=>[0,1].map(i=>g.reduce((v,p)=>v+p[i]/4,0)));
+ for(let [a,b,m] of item.edges)if(a){line(center[a-1],center[b-1],'#516585',4);line(center[a-1],center[b-1],'#a5b9cd',1,'4 5')}
+ groups.forEach((g,j)=>{
+ let c=!focusID||focusID===j+1?color[j]:'#47546b';
+ for(let i=0;i<4;i++)for(let k=0;k<i;k++)line(g[i],g[k],c,k===0&&i===1||k===2&&i===3?2.4:.7);
+ for(let p of g)dot(p,focusID===j+1?5:3.9,c,j+1);
+ let m=item.edges.find(e=>e[1]===j+1)[2];
+ if(!focusID||focusID===j+1)svg+='<text x="'+(center[j][0]+9)+'" y="'+(center[j][1]-12)+'" fill="'+c+'" stroke="#0b1421" stroke-width="3" paint-order="stroke" font-size="12" font-family="monospace">M'+m+'</text>';
+ });
+ }else points.forEach(p=>dot(p,3.7,'#bcdfff'));
+ if(!view){let [a,b]=points[item.target];svg+='<circle cx="'+a+'" cy="'+b+'" r="7" stroke="#fff" fill="none" stroke-width="1.6"/>'}
+ let tag=show?['A + B','A + C','B + C'][view]:points.length+' XYZ';
+ return '<article><div class="line"><span class="small">0'+(view+1)+' &nbsp; '+t(['HOME','MOVE I','MOVE II'][view],['初始','姿态一','姿态二'][view])+'</span><b>'+tag+'</b></div>'+svg+'</svg></article>';
+}
+function draw(){
+ const r=data[idx],sol=!!r.ids,ok=r.passed;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ $('lang').textContent=t('中文','EN');
+ $('study').textContent=t('Study ↗','实验说明 ↗');
+ $('study').href='https://github.com/ArtificialZeng/KineTape/'+t('tree/main/nameless','blob/main/docs/nameless.zh-CN.md');
+ $('title').textContent=t('Three views. No continuous tracks.','三帧点云，找回自己的身体');
+ $('sub').textContent=t('Each link has six points. Every pair of views shares only two. Can their distances reveal which points move together?','每段连杆有六个点，每帧只看见四个。任意两帧只共享两个点。能从距离判断哪些点属于同一段连杆吗？');
+ $('rotate').textContent=t('ROTATE','旋转');
+ $('seed').innerHTML=data.map((v,i)=>'<option value="'+v.seed+'">'+(v.passed?'✓ ':v.ids?'× ':'– ')+v.name.toUpperCase()+' · '+v.seed+'</option>').join('');
+ $('seed').value=r.seed;
+ $('mode').disabled=!sol;
+ $('mode').textContent=sol?(identified?t('Hide matches','查看原始点云'):t('Show matches','显示识别结果')):t('No unique match','对应关系不唯一');
+ document.querySelector('main').innerHTML=[0,1,2].map(v=>scene(r,v)).join('');
+ $('links').innerHTML=identified&&sol?'<button class="'+(!focusID?'on':'')+'" data-key="0">'+t('All','全部')+'</button>'+[...r.edges].sort((a,b)=>a[2]-b[2]).map(([a,b,m])=>'<button data-key="'+b+'" style="color:'+color[b-1]+'" class="'+(b===focusID?'on':'')+'">M'+m+(b===r.tip?' ●':'')+'</button>').join(''):'<span class="small">'+t('SHUFFLED XYZ','独立乱序的三维坐标')+'</span>';
+ $('status').textContent=ok?t('Passed','通过'):sol?t('Effort limit exceeded','受力误差超标'):r.stop.includes('bar')?t('Ambiguous segments','拒绝 · 线段配对不唯一'):t('Ambiguous assembly','拒绝 · 刚体拼合不唯一');
+ $('status').style.color=ok?'#78eaca':'#ffbc81';
+ const val=(x,k)=>x==null?'—':x.toFixed(k);
+ $('cards').innerHTML=[[t('Noisy cases passed','加噪后完整通过'),'17 / 32'],[t('Before joint fit','联合拟合前力误差'),val(r.direct_effort,5)],[t('After joint fit','联合拟合后力误差'),val(r.effort,5)],[t('Peak hold error','保持位置最大误差'),sol?val(r.hold*1000,4)+' mm':'—']].map(([title,num])=>'<div><small>'+title+'</small><div class="num">'+num+'</div></div>').join('');
+ $('explain').textContent=t('White ring marks the initial target point. Gold cross marks its destination. Select a motor to follow one link. Dashed lines connect group means along inferred edges. Each effort error is the maximum over gravity directions at that method’s own pose. Limit 0.05.','白圈为指定的初始点，金色十字为目的地。选择电机可高亮对应连杆。虚线沿推断的关节树连接各组可见点的中心。拟合前后各自选姿态，力误差取所有重力方向的最大值，上限 0.05。');
+ $('foot').textContent=t('MuJoCo simulation · 8 modified Menagerie trees · synthetic 3D points with up to 5 µm error · static placement, then 100 ms of open-loop holding. Twelve refusals and three excess effort errors. All 32 passed with exact readings.','MuJoCo 仿真 · 8 种改造的 Menagerie 机构 · 合成三维点误差至多 5 微米 · 评分器静态放置后开环保持 100 毫秒。12 次拒绝，3 次力误差超标。精确读数下 32 次全部通过。');
+}
+function pick(i){idx=(i+data.length)%data.length;focusID=0;identified=true;draw()}
+$('lang').onclick=()=>{zh=!zh;draw()};$('mode').onclick=()=>{identified=!identified;draw()};
+$('prev').onclick=()=>pick(idx-1);$('next').onclick=()=>pick(idx+1);
+$('seed').onchange=e=>pick(data.findIndex(r=>r.seed===+e.target.value));$('yaw').oninput=draw;
+document.addEventListener('click',e=>{let id=e.target.dataset.key??e.target.dataset.id;if(id!==undefined){focusID=focusID===+id?0:+id;draw()}});
+let origin=null;let main=document.querySelector('main');
+main.onpointerdown=e=>{origin=[e.clientX,+$('yaw').value]};
+window.onpointerup=window.onpointercancel=()=>{origin=null};
+window.onpointermove=e=>{if(origin&&Math.abs(e.clientX-origin[0])>3){$('yaw').value=((origin[1]+(e.clientX-origin[0])*.65+900)%360)-180;draw()}};
+draw();
+</script></html>

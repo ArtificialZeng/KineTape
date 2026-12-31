@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Three incomplete views of an unfamiliar robot
+
+Each pair of views shares only two points per link. Combining three reveals all 15 distances. On eight modified MuJoCo Menagerie mechanisms, the solver recovered the correspondences, motor tree and holding law to task tolerance in 32/32 exact cases. With 5 µm point error there were 17 complete passes, 12 refusals and three excess force errors. Static placement precedes the simulated hold.
+
+[Explore three views](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=en) · [Experiments](nameless/README.md) · [Geometric proof](nameless/THEORY.md) · [中文](docs/nameless.zh-CN.md)
+
+[![Discovering moving links in shuffled point clouds](docs/nameless.png)](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=en)
+
 ## Turn gravity. Will it hold?
 
 The robot learns with markers mounted away from the centers of mass. A scoring program picks the worst direction of gravity after the controller has committed to a holding law. In 24 noisy simulations, upright-only sensing certified four transfers. Fixed cycling and adaptive changes of direction each completed all 24 in 77 readings. The latter two arms have an extra intervention. All 24 also passed the easier upright-only task.

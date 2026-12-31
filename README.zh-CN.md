@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 三帧都看不全，机器人怎样找出自己的身体？
+
+每段连杆在任意两帧间只有两个共同点，三帧合起来就有全部 15 条点间距离。8 种改造的 MuJoCo Menagerie 机构共 32 个场景，精确读数下全部通过。加噪后 17 次完整通过，12 次拒绝，3 次受力误差超标。评分器静态放置后测试开环保持。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh) · [中文实验说明](docs/nameless.zh-CN.md) · [几何推导](nameless/THEORY.md) · [复现](nameless/README.md)
+
+[![三帧点云恢复连杆](docs/nameless.png)](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh)
+
 ## 换个重力方向，还能托住吗？
 
 把传感标记移离质心，先让机器提交保持力公式，再切换到使标称力误差最大的重力方向。24 台模拟装置全都能完成竖直任务。只在竖直方向测量时，4 台能证明自己适应所有方向。允许仿真切换测量方向时，固定轮换和自主选择都用 77 次测量完成了全部任务。
