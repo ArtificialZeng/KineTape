@@ -39,6 +39,11 @@ def coupled(rows, path):
 def audit(rig, body, rows, path, forces):
     baseline = independent(body.gains, rows, path)
     affine = coupled(rows, path)
+    truth = reference(rig, path)
+    return metrics(truth, forces, affine, baseline)
+
+
+def reference(rig, path):
     d = mj.MjData(rig.m)
     truth = []
     for q, v, a in zip(*path, strict=True):
@@ -50,7 +55,10 @@ def audit(rig, body, rows, path, forces):
         if d.nefc:
             raise ValueError("nominal joint limit")
         truth.append(d.qfrc_inverse[rig.order] * rig.gain)
-    truth = np.array(truth)
+    return np.array(truth)
+
+
+def metrics(truth, forces, affine, baseline):
     diff = np.abs(truth - forces)
     return {
         "max_error": float(diff.max()),

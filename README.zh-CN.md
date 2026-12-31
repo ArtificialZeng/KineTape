@@ -8,6 +8,8 @@
 
 [查看轨迹](https://artificialzeng.github.io/KineTape/results/glide.html?lang=zh) · [研究说明](docs/glide.zh-CN.md) · [数学证明](glide/THEORY.md) · [代码与数据](glide/README.md)
 
+[撤掉速度传感器](docs/sweep.zh-CN.md) · [同轨迹三种预测对照](https://artificialzeng.github.io/KineTape/results/sweep.html?lang=zh) · 主组 32 次里 31 次通过，压力组有一次力误差合格但末端偏了 11.7 毫米。
+
 [![还在运动，就断开反馈](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=zh)
 
 ## 三帧都看不全，机器人怎样找出自己的身体？

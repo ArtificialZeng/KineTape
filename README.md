@@ -8,6 +8,8 @@ An unfamiliar body gets a point goal. During its first motion the controller loc
 
 [View paths](https://artificialzeng.github.io/KineTape/results/glide.html?lang=en) · [Study](glide/README.md) · [Proof and exact witness](glide/THEORY.md) · [中文](docs/glide.zh-CN.md)
 
+[Position-only follow-up](sweep/README.md) · [Compare estimators](https://artificialzeng.github.io/KineTape/results/sweep.html?lang=en) · 31/32 complete passes without a velocity channel. In a harder group, one launch met the force limit and missed the goal by 11.7 mm.
+
 [![Finish with feedback switched off](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=en)
 
 ## Three incomplete views of an unfamiliar robot
