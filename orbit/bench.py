@@ -77,7 +77,7 @@ def trial(root, i, seed, rho=5e-6, noise=1e-6):
     photos = []
     keys = []
     seq = [0, 1, 4, 2, 3] if rho else [0, 1, 2]
-    tipid = None
+    tipid = ids = None
     body = None
     try:
         for delay in [0, 0.24, 0.12, 0.12, 0.14] if rho else [0, 0.24, 0.38]:
