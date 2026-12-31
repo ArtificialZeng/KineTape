@@ -39,7 +39,10 @@ def report(rows):
                 part[name + "effort_ok"] = sum(
                     r[name + "maximum"] <= 0.055 for r in done
                 )
-                part[name + "rms_lower"] = sum(r["rms"] < r[name + "rms"] for r in done)
+                if name:
+                    part["beats_" + name + "rms"] = sum(
+                        r["rms"] < r[name + "rms"] for r in done
+                    )
             for key in (
                 "hold",
                 "remaining",
