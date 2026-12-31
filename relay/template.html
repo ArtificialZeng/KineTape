@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape Relay · 让机器重新学会平衡</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#77f0cf;--text:#ecf4f8;--dim:#9daebd;--orange:#ffae76;--line:#283846;--mono:ui-monospace,'SF Mono',Consolas,monospace}
+body{margin:0;color:var(--text);background:#080f17;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1300px;margin:auto;padding:22px 34px 30px}
+header,.line,.controls,.segment,.sidehead,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.4px}.logo i{font-style:normal;font-weight:400;color:#8999ad}
+small,.label{font:11px/1.5 var(--mono);letter-spacing:1.15px;color:var(--dim)}
+header b{display:inline-block;transform:skew(-20deg);width:6px;height:15px;background:var(--cyan);box-shadow:9px 0 0 #47ac9e,18px 0 0 #28747c;margin:0 26px 0 3px}
+h1{font-size:clamp(24px,3.1vw,41px);line-height:1.22;letter-spacing:-1px;margin:20px 0 7px}p{margin:3px 0;color:var(--dim)}
+.actions{margin:0 0 17px}.segment{gap:2px;background:#111f2c;border-radius:9px;padding:4px;flex-shrink:0}
+button{font:inherit;font-size:13px;font-weight:500;background:transparent;border:none;border-radius:6px;color:#b7c6d4;cursor:pointer;padding:7px 14px;white-space:nowrap}
+button:hover{background:#223745}button[aria-pressed=true]{background:#243c4a;color:white;box-shadow:0 1px 3px #0002}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:15px}
+.panel{border-radius:15px;border:1px solid var(--line);background:#0e1925;overflow:hidden}
+.scene{display:flex;flex-direction:column}.stage{position:relative;flex:1;min-height:414px;background:radial-gradient(ellipse 65% 68% at 50% 44%,#1b364b,#0b1622 87%)}
+canvas{display:block;width:100%;height:100%}#world{position:absolute;inset:0;cursor:grab;touch-action:pan-y}#world:active{cursor:grabbing}
+.badge,.hint,.phase,.tag{position:absolute;pointer-events:none;font:11px var(--mono);color:#96aec4;letter-spacing:1px}
+.badge{top:21px;left:21px}.hint{bottom:18px;right:20px;letter-spacing:0}.tag{bottom:18px;left:20px;color:var(--cyan)}.phase{right:20px;top:20px;color:#e0eef7;letter-spacing:0;font-size:13px}
+.controls{background:#0d1924;padding:13px 18px;border-top:1px solid var(--line);gap:15px}
+#play{background:var(--cyan);color:#12212a;border-radius:20px;width:35px;height:35px;padding:0;font-size:14px}
+input[type=range]{margin:0;min-width:45px;flex:1;accent-color:var(--cyan);cursor:pointer}
+#time,.value{font:13px var(--mono);color:white}#speed{font:12px var(--mono);padding:5px 9px;border:1px solid #304154}
+aside{display:flex;flex-direction:column;gap:14px}
+.stats,.map{padding:16px 18px}.stats .segment{margin:10px 0 17px}.stats button{flex:1}
+#prev[aria-pressed=true]{color:var(--orange);background:#402f28}#post[aria-pressed=true]{color:var(--cyan);background:#143c39}
+#height{font:500 39px/1.3 var(--mono);letter-spacing:-1.3px}em{font:13px var(--mono);color:var(--dim)}
+.line{color:var(--dim);font-size:13px;padding-top:8px}.data{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.map{flex:1}.sidehead{font-weight:600;font-size:14px}.maps{display:grid;grid-template-columns:1fr 114px;gap:16px;align-items:center;margin-top:14px}
+.map p{font-size:12px;line-height:1.6}.map .big{font-size:24px;font-family:var(--mono);color:white}.map span{color:var(--orange)}
+#plan{height:114px}.compare{margin-top:15px;padding:15px 21px 11px}.compare .sidehead{flex-wrap:wrap;gap:5px}.compare .label{margin-left:5px;font-weight:400}
+#graph{height:127px;touch-action:pan-y;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font:12px var(--mono)}.old{color:var(--orange)}.new{color:var(--cyan)}
+footer{color:#93a9bc;display:flex;justify-content:space-between;gap:20px;font-size:12px;margin:14px 2px 0}
+@media(max-width:970px){main{padding:16px}.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}.actions{flex-wrap:wrap}.stage{min-height:clamp(310px,58vw,465px)}.maps{gap:5px}.hint{display:none}}
+@media(max-width:635px){main{padding:13px}header small{font-size:9px;letter-spacing:.3px}.logo{font-size:16px}p{font-size:13px}.actions .segment{width:100%}.actions button{flex:1}.controls{gap:9px;padding:10px}.badge,.tag{left:11px;font-size:9px}.phase{right:10px;font-size:11px}aside{display:flex}.stats,.map{padding:13px}.panel{border-radius:12px}.stage{min-height:275px}.compare{padding:12px}.legend{font-size:11px;gap:6px}footer{flex-direction:column;gap:6px}.maps{grid-template-columns:1fr 90px;margin:0}#plan{height:90px}}
+</style>
+<main>
+<header><div class="logo"><b></b> KineTape <i> / Relay</i></div><small>PHYSICAL AI &nbsp;·&nbsp; MuJoCo 4.2.0</small></header>
+<h1 id="title">两次探测，找回平衡</h1>
+<div class="actions"><p id="intro"></p><div class="segment" aria-label="实验"><button id="repair">受损后重新标定</button><button id="control">完好平台交接</button></div></div>
+<div class="layout">
+<section class="panel scene">
+<div class="stage"><canvas id="world" aria-label="64 个竖直执行器和一块可自由移动的刚板"></canvas>
+<div class="badge" id="meta"></div><div class="phase" id="phase"></div><div class="tag" id="tag"></div><div class="hint">拖动旋转视角</div></div>
+<div class="controls"><button id="play" aria-label="播放或暂停">▶</button><input type="range" min="0" max="549" step="1" id="seek" aria-label="时间"><span id="time"></span><button id="speed" aria-label="切换播放速度">0.25×</button></div>
+</section>
+<aside>
+<section class="panel stats">
+<small>REPLAY &nbsp; / &nbsp; 同一台平台</small>
+<div class="segment"><button id="prev"></button><button id="post"></button></div>
+<div class="line">刚板抬升高度 <span>目标 18 mm</span></div>
+<div class="data"><span id="height"></span><em>mm</em></div>
+<div class="line">相对轨迹误差 <span class="value" id="error"></span></div>
+<div class="line">刚板倾角 <span class="value" id="angle"></span></div>
+<div class="line">当前接触数 <span class="value" id="touch"></span></div>
+</section>
+<section class="panel map">
+<div class="sidehead"><div id="mapname"></div><small id="seed"></small></div>
+<div class="maps"><div><div class="big" id="total"></div><p id="caption"></p></div><canvas id="plan" aria-label="平台俯视图"></canvas></div>
+</section>
+</aside></div>
+<section class="panel compare">
+<div class="sidehead"><div>高度跟踪误差 <span class="label">mm · 抬升后峰值</span></div><div class="legend"><span class="old" id="oldpeak"></span><span class="new" id="newpeak"></span></div></div>
+<canvas id="graph" aria-label="两组时间序列对比，点击跳转"></canvas>
+</section>
+<footer><span>MuJoCo 仿真记录，每 5 ms 一帧。刚板和顶端球心按记录投影，底座与伸缩杆为示意。亮点表示接触，未编码受力大小。</span><span id="footer"></span></footer>
+</main>
+<script>
+const sets=/* RECORDS */;
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t,
+ cyan='#77f0cf',orange='#ffae76',colors=[orange,cyan],tau=2*Math.PI
+let exp=0,mode=1,rec=sets[0],t=126,az=-.61,playing=false,speed=.25,last=0
+function setup(id){
+ const canvas=$(id),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1)
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return [ctx,w,h]
+}
+function poly(c,points,fill,stroke,width=1,close=true){
+ c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath()
+ if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function line(c,p,q,color,width=1){poly(c,[p,q],null,color,width,false)}
+function oval(c,x,y,rx,ry,fill,stroke){
+ c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);c.fillStyle=fill;c.fill()
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=.8;c.stroke()}
+}
+function render(v){
+ const [c,w,h]=setup('world'),s=Math.min(w/556,(h-43)/299),co=Math.cos(az),si=Math.sin(az),e=.442,b=Math.sqrt(1-e*e)
+ const pos=(x,y,z)=>[w/2+s*(co*x-si*y),h*.461+s*(e*(si*x+co*y)-b*z)]
+ function box(f,r,z0,z1,fills,edge){
+  const p=[[-r,-r],[r,-r],[r,r],[-r,r]],a=p.map(([x,y])=>f(x,y,z0)),u=p.map(([x,y])=>f(x,y,z1))
+  for(let i=0;i<4;i++){let j=(i+1)%4;if(a[j][0]<a[i][0])poly(c,[a[i],a[j],u[j],u[i]],fills[1+i%2],edge,.85)}
+  poly(c,u,fills[0],edge,1.15)
+ }
+ for(let i=-20;i<=20;i++){
+  line(c,pos(i*40,-850,-82),pos(i*40,850,-82),'#42687a22',.7)
+  line(c,pos(-850,i*40,-82),pos(850,i*40,-82),'#42687a22',.7)
+ }
+ c.shadowColor='#000b';c.shadowBlur=30;c.shadowOffsetY=12
+ box(pos,173,-80,-64,['#1b2b3d','#101e2c','#142334'],'#355369')
+ c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0
+ box(pos,170,-64,-61,['#19394a','#447587','#30546c'],'#77b2c6')
+ box(pos,170,-61,-52,['#243b4c','#142633','#203443'],'#4f7187')
+ const pads=Array.from({length:64},(_,i)=>({i,x:40*(Math.floor(i/8)-3.5),y:40*(i%8-3.5)}))
+ for(const a of pads)for(const j of [1,8])if(a.i+j<64&&(j===8||a.i%8<7)){
+  const f=pads[a.i+j];line(c,pos(a.x,a.y,-51),pos(f.x,f.y,-51),'#54768e',.72)
+ }
+ pads.sort((a,f)=>si*(a.x-f.x)+co*(a.y-f.y))
+ let lights=[]
+ for(const {i,x,y} of pads){
+  const on=v[77+i]>.5,z=v[13+i]*1000,[cx,cy]=pos(x,y,z)
+  function shaft(lo,hi,r,stops,top){
+   const a=pos(x,y,lo)[1],d=pos(x,y,hi)[1],m=r*s,grad=c.createLinearGradient(cx-m,0,cx+m,0)
+   stops.forEach((cc,k)=>grad.addColorStop(k/(stops.length-1),cc))
+   oval(c,cx,a,m,e*m,grad);c.fillStyle=grad;c.fillRect(cx-m,d,2*m,a-d);oval(c,cx,d,m,e*m,top,'#86a5b577')
+  }
+  shaft(-52,-26,13,['#162738','#406077','#1f3d50','#12202c'],'#536e7c')
+  shaft(-26,z-3,6.8,on?['#126766','#aaffea','#2fb5a9','#16635c']:['#3b596a','#c7d8dc','#7599ac','#324f61'],'#b3dadd')
+  const m=9*s,rad=c.createRadialGradient(cx-m*.3,cy-m*.5,0,cx,cy,m)
+  const pal=on?['#edfff8','#72ffda','#13aa94']:['#e1f4fc','#86a9ba','#28465a']
+  pal.forEach((f,i)=>rad.addColorStop(i/2,f));oval(c,cx,cy,m,m,rad)
+  if(on)lights.push(pos(x,y,z+9))
+ }
+ const [x0,y0,z0,q,a,r,k]=v.slice(6,13)
+ function plate(x,y,z){
+  return pos(1000*x0+(1-2*(r*r+k*k))*x+2*(a*r-q*k)*y+2*(a*k+q*r)*z,
+  1000*y0+2*(a*r+q*k)*x+(1-2*(a*a+k*k))*y+2*(r*k-q*a)*z,
+  1000*z0+2*(a*k-q*r)*x+2*(r*k+q*a)*y+(1-2*(a*a+r*r))*z)
+ }
+ const glass=c.createLinearGradient(w*.25,h*.2,w*.75,h*.65)
+ glass.addColorStop(0,'#b4def849');glass.addColorStop(.4,'#669cb826');glass.addColorStop(.43,'#d3f5ff35');glass.addColorStop(1,'#4b81981c')
+ box(plate,160,-12,12,[glass,'#67b5d346','#5d9cb547'],'#bde9ffa8')
+ for(let i of [1,-1])for(let j of [1,-1]){
+  line(c,plate(i*150,j*150,12),plate(i*123,j*150,12),'#e2f7ffe0',1.45)
+  line(c,plate(i*150,j*150,12),plate(i*150,j*123,12),'#e2f7ffe0',1.45)
+ }
+ for(const [x,y] of lights){
+  const glow=c.createRadialGradient(x,y,0,x,y,25*s);glow.addColorStop(0,'#72ffdfbc');glow.addColorStop(1,'#46ffbc00')
+  oval(c,x,y,25*s,25*s,glow);oval(c,x,y,12*s,12*e*s,'#8affdd66','#caffee');oval(c,x,y,4*s,4*e*s,'#e0fff8')
+ }
+}
+function map(v){
+ const [c,w,h]=setup('plan'),p=i=>[(i%8+.5)*w/8,(Math.floor(i/8)+.5)*h/8]
+ for(const [i,j] of rec.case.reported||[])line(c,p(i),p(j),orange,3)
+ for(let i=0;i<64;i++){
+  const on=v[77+i]>.5,m=on?3:1.7
+  oval(c,...p(i),m,m,on?cyan:'#698097')
+ }
+}
+function plot(){
+ const [c,w,h]=setup('graph'),x=i=>36+(w-50)*i/549,high=exp?.8:2.9,low=exp?-10:-1.1,y=z=>8+(h-31)*(high-z)/(high-low)
+ c.font='11px ui-monospace,monospace';c.fillStyle='#8fa7b7';c.textAlign='right'
+ for(let j of (exp?[0,-3,-6,-9]:[2,1,0,-1])){
+  line(c,[x(0),y(j)],[x(549),y(j)],'#293d50');c.fillText(j.toString(),25,y(j)+4)
+ }
+ c.textAlign='center'
+ for(let i of [49,199,349,499]){
+  line(c,[x(i),5],[x(i),h-20],'#314357');c.fillText(((i+1)/200).toFixed(2)+'s',x(i),h-3)
+ }
+ rec.frames.forEach((track,k)=>{
+  poly(c,track.map((v,i)=>[x(i),y(v[2])]),null,colors[k],1.9,false)
+  oval(c,x(t),y(track[t][2]),3.6,3.6,colors[k])
+ })
+ line(c,[x(t),6],[x(t),h-20],'#d6edff95',1.2)
+}
+function draw(){
+ let v=rec.frames[mode][t]
+ render(v);map(v);plot()
+ $('seek').value=t;put('time',v[0].toFixed(3)+' s')
+ put('height',v[1].toFixed(3));put('error',(v[2]>0?'+':'')+v[2].toFixed(4)+' mm')
+ put('angle',v[3].toFixed(4)+'°');put('touch',v[5]+' / 64')
+ let k=Math.floor(t/50)
+ put('phase',k===0?'抬升':k===10?'保持':'交接 '+(Math.floor((k-1)/3)+1)+' / 3 · '+(exp&&!mode?'直接插值':['接近','换载','撤回'][(k-1)%3]))
+ put('tag','● 接触点   '+String(v[5]).padStart(2,'0')+' / 64')
+}
+function set(a,b){
+ exp=a;mode=b;rec=sets[exp]
+ for(let [id,val] of [['prev',!b],['post',!!b],['repair',!a],['control',!!a]])$(id).setAttribute('aria-pressed',val)
+ put('title',a?'接近、换载、撤回':'两次探测，找回平衡')
+ put('intro',a?'同一份四次标定结果，比较直接插值和分阶段动力学控制。':'16 条连接松动后，64 个执行器如何接力托住同一块刚板？')
+ put('prev',a?'直接插值':'沿用旧模型');put('post',a?'分阶段控制':'两次重新标定')
+ put('meta','8 × 8    /    '+rec.case.mass.toFixed(3)+' kg');put('seed','SEED '+rec.case.seed)
+ put('mapname',a?'四组支撑位置':'松动连接定位')
+ put('total',a?'4 × 4':'16 / 16');put('caption',a?'四组各四个支点，依次完成三次交接。绿色为当前接触。':'橙线为检出的松动连接，绿色为当前接触。俯视图方向固定。')
+ for(let i=0;i<2;i++)put(i?'newpeak':'oldpeak','━ '+$(i?'post':'prev').textContent+' '+rec.case.outcomes[rec.keys[i]].peak_height_error_mm.toFixed(4))
+ put('footer',a?'完好平台  48 台 · 回放第 1 台':'独立端点损伤  24 台 · 回放第 1 台')
+ draw()
+}
+function run(state){playing=state;put('play',state?'Ⅱ':'▶');if(state){last=performance.now();requestAnimationFrame(animate)}}
+function animate(now){
+ if(!playing)return
+ const step=Math.floor((now-last)*speed/5)
+ if(step>0){last+=step*5/speed;t=(t+step)%550;draw()}
+ requestAnimationFrame(animate)
+}
+$('play').onclick=()=>run(!playing)
+$('speed').onclick=()=>{speed=speed===1?.125:speed*2;put('speed',speed+'×')}
+$('seek').oninput=e=>{run(false);t=+e.target.value;draw()}
+$('prev').onclick=()=>set(exp,0);$('post').onclick=()=>set(exp,1)
+$('repair').onclick=()=>set(0,mode);$('control').onclick=()=>set(1,mode)
+$('graph').onpointerdown=e=>{run(false);t=Math.max(0,Math.min(549,Math.round((e.offsetX-36)*549/($('graph').clientWidth-50))));draw()}
+let anchor
+$('world').onpointerdown=e=>{anchor=[az,e.clientX];$('world').setPointerCapture(e.pointerId)}
+$('world').onpointermove=e=>{if(anchor){az=anchor[0]+(e.clientX-anchor[1])*.008;draw()}}
+$('world').onlostpointercapture=()=>anchor=null
+window.onresize=draw
+set(0,1)
+</script>
+</html>

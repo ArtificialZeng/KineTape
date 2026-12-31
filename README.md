@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## How many times must a machine probe its own body?
+
+On a grounded grid of vertical actuators, three full-field poses identify a planar model without noise. Four are necessary and sufficient for a worst-case stability bound independent of grid size. After a restricted class of changes, two more poses localized all 544 weakened links across 24 simulated platforms. The updated controller passed 24/24 transfers with three handoffs each. The stale controller passed 0/24.
+
+[Offline paired replay](results/relay.html) · [Research draft PDF](relay/relay.pdf) · [Proof and counterexamples](relay/PROOF.md) · [Methods and data](relay/README.md) · [中文](docs/relay.zh-CN.md)
+
+[![KineTape Relay paired platform replay](docs/relay.png)](results/relay.html)
+
 ## When local predictions agree and fleet risks diverge
 
 Two constructed laws give identical joint delay distributions at every eight-cart window of a single 64-cart line. The probability of any contact is **1/9 versus 9/9**. We give a sharp diameter theorem, a two-flow algorithm for identified bounds and minimax regret results for limited interventions.

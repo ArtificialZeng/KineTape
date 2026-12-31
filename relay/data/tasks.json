@@ -1,0 +1,102 @@
+[
+  {
+    "name": "01_necessary",
+    "started": 1798716507.17574,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716898.099576,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "02_four",
+    "started": 1798716507.1754591,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716654.733238,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "03_three",
+    "started": 1798716507.177602,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716673.6376698,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "04_contacts",
+    "started": 1798716507.179471,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716652.0866199,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "05_certificates",
+    "started": 1798716507.177444,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716652.837612,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "06_action",
+    "started": 1798716507.186791,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716633.453773,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "07_polarity",
+    "started": 1798716507.1835232,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716629.1788192,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "08_hidden",
+    "started": 1798716507.186614,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716643.49305,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "09_dynamic",
+    "started": 1798716507.191649,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716608.7655292,
+    "startup_config": true,
+    "refresh_warning": true
+  },
+  {
+    "name": "10_graph",
+    "started": 1798716507.193347,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798716616.479893,
+    "startup_config": true,
+    "refresh_warning": true
+  }
+]
