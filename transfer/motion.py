@@ -15,6 +15,8 @@ def roles(L):
 
 
 def offsets(L, schedule):
+    if isinstance(schedule, tuple):
+        return np.array(schedule, dtype=int)
     if L == 9:
         good = np.arange(L) % 2
         flat = np.array([0, 0, 0, 1, 1, 1, 1, 0, 0])
