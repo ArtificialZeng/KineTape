@@ -2,13 +2,21 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 托着刚板，能否同时辨认自己的身体？
+
+让每个支点轮流承重，丢弃承重时的力读数。理想静态模型中，四次整面测量、三个高度即可稳定恢复整个近邻弹簧网格。带载仿真采用带正负位移的版本，48 台渐变平台全部达标。瞬间突变暴露了短暂失托，促成了两批新的停驻姿态实验。
+
+[中英文互动实验](https://artificialzeng.github.io/KineTape/results/carried.html?lang=zh) · [中文解读](docs/carried.zh-CN.md) · [英文论文 PDF](carried/loaded.pdf) · [数学证明](carried/THEORY.md) · [源码与原始数据](carried/README.md)
+
+[![带载辨识与突变实验](docs/carried.png)](https://artificialzeng.github.io/KineTape/results/carried.html?lang=zh)
+
 ## 四次探测学会托举，两次探测找回平衡
 
 在二维近邻弹簧网格上，三次整面探测足以无噪声识别，四次才能让最坏误差放大倍数不随尺寸增长。另有 24 台仿真平台发生接地漂移和连接松动。在松动连接互不共用端点的条件下，两次空载探测找到了全部 544 条松动连接。三次交接的综合达标数从 0/24 提高到 24/24。
 
-[离线互动回放](results/relay.html) · [中文解读](docs/relay.zh-CN.md) · [英文研究稿 PDF](relay/relay.pdf) · [数学证明](relay/PROOF.md) · [实验源码与数据](relay/README.md)
+[离线互动回放](https://artificialzeng.github.io/KineTape/results/relay.html) · [中文解读](docs/relay.zh-CN.md) · [英文研究稿 PDF](relay/relay.pdf) · [数学证明](relay/PROOF.md) · [实验源码与数据](relay/README.md)
 
-[![受损后重新标定](docs/relay.png)](results/relay.html)
+[![受损后重新标定](docs/relay.png)](https://artificialzeng.github.io/KineTape/results/relay.html)
 
 ## 局部预测完全相同，整队接触风险可以相差多少？
 
