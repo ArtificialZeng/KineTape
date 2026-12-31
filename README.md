@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which motor turns the load?
+
+Six simulations had identical empty readings for 9,482 steps. After pickup the same controller identified a different working drive in each. Compare action designs during a blind transfer. On a separate 35-body study all three strategies passed 30 times.
+
+[Switch worlds](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=en) · [Study](swivel/README.md) · [Proof](swivel/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/swivel-1) · [中文](docs/swivel.zh-CN.md)
+
+[![Cargo angle and possible transmissions](docs/swivel.png)](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=en)
+
 ## Can a robot learn its body on its first reach?
 
 All motors run under torque control from the first tick. One tracked point and noisy motor readings guided simultaneous delivery and side jobs on 31 of 35 simulated bodies. Compare with 21 for the weakest couplings and 9 for a random subset. Explore why one wrong tree worked and a correct tree led to refusal.

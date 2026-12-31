@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 接到箱子后，才知道哪根轴在工作
+
+六个仿真世界空载时的 9,482 步读数完全相同。接货后，机器人借手中的箱子认出六种不同的传动关系。另测 35 具身体，三种方法各完成 30 次。切换策略比较动作量与测量次数。
+
+[切换世界](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh) · [研究说明](docs/swivel.zh-CN.md) · [数学推导](swivel/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/swivel-1) · [English](swivel/README.md)
+
+[![载荷转角和各根候选轴的预测区间](docs/swivel.png)](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh)
+
 ## 第一次伸手，能认出自己的身体吗？
 
 从第一步开始只用力矩驱动。机器人跟踪托盘上的一个点，结合电机读数判断哪些关节能同时工作。35 具仿真身体中有 31 具完成双任务，按耦合强弱分工完成 21 具，随机分工完成 9 具。回放里有一例认错了树却成功，另一例认对了树却拒绝执行。
