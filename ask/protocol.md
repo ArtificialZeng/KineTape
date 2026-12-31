@@ -25,3 +25,5 @@ For 80000–80023 independently shuffle items and rows, randomly retain 5 to 8 o
 ## Defer the last force term
 
 After observing all 12 no-reference refusals, permit one unknown term of a committed winner to be measured after the selection tree. Use the same synthesis algorithm with this relaxed condition. No changes of selected action after the deferred measurement. Freeze before fresh odd seeds 81001 through 81047 (24 new no-reference menus). First 12 put the common spring at the crossing of two consecutive available stations i,j, with gate contribution q[j] − p[i]. Alternate the challenging local perturbation between +0.20 and −0.20 N. Last 12 keep uniform continuous draws. Keep gates, costs, geometry, control, error and scoring rules as above. Report any refusal, number of queries, and passes. The all-relevant count is a menu size comparison only for this follow-up.
+
+The deferred run initially aborted before writing the batch because the simulator allocated only two rows of effort noise. Allocate a third row using the same generator and bound, leaving both existing rows unchanged. Keep seeds and decision rules fixed.

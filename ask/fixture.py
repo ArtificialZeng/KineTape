@@ -94,7 +94,7 @@ class Fixture(Plant):
         self.meter = Meter(n)
         rng = np.random.default_rng(seed)
         self.noise = rng.uniform(-ERR_X, ERR_X, (TOTAL + 1, n))
-        self.effort = rng.uniform(-ERR_U, ERR_U, (2, n))
+        self.effort = rng.uniform(-ERR_U, ERR_U, (3, n))
         self.run(START)
 
     def sense(self, slot, ix):
