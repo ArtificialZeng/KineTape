@@ -19,7 +19,7 @@ POLICIES = ("direct", "wave", "greedy")
 CHECKS = (22, 32, 42, 52)
 
 
-def trial(plant, seed, method, cap, folder):
+def trial(plant, seed, method, cap, folder, *, continuation=finish):
     b = copy.deepcopy(plant)
     n = b.n
     gen = np.random.default_rng(7267 * seed)
@@ -118,7 +118,7 @@ def trial(plant, seed, method, cap, folder):
             home=m.start.p[-1],
         )
         try:
-            finish(b, m, law, out, packet)
+            continuation(b, m, law, out, packet)
         except ERRORS as error:
             out["failure"] = str(error)
     out["mass_ok"] = bool(
