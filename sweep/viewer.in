@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape | Position histories</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:25px 4%;font:16px/1.55 system-ui,sans-serif;background:#0e1826;color:#f0f5fe}
+header,nav,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #31445c;padding-bottom:16px}small{font:12px/1.6 ui-monospace,monospace;color:#b2c2da}h1{margin:20px 0 6px;font-size:clamp(28px,3.3vw,48px);letter-spacing:-.03em;line-height:1.2}p{color:#b9cbe4;margin:4px 0 16px}button,select{color:#f4f7ff;background:#1a2a42;border:1px solid #405572;border-radius:8px;padding:8px 12px;font:14px system-ui;cursor:pointer}button.on{background:#144740;color:#93fce1;border-color:#339d85}a{color:#70e8d3;text-decoration:none}
+section{margin:18px 0;padding:18px 20px;border:1px solid #31445c;border-radius:14px;background:#121f32}
+#cases{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin-top:14px}#cases button{padding:6px 1px;font-size:12px;border-radius:5px;font-variant-numeric:tabular-nums}
+#cases button.selected{outline:2px solid white;outline-offset:1px}.bad{color:#ff977f;border-color:#c16e4b}.off{color:#99a7bc}
+#info{margin:14px 0 4px}#leg{font-size:14px;margin:12px 0}#rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.n{font-size:clamp(18px,2.2vw,30px);font-variant-numeric:tabular-nums}svg{width:100%;display:block}.chart{overflow:auto}footer{font-size:13px;color:#95a9c6}@media(max-width:800px){#cases{grid-template-columns:repeat(8,1fr)}body{padding:14px}section{padding:12px}svg{min-width:640px}#rows{grid-template-columns:1fr}#rows>div{display:flex;justify-content:space-between;align-items:center}#cases button{font-size:10px}}
+</style><header><nav><b>KineTape</b><small>/ 11 &nbsp; POSITION HISTORIES</small></nav><nav><a id="study"></a><button id="lang"></button></nav></header>
+<h1 id="title"></h1><p id="sub"></p>
+<div class="line"><nav><button id="primary"></button><button id="stress"></button></nav><b id="count"></b></div>
+<section><div class="line"><b id="head"></b><select id="metric"><option value="errors">RMS</option><option value="maxima">Peak</option></select></div>
+<div id="rows"></div><div class="chart" id="plot"></div><div id="leg"></div><div id="cases"></div><div id="info"></div></section>
+<p id="hint"></p><footer id="foot"></footer>
+<script>
+const rows=DATA_HERE;
+let zh=new URLSearchParams(location.search).get('lang')==='zh',g='primary',i=94000;
+const $=id=>document.getElementById(id),t=(en,cn)=>zh?cn:en;
+const cols=['#56e6c5','#9db9ff','#ffc879'];
+function draw(){
+ let a=rows.filter(r=>r.group===g),r=a.find(x=>x.id===i),key=$('metric').value;
+ document.documentElement.lang=zh?'zh-CN':'en';$('lang').textContent=t('中文','EN');
+ $('study').href='https://github.com/ArtificialZeng/KineTape/'+t('tree/main/sweep','blob/main/docs/sweep.zh-CN.md');$('study').textContent=t('Study ↗','研究说明 ↗');
+ $('title').textContent=t('Can the robot let go without a speed sensor?','撤掉速度传感器，还能自己到达吗？');
+ $('sub').textContent=t('Compare three torque predictions for the same movement. The controller sees noisy positions, efforts and incomplete point clouds.','给定同一段动作，对比三种方法的电机力预测。控制器只能看到带噪的关节位置、力读数和不完整的三维点云。');
+ $('primary').textContent=t('Main · ±1 µ','主组 · ±1 微单位');$('stress').textContent=t('Stress · ±5 µ','压力组 · ±5 微单位');
+ for(const k of ['primary','stress'])$(k).className=g===k?'on':'';
+ $('count').textContent=a.filter(v=>v.passed).length+' / '+a.length+t(' passed',' 完整通过');
+ $('head').textContent=r.name+' · '+i+'  /  '+r.samples+t(' ticks',' 次采样');
+ $('metric').options[0].textContent=t('RMS effort error','力误差均方根');$('metric').options[1].textContent=t('Peak effort error','最大力误差');
+ const labels=[t('Average dynamics rows','动力学方程做平均'),t('Average sensor inputs','传感读数做平均'),t('Raw differences','直接差分')];
+ $('rows').innerHTML=labels.map((l,j)=>'<div><small>'+l+'</small><div class="n" style="color:'+cols[j]+'">'+(r[key][j]==null?'—':r[key][j].toPrecision(5))+'</div></div>').join('');
+ let h='<svg viewBox="0 0 1000 202" role="img" aria-label="Logarithmic prediction errors">';
+ const x=v=>50+900*(Math.log10(v)+5)/8;
+ for(let p=-5;p<=3;p++){let z=x(10**p);h+='<path d="M'+z+' 12V166" stroke="#384b63" stroke-dasharray="3 4"/><text x="'+z+'" y="191" font-size="13" fill="#b0c4df" text-anchor="middle">'+(p<0?'1e'+p:10**p)+'</text>'}
+ for(let j=0;j<3;j++){
+ let y=34+55*j;
+ for(let item of a){let e=item[key][j];if(e)h+='<circle cx="'+x(e)+'" cy="'+y+'" r="6" fill="'+cols[j]+'" opacity=".38" data-id="'+item.id+'"><title>'+item.id+' '+e.toPrecision(4)+'</title></circle>'}
+ let v=r[key][j];if(v)h+='<path d="M50 '+y+'H'+x(v)+'" stroke="'+cols[j]+'" opacity=".6" stroke-width="3"/><circle cx="'+x(v)+'" cy="'+y+'" r="9" fill="'+cols[j]+'" stroke="#fff" stroke-width="2"/>'}
+ if(key==='maxima')h+='<path d="M'+x(.055)+' 6V165" stroke="#ff9977" stroke-dasharray="5 4"/><text x="'+(x(.055)+6)+'" y="16" fill="#ff9977" font-size="13">0.055</text>';
+ $('plot').innerHTML=h+'</svg>';
+ $('leg').textContent=t('Smaller errors are farther left. Faint dots show the other launches. Choose a trial below.','越靠左误差越小，浅色点为同组其他执行案例。点击下方编号切换。');
+ $('cases').innerHTML=a.map(z=>'<button data-id="'+z.id+'" class="'+(z.passed?'on':z.hold==null?'off':'bad')+(z.id===i?' selected':'')+'">'+z.id+'</button>').join('');
+ $('info').textContent=r.hold==null?t('Declined before launch. No continuation was executed.','拒绝执行，没有后续开环动作。'):(r.passed?t('Passed','通过'):t('Failed','未通过'))+' · '+t('Peak hold error ','保持最大误差 ')+(r.hold*1000).toFixed(4)+' mm';
+ $('hint').textContent=t('Inspect 95005 in the stress set. Its nominal effort error stays within 0.055 but its task point misses the 2 mm limit.','切到压力组查看 95005。它的标称力误差没有超过 0.055，但任务点的位置误差突破了 2 毫米上限。');
+ $('foot').textContent=t('Modified MuJoCo models · 2 kHz position and effort measurements · 950 ms without feedback · logarithmic effort scale · only the first method drives the robot.','改造的 MuJoCo 模型 · 每秒 2,000 次位置与力测量 · 最后 950 毫秒无反馈 · 力误差横轴为对数刻度 · 仅第一种方法实际控制机器人。')
+}
+$('lang').onclick=()=>{zh=!zh;draw()};$('metric').onchange=draw;
+$('primary').onclick=()=>{g='primary';i=94000;draw()};$('stress').onclick=()=>{g='stress';i=95005;draw()};
+document.addEventListener('click',e=>{if(e.target.dataset.id){i=+e.target.dataset.id;draw()}});draw();
+</script></html>
