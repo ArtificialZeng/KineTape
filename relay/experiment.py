@@ -23,7 +23,7 @@ def build(seed, L=8):
     pitch = 0.04
     xy = (np.indices((L, L)).reshape(2, -1).T - (L - 1) / 2) * pitch
     anchors = rng.uniform(125, 275, n)
-    labels, edges = grid(L)
+    _labels, edges = grid(L)
     weights = rng.uniform(60, 245, len(edges)) * (rng.random(len(edges)) > 0.13)
     mass = float(rng.uniform(0.7, 1.15))
     cc = rng.uniform(-0.018, 0.018, 2)
@@ -73,14 +73,14 @@ def build(seed, L=8):
         mj.MjModel.from_xml_string(xml(True)),
         K,
         pressures,
-        dict(
-            seed=seed,
-            L=L,
-            mass=mass,
-            com=cc.tolist(),
-            supports=selected.tolist(),
-            links=int((weights > 0).sum()),
-        ),
+        {
+            "seed": seed,
+            "L": L,
+            "mass": mass,
+            "com": cc.tolist(),
+            "supports": selected.tolist(),
+            "links": int((weights > 0).sum()),
+        },
     )
 
 
@@ -154,15 +154,15 @@ def play(m, frames, mode="relay", record=False):
     during = log[:, 0] > SAMPLES * DT + 1e-8
     x = log[during]
     return (
-        dict(
-            keyframes=held,
-            peak_height_error_mm=float(abs(x[:, 2]).max()),
-            peak_tilt_deg=float(x[:, 3].max()),
-            peak_drift_mm=float(x[:, 4].max()),
-            min_contacts=int(x[:, 5].min()),
-            final_height_mm=float(x[-1, 1]),
-            peak_command_N=peak,
-        ),
+        {
+            "keyframes": held,
+            "peak_height_error_mm": float(abs(x[:, 2]).max()),
+            "peak_tilt_deg": float(x[:, 3].max()),
+            "peak_drift_mm": float(x[:, 4].max()),
+            "min_contacts": int(x[:, 5].min()),
+            "final_height_mm": float(x[-1, 1]),
+            "peak_command_N": peak,
+        },
         log,
         np.asarray(poses),
     )

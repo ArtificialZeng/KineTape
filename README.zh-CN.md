@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 四次探测学会托举，两次探测找回平衡
+
+在二维近邻弹簧网格上，三次整面探测足以无噪声识别，四次才能让最坏误差放大倍数不随尺寸增长。另有 24 台仿真平台发生接地漂移和连接松动。在松动连接互不共用端点的条件下，两次空载探测找到了全部 544 条松动连接。三次交接的综合达标数从 0/24 提高到 24/24。
+
+[离线互动回放](results/relay.html) · [中文解读](docs/relay.zh-CN.md) · [英文研究稿 PDF](relay/relay.pdf) · [数学证明](relay/PROOF.md) · [实验源码与数据](relay/README.md)
+
+[![受损后重新标定](docs/relay.png)](results/relay.html)
+
 ## 局部预测完全相同，整队接触风险可以相差多少？
 
 64 辆车在一条车道上行驶。两个世界中，每个连续八车窗口的联合制动延迟分布都相同。整队发生首次接触的概率却分别为 **1/9 与 9/9**。研究给出达到上限的构造、两次最大流求风险区间的方法，以及干预名额受限时的最坏决策损失。
