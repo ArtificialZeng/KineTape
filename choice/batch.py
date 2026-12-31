@@ -90,7 +90,7 @@ def pair(seed):
     return record
 
 
-def report(records):
+def report(records, arms=ARMS):
     valid = [r for r in records if r["worlds"]]
     rows = [w for r in valid for w in r["worlds"]]
 
@@ -113,7 +113,7 @@ def report(records):
         "shared_mean_floor_N": stats([r["shared_mean_floor_N"] for r in valid]),
         "shared_max_floor_N": stats([r["shared_max_floor_N"] for r in valid]),
     }
-    for name in ARMS:
+    for name in arms:
         a = [w["results"][name] for w in rows]
         plans = [[w["results"][name]["support"] for w in r["worlds"]] for r in valid]
         out[name] = {
