@@ -2,6 +2,8 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+[Research note · PDF](handoff/ten-measurements.pdf) · [When is the model good enough?](handoff/README.md) · A new sensitivity check eliminated two failed launches in 48 paired trials. Passes held at 27 and refusals rose from 19 to 21.
+
 ## Finish with feedback switched off
 
 An unfamiliar body gets a point goal. During its first motion the controller locks every motor command for the final 950 ms. All 48 main simulations passed, while velocity jitter led to 6 passes and 10 refusals in a separate cohort. A separate derivation gives a sharp ten-vector query bound for exact inverse dynamics in a specified model class.
