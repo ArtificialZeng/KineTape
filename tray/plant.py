@@ -81,6 +81,7 @@ class Table(Scene):
         self.impact = rng.uniform(0.10, 0.46)
         phi = rng.uniform(-np.pi, np.pi)
         self.hit = rng.uniform(0.27, 0.50) * np.r_[np.cos(phi), np.sin(phi), 0]
+        extra = self.add_limbs(world, m, seed)
         box = ET.SubElement(world, "body", name="cargo", pos="0 0 -10")
         ET.SubElement(box, "freejoint")
         ET.SubElement(
@@ -99,7 +100,7 @@ class Table(Scene):
             conaffinity="1",
         )
         self.m = M = mj.MjModel.from_xml_string(ET.tostring(tree, encoding="unicode"))
-        assert M.nv == m.nv + 6 and M.nq == m.nq + 7
+        assert M.nv == m.nv + extra + 6 and M.nq == m.nq + extra + 7
         M.opt.integrator = m.opt.integrator
         M.opt.disableflags = m.opt.disableflags
         M.opt.timestep = DT
@@ -110,6 +111,8 @@ class Table(Scene):
         M.dof_damping[: self.n] = m.dof_damping
         M.jnt_stiffness[: self.n] = m.jnt_stiffness
         M.qpos_spring[: self.n] = self.home
+        if extra:
+            self.remap(m, M, seed)
         self.d = D = mj.MjData(M)
         mj.mj_setConst(M, D)
         D.qpos[: self.n] = self.home
@@ -124,6 +127,9 @@ class Table(Scene):
         self.loaded = False
         self.start = self.error()
         self.sensor = np.random.default_rng(seed * 1201)
+
+    def add_limbs(self, world, model, seed):
+        return 0
 
     def deposit(self):
         d = self.d
