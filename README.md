@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can one moving point reveal the arm?
+
+One tracked XYZ point plus joint measurements recovered the port order in all 21 simulated first encounters. Active passed 17 with four refusals. The time-matched control passed 19. Explore a sharp fourth-order case for position-only identification.
+
+[Rotate and replay](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=en) · [Study](fingertip/README.md) · [Proof and examples](fingertip/THEORY.md) · [Packets](https://github.com/ArtificialZeng/KineTape/releases/tag/fingertip-1) · [中文](docs/fingertip.zh-CN.md)
+
+[![One moving point, one hidden chain](docs/fingertip.png)](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=en)
+
 ## How early can the arm tell?
 
 Two calibration lifts and 32 distinct Franka recordings. At 55% progress the mass estimate averaged 26.25 g absolute error. Inspect an early mistake and a later correct decision from the same signals. Offline replay of physical measurements.
