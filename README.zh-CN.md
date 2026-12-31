@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 少知道一个惯量参数，仍能转向任意方向
+
+在六维驱动的自由刚体仿真里，静止承重后再测两次起步响应，就能为读数相同的物体规划共同轨迹。36 组转向任务中，最短转向在两件物体上同时通过 2 组，分段转向通过 36 组。代价是转动路程更长。
+
+[切换物体和视角](https://artificialzeng.github.io/KineTape/results/turn.html?lang=zh) · [中文说明](docs/turn.zh-CN.md) · [数学推导](turn/THEORY.md) · [14 页研究稿](turn/action-and-prediction.pdf) · [复现](turn/README.md)
+
+[![少知道一个惯量参数，仍能转向任意方向](docs/turn.png)](https://artificialzeng.github.io/KineTape/results/turn.html?lang=zh)
+
 ## 同样的读数，两件不同的载荷
 
 一条陌生机械臂，先认识自己的身体，再搬起未知物体。静止承重和起步读数相同的两件物体，能否用同一组指令搬稳？只限制终点姿态与约束全路径都搬好了最初的 28 对物体。全路径方案的事前放行数由 21 提高到 28，两个难例还能构造出让旧指令超差的物体。

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KineTape · The missing moment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#192e43;font:15px/1.5 system-ui,sans-serif}main{width:min(1140px,94%);margin:auto}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:62px;border-bottom:1px solid #c4d3df}strong{font:bold 23px Arial;letter-spacing:-1px}button,select{padding:7px 12px;border-radius:8px;color:inherit;font:600 14px system-ui;background:white;border:1px solid #c5d5e1;cursor:pointer}button:hover{border-color:#00877b}button[aria-pressed=true]{background:#0a746b;color:white;border-color:#0a746b}a{color:#006e66;font-weight:600;text-decoration:none}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.1vw,41px);line-height:1.24;letter-spacing:-.04em;margin:5px 0 7px}h2{font-size:17px}p,footer{color:#52687c;font-size:13px}.title{margin:20px 0}.title p{font-size:15px}.tag{font:600 12px ui-monospace,monospace;color:#147871;letter-spacing:1.5px}section{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{background:white;border-radius:15px;padding:17px;min-width:0}
+#scene{border-radius:15px;background:linear-gradient(155deg,#102337,#17394c);color:#f4fbff;padding:16px}#scene p{color:#bfd4e3}#scene button{background:#214257;color:#e3f6fd;border-color:#527086}#scene button[aria-pressed=true]{background:#a6ebdb;color:#173b42;border-color:#a6ebdb}.screen{margin:12px 0 6px;gap:8px}.screen article{min-width:0;background:#0d2232a8;border-radius:10px;padding:10px 14px 2px}.orange{color:#ffc285}.green{color:#60efd3}canvas{display:block;width:100%;aspect-ratio:2.3;cursor:grab;touch-action:pan-y}.mono{font:600 14px ui-monospace,monospace}.track{display:flex;gap:14px;align-items:center;margin:6px 0 10px}input{accent-color:#65dfc7;min-width:30px;flex:1}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}.numbers div{border-top:1px solid #dbe4ec;padding-top:8px}.numbers span{display:block;color:#52687c;font-size:13px}.numbers b{font:650 20px ui-monospace,monospace;letter-spacing:-.7px}.below{margin:15px 0}.small{font-size:13px}.tick{color:#007267;font-weight:650}.warn{color:#ac4f1a;font-weight:650}footer{padding:2px 0 20px}#case{max-width:100%}
+@media(max-width:820px){header{height:53px}strong{font-size:20px}.row{gap:8px}.title{margin:14px 0}.title p{font-size:14px}section{grid-template-columns:1fr;gap:9px}.panel,#scene{padding:12px}#case{width:100%}.numbers b{font-size:16px}.numbers span{font-size:11px}button,select{font-size:13px;padding:5px 9px}.screen article{padding:8px 8px 0}canvas{aspect-ratio:2.45}.mono{font-size:12px}h2{font-size:15px}}
+</style>
+<main>
+<header><strong>KineTape</strong><div class="row"><a id="proof"></a><button id="lang"></button></div></header>
+<div class="row title"><div><div class="tag">FIRST CONTACT &nbsp; / &nbsp; 03 &nbsp; · &nbsp; SE(3)</div><h1 id="title"></h1><p id="sub"></p></div><select id="case" aria-label="Trial"></select></div>
+<div id="scene"><div class="row"><h2 id="head"></h2><div class="row"><button id="base"></button><button id="alt"></button></div></div>
+<section class="screen"><article id="direct"><div class="row"><h2 class="orange" id="path1"></h2><span id="angle1" class="mono"></span></div><canvas id="d" width="1050" height="456"></canvas></article>
+<article><div class="row"><h2 class="green" id="path2"></h2><span class="mono" id="angle2"></span></div><canvas id="c" width="1050" height="456"></canvas></article></section>
+<div class="track"><button id="play">▶</button><input type="range" id="time" min="0" max="85" value="85" aria-label="Recorded sample"><span id="now" class="mono"></span></div>
+<div class="row"><p id="legend"></p><p id="drag"></p></div></div>
+<section class="below"><article class="panel"><div class="row"><h2 id="metric"></h2><span id="verdict" class="small"></span></div><div id="values" class="numbers"></div><p id="note"></p></article><article class="panel"><div class="row"><h2 id="all"></h2><a id="paper" href="https://github.com/ArtificialZeng/KineTape/blob/main/turn/THEORY.md"></a></div><div class="numbers" id="counts"></div><p id="cost"></p></article></section>
+<footer><span id="scope"></span><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/turn-1" id="release"></a></footer>
+</main>
+<script>
+const data=@DATA@, $=id=>document.getElementById(id), put=(k,t)=>$(k).textContent=t;
+let idx=13,which='alternative',zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),yaw=.99,pitch=.44,mouse=null,clock;
+const T=(c,e)=>zh?c:e,row=()=>data[idx],deg=x=>x*180/Math.PI,rad=(a,i)=>a.map(x=>x*i),add=(a,b)=>a.map((x,i)=>x+b[i]),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],unit=(i)=>[0,1,2].map(j=>i===j?1:0);
+function draw(id,key,col){
+ const r=row(),c=$(id),g=c.getContext('2d'),path=r[key][which].trace,j=+$('time').value;
+ const origin=rad(r.goal,.5),span=Math.max(.17,Math.hypot(...r.goal)*.75+.08,...['direct','composed'].filter(k=>r[k]).flatMap(k=>r[k][which].trace.map(v=>Math.hypot(...add(v.slice(1,4),rad(origin,-1)))+.074)));
+ const scale=202/span,project=w=>{let [x,y,z]=add(w,rad(origin,-1)),a=Math.cos(yaw)*x-Math.sin(yaw)*y,h=Math.sin(yaw)*x+Math.cos(yaw)*y;return [525+scale*a,228+scale*(Math.sin(pitch)*h-Math.cos(pitch)*z),Math.cos(pitch)*h+Math.sin(pitch)*z]};
+ g.clearRect(0,0,c.width,c.height);g.lineJoin=g.lineCap='round';
+ function line(xs,color,w=1,dash=[]){g.strokeStyle=color;g.lineWidth=w;g.setLineDash(dash);g.beginPath();xs.forEach((p,i)=>{let [x,y]=project(p);if(i)g.lineTo(x,y);else g.moveTo(x,y)});g.stroke();g.setLineDash([])}
+ function circle(p,color,r){let [x,y]=project(p);g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+ let depth=origin[2]-.6*span;
+ for(let t=-1.2;t<1.21;t+=.2){for(let m of [0,1])line([-1.55,1.55].map(u=>[origin[0]+span*(m?u:t),origin[1]+span*(m?t:u),depth]),'#294459',1.3)}
+ let triad=[0,1,2].map(i=>r.target.map(z=>z[i])),u=path[j],pos=u.slice(1,4),X=u.slice(4,7),Y=u.slice(7),Z=cross(X,Y),D=[X,Y,Z];
+ function frame(p,axes,target){
+  let size=[.065,.038,.027],P=[...Array(8)].map((_,i)=>axes.reduce((a,v,k)=>add(a,rad(v,(i&(1<<k)?1:-1)*size[k])),p));
+  if(!target){
+   let faces=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].map((F,i)=>({i,z:F.reduce((h,k)=>h+project(P[k])[2],0),F})).sort((a,b)=>a.z-b.z);
+   for(let {i,F} of faces){g.beginPath();for(let k of F)g.lineTo(...project(P[k]).slice(0,2));g.closePath();g.fillStyle=[col+'7f',col+'d4','#266283','#254562','#1d5372',col+'b8'][i];g.fill();g.lineWidth=2;g.strokeStyle=col;g.stroke()}
+  }else{for(let k=0;k<8;k++)for(let l=1;l<=4;l*=2)if(!(k&l))line([P[k],P[k+l]],'#ebf6ffae',2.6,[7,6])}
+  for(let k of [0,1,2]){let q=add(p,rad(axes[k],.099));line([p,q],target?'#ffffff88':['#f8c774','#70f2c2','#88b6ff'][k],target?2:4,target?[6,6]:[]);if(!target)circle(q,['#f8c774','#70f2c2','#88b6ff'][k],5)}
+  circle(p,'white',5)
+ }
+ line(path.map(v=>v.slice(1,4)),col+'66',3,[7,6]);line(path.slice(0,j+1).map(v=>v.slice(1,4)),col,5);circle(path[0].slice(1,4),'#fff',5);frame(r.goal,triad,true);frame(pos,D,false);
+ g.fillStyle='#bdd1de';g.font='22px monospace';g.fillText('50 mm',29,411);g.fillRect(30,426,scale*.05,3);
+}
+const metrics=a=>a.map(([s,t])=>'<div><span>'+s+'</span><b>'+t+'</b></div>').join('');
+function scene(){
+ let r=row(),j=+$('time').value;put('now',((j+1)*25/1000).toFixed(3)+' s');
+ if(r.direct)draw('d','direct','#ffb16a');draw('c','composed','#52dfc4');
+}
+function render(){
+ let r=row(),direct=r.direct,seq=r.composed;document.documentElement.lang=zh?'zh':'en';put('lang',T('English','中文'));
+ put('proof',T('研究说明 ↗','Study ↗'));$('proof').href='https://github.com/ArtificialZeng/KineTape/'+T('blob/main/docs/turn.zh-CN.md','tree/main/turn');
+ put('title',T('少知道一个参数，仍能转向任意方向','Any orientation, one inertia entry unknown'));
+ put('sub',T('同样的起步读数，同样的时间。比较最短转向和沿两个已测方向分段转动。','Same measurements and duration. Compare a shortest turn with turns in the measured plane.'));
+ const labels={random:T('随机朝向','Random pose'),half:T('半周转动','Half turn'),translate:T('平移','Translate'),lift:T('竖直升降','Vertical')};
+ $('case').innerHTML=data.map((v,i)=>'<option value="'+i+'">'+v.seed+'　/　'+labels[v.task]+'</option>').join('');$('case').value=idx;
+ put('head',T('实测位姿 · 静止承重后再测 '+r.count+' 次','Recorded poses · '+r.count+' reads after support'));
+ put('base',T('原始物体','Original'));put('alt',T('相同读数的另一件','Same readings, second object'));
+ $('base').setAttribute('aria-pressed',which==='base');$('alt').setAttribute('aria-pressed',which!=='base');
+ $('direct').hidden=!direct;put('path1',T('最短转向','Shortest turn'));put('path2',direct?T('分段转向','Composed turns'):labels[r.task]);
+ const travel=g=>g.angles.map(x=>deg(x).toFixed(1)+'°').join('  /  ');
+ put('angle1',direct?travel(direct):'');put('angle2',travel(seq));
+ put('legend',T('实心框标记当前位姿，虚线框标记目标。方框仅为方向示意，每 25 毫秒采样。','Solid pose marker, dashed target. Boxes indicate frames only. Recorded every 25 ms.'));
+ put('drag',T('拖动图形旋转视角','Drag to rotate the view'));
+ put('metric',T('当前物体 · 保持期峰值','Selected body · Peak hold error'));
+ let a=direct?direct[which]:null,b=seq[which],comp=v=>v<1e-6?T('≈ 0','≈ 0'):v.toFixed(3);
+ $('values').innerHTML=metrics([[T('最短 · 毫米','Shortest · mm'),a?comp(a.point*1000):'—'],[T('最短 · 度','Shortest · °'),a?comp(deg(a.angle)):'—'],[T('分段 · 毫米','Composed · mm'),comp(b.point*1000)]]);
+ put('verdict',a&&!a.passed?T('最短转向未通过','Direct failed'):T('当前方案通过','Passed'));$('verdict').className=a&&!a.passed?'warn':'tick';
+ put('note',T('分段方案的朝向误差为 '+comp(deg(b.angle))+' 度。通过门槛为位置 2 毫米、朝向 0.2 度。近零表示理想模型的数值误差。','Composed angular error '+comp(deg(b.angle))+'°. Limits are 2 mm and 0.2°. Near zero indicates numerical precision in this ideal model.'));
+ put('all',T('36 组转向任务 · 两件都通过','36 turning tasks · Both passed'));put('paper',T('数学推导 ↗','Derivation ↗'));
+ $('counts').innerHTML=metrics([[T('最短转向','Direct'),'2 / 36'],[T('分段转向','Composed'),'36 / 36'],[T('峰值力矩比','Moment ratio'),'1.07×']]);
+ put('cost',T('分段转动通常走得更远。总转角中位数从 155.8° 增至 177.2°。峰值力矩比取逐组比值的中位数。','Median angular travel rose from 155.8° to 177.2°. Peak moment comparison uses the median of paired ratios.'));
+ put('scope',T('MuJoCo 自由刚体 · 六维驱动 · 无噪声 · 无机械臂关节限制','MuJoCo free body · Full wrench authority · Exact sensing · No arm limits'));put('release',T('下载研究包 ↗','Download pack ↗'));scene();
+}
+$('time').oninput=scene;$('case').onchange=()=>{idx=+$('case').value;render()};$('base').onclick=()=>{which='base';render()};$('alt').onclick=()=>{which='alternative';render()};$('lang').onclick=()=>{zh=!zh;render()};
+$('play').onclick=()=>{if(clock){clearInterval(clock);clock=null;put('play','▶');return}put('play','Ⅱ');clock=setInterval(()=>{$('time').value=(+$('time').value+1)%86;scene()},42)};
+for(let id of ['c','d']){let el=$(id);el.onpointerdown=e=>{mouse=[e.clientX,e.clientY,yaw,pitch];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(mouse){yaw=mouse[2]+(e.clientX-mouse[0])*.012;pitch=mouse[3]+(e.clientY-mouse[1])*.012;scene()}};el.onlostpointercapture=()=>mouse=null}
+render();
+</script></html>
