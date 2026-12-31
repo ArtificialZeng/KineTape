@@ -76,7 +76,7 @@ def audit(b, body, q, u, path, forces, actual):
     }
 
 
-def trial(root, idx, seed, noise=1e-6, verbose=False):
+def trial(root, idx, seed, noise=1e-6, verbose=False, *, screen=None, on_veto=None):
     b = PositionRig(Path(root), idx, seed, noise)
     home, k0 = b.camera(0)
     target = int(np.flatnonzero(k0 == b.target)[0])
@@ -135,6 +135,14 @@ def trial(root, idx, seed, noise=1e-6, verbose=False):
             except ValueError as e:
                 note["stop"] = str(e)
                 continue
+            if screen is not None:
+                assessment = screen(fit, tip, path, noise)
+                note.update(assessment)
+                if not assessment["allow"]:
+                    note["stop"] = "task sensitivity"
+                    if on_veto is not None:
+                        on_veto(b, body, ids, [k0, k1, k2], forces, path)
+                    continue
             note["stop"] = "commit"
             # All quantities below are for scoring or reporting only.
             matched, tree = score(b, [k0, k1, k2], {"ids": ids, "edges": body.labels})
