@@ -95,11 +95,11 @@ def exchange(seed, L, world):
     return (m, d, integ), meta, old, truth.diagonal(), est, metrics, np.asarray(sample)
 
 
-def deliver(state, meta, load, slope=None):
+def deliver(state, meta, load, slope=None, *, incoming=None):
     m, source, mem = state
     d = copy.copy(source)
     integ = mem.copy()
-    b = colors(meta["L"])
+    b = colors(meta["L"]) if incoming is None else incoming
     x = H * b
     v = np.zeros(len(x))
     p = split(meta, b)
