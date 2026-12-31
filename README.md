@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When does the robot need another measurement?
+
+A 30° turn about an unmeasured inertia axis needs 143.875° of total travel for an exact shared motion, rounded. A 150° cap permits a detour. A 90° cap forces another reading in this continuous free-rotation model.
+
+[Change the travel cap](https://artificialzeng.github.io/KineTape/results/budget.html?lang=en) · [Study](budget/README.md) · [Derivation](budget/THEORY.md) · [19-page note](budget/knowledge-and-motion.pdf) · [中文](docs/budget.zh-CN.md)
+
+[![When does the robot need another measurement?](docs/budget.png)](https://artificialzeng.github.io/KineTape/results/budget.html?lang=en)
+
 ## The first lift with an unfamiliar arm
 
 Three shuffled point clouds, an unknown load and a decision to measure again. Seven modified arms carried both physical alternatives to a requested pose in all 28 latest simulated tasks. Disabling the added pose check also passed 28. The first two cohorts include four misses and three refusals.

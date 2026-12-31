@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KineTape · Information and angular travel</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1110px,92%);font:16px/1.55 system-ui,sans-serif;background:#edf3f5;color:#112d43}a{color:#007569;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+nav,footer,.flex,label{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding:16px 0;border-bottom:1px solid #c3d3df;margin-bottom:21px}.brand{margin-right:auto;font-size:22px;font-weight:830;letter-spacing:-1px;color:inherit}
+button{border:1px solid #b7c8d5;background:white;border-radius:8px;color:inherit;padding:8px 14px;font-weight:620;cursor:pointer}button:hover{background:#d9f5ee}h1{font-size:clamp(28px,4vw,45px);line-height:1.1;margin:8px 0;letter-spacing:-.045em}p{margin:7px 0;color:#455e70}small{font:bold 12px monospace;color:#00766d;letter-spacing:.12em}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:20px 0 16px}section,aside{padding:24px;background:white;border-radius:16px}section{background:#0d263b;color:#edf7fa;display:flex;flex-direction:column;justify-content:space-between}h2{font-size:19px;letter-spacing:-.02em;margin:0}section p{color:#b6cddd;font-size:14px}svg{display:block;width:100%;overflow:visible}text{font:14px system-ui;fill:#cee1e8}b,output{font-variant-numeric:tabular-nums}output{font-weight:740;font-size:22px}input{margin:7px 0 15px;width:100%;accent-color:#007a70}#answer{margin-top:18px;padding:16px;border-radius:12px;background:#e4f4ef;color:#016754}#answer[data-warning=true]{background:#fff0de;color:#984b0d}#answer p{margin-bottom:0;color:inherit;font-size:14px;min-height:44px}.row{display:flex;flex-wrap:wrap;gap:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 23px;gap:18px;border:1px solid #c8d7df;border-radius:13px}.stats span{display:block;font-size:14px;color:#405f72}.stats b{font-size:24px}.note{font-size:14px;margin:18px 0}footer{padding:16px 0 26px;flex-wrap:wrap;border-top:1px solid #c3d3df;font-size:14px}
+@media(max-width:790px){main{grid-template-columns:1fr}section,aside{padding:17px}nav{gap:9px;font-size:13px}.brand{font-size:20px}.stats{grid-template-columns:1fr;gap:9px;padding:12px}.stats div{display:flex;align-items:center;justify-content:space-between}.stats b{font-size:18px}.stats span{font-size:13px}section p{font-size:13px}button{padding:7px 9px}.row{gap:6px}.note{font-size:13px}}
+</style>
+<nav><a class="brand" href="../">KineTape</a><a id="study" href="https://github.com/ArtificialZeng/KineTape/tree/main/budget"></a><button id="lang"></button></nav>
+<small id="edition"></small>
+<h1 id="headline"></h1><p id="lead"></p>
+<main>
+<section>
+<h2 id="chartTitle"></h2>
+<svg viewBox="0 0 550 288" role="img" aria-labelledby="chartTitle chartNote" id="plot"></svg>
+<p id="chartNote"></p>
+</section>
+<aside>
+<label for="theta"><span id="tLabel"></span><output id="tValue"></output></label>
+<input id="theta" type="range" min="1" max="180" value="30">
+<label for="cap"><span id="cLabel"></span><output id="cValue"></output></label>
+<input id="cap" type="range" min="0" max="340" value="90">
+<div class="row"><button id="tight">30° / 90°</button><button id="loose">30° / 150°</button><button id="edge"></button></div>
+<div aria-live="polite" id="answer"><h2 id="decision"></h2><p id="why"></p></div>
+</aside>
+</main>
+<div class="stats"><div><span id="dLabel"></span><b id="dValue"></b></div><div><span id="xLabel"></span><b id="xValue"></b></div><div><span id="eLabel"></span><b id="eValue"></b></div></div>
+<p class="note" id="scope"></p>
+<footer><a href="https://github.com/ArtificialZeng/KineTape/blob/main/budget/THEORY.md" id="proof"></a><a id="arm" href="lift.html"></a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/budget-1" id="download"></a></footer>
+<script>
+const $=s=>document.getElementById(s),param=new URLSearchParams(location.search).get('lang')
+let zh=param?param==='zh':navigator.language.startsWith('zh')
+function T(a,b){return zh?a:b}
+function set(k,s){$(k).textContent=s}
+function labels(){
+ document.documentElement.lang=zh?'zh':'en'
+ set('lang',T('English','中文'))
+ set('study',T('研究说明 ↗','Study ↗'))
+ $('study').href='https://github.com/ArtificialZeng/KineTape/'+T('blob/main/docs/budget.zh-CN.md','tree/main/budget')
+ set('edition',T('KINETAPE   /   05   ·   解析模型','KINETAPE   /   05   ·   ANALYTIC MODEL'))
+ set('headline',T('机器人还需要再测一次吗？','Does the robot need one more reading?'))
+ set('lead',T('已经测了两个方向。目标恰好是绕剩下的未知轴旋转。改变允许转过的总角度，看决定怎样变化。','Two directions measured. Turn about the remaining unknown axis. Change the total angular travel allowed and watch the decision change.'))
+ set('chartTitle',T('无法避开的轴向转动量 X（度）','Minimum unavoidable axial travel X (degrees)'))
+ set('chartNote',T('横轴是允许的累计转角。曲线降到零后，可以让每一刻的角速度都避开未知轴，最终仍绕它完成转向。','The horizontal axis is the travel limit. Once the curve reaches zero, the instantaneous spin can always avoid the missing axis, even as the net turn uses it.'))
+ set('tLabel',T('目标转角 θ','Target angle θ'));set('cLabel',T('累计转角上限 C','Total travel cap C'))
+ set('edge', T('刚好够用','Next whole degree'))
+ set('dLabel',T('共用轨迹最短转角','Shortest common travel'))
+ set('xLabel',T('最小轴向转动量','Least axial travel'))
+ set('eLabel',T('峰值力矩误差下界','Peak moment error floor'))
+ set('scope',T('条件为连续时间、自由转动、静止起止、精确读数，所有相容物体须共用指令和轨迹。示例的惯量区间半径为 0.01 kg·m²，时长 2 秒。力矩误差只给下界。机械臂还需检查关节路径与驱动限制。','Continuous time, free rotation, rest at both ends and exact readings. All compatible objects must share a program and trajectory. Inertia interval radius 0.01 kg·m², duration 2 s. The moment value is a lower bound. An arm still needs a feasible joint path and adequate actuation.'))
+ set('proof',T('数学推导 ↗','Derivation ↗'));set('arm',T('查看独立的机械臂仿真 →','Separate arm simulation →'));$('arm').href='lift.html?lang='+T('zh','en')
+ set('download',T('下载研究包 ↗','Research package ↗'))
+ update()
+}
+function update(){
+ const t=+$('theta').value,c=+$('cap').value,d=Math.sqrt(t*(720-t)),bad=c<t,more=c<d
+ const x=a=>Math.max(0,(t*(720-t)-a*a)/(720-2*t))
+ set('tValue',t+'°');set('cValue',c+'°');set('dValue',d.toFixed(3)+'°');set('xValue',bad?'—':x(c).toFixed(3)+'°')
+ set('eValue',bad?'—':(10*x(c)*Math.PI/180).toFixed(3)+' mN·m')
+ $('answer').dataset.warning=more
+ set('decision',bad?T('需要放宽转角限制','Increase the limit'):more?T('需要第三次独立测量','Take a third independent reading'):T('两次测量已足够','Two readings suffice'))
+ set('why',bad?T('上限比目标转角还小。即使完全知道惯量，也无法满足。','Even a known body needs at least the target angle.'):more?T('共用轨迹超出上限。再测一次可确定剩余惯量，沿最短路径转动 '+t+'°。','A common path exceeds the cap. One more independent response enables the direct '+t+'° turn.'):T('通过组合已知方向的转动，所有相容载荷都能沿同一轨迹精确到达。','A sequence of turns in the measured plane can reach the goal on every compatible object.'))
+ const xmax=Math.max(d*1.24,c*1.07),X=a=>48+474*a/xmax,Y=a=>226-171*a/t
+ let data='<rect x="'+X(d)+'" y="37" width="'+(522-X(d))+'" height="189" fill="#165152" opacity=".52"/>'
+ const line=(x,y,u,v,col,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>'
+ const txt=(x,y,v,anchor='middle',color='#c2d5df')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+color+'">'+v+'</text>'
+ for(let i=0;i<=2;i++){let v=t*i/2;data+=line(48,Y(v),522,Y(v),'#466276')+txt(38,Y(v)+5,v,'end')}
+ for(let i=0;i<=4;i++){let v=xmax*i/4;data+=txt(X(v),251,v.toFixed(1)+'°')}
+ data+=line(X(t),37,X(t),226,'#afc2d1','3 5')+line(X(d),37,X(d),226,'#6be0cb','4 4')
+ data+=txt(X(d),24,'d = '+d.toFixed(2)+'°','middle','#82efcf')
+ let pts=[]
+ for(let i=0;i<=120;i++){let v=t+(d-t)*i/120;pts.push(X(v)+','+Y(x(v)))}
+ pts.push('522,226')
+ data+='<polyline fill="none" stroke-width="4" stroke="#64dfc2" points="'+pts.join(' ')+'"/>'
+ data+=line(X(c),44,X(c),226,'#ffb966','5 4')+txt(X(c),279,'C = '+c+'°','middle','#ffbd79')
+ if(!bad)data+='<circle cx="'+X(c)+'" cy="'+Y(x(c))+'" r="6.5" stroke="#0d263b" stroke-width="2" fill="#ffb966"/>'
+ $('plot').innerHTML=data
+}
+$('theta').oninput=$('cap').oninput=update
+$('tight').onclick=()=>{$('theta').value=30;$('cap').value=90;update()}
+$('loose').onclick=()=>{$('theta').value=30;$('cap').value=150;update()}
+$('edge').onclick=()=>{let t=+$('theta').value;$('cap').value=Math.ceil(Math.sqrt(t*(720-t)));update()}
+$('lang').onclick=()=>{zh=!zh;labels()}
+labels()
+</script>
+</html>

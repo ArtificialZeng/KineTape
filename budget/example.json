@@ -1,0 +1,108 @@
+{
+  "description": "Algebraic rest queries and analytic trajectory samples. No dynamic rollout.",
+  "witnesses": [
+    {
+      "loads": 1,
+      "ports": 7,
+      "queries": 2,
+      "max_abs_residuals": {
+        "mass_and_first_moment": 1.1102230246251565e-16,
+        "measured_action": 1.127841309928046e-16,
+        "endpoint_rad": 6.010948156317477e-16,
+        "common_moment": 5.658029917443267e-15,
+        "same_query": 2.220446049250313e-16
+      },
+      "outside_plane_effort_difference": 0.0359320426718578
+    },
+    {
+      "loads": 2,
+      "ports": 13,
+      "queries": 2,
+      "max_abs_residuals": {
+        "mass_and_first_moment": 4.0722633598555547e-16,
+        "measured_action": 2.90132501357121e-16,
+        "endpoint_rad": 1.2051211556156165e-15,
+        "common_moment": 6.001518846792708e-15,
+        "same_query": 2.220446049250313e-16
+      },
+      "outside_plane_effort_difference": 0.05086190350212595
+    },
+    {
+      "loads": 4,
+      "ports": 25,
+      "queries": 2,
+      "max_abs_residuals": {
+        "mass_and_first_moment": 1.4085954624931674e-15,
+        "measured_action": 9.107298248878237e-16,
+        "endpoint_rad": 1.1616570539488763e-15,
+        "common_moment": 1.624844861995841e-14,
+        "same_query": 6.661338147750939e-16
+      },
+      "outside_plane_effort_difference": 0.10480063750443265
+    },
+    {
+      "loads": 8,
+      "ports": 49,
+      "queries": 2,
+      "max_abs_residuals": {
+        "mass_and_first_moment": 2.095545958979983e-15,
+        "measured_action": 9.992007221626409e-16,
+        "endpoint_rad": 7.995688408312341e-16,
+        "common_moment": 3.892942294092537e-14,
+        "same_query": 6.661338147750939e-16
+      },
+      "outside_plane_effort_difference": 0.1633328229642686
+    }
+  ],
+  "turn_30_degrees_radius_0.01_duration_2": [
+    {
+      "cap_degrees": 30,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 29.999999999999996,
+      "next_read": true,
+      "peak_moment_floor_Nm": 0.005235987755982988
+    },
+    {
+      "cap_degrees": 60,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 25.909090909090907,
+      "next_read": true,
+      "peak_moment_floor_Nm": 0.004521989425621671
+    },
+    {
+      "cap_degrees": 90,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 19.090909090909086,
+      "next_read": true,
+      "peak_moment_floor_Nm": 0.0033319922083528105
+    },
+    {
+      "cap_degrees": 120,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 9.545454545454545,
+      "next_read": true,
+      "peak_moment_floor_Nm": 0.0016659961041764054
+    },
+    {
+      "cap_degrees": 144,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 0.0,
+      "next_read": false,
+      "peak_moment_floor_Nm": 0.0
+    },
+    {
+      "cap_degrees": 150,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 0.0,
+      "next_read": false,
+      "peak_moment_floor_Nm": 0.0
+    },
+    {
+      "cap_degrees": 180,
+      "common_degrees": 143.87494569938158,
+      "axial_degrees": 0.0,
+      "next_read": false,
+      "peak_moment_floor_Nm": 0.0
+    }
+  ]
+}
