@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## A slip out of sight
+
+An unfamiliar arm carries a free box with only noisy joint measurements after loading. The monitor passed 62/63 simulated continuations. A retrospective last-clock correction passed 63/63. Inspect the measured paths, the one missed event and a short certificate of model failure.
+
+[Replay the 63 outcomes](https://artificialzeng.github.io/KineTape/results/tray.html?lang=en) · [Study](tray/README.md) · [Three-page note](tray/blind-transport.pdf) · [Derivation](tray/METHOD.md) · [Matched data](tray/watch_data/with_last.json) · [中文](docs/tray.zh-CN.md)
+
+[![A slip out of sight](docs/tray.png)](https://artificialzeng.github.io/KineTape/results/tray.html?lang=en)
+
 ## When does the robot need another measurement?
 
 A 30° turn about an unmeasured inertia axis needs 143.875° of total travel for an exact shared motion, rounded. A 150° cap permits a detour. A 90° cap forces another reading in this continuous free-rotation model.

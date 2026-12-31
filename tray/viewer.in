@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KineTape · Carrying a sliding load</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1180px,93%);font:15px/1.5 system-ui,sans-serif;background:#edf3f5;color:#122d43}button,select{font:600 14px system-ui;border:1px solid #bcd0db;padding:9px 13px;border-radius:8px;background:white;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#028276}a{color:#007268;text-decoration:none;font-weight:650}a:hover{text-decoration:underline}
+nav,header,.line,.group,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:15px 0;border-bottom:1px solid #c6d6df}.logo{font-size:22px;color:inherit;font-weight:830;letter-spacing:-1px;margin-right:auto}header{padding:19px 0;align-items:end}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.3vw,42px);line-height:1.18;letter-spacing:-.04em;margin:6px 0}h2{font-size:18px}h3{font-size:15px}p{color:#4a6274}.tag{font:700 12px ui-monospace,monospace;color:#007568;letter-spacing:1.4px}.group{justify-content:start;gap:7px}button[aria-pressed=true]{color:white;background:#057b70;border-color:#057b70}
+main{display:grid;grid-template-columns:1.28fr 1fr;gap:16px}section,article,aside{background:white;padding:20px 23px;border-radius:15px}section{display:flex;flex-direction:column;background:#0e273b;color:#fff}section p{color:#b4c9d8;font-size:13px}.legend{font-size:12px;color:#b9cedc}.legend b{margin:0 3px 0 7px}.board{flex:1;display:grid;place-items:center;padding:7px 0}svg{width:100%;display:block}svg text{fill:#c9dde7;font:13px system-ui}#plot{border-radius:11px;background-color:#112e45;background-image:linear-gradient(#23405780 1px,transparent 1px),linear-gradient(90deg,#23405780 1px,transparent 1px);background-size:27px 27px}
+.controls{display:flex;align-items:center;gap:14px;margin:7px 0 11px}.controls button{padding:7px;background:#203f56;color:white;border-color:#577286;width:62px}input{accent-color:#6ee9c3;min-width:60px;flex:1}output{min-width:68px;text-align:right}b,output,td{font-variant-numeric:tabular-nums}
+article{display:flex;flex-direction:column;gap:12px}.events{display:flex;gap:4px}.events button{height:25px;padding:0;border:0;flex:1;border-radius:5px;background:#a1bbc9;opacity:.42}.events button[data-k=wait]{background:#e69431}.events button[data-k=correct]{background:#008a75}.events button.seen{opacity:1}.events button.live{outline:2px solid #0f3649;outline-offset:2px}.detail{padding:12px 14px;background:#eff6fa;border-radius:10px}.detail p{font-size:14px;margin-top:4px;min-height:42px}.detail b{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:5px 0;border-top:1px solid #e2eaef}th{font-weight:500;color:#587184;font-size:12px}td:first-child,th:first-child{text-align:left}tr.active td{color:#007465;font-weight:700}tr.bad td:nth-child(2){color:#af481d}.caption{font-size:13px}aside{margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:14px}aside h3{margin-bottom:4px}footer{padding:1px 0 20px;font-size:14px}
+@media(max-width:920px){main{grid-template-columns:1fr}aside{grid-template-columns:1fr;gap:10px}header{padding:15px 0}section,article,aside{padding:15px}.legend{font-size:11px}.line{gap:5px}nav{gap:8px;font-size:13px}.group{gap:5px}button,select{font-size:13px;padding:8px 9px}.caption{font-size:12px}table{font-size:13px}}
+</style>
+<nav><a class="logo" href="../">KineTape</a><a id="study" href="https://github.com/ArtificialZeng/KineTape/tree/main/tray"></a><button id="lang"></button></nav>
+<header><div><div class="tag">FIRST CONTACT &nbsp; / &nbsp; 06 &nbsp; · &nbsp; MUJOCO</div><h1 id="heading"></h1><p id="intro"></p></div>
+<div class="group"><select aria-label="Arm and seed" id="select"></select><button id="failure"></button></div></header>
+<main>
+<section>
+<div class="line"><h2 id="view"></h2><span class="legend" id="legend"></span></div>
+<div class="board"><svg viewBox="0 0 580 322" id="plot" role="img" aria-labelledby="view blurb"></svg></div>
+<div class="controls"><button id="play"></button><input type="range" id="slider" min="4" max="2024" value="2024" step="20" aria-label="Time"><output id="now"></output></div>
+<p id="blurb"></p>
+</section>
+<article>
+<div id="cases" class="group"><button></button><button></button><button></button></div>
+<div class="line"><h2 id="sense"></h2><p id="force" class="caption"></p></div>
+<div class="events" id="events"></div>
+<div class="detail" aria-live="polite"><b id="action"></b><p id="desc"></p></div>
+<table><thead><tr><th id="rule"></th><th id="error"></th><th id="totals"></th></tr></thead><tbody id="rows"></tbody></table>
+<p class="caption" id="foot"></p>
+</article>
+</main>
+<aside><div><h3 id="t1"></h3><p id="m1"></p></div><div><h3 id="t2"></h3><p id="m2"></p></div><div><h3 id="t3"></h3><p id="m3"></p></div></aside>
+<footer><a id="raw" href="https://github.com/ArtificialZeng/KineTape/tree/main/tray/watch_data"></a><a id="kit" href="https://github.com/ArtificialZeng/KineTape/releases/tag/tray-1"></a><a id="lift" href="lift.html"></a></footer>
+<script>
+const DATA=@RECORDS@, $=s=>document.getElementById(s), set=(k,v)=>$(k).textContent=v
+const param=new URLSearchParams(location.search).get('lang')
+let zh=param?param==='zh':navigator.language.startsWith('zh'),which=2,r,anim
+const T=(a,b)=>zh?a:b
+const counts=DATA[0].score.map((_,j)=>DATA.filter(v=>v.score[j]!=null&&v.score[j]<=5).length)
+for(let i=0;i<DATA.length;i+=3){let v=DATA[i];$('select').add(new Option(v.seed+'   /   '+v.model,i))}
+function draw(){
+ const tau=+$('slider').value,N=r.nominal,W=r.watch.length?r.watch:N
+ const a=[...N,...W],xs=a.map(p=>p[1]).concat(0),ys=a.map(p=>p[2]).concat(0)
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys)
+ const s=Math.min(453/(maxX-minX+12),218/(maxY-minY+12),4.6)
+ const X=x=>290+(x-(maxX+minX)/2)*s,Y=y=>155-(y-(maxY+minY)/2)*s
+ const i=Math.max(0,N.findLastIndex(p=>p[0]<=tau)),end=W[i]
+ const pts=(path,j,k)=>path.slice(0,i+1).map(p=>X(p[j])+','+Y(p[k])).join(' ')
+ const ln=(path,j,k,c,w,d='')=>'<polyline points="'+pts(path,j,k)+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-dasharray="'+d+'" stroke-linecap="round" stroke-linejoin="round"/>'
+ const dot=(x,y,rad,c,fill)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+rad+'" stroke-width="2" stroke="'+c+'" fill="'+fill+'"/>'
+ const label=(x,y,str)=>'<text x="'+x+'" y="'+y+'">'+str+'</text>'
+ function tag(p,name){
+  let tx=X(p[0]),ty=Y(p[1])
+  let spots=[[tx-44,ty+4],[tx+44,ty+4],[tx,ty-5*s-16],[tx,ty+5*s+24]]
+  spots=spots.filter(([x,y])=>x>24&&x<555&&y>14&&y<268)
+  let clear=([x,y])=>Math.min(...a.map(pt=>Math.hypot(X(pt[1])-x,1.5*(Y(pt[2])-y+4))))
+  let [x,y]=spots.sort((a,b)=>clear(b)-clear(a))[0]||[tx,ty-21]
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" stroke="#112e45" stroke-width="5" paint-order="stroke">'+name+'</text>'
+ }
+ let svg=dot(0,0,5*s,'#eff7ff','#d1e1ee23')
+ svg+=ln(N,1,2,'#ffb565',4,'7 7')+ln(W,1,2,'#66e1c0',3.5)
+ svg+=dot(W[0][1],W[0][2],4,'#ceecfa','#0d283b')
+ if(r.time!=null&&tau>=r.time){
+  let kick=N.find(p=>p[0]>=r.time);svg+=dot(kick[1],kick[2],6,'#ffba6c','#15324a')
+ }
+ svg+=dot(N[i][1],N[i][2],5,'#ffb565','#f8a44d')+dot(end[1],end[2],6,'#b7f7e4','#007a6d')
+ svg+=tag([0,0],T('目标','Goal'))+tag(W[0].slice(1,3),T('起点','Start'))
+ svg+='<path d="M25 286v8m0 -4h'+20*s+'v-4v8" fill="none" stroke="#ccdfed" stroke-width="1.5"/>'+label(25,279,'20 mm')
+ svg+=label(423,296,(r.mass.toFixed(2)+' kg   ·   μ '+r.friction.toFixed(2)))
+ $('plot').innerHTML=svg
+ set('now',(tau/1000).toFixed(3)+' s')
+ const j=r.events.findLastIndex(e=>e[0]<=tau)
+ const event=r.events[j]
+ const status={keep:T('维持原计划','Keep the plan'),wait:T('数据不符，继续观察','Mismatch · wait'),correct:T('重新生成剩余动作','Replan the remainder')}
+ $('events').innerHTML=r.events.map(([t,k],u)=>'<button aria-label="'+t+' ms" title="'+t+' ms · '+status[k]+'" data-k="'+k+'" class="'+(u<=j?'seen ':'')+(u===j?'live':'')+'"></button>').join('')
+ Array.from($('events').children).forEach((el,u)=>el.onclick=()=>{stop();$('slider').value=Number($('slider').min)+20*Math.ceil((r.events[u][0]-Number($('slider').min))/20);draw()})
+ set('action',event?(event[0]+' ms  ·  '+status[event[1]]):T('正在运输','In transit'))
+ set('desc',!event?T('第一次判断在 340 毫秒。','First check at 340 ms.'):
+ T('估计偏移 '+event[2].toFixed(2)+' 毫米，拟合残差 '+event[3].toFixed(4)+'。','Estimated shift '+event[2].toFixed(2)+' mm, fit residual '+event[3].toFixed(4)+'. ')+
+ (event[1]==='wait'?T('超过 0.009，暂不采用这次估计。','Above 0.009. Do not use this estimate yet.'):event[1]==='correct'?T('用掉唯一一次改道机会。','Uses the one allowed correction.'):T('未超过 5 毫米，保留改道机会。','Within 5 mm. Keep the correction available.')))
+}
+function stop(){clearInterval(anim);anim=null;set('play',T('播放','Play'))}
+function change(){
+ stop();r=DATA[+$('select').value+which]
+ $('slider').min=r.nominal[0][0];$('slider').max=r.nominal.at(-1)[0];$('slider').value=$('slider').max
+ Array.from($('cases').children).forEach((b,i)=>{b.textContent=T(['无扰动','早期受扰','晚期受扰'][i],['Quiet','Early push','Late push'][i]);b.setAttribute('aria-pressed',which===i);b.onclick=()=>{which=i;change()}})
+ set('force',r.time==null?T('无外力推移','No push'):T('外力开始于 ','Push at ')+r.time+' ms')
+ const names=T(['保持初始动作','固定 1.06 秒','固定 1.42 秒','一偏移就改道','持续检查','固定 1.51 秒 *'],['Initial plan','Fixed 1.06 s','Fixed 1.42 s','First shift','Monitor','Fixed 1.51 s *'])
+ $('rows').innerHTML=r.score.map((x,i)=>'<tr class="'+(i===4?'active ':'')+(x==null||x>5?'bad':'')+'"><td>'+names[i]+'</td><td>'+(x==null?T('无解','No plan'):x.toFixed(2)+' mm')+'</td><td>'+counts[i]+' / 63</td></tr>').join('')
+ draw()
+}
+function refresh(){
+ document.documentElement.lang=zh?'zh':'en';set('lang',T('English','中文'));set('study',T('研究说明 ↗','Study ↗'))
+ $('study').href='https://github.com/ArtificialZeng/KineTape/'+T('blob/main/docs/tray.zh-CN.md','tree/main/tray')
+ set('heading',T('看不见的滑移','A slip out of sight'))
+ set('intro',T('不再看物体，只读关节位置和力矩。运输途中只允许改道一次。','After loading, only joint positions and efforts remain visible. One correction is allowed.'))
+ set('failure',T('唯一漏判','Missed case'));set('view',T('物体中心轨迹 · 俯视','Object center · top view'))
+ $('legend').innerHTML='<b style="color:#66e1c0">━━</b>'+T('持续检查','Monitor')+'<b style="color:#ffb565">┄┄</b>'+T('不改道','No correction')
+ set('blurb',T('圆圈半径 5 毫米。拖动时间轴或点击右侧判断记录。两条线来自同一初始状态的仿真。','The circle has radius 5 mm. Drag the clock or select a decision. Both simulated paths start from the same state.'))
+ set('sense',T('运动中判断','Checks during motion'));set('rule',T('控制方式','Policy'));set('error',T('本次峰值误差','Peak error'));set('totals',T('总通过','Total passes'))
+ set('foot',T('* 最后时刻的对照为事后追加。总计为 21 个场景，每个场景三种扰动条件。','* The last-clock comparison was added retrospectively. Totals cover 21 scenes in three conditions each.'))
+ set('t1',T('01   认识机械臂','01   Discover the arm'));set('m1',T('从六组带噪点云和关节读数推断结构与空载动力学。','Infer geometry and unloaded dynamics from six noisy clouds and port data.'))
+ set('t2',T('02   感知未知载荷','02   Sense the load'));set('m2',T('自由放置的物体可以滑动。固定载荷模型解释不了读数时，等待新的测量窗口。','The object can slide. When a rigid load cannot explain the readings, wait for a new window.'))
+ set('t3',T('03   同一截止时间','03   Same deadline'));set('m3',T('1.84 秒到达，保持 200 毫秒。联合考核物体水平位置和托盘高度，仿真不计计算延迟。','Arrive in 1.84 s and hold for 200 ms. Score object XY and tray height. Simulation excludes computation delay.'))
+ set('raw',T('所有记录 ↗','All records ↗'));set('kit',T('下载研究包 ↗','Research package ↗'));set('lift',T('上一项机械臂实验 →','Earlier arm study →'));$('lift').href='lift.html?lang='+T('zh','en')
+ change()
+}
+$('lang').onclick=()=>{zh=!zh;refresh()};$('select').onchange=change
+$('failure').onclick=()=>{$('select').value=DATA.findIndex(x=>x.seed===109013);which=2;change()}
+$('slider').oninput=()=>{stop();draw()}
+$('play').onclick=()=>{if(anim){stop();return}
+ let v=$('slider');if(+v.value>=+v.max)v.value=v.min
+ set('play',T('暂停','Pause'));anim=setInterval(()=>{v.value=+v.value+20;draw();if(+v.value>=+v.max)stop()},20)}
+$('select').value=String(DATA.findIndex(x=>x.seed===109023))
+refresh()
+</script></html>

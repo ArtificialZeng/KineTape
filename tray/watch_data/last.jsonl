@@ -1,0 +1,63 @@
+{"seed":109000,"case":"quiet","peak":0.00011928154408072557,"passed":true,"at":null,"source":"nominal"}
+{"seed":109000,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0027531481674477284}
+{"seed":109000,"case":"late","peak":0.0019247799979704196,"passed":true,"at":1510,"source":"watch"}
+{"seed":109001,"case":"quiet","peak":4.185105150233166e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109001,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.001140462423446661}
+{"seed":109001,"case":"late","peak":0.0008999600032730274,"passed":true,"at":1510,"source":"watch"}
+{"seed":109002,"case":"quiet","peak":9.2393975186232e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109002,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.000353061856615223}
+{"seed":109002,"case":"late","peak":0.0006852219031610465,"passed":true,"at":1510,"source":"watch"}
+{"seed":109003,"case":"quiet","peak":8.070741630829255e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109003,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0007068180288406267}
+{"seed":109003,"case":"late","peak":0.0008534159267969402,"passed":true,"at":1510,"source":"watch"}
+{"seed":109004,"case":"quiet","peak":5.192345442832332e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109004,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0006401244489689609}
+{"seed":109004,"case":"late","peak":0.0006032113190647353,"passed":true,"at":1510,"source":"watch"}
+{"seed":109005,"case":"quiet","peak":0.00016028526734521655,"passed":true,"at":null,"source":"nominal"}
+{"seed":109005,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0027952992439457453}
+{"seed":109005,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.002732970612243637}
+{"seed":109006,"case":"quiet","peak":7.75963609129036e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109006,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.000885579213894}
+{"seed":109006,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0010199117039307102}
+{"seed":109007,"case":"quiet","peak":0.0005032278862065032,"passed":true,"at":null,"source":"nominal"}
+{"seed":109007,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0021520783171299477}
+{"seed":109007,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0015762254930046552}
+{"seed":109008,"case":"quiet","peak":9.386945258755265e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109008,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.00051568287871819}
+{"seed":109008,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0001636949432462573}
+{"seed":109009,"case":"quiet","peak":9.867086838961261e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109009,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.002078971590957101}
+{"seed":109009,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0015734793957505292}
+{"seed":109010,"case":"quiet","peak":7.788317983873378e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109010,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.00024673286151269066}
+{"seed":109010,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0002817125415190528}
+{"seed":109011,"case":"quiet","peak":0.00020026057910252818,"passed":true,"at":null,"source":"nominal"}
+{"seed":109011,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.002311628191276762}
+{"seed":109011,"case":"late","peak":0.0014370598979380385,"passed":true,"at":1510,"source":"watch"}
+{"seed":109012,"case":"quiet","peak":2.7136939847863982e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109012,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0007404436826092156}
+{"seed":109012,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0007022577361717412}
+{"seed":109013,"case":"quiet","peak":1.1951144318252872e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109013,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0017202520456546832}
+{"seed":109013,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0038494803589775414}
+{"seed":109014,"case":"quiet","peak":9.537895955323676e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109014,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0006529699575261549}
+{"seed":109014,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0006651820716911694}
+{"seed":109018,"case":"quiet","peak":9.363075837808491e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109018,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.002217458393554329}
+{"seed":109018,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0025178745804424613}
+{"seed":109019,"case":"quiet","peak":0.00013559659924544264,"passed":true,"at":null,"source":"nominal"}
+{"seed":109019,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.002286794479851712}
+{"seed":109019,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0022449005302593314}
+{"seed":109020,"case":"quiet","peak":8.216141926027446e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109020,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.001546991091961387}
+{"seed":109020,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.001602482526470897}
+{"seed":109021,"case":"quiet","peak":3.53576199289478e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109021,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.001821063033961769}
+{"seed":109021,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0018244541335679743}
+{"seed":109022,"case":"quiet","peak":3.8925306203352175e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109022,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0007317894430547368}
+{"seed":109022,"case":"late","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.0002664943195193514}
+{"seed":109023,"case":"quiet","peak":6.920917083287097e-05,"passed":true,"at":null,"source":"nominal"}
+{"seed":109023,"case":"early","source":"new continuation","at":1510,"max_q_difference":0.0,"max_u_difference":0.0,"passed":true,"peak":0.00274708390348256}
+{"seed":109023,"case":"late","peak":0.000591145226348842,"passed":true,"at":1510,"source":"watch"}

@@ -1,6 +1,7 @@
 """Paired evaluation for the timing challenge, including no-launch cases."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from .report import load, stats
@@ -13,13 +14,13 @@ def ok(r, key):
     return r["rules"].get(key, {}).get("passed", False)
 
 
-def summary(rows):
+def summary(rows, rules=RULES):
     triples = [rows[i : i + 3] for i in range(0, len(rows), 3)]
     for group in triples:
         assert tuple(r["case"] for r in group) == CASES
         assert len({r["seed"] for r in group}) == 1
     answer = {}
-    for rule in RULES:
+    for rule in rules:
         info = answer[rule] = {
             "triples": sum(all(ok(r, rule) for r in group) for group in triples),
             "passed": sum(ok(r, rule) for r in rows),
@@ -77,6 +78,21 @@ def summary(rows):
     return answer
 
 
+def include_last(rows, extra):
+    augmented = []
+    for r, last in zip(rows, extra, strict=True):
+        assert (last["seed"], last["case"]) == (r["seed"], r["case"])
+        augmented.append({**r, "rules": {**r["rules"], "last": last}})
+    out = summary(augmented, (*RULES, "last"))
+    hit = [r for r in augmented if r["case"] != "quiet"]
+    out["disturbed_medians_mm"] = {
+        key: stats(1000 * r["rules"][key]["peak"] for r in hit)
+        for key in ("last", "watch")
+    }
+    out["last_sources"] = dict(Counter(r["source"] for r in extra))
+    return out
+
+
 if __name__ == "__main__":
     rows = load(ROOT)
     assert len(rows) == 63
@@ -91,3 +107,9 @@ if __name__ == "__main__":
         )
     for k in ("failed_runs", "earlier_keep", "unresolved_at_end", "before_hit"):
         print(k, a[k])
+
+    more = ROOT / "last.jsonl"
+    if more.exists():
+        extra = [json.loads(x) for x in more.read_text().splitlines()]
+        report = include_last(rows, extra)
+        (ROOT / "with_last.json").write_text(json.dumps(report, indent=2) + "\n")
