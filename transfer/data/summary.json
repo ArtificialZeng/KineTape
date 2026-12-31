@@ -1,0 +1,394 @@
+{
+  "coded": {
+    "exchanges": 48,
+    "passed": 48,
+    "passed_by_size": [
+      24,
+      24
+    ],
+    "delivery_pass": 48,
+    "reused": 0,
+    "uncontaminated": 48,
+    "exchange_height_mm": {
+      "min": 0.006625532683462998,
+      "median": 0.01437935638972862,
+      "max": 0.02448275462830357
+    },
+    "exchange_tilt_deg": {
+      "min": 0.0005088627651670839,
+      "median": 0.002072386685682075,
+      "max": 0.004466033117909221
+    },
+    "exchange_min_normal_N": {
+      "min": 6.8329688472009265,
+      "median": 8.642144626065118,
+      "max": 10.808815028297465
+    },
+    "exchange_positive_work_J": {
+      "min": 1.0703792879773495,
+      "median": 1.669190247227871,
+      "max": 2.341612018094799
+    },
+    "exchange_net_work_J": {
+      "min": 0.3323179233261268,
+      "median": 0.6163762294034604,
+      "max": 0.9491309606848929
+    },
+    "exchange_actual_path_m": {
+      "min": 0.9742396936400084,
+      "median": 1.3539305790920173,
+      "max": 1.7339698987921077
+    },
+    "exchange_peak_command": {
+      "min": 7.460566199084594,
+      "median": 8.59626992603928,
+      "max": 10.740986827816151
+    },
+    "delivery_height_mm": {
+      "min": 0.004812128987476072,
+      "median": 0.01106068352420797,
+      "max": 0.025893697748985645
+    },
+    "delivery_tilt_deg": {
+      "min": 0.0012048535163325545,
+      "median": 0.0046991943191700535,
+      "max": 0.014887185747630415
+    },
+    "delivery_peak_command": {
+      "min": 11.289724153934253,
+      "median": 18.654729675639526,
+      "max": 25.896855716224195
+    },
+    "delivery_min_normal_N": {
+      "min": 6.570708013417459,
+      "median": 8.272730092031834,
+      "max": 10.362752885025053
+    },
+    "delivery_link_rmse": {
+      "min": 0.2966049186037443,
+      "median": 0.42029882503685734,
+      "max": 0.4734202493802252
+    },
+    "delivery_paired_edge_rmse": {
+      "min": 0.36547057337177924,
+      "median": 0.5312691618926444,
+      "max": 0.6337631102708416
+    }
+  },
+  "aligned": {
+    "exchanges": 48,
+    "passed": 0,
+    "passed_by_size": [
+      0,
+      0
+    ],
+    "delivery_pass": 0,
+    "reused": 0,
+    "uncontaminated": 48,
+    "exchange_height_mm": {
+      "min": 0.0066034511463919365,
+      "median": 0.01437935638972862,
+      "max": 0.02448275462830357
+    },
+    "exchange_tilt_deg": {
+      "min": 0.0006400144537949205,
+      "median": 0.002072386685682075,
+      "max": 0.004466033117909221
+    },
+    "exchange_min_normal_N": {
+      "min": 6.8329688472009265,
+      "median": 8.644314931592689,
+      "max": 10.819408546707452
+    },
+    "exchange_positive_work_J": {
+      "min": 0.9311802963404266,
+      "median": 1.501652440535143,
+      "max": 2.0805525849716844
+    },
+    "exchange_net_work_J": {
+      "min": 0.33595740052321493,
+      "median": 0.6208408933117583,
+      "max": 0.9552244793472556
+    },
+    "exchange_actual_path_m": {
+      "min": 0.9742233541477042,
+      "median": 1.3539492764003684,
+      "max": 1.733947537133739
+    },
+    "exchange_peak_command": {
+      "min": 6.102661464579562,
+      "median": 7.960062243311226,
+      "max": 9.347264675705542
+    },
+    "delivery_height_mm": {
+      "min": 0.04077689580135946,
+      "median": 0.5680103866642394,
+      "max": 3.0045729549497384
+    },
+    "delivery_tilt_deg": {
+      "min": 0.09002163325390776,
+      "median": 0.32661202086307817,
+      "max": 1.309016867428586
+    },
+    "delivery_peak_command": {
+      "min": 12.880297700542592,
+      "median": 18.451813642729416,
+      "max": 25.945999313130883
+    },
+    "delivery_min_normal_N": {
+      "min": 6.341031256835486,
+      "median": 8.048632053442958,
+      "max": 10.360776475377186
+    },
+    "delivery_link_rmse": {
+      "min": 23.85537086564393,
+      "median": 34.636319569229585,
+      "max": 44.426761375513486
+    },
+    "delivery_paired_edge_rmse": {
+      "min": 49.326009695529386,
+      "median": 72.23458043290053,
+      "max": 88.51467193936615
+    }
+  },
+  "shuffled": {
+    "exchanges": 48,
+    "passed": 28,
+    "passed_by_size": [
+      14,
+      14
+    ],
+    "delivery_pass": 28,
+    "reused": 2,
+    "uncontaminated": 48,
+    "exchange_height_mm": {
+      "min": 0.006625532683462998,
+      "median": 0.01437935638972862,
+      "max": 0.02448275462830357
+    },
+    "exchange_tilt_deg": {
+      "min": 0.00047679092781012934,
+      "median": 0.002072386685682075,
+      "max": 0.004466033117909221
+    },
+    "exchange_min_normal_N": {
+      "min": 6.8329688472009265,
+      "median": 8.641993660624586,
+      "max": 10.808815028297465
+    },
+    "exchange_positive_work_J": {
+      "min": 0.9566224971172366,
+      "median": 1.6067777002589145,
+      "max": 2.335230832160565
+    },
+    "exchange_net_work_J": {
+      "min": 0.3335038707621936,
+      "median": 0.6164065035217934,
+      "max": 0.9491568460164134
+    },
+    "exchange_actual_path_m": {
+      "min": 0.9742534604184241,
+      "median": 1.3539321516295073,
+      "max": 1.7339549528002567
+    },
+    "exchange_peak_command": {
+      "min": 6.355997265328103,
+      "median": 8.596721140574493,
+      "max": 10.889507462692634
+    },
+    "delivery_height_mm": {
+      "min": 0.004636034237816278,
+      "median": 0.01831156936095102,
+      "max": 3.381024040552777
+    },
+    "delivery_tilt_deg": {
+      "min": 0.0018238102872005968,
+      "median": 0.009121490812262049,
+      "max": 1.3102270576409154
+    },
+    "delivery_peak_command": {
+      "min": 11.290280695518094,
+      "median": 18.737168620409967,
+      "max": 25.897044806672895
+    },
+    "delivery_min_normal_N": {
+      "min": 6.343541034513871,
+      "median": 8.272844762569179,
+      "max": 10.362731920808237
+    },
+    "delivery_link_rmse": {
+      "min": 0.36233340634432915,
+      "median": 14.339796347512635,
+      "max": 42.51857603046635
+    },
+    "delivery_paired_edge_rmse": {
+      "min": 0.42961341864310826,
+      "median": 30.40380939149213,
+      "max": 85.36735512200059
+    }
+  },
+  "old": {
+    "exchanges": 48,
+    "passed": 0,
+    "passed_by_size": [
+      0,
+      0
+    ],
+    "delivery_pass": 0,
+    "reused": 0,
+    "uncontaminated": 48,
+    "exchange_height_mm": {
+      "min": 0.006625532683462998,
+      "median": 0.01437935638972862,
+      "max": 0.02448275462830357
+    },
+    "exchange_tilt_deg": {
+      "min": 0.0005088627651670839,
+      "median": 0.002072386685682075,
+      "max": 0.004466033117909221
+    },
+    "exchange_min_normal_N": {
+      "min": 6.8329688472009265,
+      "median": 8.642144626065118,
+      "max": 10.808815028297465
+    },
+    "exchange_positive_work_J": {
+      "min": 1.0703792879773495,
+      "median": 1.669190247227871,
+      "max": 2.341612018094799
+    },
+    "exchange_net_work_J": {
+      "min": 0.3323179233261268,
+      "median": 0.6163762294034604,
+      "max": 0.9491309606848929
+    },
+    "exchange_actual_path_m": {
+      "min": 0.9742396936400084,
+      "median": 1.3539305790920173,
+      "max": 1.7339698987921077
+    },
+    "exchange_peak_command": {
+      "min": 7.460566199084594,
+      "median": 8.59626992603928,
+      "max": 10.740986827816151
+    },
+    "delivery_height_mm": {
+      "min": 0.9962769701373636,
+      "median": 2.6264040728648954,
+      "max": 6.1131615903709005
+    },
+    "delivery_tilt_deg": {
+      "min": 0.3234251501797479,
+      "median": 1.1175405721719054,
+      "max": 3.800611108808115
+    },
+    "delivery_peak_command": {
+      "min": 12.793703281825348,
+      "median": 17.32982756477034,
+      "max": 22.257339400983305
+    },
+    "delivery_min_normal_N": {
+      "min": 0.0,
+      "median": 4.605990446788329,
+      "max": 9.546527609156332
+    },
+    "delivery_link_rmse": {
+      "min": 67.28059304090432,
+      "median": 74.28054668339658,
+      "max": 83.941215919473
+    },
+    "delivery_paired_edge_rmse": {
+      "min": 50.68783143056669,
+      "median": 74.25781220394299,
+      "max": 92.74595478404416
+    }
+  },
+  "exact": {
+    "exchanges": 48,
+    "passed": 48,
+    "passed_by_size": [
+      24,
+      24
+    ],
+    "delivery_pass": 48,
+    "reused": 0,
+    "uncontaminated": 48,
+    "exchange_height_mm": {
+      "min": 0.006625532683462998,
+      "median": 0.01437935638972862,
+      "max": 0.02448275462830357
+    },
+    "exchange_tilt_deg": {
+      "min": 0.0005088627651670839,
+      "median": 0.002072386685682075,
+      "max": 0.004466033117909221
+    },
+    "exchange_min_normal_N": {
+      "min": 6.8329688472009265,
+      "median": 8.642144626065118,
+      "max": 10.808815028297465
+    },
+    "exchange_positive_work_J": {
+      "min": 1.0703792879773495,
+      "median": 1.669190247227871,
+      "max": 2.341612018094799
+    },
+    "exchange_net_work_J": {
+      "min": 0.3323179233261268,
+      "median": 0.6163762294034604,
+      "max": 0.9491309606848929
+    },
+    "exchange_actual_path_m": {
+      "min": 0.9742396936400084,
+      "median": 1.3539305790920173,
+      "max": 1.7339698987921077
+    },
+    "exchange_peak_command": {
+      "min": 7.460566199084594,
+      "median": 8.59626992603928,
+      "max": 10.740986827816151
+    },
+    "delivery_height_mm": {
+      "min": 0.006706414824111384,
+      "median": 0.008454225700967655,
+      "max": 0.013567591524051015
+    },
+    "delivery_tilt_deg": {
+      "min": 0.00021118311209335482,
+      "median": 0.0009730229851928065,
+      "max": 0.005823717469853624
+    },
+    "delivery_peak_command": {
+      "min": 11.299506117225054,
+      "median": 18.66129688916045,
+      "max": 25.90277369972143
+    },
+    "delivery_min_normal_N": {
+      "min": 6.5707515080034185,
+      "median": 8.272575144931121,
+      "max": 10.362368108150683
+    },
+    "delivery_link_rmse": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "delivery_paired_edge_rmse": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    }
+  },
+  "positive_work_J_paired_ratio_median": {
+    "aligned": 1.1234481599597501,
+    "shuffled": 1.0230309913766513
+  },
+  "actual_path_m_paired_ratio_median": {
+    "aligned": 1.000008349080752,
+    "shuffled": 1.0000018040933627
+  },
+  "peak_command_paired_ratio_median": {
+    "aligned": 1.0929914870458903,
+    "shuffled": 1.0000000295041305
+  }
+}
