@@ -2,6 +2,8 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+[五页研究稿](handoff/ten-measurements.pdf) · [怎样判断已经了解自己的身体？](docs/handoff.zh-CN.md) · 48 次配对仿真中，加入任务敏感度让执行后失败从 2 降到 0。完整通过仍为 27 次，拒绝从 19 增至 21 次。
+
 ## 还在运动，就断开反馈
 
 机器人第一次接触陌生身体，运动中一次锁定最后 950 毫秒的全部指令。主组仿真 48 次通过，速度扰动组 6 次通过、10 次拒绝。另给出所述理想模型下确定完整逆动力学的十次测量上界与下界。
