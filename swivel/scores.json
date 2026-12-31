@@ -1,0 +1,2186 @@
+{
+  "order": 32,
+  "tree": 32,
+  "ready": 32,
+  "pickup": 32,
+  "mass": 32,
+  "repaired": 19,
+  "n": 35,
+  "common": 32,
+  "active": {
+    "drive": 32,
+    "identified": 30,
+    "physical": 30,
+    "success": 30,
+    "completed": 32,
+    "violation": 3,
+    "readings": 91,
+    "outside": 4,
+    "2_read_success": 4,
+    "3_read_success": 26,
+    "yaw_error": {
+      "n": 32,
+      "median": 0.0016863561011596917,
+      "max": 0.04001951404172477
+    },
+    "dock_error": {
+      "n": 32,
+      "median": 0.0005901643408445128,
+      "max": 0.00219949892270822
+    },
+    "position_error": {
+      "n": 32,
+      "median": 0.00018743235544580144,
+      "max": 0.0030501448656440684
+    },
+    "parking": {
+      "n": 32,
+      "median": 2.209860525174967e-06,
+      "max": 2.55046971225914e-06
+    },
+    "slip": {
+      "n": 32,
+      "median": 6.796019899613093e-07,
+      "max": 2.052299507893096e-05
+    },
+    "cost": {
+      "n": 32,
+      "median": 0.9259608836594964,
+      "max": 1.9811343093086762
+    },
+    "effort": {
+      "n": 32,
+      "median": 14.275325571144553,
+      "max": 32.008045492674526
+    },
+    "travel": {
+      "n": 32,
+      "median": 2.9881485583496223,
+      "max": 4.915091182982497
+    },
+    "median_gain_error": 0.003648133905091111
+  },
+  "fixed": {
+    "drive": 32,
+    "identified": 30,
+    "physical": 30,
+    "success": 30,
+    "completed": 32,
+    "violation": 3,
+    "readings": 92,
+    "outside": 4,
+    "2_read_success": 3,
+    "3_read_success": 27,
+    "yaw_error": {
+      "n": 32,
+      "median": 0.0016863118526959098,
+      "max": 0.033975983069935656
+    },
+    "dock_error": {
+      "n": 32,
+      "median": 0.0005901627037284892,
+      "max": 0.0021994678335908284
+    },
+    "position_error": {
+      "n": 32,
+      "median": 0.0001976487457679822,
+      "max": 0.003049199391364967
+    },
+    "parking": {
+      "n": 32,
+      "median": 2.209860499854943e-06,
+      "max": 2.5504697035994006e-06
+    },
+    "slip": {
+      "n": 32,
+      "median": 6.660605261221697e-07,
+      "max": 2.0522597925398678e-05
+    },
+    "cost": {
+      "n": 32,
+      "median": 1.0149397780950828,
+      "max": 2.1336590500240975
+    },
+    "effort": {
+      "n": 32,
+      "median": 15.383322072126429,
+      "max": 32.4718815496732
+    },
+    "travel": {
+      "n": 32,
+      "median": 3.1088387190389724,
+      "max": 4.9025217702708614
+    },
+    "median_gain_error": 0.0036457544160116706
+  },
+  "uniform": {
+    "drive": 31,
+    "identified": 30,
+    "physical": 30,
+    "success": 30,
+    "completed": 31,
+    "violation": 3,
+    "readings": 82,
+    "outside": 3,
+    "2_read_success": 13,
+    "3_read_success": 17,
+    "yaw_error": {
+      "n": 31,
+      "median": 0.0024758726008264897,
+      "max": 0.03398352711764019
+    },
+    "dock_error": {
+      "n": 31,
+      "median": 0.000584150721242647,
+      "max": 0.0021978047263276172
+    },
+    "position_error": {
+      "n": 31,
+      "median": 0.00031260385055484964,
+      "max": 0.003049700719417136
+    },
+    "parking": {
+      "n": 31,
+      "median": 2.2252953101181694e-06,
+      "max": 2.5504733309478222e-06
+    },
+    "slip": {
+      "n": 31,
+      "median": 1.0197801174199883e-06,
+      "max": 2.0518707166017336e-05
+    },
+    "cost": {
+      "n": 31,
+      "median": 1.9181903232452737,
+      "max": 3.073573351298555
+    },
+    "effort": {
+      "n": 31,
+      "median": 29.63397718130329,
+      "max": 46.63315372016649
+    },
+    "travel": {
+      "n": 31,
+      "median": 4.233028813214738,
+      "max": 6.1527174573997705
+    },
+    "median_gain_error": 0.004075645152963769
+  },
+  "contrasts": {
+    "fixed": {
+      "n": 30,
+      "cost": {
+        "active_sum": 33.03957914120534,
+        "other_sum": 34.985789907794604,
+        "lower": 30,
+        "saving": 0.05562860726364971
+      },
+      "effort": {
+        "active_sum": 535.9426849744177,
+        "other_sum": 546.1696762235247,
+        "lower": 17,
+        "saving": 0.018724934199608412
+      },
+      "travel": {
+        "active_sum": 100.08038960467088,
+        "other_sum": 101.81324376437954,
+        "lower": 23,
+        "saving": 0.01701992879942904
+      }
+    },
+    "uniform": {
+      "n": 30,
+      "cost": {
+        "active_sum": 33.03957914120534,
+        "other_sum": 56.83805554094032,
+        "lower": 30,
+        "saving": 0.4187067304333273
+      },
+      "effort": {
+        "active_sum": 535.9426849744177,
+        "other_sum": 872.2018730287774,
+        "lower": 30,
+        "saving": 0.3855290827187494
+      },
+      "travel": {
+        "active_sum": 100.08038960467088,
+        "other_sum": 128.2093021926152,
+        "lower": 30,
+        "saving": 0.2193983752105979
+      }
+    }
+  },
+  "results": [
+    {
+      "seed": 115000,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0015497667847346186,
+        "queries": 3,
+        "read_errors": [
+          0.004168830015197855,
+          0.0009716953396578555,
+          0.0008083828154769046
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0015489410247535584,
+        "queries": 3,
+        "read_errors": [
+          0.004168830015197855,
+          0.0010322461218546762,
+          0.0008079520860374556
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.008080389632929341,
+        "queries": 2,
+        "read_errors": [
+          0.004168830015197855,
+          0.0011349081929537541
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115001,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.007300349390791938,
+        "queries": 3,
+        "read_errors": [
+          0.0011075566708259044,
+          0.0021193888644420594,
+          0.004058866210365442
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.007305052726772399,
+        "queries": 3,
+        "read_errors": [
+          0.0011075566708259044,
+          0.001991700757469975,
+          0.004061481182672244
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00730405714038973,
+        "queries": 3,
+        "read_errors": [
+          0.0011075566708259044,
+          0.0011465736408650673,
+          0.004076622688907516
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115002,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.024205877476232485,
+        "queries": 3,
+        "read_errors": [
+          0.01819172157937332,
+          0.015397065394652437,
+          0.007828657973644182
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.024202009741501995,
+        "queries": 3,
+        "read_errors": [
+          0.01819172157937332,
+          0.01391864239315617,
+          0.007824187382801329
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.020671337476283913,
+        "queries": 2,
+        "read_errors": [
+          0.01819172157937332,
+          0.005573466357420898
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115003,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0014215383160122164,
+        "queries": 2,
+        "read_errors": [
+          0.0005095274834909236,
+          0.0008919710016301319
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0014215383160122164,
+        "queries": 2,
+        "read_errors": [
+          0.0005095274834909236,
+          0.0008622432496443871
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0014215383160122164,
+        "queries": 2,
+        "read_errors": [
+          0.0005095274834909236,
+          0.0012800053319534932
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115004,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.003658271536355673,
+        "queries": 3,
+        "read_errors": [
+          0.000706826780675962,
+          0.0009428425750764614,
+          0.0018971150716730056
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0036585813363898545,
+        "queries": 3,
+        "read_errors": [
+          0.000706826780675962,
+          0.0009386019201706418,
+          0.0018972757285046216
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.001119654096745193,
+        "queries": 2,
+        "read_errors": [
+          0.000706826780675962,
+          0.0010923758245695026
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115005,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0007351682389595826,
+        "queries": 3,
+        "read_errors": [
+          0.00011287745290583517,
+          0.00030139711885920906,
+          0.00041614215913976516
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0007387051946998735,
+        "queries": 3,
+        "read_errors": [
+          0.00011287745290583517,
+          0.00038829958323488567,
+          0.0004181442537903868
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0007569884756435385,
+        "queries": 3,
+        "read_errors": [
+          0.00011287745290583517,
+          0.0007703390662298498,
+          0.00042849350938223285
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115006,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.001936847023188637,
+        "queries": 3,
+        "read_errors": [
+          0.0008304190473382156,
+          0.0002255823017735109,
+          0.0011773686972490482
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0019386192114081435,
+        "queries": 3,
+        "read_errors": [
+          0.0008304190473382156,
+          0.0003506099991864853,
+          0.001178445973311848
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0019344869800055342,
+        "queries": 3,
+        "read_errors": [
+          0.0008304190473382156,
+          0.00010934742451049889,
+          0.0011759340764789794
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115007,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.012018567920292433,
+        "queries": 3,
+        "read_errors": [
+          0.003610868826757596,
+          0.003813536034009496,
+          0.004621954814096163
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01202273876101101,
+        "queries": 3,
+        "read_errors": [
+          0.003610868826757596,
+          0.0034897744360275484,
+          0.004624082890199388
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01399739294863167,
+        "queries": 2,
+        "read_errors": [
+          0.003610868826757596,
+          0.004376572978294024
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115008,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.005300742597850849,
+        "queries": 2,
+        "read_errors": [
+          0.0017361213885144777,
+          0.0001549460991716184
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.005300742597850849,
+        "queries": 2,
+        "read_errors": [
+          0.0017361213885144777,
+          0.0002627725557166477
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00033067284181309553,
+        "queries": 2,
+        "read_errors": [
+          0.0017361213885144777,
+          0.00012451868276891487
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115009,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.007974264765306938,
+        "queries": 3,
+        "read_errors": [
+          0.0015348403154397117,
+          0.0011364365035163443,
+          0.003654353292680379
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.007973227828433682,
+        "queries": 3,
+        "read_errors": [
+          0.0015348403154397117,
+          0.0007445466897407493,
+          0.0036538780973127682
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.005740434079873458,
+        "queries": 2,
+        "read_errors": [
+          0.0015348403154397117,
+          0.0019369285178932882
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115010,
+      "order": false,
+      "tree": false,
+      "ready": false,
+      "repaired": true,
+      "pickup": false,
+      "mass": false,
+      "failure": "carrier fit rejected",
+      "active": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "uniform": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115011,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0013806158664821933,
+        "queries": 3,
+        "read_errors": [
+          0.0045891834391483255,
+          0.0012406986680576493,
+          0.0008133587999791247
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.001380475584969787,
+        "queries": 3,
+        "read_errors": [
+          0.0045891834391483255,
+          0.0012255506348775452,
+          0.0008132761562796853
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0013657474051234075,
+        "queries": 3,
+        "read_errors": [
+          0.0045891834391483255,
+          0.0004383599277562322,
+          0.0008045993802289209
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115012,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0026029641608045218,
+        "queries": 2,
+        "read_errors": [
+          0.0009050551214264679,
+          0.0029894333451544464
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0026029641608045218,
+        "queries": 2,
+        "read_errors": [
+          0.0009050551214264679,
+          0.003838319682619537
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.009112456477397668,
+        "queries": 2,
+        "read_errors": [
+          0.0009050551214264679,
+          0.007241888741982505
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115013,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0024484038378387307,
+        "queries": 3,
+        "read_errors": [
+          0.005199375200510836,
+          0.0028299258750587655,
+          0.0014911808680634353
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002447983648461438,
+        "queries": 3,
+        "read_errors": [
+          0.005199375200510836,
+          0.0028886152870375645,
+          0.0014909249550678627
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002445983011976516,
+        "queries": 3,
+        "read_errors": [
+          0.005199375200510836,
+          0.001259757413637791,
+          0.0014897064833419016
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115014,
+      "order": false,
+      "tree": false,
+      "ready": false,
+      "repaired": false,
+      "pickup": false,
+      "mass": false,
+      "failure": "unreachable level pose",
+      "active": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "uniform": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115015,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.015917724939483624,
+        "queries": 3,
+        "read_errors": [
+          0.003524998770407184,
+          0.002471687758647617,
+          0.006460992594474524
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01594130522287973,
+        "queries": 3,
+        "read_errors": [
+          0.003524998770407184,
+          0.002492730764079576,
+          0.006458387574575619
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00829429060678244,
+        "queries": 2,
+        "read_errors": [
+          0.003524998770407184,
+          0.002539655435741639
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115016,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00101518333826367,
+        "queries": 3,
+        "read_errors": [
+          0.0009619866328673954,
+          0.000279521976397544,
+          0.0005460027403816348
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0010195833544144328,
+        "queries": 3,
+        "read_errors": [
+          0.0009619866328673954,
+          0.00020630546751451706,
+          0.000548369230044643
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0010065660579248181,
+        "queries": 3,
+        "read_errors": [
+          0.0009619866328673954,
+          0.0005164747873039749,
+          0.0005413680517473152
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115017,
+      "order": false,
+      "tree": false,
+      "ready": false,
+      "repaired": true,
+      "pickup": false,
+      "mass": false,
+      "failure": "carrier fit rejected",
+      "active": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      },
+      "uniform": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 0,
+        "read_errors": [],
+        "violation": false,
+        "completed": false,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115018,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.018493966605957146,
+        "queries": 3,
+        "read_errors": [
+          0.003821142254298193,
+          0.0030656887761801865,
+          0.010649416600253314
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.018478114687065395,
+        "queries": 3,
+        "read_errors": [
+          0.003821142254298193,
+          0.00175759230572696,
+          0.01064028855910426
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00901430232141287,
+        "queries": 2,
+        "read_errors": [
+          0.003821142254298193,
+          0.0025856621158061865
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115019,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00699671604389529,
+        "queries": 3,
+        "read_errors": [
+          0.0008020192351211874,
+          0.0015292679701791045,
+          0.004089414556457838
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.006993111543310171,
+        "queries": 3,
+        "read_errors": [
+          0.0008020192351211874,
+          0.0017432412565900335,
+          0.004087307811369234
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.006994624020155049,
+        "queries": 3,
+        "read_errors": [
+          0.0008020192351211874,
+          0.0016249811790802482,
+          0.0040881918182071875
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115020,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002457955784782362,
+        "queries": 3,
+        "read_errors": [
+          0.0014850024166783715,
+          0.0010408396965859434,
+          0.0013854493512314159
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002449539902149578,
+        "queries": 3,
+        "read_errors": [
+          0.0014850024166783715,
+          0.0007647210211498556,
+          0.0013807056616964575
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0024064786244810676,
+        "queries": 3,
+        "read_errors": [
+          0.0014850024166783715,
+          0.0009752057955991766,
+          0.0013575119904897237
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115021,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01603953802582825,
+        "queries": 3,
+        "read_errors": [
+          8.256893466720983e-05,
+          0.0010822298824686438,
+          0.007053056787288681
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01604570182589904,
+        "queries": 3,
+        "read_errors": [
+          8.256893466720983e-05,
+          0.00124848636173297,
+          0.0070557671915319475
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01585042697477368,
+        "queries": 3,
+        "read_errors": [
+          8.256893466720983e-05,
+          0.0018543509275126269,
+          0.0070469916169648705
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115022,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0011527950684628863,
+        "queries": 3,
+        "read_errors": [
+          0.0009700102562191781,
+          0.00018009303434944612,
+          0.0005420803730381007
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0011443508606947539,
+        "queries": 3,
+        "read_errors": [
+          0.0009700102562191781,
+          9.689818331943753e-05,
+          0.00053810964188028
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0008389427297170737,
+        "queries": 2,
+        "read_errors": [
+          0.0009700102562191781,
+          0.0002808080542937019
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115023,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002939944809450923,
+        "queries": 3,
+        "read_errors": [
+          0.00025134492528133823,
+          0.0002787784692260542,
+          0.0013497085992515978
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002950450953900674,
+        "queries": 3,
+        "read_errors": [
+          0.00025134492528133823,
+          0.00024467319944845856,
+          0.0013545318984723997
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002970864071954349,
+        "queries": 3,
+        "read_errors": [
+          0.00025134492528133823,
+          1.6420476995152895e-05,
+          0.0013639034216676449
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115024,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0029091334670228175,
+        "queries": 3,
+        "read_errors": [
+          0.0018818125146430886,
+          0.0008635475881895865,
+          0.0014558865878665506
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.002911551611980201,
+        "queries": 3,
+        "read_errors": [
+          0.0018818125146430886,
+          0.0009970047245344421,
+          0.001457096757441323
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0029022989862306225,
+        "queries": 3,
+        "read_errors": [
+          0.0018818125146430886,
+          0.0006137458163849724,
+          0.0014524662467123584
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115030,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00027217920234356985,
+        "queries": 2,
+        "read_errors": [
+          2.1889836082616965e-05,
+          6.990663040873368e-05
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0026789273911547173,
+        "queries": 3,
+        "read_errors": [
+          2.1889836082616965e-05,
+          7.68559934224422e-05,
+          0.001036857573622374
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.00014109820526853056,
+        "queries": 2,
+        "read_errors": [
+          2.1889836082616965e-05,
+          4.083351644201816e-05
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115031,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0020743362398307763,
+        "queries": 3,
+        "read_errors": [
+          0.00958274658946523,
+          0.008570919481914255,
+          0.0025180996878151896
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0020778202735937112,
+        "queries": 3,
+        "read_errors": [
+          0.00958274658946523,
+          0.008795204920752697,
+          0.0025147308829165937
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.02862374798658529,
+        "queries": 2,
+        "read_errors": [
+          0.00958274658946523,
+          0.008869770011421252
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115032,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.017014365409599996,
+        "queries": 3,
+        "read_errors": [
+          0.002012328606880054,
+          0.0018784920782030645,
+          0.009551689505336247
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.01701687484454273,
+        "queries": 3,
+        "read_errors": [
+          0.002012328606880054,
+          0.0017527066344489306,
+          0.009553098276267713
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.017015280374755193,
+        "queries": 3,
+        "read_errors": [
+          0.002012328606880054,
+          0.0017510060770214442,
+          0.00955630014184572
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115033,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": false,
+        "physical": false,
+        "drive": true,
+        "identified": false,
+        "relative_gain_error": 0.05463738128341289,
+        "queries": 3,
+        "read_errors": [
+          0.011142616054716004,
+          0.013804904493387726,
+          0.03365697036128079
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "drive": true,
+        "identified": false,
+        "relative_gain_error": 0.05461824005131555,
+        "queries": 3,
+        "read_errors": [
+          0.011142616054716004,
+          0.010831271321349617,
+          0.03346612513956382
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": false,
+        "physical": false,
+        "drive": true,
+        "identified": false,
+        "relative_gain_error": 0.05462970469903261,
+        "queries": 3,
+        "read_errors": [
+          0.011142616054716004,
+          0.012922926986357886,
+          0.033585618113775806
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115034,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": false,
+        "physical": false,
+        "drive": true,
+        "identified": false,
+        "relative_gain_error": 0.10493558829898175,
+        "queries": 2,
+        "read_errors": [
+          0.01691655640125886,
+          0.01640916543666855
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "drive": true,
+        "identified": false,
+        "relative_gain_error": 0.07914822889591111,
+        "queries": 2,
+        "read_errors": [
+          0.01691655640125886,
+          0.016434168962900172
+        ],
+        "violation": true,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": false,
+        "physical": false,
+        "drive": false,
+        "identified": false,
+        "relative_gain_error": null,
+        "queries": 2,
+        "read_errors": [
+          0.01691655640125886,
+          0.015415229023250376
+        ],
+        "violation": true,
+        "completed": false,
+        "failure": "inconsistent turn"
+      }
+    },
+    {
+      "seed": 115035,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.016435509227024525,
+        "queries": 3,
+        "read_errors": [
+          0.00043926405652250367,
+          0.0004962462120121653,
+          0.009361324993615194
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.016424803267513832,
+        "queries": 3,
+        "read_errors": [
+          0.00043926405652250367,
+          6.772855454534321e-05,
+          0.009355227101242924
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.016465497605716695,
+        "queries": 3,
+        "read_errors": [
+          0.00043926405652250367,
+          0.0027924194942786085,
+          0.009416592797357515
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115036,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.004081910826896018,
+        "queries": 3,
+        "read_errors": [
+          0.0004235031428334035,
+          0.0013642599488509904,
+          0.002472993522949052
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.004084034452828678,
+        "queries": 3,
+        "read_errors": [
+          0.0004235031428334035,
+          0.001337569400287425,
+          0.0024742801049935093
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.004075645152963769,
+        "queries": 3,
+        "read_errors": [
+          0.0004235031428334035,
+          0.001274329803099064,
+          0.0024691975137494104
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115037,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0009934264322748465,
+        "queries": 3,
+        "read_errors": [
+          0.0004362557640988085,
+          4.8225750570451975e-06,
+          0.00039456816572763787
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0009871983265485884,
+        "queries": 3,
+        "read_errors": [
+          0.0004362557640988085,
+          3.8085183932501376e-05,
+          0.00039209449261756735
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.000989979252325357,
+        "queries": 3,
+        "read_errors": [
+          0.0004362557640988085,
+          2.4447604447488946e-05,
+          0.0003931990180731648
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115038,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": true,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.011554726921045755,
+        "queries": 3,
+        "read_errors": [
+          0.0068465650219271534,
+          0.007570267487424259,
+          0.006891016769592029
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.011558650064139586,
+        "queries": 3,
+        "read_errors": [
+          0.0068465650219271534,
+          0.007775361629159011,
+          0.0068933564566338035
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.011560644639454942,
+        "queries": 3,
+        "read_errors": [
+          0.0068465650219271534,
+          0.007896521597707401,
+          0.006894545982967126
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    },
+    {
+      "seed": 115039,
+      "order": true,
+      "tree": true,
+      "ready": true,
+      "repaired": false,
+      "pickup": true,
+      "mass": true,
+      "failure": null,
+      "active": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0036379962738265492,
+        "queries": 3,
+        "read_errors": [
+          0.0017894066870257352,
+          0.0005059923585646574,
+          0.0014566075580702553
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0036329274956334867,
+        "queries": 3,
+        "read_errors": [
+          0.0017894066870257352,
+          0.0006255346538046741,
+          0.0014545780835820699
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      },
+      "uniform": {
+        "success": true,
+        "physical": true,
+        "drive": true,
+        "identified": true,
+        "relative_gain_error": 0.0036600158674309213,
+        "queries": 3,
+        "read_errors": [
+          0.0017894066870257352,
+          2.513378797865118e-05,
+          0.0014654239240188827
+        ],
+        "violation": false,
+        "completed": true,
+        "failure": null
+      }
+    }
+  ]
+}

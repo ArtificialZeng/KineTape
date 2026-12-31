@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Swivel</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:22px 0 60px;width:min(1160px,94%);background:#f3f3ec;color:#142d36;font:16px/1.55 system-ui,sans-serif}
+header,.line,nav,.play{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header{padding-bottom:14px;border-bottom:1px solid #b7cdca}b,output,.tag,strong{font:650 14px/1.5 ui-monospace,monospace;letter-spacing:.035em}
+a{color:#12665c;font-weight:600;text-underline-offset:4px}h1{letter-spacing:-.045em;font-size:clamp(32px,4vw,51px);margin:26px 0 8px;line-height:1.16}p{margin:0 0 18px;color:#445e66}h2{font-size:20px;margin:0}
+button,select{cursor:pointer;background:transparent;border:1px solid #b8cdca;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;color:inherit}select{max-width:100%}button:disabled{cursor:default;color:#97aaa8}button.on,button:hover:enabled{background:#ceeee5;border-color:#178771;color:#0a584f}
+nav{justify-content:flex-start;gap:6px}main{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:16px 0}article{min-width:0;padding:22px;border-radius:18px;border:1px solid #cbd9d6;background:#fff}
+.night{background:#102834;color:#edfaf7;border:0}.night button{border-color:#638690}.night p{color:#c0d9e1;font-size:14px;margin-bottom:0}.night strong{color:#73f1be;font-size:20px}canvas{display:block;width:100%}.play{border-top:1px solid #406272;padding:14px 0}.play input{flex:1;min-width:35px;accent-color:#52dcaa}
+#notes{font-size:14px;padding:10px 13px;margin:12px 0 0;background:#eef6f2;border-radius:10px}#notes.bad{background:#fff0df;color:#944d22}
+div.step{margin-top:15px;padding-top:12px;border-top:1px solid #c9dad6}strong{font-size:17px;color:#077164}#methods{display:flex;gap:12px}#methods button{flex:1;text-align:left}#methods strong{display:block;font-size:18px}#methods span{display:block}#foot{font-size:14px;margin-top:14px}.tag{color:#147164}
+@media(max-width:850px){main{grid-template-columns:1fr}article{padding:14px}button,select{padding:6px 8px;font-size:13px}#methods{gap:4px}#methods strong{font-size:14px}#methods button{padding:6px;font-size:12px}header{gap:5px}header b{font-size:12px}a{font-size:14px}.line{gap:5px}.night strong{font-size:16px}h2{font-size:17px}strong{font-size:15px}.play{gap:7px}p{font-size:15px}}
+</style>
+<header><b>KINETAPE　/　SWIVEL</b><div class="line"><a id="study"></a><button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav id="choices"></nav>
+<main>
+<article class="night">
+<div class="line"><h2 id="live"></h2><strong id="angle"></strong></div>
+<canvas id="dial" width="1040" height="682" aria-label="Cargo orbit and orientation in the flange frame"></canvas>
+<div class="play"><button id="play"></button><input type="range" min="0" max="190" value="190" id="time" aria-label="Seconds into transfer"><output id="clock"></output></div>
+<p id="caption"></p>
+</article>
+<article>
+<div class="line"><h2 id="probe"></h2><span class="tag" id="case"></span></div>
+<div class="line step"><span id="first"></span><strong id="remain"></strong></div>
+<div class="line step"><span id="second"></span><strong id="matched"></strong></div>
+<canvas id="bars" width="920" height="394" aria-label="Feasible angular bands and measured turn"></canvas>
+<div class="line step"><span id="gain"></span><strong id="estimate"></strong></div>
+<div class="line"><span id="miss"></span><strong id="error"></strong></div>
+<p id="notes"></p>
+</article>
+</main>
+<div id="methods"></div><p id="foot"></p>
+<script>
+const data=/*DATA*/;
+const $=s=>document.getElementById(s),say=(k,t)=>$(k).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),idx=0,key='active',timer=null;
+const tr=(a,b)=>zh?a:b,deg=r=>(r*180/Math.PI).toFixed(2)+'°',fmt=(x,n=3)=>x==null?'—':x.toFixed(n);
+const draw=(g,x,y,s,c,size=26,align='center')=>{g.fillStyle=c;g.font='600 '+size+'px system-ui,sans-serif';g.textAlign=align;g.fillText(s,x,y)};
+function line(g,x,y,X,Y,c,w=3){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function arc(g,r,c,w=3,start=0,end=2*Math.PI){g.beginPath();g.arc(0,0,r,start,end);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+function dial(d,b){
+const g=$('dial').getContext('2d'),i=+$('time').value;
+g.clearRect(0,0,1040,682);say('angle',b?.trace?deg(b.trace[i][2])+' / '+deg(d.turn):'—');
+say('play',timer?tr('暂停','Pause'):tr('播放','Play'));say('clock',(i*.02).toFixed(2)+' s');
+$('play').disabled=$('time').disabled=!b?.trace;
+if(!b?.trace){draw(g,520,337,tr('没有完整搬运轨迹','No completed transfer'),'#d8e8ed',36);return}
+const [x,y,a]=b.trace[i],[x0,y0]=b.trace[0],base=Math.atan2(y0,x0),k=228/Math.hypot(x0,y0),mint='#6cf0c1',gold='#ffba72';
+g.save();g.translate(520,339);
+for(let r of [75,145,228,296])arc(g,r,'#325467',2);
+for(let j=0;j<120;j++){let t=j*Math.PI/60,m=j%10===0?273:287;line(g,m*Math.cos(t),m*Math.sin(t),296*Math.cos(t),296*Math.sin(t),j%10===0?'#91b3c5':'#517384',j%10===0?4:2)}
+for(let j=0;j<d.off.length;j++){let t=2*Math.PI*j/d.off.length;g.save();g.translate(101*Math.cos(t),101*Math.sin(t));let on=i>=72&&d.off[j]===b.drive;g.fillStyle=on?mint:'#193c4b';g.beginPath();g.arc(0,0,30,0,7);g.fill();arc(g,30,on?mint:'#7c9bab',2);draw(g,0,9,d.off[j],on?'#102834':'#ebfffa',25);g.restore()}
+g.save();g.rotate(-base);g.setLineDash([8,9]);line(g,145,0,272,0,'#96b7c9',3);g.setLineDash([]);arc(g,228,mint,6,Math.min(-a,0),Math.max(-a,0));g.rotate(-d.turn);g.setLineDash([10,6]);arcAt(g,228,0,45,gold,5);g.restore();
+line(g,0,0,x*k,-y*k,'#75dabc',3);arc(g,18,'#89e5cb',6);
+g.save();g.translate(x*k,-y*k);g.rotate(-a);g.fillStyle=mint;g.fillRect(-34,-26,68,52);line(g,-21,0,23,0,'#16463c',5);line(g,23,0,9,-11,'#16463c',4);line(g,23,0,9,11,'#16463c',4);g.restore();
+g.restore();draw(g,10,45,tr('● 载荷','● Load'),mint,25,'left');draw(g,10,86,tr('○ 目标','○ Goal'),gold,25,'left');draw(g,1030,650,tr('半径 ','Radius ')+(Math.hypot(x0,y0)*1000).toFixed(1)+' mm','#b4cddb',25,'right')
+}
+function arcAt(g,x,y,r,c,w){g.save();g.translate(x,y);arc(g,r,c,w);g.restore()}
+function bands(d,b){
+let g=$('bars').getContext('2d');g.clearRect(0,0,920,394);
+if(!b?.readings.length){draw(g,460,200,tr('没有第二次测量','No second reading'),'#6c8291');return}
+let t=b.readings[0],f=d.first.fits[0],j=f[1],arr=t.cmd.map(x=>[Math.min(x*j*f[2],x*j*f[3])-.016,Math.max(x*j*f[2],x*j*f[3])+.016]);
+let lo=Math.min(...arr.flat(),t.turn)-.02,hi=Math.max(...arr.flat(),t.turn)+.02,pos=x=>110+760*(x-lo)/(hi-lo);
+for(let [i,[l,h]] of arr.entries()){
+let y=38+i*247/(arr.length-1),on=l<=t.turn&&h>=t.turn;
+draw(g,48,y+9,'P'+d.off[i],on?'#0b846b':'#496476',25);line(g,100,y,884,y,'#e9f1ef',3);
+line(g,pos(l),y,pos(h),y,on?'#10ab85':'#aec3c9',24);
+}
+line(g,pos(t.turn),10,pos(t.turn),312,'#cd682c',5);
+draw(g,96,349,deg(lo),'#4c6472',24);draw(g,832,349,deg(hi),'#4c6472',24);
+draw(g,460,380,tr('橙线为载荷测量值　','Measured turn　')+deg(t.turn),'#b35920',25)
+}
+function stop(){clearInterval(timer);timer=null}
+function choose(i){stop();idx=i;key='active';$('time').value=190;render()}
+function render(){
+const d=data[idx],b=d.modes[key],tw=idx<6;
+document.documentElement.lang=zh?'zh':'en';say('lang',tr('English','中文'));say('study',tr('研究与推导','Study'));$('study').href='https://github.com/ArtificialZeng/KineTape/'+tr('blob/main/docs/swivel.zh-CN.md','tree/main/swivel');
+say('title',tr('接到箱子后，才知道哪根轴在工作','Which motor turns the load?'));
+say('sub',tr('六个仿真世界只改变接触面。接货前的 9,482 步读数完全相同。切换世界，看机器人如何用偏心载荷识别传动。','Six simulated worlds differ only in the contact surface. Readings match for all 9,482 steps before loading. Switch worlds to see how the same arm discovers a different drive.'));
+$('choices').innerHTML=data.slice(0,6).map((w,i)=>'<button class="'+(idx===i?'on':'')+'" data-i="'+i+'">'+tr('世界 ','World ')+String.fromCharCode(65+i)+'</button>').join('')+'<select id="trial" aria-label="Frozen case"><option value="">'+tr('35 具陌生身体','35 first encounters')+'</option>'+data.slice(6).map((d,i)=>'<option value="'+(i+6)+'">'+d.seed+'</option>').join('')+'</select><button id="failure">'+tr('转角超差','Angle miss')+'</button>';
+for(let a of $('choices').querySelectorAll('button[data-i]'))a.onclick=()=>choose(+a.dataset.i);
+$('trial').value=tw?'':idx;$('trial').onchange=e=>choose(+e.target.value);$('failure').onclick=()=>choose(data.findIndex(x=>x.seed===115034));
+say('live',tr('载荷转角 / 目标','Load turn / target'));say('caption',tr('随法兰运动的俯视示意图。方块为实测质心，箭头相对初始朝向。中央数字代表同轴候选电机，绿色端口为推断结果。','Top view in the flange frame. The box marks the measured center, with heading relative to pickup. Port locations are schematic. Green shows the inferred drive.'));
+say('probe',tr('一次运动排除多种可能','Separating possible drives'));say('case',tw?tr('同体对照 ','SAME ARM ')+String.fromCharCode(65+idx):d.seed);
+say('first',tr('0.72 秒 · 同步转动','0.72 s · Common turn'));say('remain',d.first?d.off.length+tr(' 个候选',' candidates'):'—');
+say('second',tr('1.44 秒 · 分别转动','1.44 s · Distinct turns'));say('matched',b?.drive==null?'—':'P'+b.drive+tr(' 号电机',' identified'));
+say('gain',tr('估计传动增益 / 真值','Estimated / true gain'));say('estimate',fmt(b?.gain)+' / '+fmt(d.ratio));
+say('miss',tr('最大转角误差 / 允许值','Peak error / limit'));say('error',b?.yaw_error==null?'—':deg(b.yaw_error)+' / '+deg(.03));
+let fail=d.failure||b?.failure;
+$('notes').className=fail||b.yaw_error>.03?'bad':'';
+say('notes',fail?tr('未完成。','Incomplete. ')+fail:b.yaw_error>.03?tr('驱动轴选对了，增益估计偏差过大。','Correct drive, inaccurate gain.'):b.extra?tr('两次读数还不够。将目标转动本身用作第三次测量，再做微调。','Two readings left too much uncertainty. The requested turn supplied a third reading before adjustment.'):tr('第二次测量后，预测转角误差已在预算内。','The predicted turn error met the budget after two readings.'));
+let methods={active:tr('自适应','Adaptive'),fixed:tr('固定优化','Fixed optimized'),uniform:tr('等距','Equal spacing')};
+$('methods').innerHTML=Object.entries(d.modes).map(([name,m])=>'<button data-key="'+name+'" class="'+(name===key?'on':'')+'">'+methods[name]+'<strong>'+fmt(m.cost)+'</strong><span>'+(1+m.readings.length)+tr(' 次读数',' readings')+'</span></button>').join('');
+for(let n of $('methods').children)n.onclick=()=>{stop();key=n.dataset.key;render()};
+say('foot',tr('按钮数值为各段电机指令变化量的平方和，不代表能耗。六个同体对照单独统计。35 次主测试中三种方法各完成 30 次。','Buttons show summed squared command increments, not energy. The six worlds are separate interventions. Each policy passed 30 of the 35 primary attempts.'));
+dial(d,b);bands(d,b)}
+$('lang').onclick=()=>{zh=!zh;render()};
+$('time').oninput=()=>{stop();dial(data[idx],data[idx].modes[key])};
+$('play').onclick=()=>{if(timer)stop();else{if(+$('time').value===190)$('time').value=0;timer=setInterval(()=>{let i=+$('time').value+1;$('time').value=i;if(i===190)stop();dial(data[idx],data[idx].modes[key])},20)}dial(data[idx],data[idx].modes[key])};render()
+</script>
