@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 同一具陌生身体，三个不同的出手时间
+
+给机器人同一段探测记录，只改变要移动的点。16 具固定基座仿真身体全部给出了相同的结果，三个独立支路分别在第 5、8、10 次高层观测后出手。可以逐次查看它还缺什么信息，为什么选择等待。
+
+[切换目标](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh) · [研究说明](docs/orbit.zh-CN.md) · [次数证明](orbit/COUNT.md) · [八页研究稿](orbit/first-contact.pdf) · [代码与数据](orbit/README.md)
+
+[![同一具陌生身体，三个不同的出手时间](docs/orbit.png)](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh)
+
 [五页研究稿](handoff/ten-measurements.pdf) · [怎样判断已经了解自己的身体？](docs/handoff.zh-CN.md) · 48 次配对仿真中，加入任务敏感度让执行后失败从 2 降到 0。完整通过仍为 27 次，拒绝从 19 增至 21 次。
 
 ## 还在运动，就断开反馈

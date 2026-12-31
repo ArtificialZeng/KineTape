@@ -27,10 +27,17 @@ def skew(x):
     return np.array([[0, -c, b], [c, 0, -a], [-b, a, 0]], dtype=object)
 
 
-def stack(turns, velocity, accel):
+def stack(turns, velocity, accel, *, parents=None):
     """Each angle is an integer times π/2. Absorb π/2 into the spring column."""
+    if parents is None:
+        parents = tuple(range(-1, N - 1))
+    n = len(parents)
+    if not 1 <= n <= N or not all(-1 <= p < j for j, p in enumerate(parents)):
+        raise ValueError("expected a topologically sorted small forest")
     meta = []
-    for w, c, t, v, a in zip(AXES, CENTERS, turns, velocity, accel, strict=True):
+    for w, c, t, v, a in zip(
+        AXES[:n], CENTERS[:n], turns, velocity, accel, strict=True
+    ):
         S = skew([Fraction(u, 3) for u in w])
         R = (
             np.eye(3, dtype=object)
@@ -38,15 +45,16 @@ def stack(turns, velocity, accel):
             + [0, 1, 2, 1][t % 4] * (S @ S)
         )
         meta.append((S, np.array(c, dtype=object), R, v * S, a * S))
-    output = np.zeros((N, 13 * N), dtype=object)
+    output = np.zeros((n, 13 * n), dtype=object)
     # Propagate a point and its first two time derivatives, distal to proximal.
-    for link in range(N):
+    for link in range(n):
         for j, node in enumerate(POINTS):
             p = np.array(node, dtype=object)
             speed = np.zeros(3, dtype=object)
             acc = speed.copy()
-            J = np.zeros((3, N), dtype=object)
-            for k in reversed(range(link + 1)):
+            J = np.zeros((3, n), dtype=object)
+            k = link
+            while k >= 0:
                 S, c, R, W, A = meta[k]
                 arm = R @ (p - c)
                 p = c + arm
@@ -54,11 +62,12 @@ def stack(turns, velocity, accel):
                 speed = R @ speed + W @ arm
                 J = R @ J
                 J[:, k] = S @ arm
+                k = parents[k]
             acc[2] += Fraction(981, 100)
             output[:, 10 * link + j] = J.T @ acc
-        output[link, 10 * N + link] = accel[link]
-        output[link, 11 * N + link] = velocity[link]
-        output[link, 12 * N + link] = turns[link]
+        output[link, 10 * n + link] = accel[link]
+        output[link, 11 * n + link] = velocity[link]
+        output[link, 12 * n + link] = turns[link]
     return output
 
 
