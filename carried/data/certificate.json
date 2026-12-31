@@ -1,0 +1,16 @@
+{
+  "signed": {
+    "min_abs_det": 1.25,
+    "max_inverse_abs_row_sum": 2.4000000000000004
+  },
+  "ternary": {
+    "min_abs_det": 0.375,
+    "max_inverse_abs_row_sum": 7.333333333333333
+  },
+  "minimal": {
+    "side": 19,
+    "retained": 1045,
+    "unknowns": 1045,
+    "max_abs_error": 0.0
+  }
+}
