@@ -40,3 +40,7 @@ Freeze before 109000 + 3i + j for the same seven source indices and j = 0..2. Ea
 - Monitor. Same clock and shift. Require the maximum unnormalized residual of the fitted load equations over the five weighted windows to be at most 0.009 port units. Re-evaluate earlier keep decisions until intervention or the last clock. If still waiting at the last check continue the initial trajectory. Count the actual delivery, and report cases where the last check is unresolved separately. This is a change to the primary refusal rule.
 
 The residual check is empirical and can miss slow, compensating or later changes. A small error is not proof of sticking. The comparison isolates whether it helps to wait for agreement with rigid motion before spending one correction. The high-level monitor can use more computation and windows than either fixed rule. We make no optimality claim over fixed intervention times.
+
+## Retrospective strongest remaining clock
+
+After the timing results, also evaluate a single bounded point fit at the very last observation time 1510 ms. This was not a primary comparator. Reuse identical nominal or monitor actions and outcomes. Where no such result exists, reconstruct the observed prefix once per necessary continuation and require agreement of every position and effort sample with the archive before forking. Only the counterfactual ending is new. No change to the prior policies, threshold or score.
