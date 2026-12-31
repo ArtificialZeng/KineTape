@@ -8,8 +8,9 @@ from pathlib import Path
 import numpy as np
 
 from carried.batch import safe
+
 from .plant import deliver, exchange
-from .select import triangles, load, cost
+from .select import cost, load, triangles
 
 ARMS = ("geometry", "prior", "one", "slope")
 
@@ -22,15 +23,15 @@ def pair(seed):
     eligible = np.random.default_rng(83 * seed).random(n) < 0.45
     opts = triangles(L, eligible, meta["com"], meta["mass"])
     plans, pressures = opts
-    record = dict(
-        seed=seed,
-        L=L,
-        com=meta["com"],
-        mass=meta["mass"],
-        eligible=np.flatnonzero(eligible).tolist(),
-        candidates=len(plans),
-        worlds=[],
-    )
+    record = {
+        "seed": seed,
+        "L": L,
+        "com": meta["com"],
+        "mass": meta["mass"],
+        "eligible": np.flatnonzero(eligible).tolist(),
+        "candidates": len(plans),
+        "worlds": [],
+    }
     if not len(plans):
         return record
     scores = np.stack([cost(b[3], opts) for b in bodies])
@@ -43,7 +44,12 @@ def pair(seed):
         good = safe(quality) and quality["matched"] and not quality["contaminated"]
         xa, ya = sample[0]
         single = (old.sum(axis=1) - ya) / (1 - xa)
-        models = dict(geometry=np.zeros(n), prior=old.diagonal(), one=single, slope=est)
+        models = {
+            "geometry": np.zeros(n),
+            "prior": old.diagonal(),
+            "one": single,
+            "slope": est,
+        }
         results = {}
         seen = {}
         for name, d in models.items():
@@ -54,32 +60,32 @@ def pair(seed):
             else:
                 outcome = deliver(state, meta, load(n, opts, i))
             ok = good and safe(outcome) and all(outcome["matches"])
-            results[name] = dict(
-                support=plans[i].tolist(),
-                pressure=pressures[i].tolist(),
-                predicted_N=values[i],
-                actual_N=scores[j, i],
-                regret_N=gap[j, i],
-                delivery=outcome,
-                reuse=seen.get(i),
-                passed=bool(ok),
-            )
+            results[name] = {
+                "support": plans[i].tolist(),
+                "pressure": pressures[i].tolist(),
+                "predicted_N": values[i],
+                "actual_N": scores[j, i],
+                "regret_N": gap[j, i],
+                "delivery": outcome,
+                "reuse": seen.get(i),
+                "passed": bool(ok),
+            }
             seen.setdefault(i, name)
         k = int(cost(bodies[1 - j][4], opts).argmin())
         record["worlds"].append(
-            dict(
-                exchange=quality,
-                exchange_ok=bool(good),
-                best_N=scores[j].min(),
-                best=plans[scores[j].argmin()].tolist(),
-                swapped_regret_N=gap[j, k],
-                max_error_N_m=abs(est - truth).max(),
-                samples=sample.tolist(),
-                truth=truth.tolist(),
-                prior=old.diagonal().tolist(),
-                anchors_old=old.sum(axis=1).tolist(),
-                results=results,
-            )
+            {
+                "exchange": quality,
+                "exchange_ok": bool(good),
+                "best_N": scores[j].min(),
+                "best": plans[scores[j].argmin()].tolist(),
+                "swapped_regret_N": gap[j, k],
+                "max_error_N_m": abs(est - truth).max(),
+                "samples": sample.tolist(),
+                "truth": truth.tolist(),
+                "prior": old.diagonal().tolist(),
+                "anchors_old": old.sum(axis=1).tolist(),
+                "results": results,
+            }
         )
     return record
 
@@ -90,35 +96,40 @@ def report(records):
 
     def stats(x):
         a = np.asarray(x)
-        return dict(mean=a.mean(), median=np.median(a), max=a.max(), min=a.min())
+        return {
+            "mean": a.mean(),
+            "median": np.median(a),
+            "max": a.max(),
+            "min": a.min(),
+        }
 
-    out = dict(
-        pairs=len(records),
-        empty=[r["seed"] for r in records if not r["worlds"]],
-        candidates=stats([r["candidates"] for r in records]),
-        exchange=sum(r["exchange_ok"] for r in rows),
-        swapped_regret_N=stats([r["swapped_regret_N"] for r in rows]),
-        max_error_N_m=stats([r["max_error_N_m"] for r in rows]),
-        shared_mean_floor_N=stats([r["shared_mean_floor_N"] for r in valid]),
-        shared_max_floor_N=stats([r["shared_max_floor_N"] for r in valid]),
-    )
+    out = {
+        "pairs": len(records),
+        "empty": [r["seed"] for r in records if not r["worlds"]],
+        "candidates": stats([r["candidates"] for r in records]),
+        "exchange": sum(r["exchange_ok"] for r in rows),
+        "swapped_regret_N": stats([r["swapped_regret_N"] for r in rows]),
+        "max_error_N_m": stats([r["max_error_N_m"] for r in rows]),
+        "shared_mean_floor_N": stats([r["shared_mean_floor_N"] for r in valid]),
+        "shared_max_floor_N": stats([r["shared_max_floor_N"] for r in valid]),
+    }
     for name in ARMS:
         a = [w["results"][name] for w in rows]
         plans = [[w["results"][name]["support"] for w in r["worlds"]] for r in valid]
-        out[name] = dict(
-            passed=sum(x["passed"] for x in a),
-            exact=sum(x["regret_N"] < 1e-9 for x in a),
-            near=sum(x["regret_N"] <= 0.1 for x in a),
-            reused=sum(x["reuse"] is not None for x in a),
-            switched=sum(p != q for p, q in plans),
-            regret_N=stats([x["regret_N"] for x in a]),
-            held_N=stats([x["delivery"]["held_N"] for x in a]),
-            delivery_peak_N=stats([x["delivery"]["peak_command"] for x in a]),
-            delivery_height_mm=stats([x["delivery"]["height_mm"] for x in a]),
-            held_mismatch_N=max(
+        out[name] = {
+            "passed": sum(x["passed"] for x in a),
+            "exact": sum(x["regret_N"] < 1e-9 for x in a),
+            "near": sum(x["regret_N"] <= 0.1 for x in a),
+            "reused": sum(x["reuse"] is not None for x in a),
+            "switched": sum(p != q for p, q in plans),
+            "regret_N": stats([x["regret_N"] for x in a]),
+            "held_N": stats([x["delivery"]["held_N"] for x in a]),
+            "delivery_peak_N": stats([x["delivery"]["peak_command"] for x in a]),
+            "delivery_height_mm": stats([x["delivery"]["height_mm"] for x in a]),
+            "held_mismatch_N": max(
                 abs(x["actual_N"] - x["delivery"]["held_N"]) for x in a
             ),
-        )
+        }
     out["beats_shared_mean_floor"] = sum(
         np.mean([w["results"]["slope"]["regret_N"] for w in r["worlds"]])
         < r["shared_mean_floor_N"] - 1e-9
@@ -144,4 +155,6 @@ if __name__ == "__main__":
             (destination / "pairs.json").write_text(
                 json.dumps(rows, separators=(",", ":")) + "\n"
             )
-    (destination / "summary.json").write_text(json.dumps(report(rows), indent=2) + "\n")
+    (destination / "summary.json").write_text(
+        json.dumps(report(rows), indent=2, default=int) + "\n"
+    )
