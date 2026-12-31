@@ -72,7 +72,7 @@ def page(n, subject):
         head,
         dim,
     )
-    label(W - X, 808, f"{n}   /   5", 9, bold, teal, "right")
+    label(W - X, 808, f"{n}   /   {page_count}", 9, bold, teal, "right")
     cursor = 68
 
 
@@ -171,9 +171,12 @@ def tree():
     cursor += 143
 
 
-def build():
-    global c
-    c = canvas.Canvas(str(ROOT / "ten-measurements.pdf"), pagesize=(W, H), invariant=1)
+def build(extra=None, dest=None, total=5):
+    global c, page_count
+    page_count = total
+    c = canvas.Canvas(
+        str(dest or ROOT / "ten-measurements.pdf"), pagesize=(W, H), invariant=1
+    )
     c.setTitle("Ten simultaneous measurements for inverse dynamics on rigid trees")
     c.setAuthor("KineTape")
     page(1, "Question and result")
@@ -197,6 +200,11 @@ def build():
     text(
         "The exact count, the partial-view reconstruction and the simulated controller are distinct results. None establishes hardware reliability. All trials and failed decisions are available for inspection."
     )
+    if extra is not None:
+        link(
+            "Extension on pages 6-8   /   One landmark, branch counts and the same-body test",
+            BASE + "/tree/main/orbit",
+        )
     link("Source, reproducible protocols and raw observations", BASE)
     done()
     page(2, "Upper bound")
@@ -341,6 +349,8 @@ def build():
         BASE + "/tree/main/handoff",
     )
     done()
+    if extra is not None:
+        extra()
     c.save()
 
 

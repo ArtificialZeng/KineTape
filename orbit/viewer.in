@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>When can I act? · KineTape</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f4;color:#132c3f;margin:0;font:15px/1.5 system-ui,sans-serif}main{width:min(1150px,94%);margin:auto}header,.row,.top,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8d1d9;height:66px}.word{font:bold 22px Arial;letter-spacing:-1px}header small,.tag{font:600 12px ui-monospace,monospace;letter-spacing:1px;color:#147b76}
+button,select{font:inherit;font-weight:550;color:inherit;cursor:pointer;border:1px solid #d0dbe1;background:white;padding:7px 12px;border-radius:8px}button:hover,select:hover{border-color:#0f8b82}a{text-decoration:none;color:#006b67;font-weight:600}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,40px);line-height:1.23;letter-spacing:-.04em;margin:5px 0}h2{font-size:17px}p,footer,small{font-size:13px;color:#536b7c}.top{margin:20px 0}.top p{font-size:15px}
+section{display:grid;grid-template-columns:1.26fr 1fr;gap:15px}article{background:white;border-radius:16px;padding:18px;min-width:0;box-shadow:0 1px 4px #1839570a}
+.dark{background:radial-gradient(ellipse at 55% 45%,#1e4155,#0f2235 80%);color:#e6f5fc}.dark p,.dark small{color:#aec9d9}.dark button{font-size:13px;background:#183549;color:#ddf7ff;border-color:#4b6879}.dark button[aria-pressed=true]{background:#b6efdf;color:#103347}
+#world,#trace{width:100%;display:block}#world{touch-action:pan-y;cursor:grab}.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;color:#c3d7e2;font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:14px 0}#choices button{padding:12px;text-align:left;background:#f6f8fa;line-height:1.2}#choices button[aria-pressed=true]{color:#085f59;background:#e3f5f0;border-color:#099780}#choices b{font:650 34px Arial;display:block;margin:6px 0 2px}#choices span{font-size:12px}
+#steps{display:flex;gap:5px;margin:10px 0 12px}#steps button{background:#fff0df;color:#904418;flex:1;padding:8px 0;border-color:transparent}#steps button:last-child{background:#15796e;color:white}#steps button[aria-pressed=true]{outline:2px solid #163748;outline-offset:1px}.number{font:600 17px ui-monospace,monospace}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}.grid div{border-top:1px solid #dce5ea;padding-top:9px}#decision{min-height:60px;border-radius:8px;padding:11px 13px;background:#f1f6f8;color:#385369}#verdict{font-size:14px;font-weight:700;color:#097568}
+.lower{grid-template-columns:1.45fr 1fr;margin:15px 0}.line{display:flex;gap:10px;align-items:center;font-size:12px}input{accent-color:#008673;min-width:30px;flex:1}footer{padding:0 0 22px}.right{display:flex;gap:12px;align-items:center}#seed{max-width:100%}.dark .line{color:#c3d7e2}.top small{font-size:12px}.muted{font-size:12px;color:#4c6575}
+@media(max-width:840px){section,.lower{grid-template-columns:1fr}article{padding:14px}.word{font-size:19px}header small{display:none}.top{margin:15px 0}header{height:54px}.grid small{font-size:11px}#seed{width:100%}.number{font-size:14px}.legend{gap:8px}.top p{font-size:14px}button,select{padding:6px 9px}.dark .row{gap:6px}.dark button{font-size:12px}h2{font-size:15px}}
+</style>
+<main><header><div class="row"><div class="word">KineTape</div><small>FIRST CONTACT &nbsp; / &nbsp; 01</small></div><div class="right"><a id="source" href="https://github.com/ArtificialZeng/KineTape/tree/main/orbit"></a><button id="lang"></button></div></header>
+<div class="top"><div><div class="tag" id="tag"></div><h1 id="headline"></h1><p id="intro"></p></div><select id="seed" aria-label="Simulation"></select></div>
+<section><article class="dark">
+<div class="row"><h2 id="viewTitle"></h2><div class="row"><button id="raw"></button><button id="mapped"></button></div></div>
+<svg id="world" viewBox="0 0 570 267" role="img" aria-label="Three projected point clouds and recovered incidence"></svg>
+<div class="legend" id="legend"></div>
+<div class="line"><label for="angle" id="turn"></label><input id="angle" type="range" min="-180" max="180" value="-24"><span id="angleVal"></span></div>
+<p id="note"></p></article>
+<article><div class="row"><h2 id="choose"></h2><span id="meta" class="muted"></span></div><div id="choices"></div>
+<div class="row"><h2 id="stop"></h2><span id="verdict"></span></div>
+<div id="steps"></div><p id="decision" aria-live="polite"></p>
+<div class="grid" id="metrics"></div><p id="hint"></p></article></section>
+<section class="lower"><article><div class="row"><h2 id="pred"></h2><select id="port" aria-label="Motor"></select></div>
+<svg id="trace" viewBox="0 0 620 120" role="img" aria-label="Reconstructed motor command and distance to target"></svg>
+<div class="line"><button id="play">▶</button><input id="time" aria-label="Time" type="range" min="0" max="94" value="30"><span id="now"></span></div>
+<p id="traceNote"></p></article><article><h2 id="scoreTitle"></h2><div class="grid" id="score"></div><p id="scope"></p><p style="margin-top:10px"><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/orbit/COUNT.md"></a></p></article></section>
+<footer><span id="foot"></span><a id="pack" href="https://github.com/ArtificialZeng/KineTape/releases/tag/orbit-1"></a></footer></main>
+<script>
+const rows=@DATA@;
+const $=id=>document.getElementById(id),put=(k,t)=>$(k).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),index=0,task=2,phase=1,mapped=true,timer,mouse=null;
+const T=(cn,en)=>zh?cn:en,row=()=>rows[index],goal=()=>row().tasks[task],paired=()=>row().tasks.length===3;
+const fmt=f=>f.toExponential(1), mm=x=>(x*1000).toFixed(1), cells=a=>a.map(([k,v])=>'<div><small>'+k+'</small><div class="number" style="border:none;padding:2px 0">'+v+'</div></div>').join('');
+function language(){
+ document.documentElement.lang=zh?'zh':'en';put('lang',zh?'English':'中文');put('source',T('研究与数据 ↗','Study ↗'));$('source').href="https://github.com/ArtificialZeng/KineTape/"+T("blob/main/docs/orbit.zh-CN.md","tree/main/orbit");
+ let names={mixed:T('同一身体 · 三个目标','Shared body · three goals'),pairs:T('四组双关节','Four pairs'),star:T('独立关节','Independent'),planar:T('平面链','Planar'),chain:T('空间链','Spatial chain')};
+ $('seed').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+r.seed+'   /   '+(names[r.name]||r.name.split('/')[1].split('.')[0])+'</option>').join('');
+ $('seed').value=index;put('raw',T('原始点云','Raw'));put('mapped',T('恢复连杆','Recovered'));put('turn',T('旋转视角','Rotate'));put('viewTitle',T('三次观测 · 同一坐标系','Three views in one frame'));put('pred',T('锁定的开环指令','Committed open-loop program'));put('proof',T('查看次数公式和 37 个精确秩证据 ↗','Read the count proof and 37 rank witnesses ↗'));put('pack',T('下载离线数据 ↗','Offline data ↗'));put('foot',T('MuJoCo 仿真 · 低层以 2 kHz 反馈 · 理想高层观测 · 无接触 · 未计计算时延','MuJoCo · 2 kHz servo · Exact planner data · No contact or compute delay'));
+ render();
+}
+function render(){
+ let r=row(),g=goal(),p=paired();
+ put('tag',p?'16 BODIES   /   48 ALTERNATIVE REACHES':'48 FIRST REACHES   /   12 FAMILIES');
+ put('headline',p?T('同一具身体，何时可以出手？','Same body. When can it act?'):T('第一次运动，自己发现身体','Discovering a body on the first move'));
+ put('intro',p?T('切换要移动的点。三个任务共享同一段探测记录，控制器分别决定何时停止测量。','Change the target point. Each task sees a prefix of one shared motion.'):T('每根连杆只看见一个无编号的点。每帧都混入新的干扰点。','One unlabelled point per link. Fresh clutter in every view.'));
+ put('choose',p?T('选择目标点','Choose a target'):T('本次任务','Point goal'));put('meta',r.labels.length+T(' 个电机 · 3 帧',' motors · 3 frames'));
+ $('choices').innerHTML=r.tasks.map((h,j)=>'<button aria-pressed="'+(task===j)+'" data-i="'+j+'">'+String.fromCharCode(65+j)+' · '+T('点 ','Point ')+h.target+'<b>'+h.samples+'</b><span>'+T('次高层观测','observations')+'</span></button>').join('');
+ $('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{task=+b.dataset.i;phase=Math.min(phase,goal().decisions.length-1);render()});
+ put('stop',T('逐次检查信息是否足够','Inspect a decision'));
+ put('hint',T('橙色为继续测量，绿色为锁定。一次观测包含所有端口的位置、速度、加速度和力矩。','Amber waits. Green commits. Each observation includes position, velocity, acceleration and effort at every port.'));
+ put('note',T('连线显示点所属连杆的父子关系。点位投影到屏幕，线段长度不代表连杆长度。','Lines show parent relations between landmarks. Screen distances do not measure link length.'));
+ put('scoreTitle',T('实际仿真结果 · '+(g.passed?'通过':'未通过'),'Simulation outcome · '+(g.passed?'passed':'failed')));
+ $('score').innerHTML=cells([[T('出手时距离','To go · mm'),mm(g.remaining)+(zh?' mm':'')],[T('保持峰值','Peak · µm'),(g.hold*1e6).toFixed(3)+(zh?' µm':'')],[T('出手时间','Start · s'),g.commit.toFixed(4)+(zh?' s':'')]]);
+ put('scope',p?T('固定基座隔开三条独立支路。只有目标支路需要跟踪，其余电机输入为零，允许自由摆动。16 具身体的 48 个目标都达到 2 mm 要求。','Fixed base. Only the selected branch tracks a path. The others swing with zero input. All 48 alternatives on 16 bodies passed the 2 mm test.'):T('所有电机都跟踪指定路径。48 次独立仿真均通过，所需观测为 5 到 10 次。这个数字取决于机构与运动。','Every motor tracks its path. All 48 trials passed using 5–10 observations. Counts depend on geometry and excitation.'));
+ $('port').innerHTML=g.ports.map((m,i)=>'<option value="'+i+'">'+T('电机 ','Motor ')+m+'</option>').join('');
+ put('traceNote',T('绿线为预测距离，橙线为电机力矩，各自缩放。根据观测重算 1,900 条指令，每 10 ms 显示一点。','Distance to goal in teal, motor effort in amber. Separate scales. Reconstructed every 10 ms from the 1,900 commands.'));
+ draw();details();plot();
+}
+function details(){
+ let g=goal(),d=g.decisions[phase],wait=d.why==='ambiguous';
+ $('steps').innerHTML=g.decisions.map((z,i)=>'<button aria-pressed="'+(i===phase)+'" data-i="'+i+'">'+z.sample+'</button>').join('');
+ $('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{phase=+b.dataset.i;details()});
+ put('verdict',T('第 '+d.sample+' 次 · ','#'+d.sample+' · ')+(wait?T('继续测量','Measure again'):T('锁定指令','Commit')));
+ put('decision',wait?T('有一个参数变化方向，对既有力矩的影响仅 '+fmt(d.previous)+'，却会让第 '+d.tick+' 步的预测改变 '+fmt(d.future)+'。这是线性模型的歧义。','One model direction changes past efforts by at most '+fmt(d.previous)+' but changes a prediction at tick '+d.tick+' by '+fmt(d.future)+'.'):T('1,900 步所需的力矩都通过了投影检验。接下来 750 ms 到达，200 ms 保持，不再使用反馈。','All 1,900 steps passed the projection test. The controller will reach in 750 ms and hold for 200 ms without feedback.'));
+ $('metrics').innerHTML=cells([[T('观测矩阵秩','Rank'),d.rank],[T('投影残差','Projection'),fmt(d.gap)],[T('阈值','Limit'),'1.0e-8']]);
+}
+const line=(x,y,u,v,color,width=1,attrs='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" '+attrs+'/>',dot=(x,y,r,col,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" '+extra+'/>',label=(x,y,s,c)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="11" font-family="ui-monospace, monospace">'+s+'</text>';
+function draw(){
+ let r=row(),g=goal(),a=+$('angle').value*Math.PI/180;
+ put('angleVal',$('angle').value+'°');['raw','mapped'].forEach((k,i)=>$(k).setAttribute('aria-pressed',i===+mapped));
+ let clouds=r.clouds.map(c=>c.map(([x,y,z])=>[x*Math.cos(a)-y*Math.sin(a),.45*(x*Math.sin(a)+y*Math.cos(a))-.89*z]));
+ let v=clouds.flat(),xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys),s=Math.min(514/dx,207/dy);
+ let pts=clouds.map(c=>c.map(([x,y])=>[28+(514-dx*s)/2+(x-Math.min(...xs))*s,24+(207-dy*s)/2+(y-Math.min(...ys))*s]));
+ let o='',tip=r.ids[0].indexOf(g.target),col=['#4ee5c1','#77aafc','#c5a4fa'];
+ for(let i=0;i<13;i++)o+=line(20+i*44,8,20+i*44,240,'#ffffff10');
+ for(let i=0;i<6;i++)o+=line(6,14+i*44,562,14+i*44,'#ffffff10');
+ pts.forEach((frame,f)=>{if(mapped)r.labels.forEach(([i,j,m])=>{if(i)o+=line(...frame[r.ids[f][i-1]],...frame[r.ids[f][j-1]],col[f],g.ports.includes(m)?2.6:1.2,'opacity=".78"')});
+ frame.forEach(([x,y],id)=>{let j=r.ids[f].indexOf(id),ok=!mapped||j>=0;o+=dot(x,y,ok?4.3:2.3,ok?col[f]:'#7b94a4',ok?'stroke="#0e2636"':'');if((!f||mapped)&&j===tip)o+=dot(x,y,8.3,'none','stroke="#ffd17a" stroke-width="2"')});
+ });
+ if(mapped)r.ids[0].forEach((id,j)=>{if(g.ports.includes(r.labels[j][2])){let [x,y]=pts[0][id];o+=label(x+7,y-7,r.labels[j][2],'#ebfff9')}});
+ o+=line(24,252,24+s*.10,252,'#cde0e9',2)+label(32+s*.10,255,'100 mm','#a8c9d9');$('world').innerHTML=o;
+ $('legend').innerHTML=['0 ms','384 ms','992 ms',T('目标点','Target'),mapped?T('干扰点','Clutter'):''].map((t,i)=>t?'<span><i style="background:'+([...col,'#ffd17a','#7b94a4'][i])+'"></i>'+t+'</span>':'').join('');
+}
+function plot(){
+ let g=goal(),k=+$('port').value,t=+$('time').value,d=g.track.map(p=>Math.hypot(...p.map((x,i)=>x-g.goal[i]))*1e3),u=g.effort.map(x=>x[k]);
+ let o='',x=i=>10+600*i/94;
+ for(let j=0;j<=4;j++)o+=line(10,26+j*21,610,26+j*21,'#e1eaef');
+ o+='<rect x="'+x(75)+'" y="26" width="'+(610-x(75))+'" height="84" fill="#e0f3ee"/>'+line(x(t),24,x(t),110,'#445d6d',1.2);
+ [d,u].forEach((v,j)=>{let m=Math.min(...v),w=Math.max(...v)-m||1,y=i=>106-75*(v[i]-m)/w,c=['#008376','#c07025'][j];o+='<polyline fill="none" stroke="'+c+'" stroke-width="2.1" points="'+v.map((z,i)=>x(i)+','+y(i)).join(' ')+'"/>'+dot(x(t),y(t),4,c)+label(10+j*170,14,(j?'u  ':'d  ')+v[t].toFixed(3)+(j?'':' mm'),c)});
+ $('trace').innerHTML=o+label(x(75),14,'750 ms','#567481');put('now',t*10+' ms')
+}
+$('angle').oninput=draw;$('time').oninput=plot;$('port').onchange=plot;
+$('seed').onchange=()=>{index=+$('seed').value;task=paired()?2:0;phase=1;render()};
+$('lang').onclick=()=>{zh=!zh;language()};$('raw').onclick=()=>{mapped=false;draw()};$('mapped').onclick=()=>{mapped=true;draw()};
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;put('play','▶');return}put('play','Ⅱ');timer=setInterval(()=>{$('time').value=(+$('time').value+1)%95;plot()},42)};
+$('world').onpointerdown=e=>{mouse=[e.clientX,+$('angle').value];$('world').setPointerCapture(e.pointerId)};$('world').onpointermove=e=>{if(mouse){$('angle').value=(mouse[1]+e.clientX-mouse[0]+540)%360-180;draw()}};$('world').onlostpointercapture=()=>mouse=null;
+language();
+</script></html>
