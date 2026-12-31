@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 局部预测完全相同，整队接触风险可以相差多少？
+
+64 辆车在一条车道上行驶。两个世界中，每个连续八车窗口的联合制动延迟分布都相同。整队发生首次接触的概率却分别为 **1/9 与 9/9**。研究给出达到上限的构造、两次最大流求风险区间的方法，以及干预名额受限时的最坏决策损失。
+
+[互动实验](results/local-risk.html) · [中文解读](docs/local-risk.zh-CN.md) · [英文研究稿 PDF](horizon/local-risk.pdf) · [十路分工与源码](horizon/README.md)
+
+[![两个局部预测一致的世界](docs/local-risk.png)](results/local-risk.html)
+
 ## 后车测一次距离，能找出哪几辆车要留距吗？
 
 [![多车急停实验](docs/one-snapshot.png)](results/one-snapshot.html)

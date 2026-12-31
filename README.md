@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When local predictions agree and fleet risks diverge
+
+Two constructed laws give identical joint delay distributions at every eight-cart window of a single 64-cart line. The probability of any contact is **1/9 versus 9/9**. We give a sharp diameter theorem, a two-flow algorithm for identified bounds and minimax regret results for limited interventions.
+
+[Interactive example](results/local-risk.html) · [Research draft PDF](horizon/local-risk.pdf) · [Algorithms and scope](horizon/README.md) · [中文](docs/local-risk.zh-CN.md)
+
+[![Two response laws with the same local predictions](docs/local-risk.png)](results/local-risk.html)
+
 ## Can a single range reading tell a follower when to leave more room?
 
 [![Local decisions for multiple simultaneous stops](docs/one-snapshot.png)](results/one-snapshot.html)
