@@ -1,0 +1,1565 @@
+{
+  "python": "3.12.13",
+  "numpy": "2.6.0",
+  "calibration": {
+    "adaptive_trace": [
+      [
+        [
+          5707,
+          1,
+          [
+            3
+          ]
+        ],
+        [
+          5963,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          29120,
+          1,
+          [
+            12
+          ]
+        ],
+        [
+          28864,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          63361,
+          1,
+          [
+            7
+          ]
+        ],
+        [
+          63425,
+          2,
+          [
+            30,
+            31
+          ]
+        ],
+        [
+          63393,
+          1,
+          [
+            60
+          ]
+        ],
+        [
+          62721,
+          1,
+          [
+            117
+          ]
+        ],
+        [
+          59649,
+          1,
+          [
+            13
+          ]
+        ],
+        [
+          63745,
+          2,
+          [
+            6,
+            108
+          ]
+        ],
+        [
+          60673,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          1402,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          31209,
+          1,
+          [
+            52
+          ]
+        ],
+        [
+          31009,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          46974,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          106,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          37967,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          62630,
+          1,
+          [
+            90
+          ]
+        ],
+        [
+          62694,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          61386,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          11551,
+          1,
+          [
+            28
+          ]
+        ],
+        [
+          10271,
+          1,
+          [
+            125
+          ]
+        ],
+        [
+          2079,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          9588,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          4843,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60688,
+          2,
+          [
+            15,
+            93
+          ]
+        ],
+        [
+          60562,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          57182,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          10249,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          59882,
+          2,
+          [
+            24,
+            84
+          ]
+        ],
+        [
+          60142,
+          1,
+          [
+            10
+          ]
+        ],
+        [
+          64238,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          65207,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          34669,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60862,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          19162,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          14071,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          12028,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          54260,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          23291,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60919,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          210,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          14,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60847,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          28652,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          12894,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          49173,
+          1,
+          [
+            126
+          ]
+        ],
+        [
+          21,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60925,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          58539,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          8309,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          61421,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          45033,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          60914,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          31833,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          62619,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          65268,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          29136,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          11639,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          58090,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          26093,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          31989,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          6607,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          51903,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          57055,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          687,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          38830,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          32186,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          955,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          30612,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          7663,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          16307,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          31963,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          61001,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          1013,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          22751,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          19171,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          1164,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          2943,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          48855,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          53,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          10834,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          19454,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          1789,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          63147,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          6755,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          59326,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          25,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          13603,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          1426,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          14154,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          10093,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          423,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          45588,
+          1,
+          [
+            123
+          ]
+        ],
+        [
+          47636,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          28347,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          3239,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          622,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          64251,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          16399,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          45837,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          32727,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          62811,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          56245,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          37815,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          3511,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          56903,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          26604,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          12012,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          45623,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          12917,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          26299,
+          0,
+          []
+        ]
+      ],
+      [
+        [
+          46801,
+          0,
+          []
+        ]
+      ]
+    ],
+    "calls_each": 113,
+    "adaptive_failed": 17,
+    "same_jobs": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      24,
+      28,
+      30,
+      31,
+      57,
+      58,
+      60,
+      84,
+      93,
+      114,
+      123,
+      154
+    ],
+    "adaptive_edges": 21,
+    "batch_failed": 90,
+    "batch_edges": 170
+  },
+  "rules": {
+    "pair": [
+      1
+    ],
+    "radius5": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      24,
+      28,
+      30,
+      31
+    ],
+    "run_only": [
+      1,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255
+    ],
+    "batch": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      24,
+      28,
+      30,
+      31,
+      57,
+      58,
+      60,
+      84,
+      93,
+      114,
+      120,
+      123,
+      154
+    ],
+    "greedy": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      24,
+      28,
+      30,
+      31,
+      52,
+      57,
+      58,
+      60,
+      62,
+      84,
+      90,
+      93,
+      108
+    ],
+    "adaptive": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      15,
+      24,
+      28,
+      30,
+      31,
+      52,
+      60,
+      84,
+      90,
+      93,
+      108,
+      117,
+      123,
+      125,
+      126
+    ],
+    "full": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      24,
+      28,
+      30,
+      31,
+      52,
+      57,
+      58,
+      60,
+      62,
+      84,
+      90,
+      93,
+      108,
+      114,
+      117,
+      120,
+      123,
+      125,
+      126,
+      154,
+      172,
+      184
+    ],
+    "all_gaps": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      12,
+      13,
+      14,
+      15,
+      22,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      42,
+      44,
+      45,
+      46,
+      52,
+      53,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      63,
+      76,
+      84,
+      88,
+      89,
+      90,
+      92,
+      93,
+      94,
+      106,
+      108,
+      109,
+      114,
+      116,
+      117,
+      118,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      148,
+      152,
+      153,
+      154,
+      156,
+      170,
+      172,
+      178,
+      180,
+      181,
+      182,
+      184,
+      185,
+      186,
+      188,
+      189,
+      190,
+      212,
+      213,
+      216,
+      217,
+      218,
+      220,
+      221,
+      234,
+      236,
+      237,
+      242,
+      244,
+      245,
+      246,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ]
+  },
+  "audit": {
+    "local_rollouts": 256,
+    "min_support_checks": 627,
+    "brute_rollouts": 4096,
+    "kinetape_calls": 32,
+    "max_width": 9,
+    "falsifier_mask": 12,
+    "falsifier_peak": 160
+  },
+  "heldout": {
+    "cases": 256,
+    "reference_dp_calls": 256,
+    "results": {
+      "pair": {
+        "first_failed": 253,
+        "failed_calls": 553,
+        "calls": 809,
+        "violated_edges": 1982,
+        "max_calls": 6,
+        "adaptive_only_pass": 181,
+        "adaptive_only_fail": 0
+      },
+      "radius5": {
+        "first_failed": 119,
+        "failed_calls": 143,
+        "calls": 399,
+        "violated_edges": 193,
+        "max_calls": 5,
+        "adaptive_only_pass": 60,
+        "adaptive_only_fail": 13
+      },
+      "run_only": {
+        "first_failed": 229,
+        "failed_calls": 381,
+        "calls": 637,
+        "violated_edges": 790,
+        "max_calls": 6,
+        "adaptive_only_pass": 157,
+        "adaptive_only_fail": 0
+      },
+      "batch": {
+        "first_failed": 62,
+        "failed_calls": 63,
+        "calls": 319,
+        "violated_edges": 75,
+        "max_calls": 3,
+        "adaptive_only_pass": 31,
+        "adaptive_only_fail": 41
+      },
+      "greedy": {
+        "first_failed": 33,
+        "failed_calls": 35,
+        "calls": 291,
+        "violated_edges": 36,
+        "max_calls": 3,
+        "adaptive_only_pass": 7,
+        "adaptive_only_fail": 46
+      },
+      "adaptive": {
+        "first_failed": 72,
+        "failed_calls": 80,
+        "calls": 336,
+        "violated_edges": 99,
+        "max_calls": 4,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 0
+      },
+      "full": {
+        "first_failed": 0,
+        "failed_calls": 0,
+        "calls": 256,
+        "violated_edges": 0,
+        "max_calls": 1,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 72
+      },
+      "all_gaps": {
+        "first_failed": 0,
+        "failed_calls": 0,
+        "calls": 256,
+        "violated_edges": 0,
+        "max_calls": 1,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 72
+      }
+    }
+  },
+  "shifted": {
+    "cases": 256,
+    "reference_dp_calls": 256,
+    "results": {
+      "pair": {
+        "first_failed": 256,
+        "failed_calls": 589,
+        "calls": 845,
+        "violated_edges": 2676,
+        "max_calls": 7,
+        "adaptive_only_pass": 135,
+        "adaptive_only_fail": 0
+      },
+      "radius5": {
+        "first_failed": 143,
+        "failed_calls": 171,
+        "calls": 427,
+        "violated_edges": 269,
+        "max_calls": 6,
+        "adaptive_only_pass": 33,
+        "adaptive_only_fail": 11
+      },
+      "run_only": {
+        "first_failed": 244,
+        "failed_calls": 403,
+        "calls": 659,
+        "violated_edges": 961,
+        "max_calls": 6,
+        "adaptive_only_pass": 124,
+        "adaptive_only_fail": 1
+      },
+      "batch": {
+        "first_failed": 108,
+        "failed_calls": 119,
+        "calls": 375,
+        "violated_edges": 163,
+        "max_calls": 4,
+        "adaptive_only_pass": 18,
+        "adaptive_only_fail": 31
+      },
+      "greedy": {
+        "first_failed": 89,
+        "failed_calls": 97,
+        "calls": 353,
+        "violated_edges": 120,
+        "max_calls": 4,
+        "adaptive_only_pass": 3,
+        "adaptive_only_fail": 35
+      },
+      "adaptive": {
+        "first_failed": 121,
+        "failed_calls": 144,
+        "calls": 400,
+        "violated_edges": 196,
+        "max_calls": 4,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 0
+      },
+      "full": {
+        "first_failed": 77,
+        "failed_calls": 81,
+        "calls": 337,
+        "violated_edges": 94,
+        "max_calls": 3,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 44
+      },
+      "all_gaps": {
+        "first_failed": 0,
+        "failed_calls": 0,
+        "calls": 256,
+        "violated_edges": 0,
+        "max_calls": 1,
+        "adaptive_only_pass": 0,
+        "adaptive_only_fail": 121
+      }
+    }
+  },
+  "replication": {
+    "rows": [
+      {
+        "seed": 9000,
+        "calibration_calls_each": 112,
+        "adaptive_failed": 16,
+        "batch_failed": 88,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 22,
+          "same_jobs": 22,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 7,
+          "batch": 4,
+          "same_jobs": 4,
+          "greedy": 6,
+          "pair": 63
+        }
+      },
+      {
+        "seed": 9001,
+        "calibration_calls_each": 112,
+        "adaptive_failed": 16,
+        "batch_failed": 83,
+        "sizes": {
+          "adaptive": 21,
+          "batch": 23,
+          "same_jobs": 22,
+          "greedy": 21,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 6,
+          "batch": 13,
+          "same_jobs": 14,
+          "greedy": 6,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9002,
+        "calibration_calls_each": 110,
+        "adaptive_failed": 14,
+        "batch_failed": 87,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 22,
+          "same_jobs": 22,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 12,
+          "batch": 13,
+          "same_jobs": 13,
+          "greedy": 13,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9003,
+        "calibration_calls_each": 113,
+        "adaptive_failed": 17,
+        "batch_failed": 88,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 18,
+          "same_jobs": 16,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 13,
+          "batch": 19,
+          "same_jobs": 34,
+          "greedy": 13,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9004,
+        "calibration_calls_each": 115,
+        "adaptive_failed": 19,
+        "batch_failed": 94,
+        "sizes": {
+          "adaptive": 21,
+          "batch": 22,
+          "same_jobs": 21,
+          "greedy": 21,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 15,
+          "batch": 11,
+          "same_jobs": 11,
+          "greedy": 9,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9005,
+        "calibration_calls_each": 109,
+        "adaptive_failed": 13,
+        "batch_failed": 87,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 20,
+          "same_jobs": 19,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 8,
+          "batch": 20,
+          "same_jobs": 26,
+          "greedy": 10,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9006,
+        "calibration_calls_each": 108,
+        "adaptive_failed": 12,
+        "batch_failed": 86,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 20,
+          "same_jobs": 20,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 9,
+          "batch": 15,
+          "same_jobs": 15,
+          "greedy": 8,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9007,
+        "calibration_calls_each": 111,
+        "adaptive_failed": 15,
+        "batch_failed": 86,
+        "sizes": {
+          "adaptive": 18,
+          "batch": 18,
+          "same_jobs": 18,
+          "greedy": 18,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 20,
+          "batch": 26,
+          "same_jobs": 26,
+          "greedy": 18,
+          "pair": 63
+        }
+      },
+      {
+        "seed": 9008,
+        "calibration_calls_each": 116,
+        "adaptive_failed": 20,
+        "batch_failed": 100,
+        "sizes": {
+          "adaptive": 24,
+          "batch": 22,
+          "same_jobs": 22,
+          "greedy": 24,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 6,
+          "batch": 13,
+          "same_jobs": 13,
+          "greedy": 8,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9009,
+        "calibration_calls_each": 109,
+        "adaptive_failed": 13,
+        "batch_failed": 89,
+        "sizes": {
+          "adaptive": 18,
+          "batch": 24,
+          "same_jobs": 20,
+          "greedy": 18,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 18,
+          "batch": 14,
+          "same_jobs": 25,
+          "greedy": 16,
+          "pair": 63
+        }
+      },
+      {
+        "seed": 9010,
+        "calibration_calls_each": 113,
+        "adaptive_failed": 17,
+        "batch_failed": 96,
+        "sizes": {
+          "adaptive": 21,
+          "batch": 21,
+          "same_jobs": 19,
+          "greedy": 21,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 13,
+          "batch": 15,
+          "same_jobs": 15,
+          "greedy": 7,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9011,
+        "calibration_calls_each": 112,
+        "adaptive_failed": 16,
+        "batch_failed": 85,
+        "sizes": {
+          "adaptive": 22,
+          "batch": 21,
+          "same_jobs": 20,
+          "greedy": 22,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 10,
+          "batch": 15,
+          "same_jobs": 15,
+          "greedy": 6,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9012,
+        "calibration_calls_each": 111,
+        "adaptive_failed": 15,
+        "batch_failed": 84,
+        "sizes": {
+          "adaptive": 20,
+          "batch": 19,
+          "same_jobs": 19,
+          "greedy": 20,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 17,
+          "batch": 14,
+          "same_jobs": 14,
+          "greedy": 8,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9013,
+        "calibration_calls_each": 116,
+        "adaptive_failed": 20,
+        "batch_failed": 90,
+        "sizes": {
+          "adaptive": 25,
+          "batch": 22,
+          "same_jobs": 21,
+          "greedy": 25,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 5,
+          "batch": 19,
+          "same_jobs": 19,
+          "greedy": 8,
+          "pair": 64
+        }
+      },
+      {
+        "seed": 9014,
+        "calibration_calls_each": 114,
+        "adaptive_failed": 18,
+        "batch_failed": 93,
+        "sizes": {
+          "adaptive": 23,
+          "batch": 22,
+          "same_jobs": 20,
+          "greedy": 23,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 10,
+          "batch": 15,
+          "same_jobs": 24,
+          "greedy": 9,
+          "pair": 63
+        }
+      },
+      {
+        "seed": 9015,
+        "calibration_calls_each": 110,
+        "adaptive_failed": 14,
+        "batch_failed": 89,
+        "sizes": {
+          "adaptive": 21,
+          "batch": 21,
+          "same_jobs": 21,
+          "greedy": 21,
+          "pair": 1
+        },
+        "misses": {
+          "adaptive": 12,
+          "batch": 14,
+          "same_jobs": 14,
+          "greedy": 9,
+          "pair": 64
+        }
+      }
+    ],
+    "totals": {
+      "adaptive": 181,
+      "batch": 240,
+      "same_jobs": 282,
+      "greedy": 154,
+      "pair": 1020
+    },
+    "adaptive_strict_wins": {
+      "adaptive": 0,
+      "batch": 12,
+      "same_jobs": 13,
+      "greedy": 4,
+      "pair": 16
+    },
+    "test_calls_each": 1024,
+    "calibration_calls_each": 1791
+  }
+}

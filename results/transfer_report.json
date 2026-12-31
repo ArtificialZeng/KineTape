@@ -1,0 +1,68 @@
+{
+  "nominal": {
+    "cross_label_distance": 7,
+    "witness": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        39
+      ]
+    ],
+    "guaranteed_substitutions": 3,
+    "total": 1560,
+    "nearest_correct": 1560,
+    "nearest_wrong": 0,
+    "ties": 0,
+    "accepted_correct": 1545,
+    "wrong_accept": 0,
+    "rejected": 15,
+    "worst_world_correct": 65
+  },
+  "one_at_a_time": {
+    "cross_label_distance": 5,
+    "witness": [
+      [
+        0,
+        35
+      ],
+      [
+        6,
+        18
+      ]
+    ],
+    "guaranteed_substitutions": 2,
+    "total": 1560,
+    "nearest_correct": 1560,
+    "nearest_wrong": 0,
+    "ties": 0,
+    "accepted_correct": 1555,
+    "wrong_accept": 0,
+    "rejected": 5,
+    "worst_world_correct": 65
+  },
+  "grid": {
+    "cross_label_distance": 3,
+    "witness": [
+      [
+        24,
+        50
+      ],
+      [
+        24,
+        57
+      ]
+    ],
+    "guaranteed_substitutions": 1,
+    "total": 1560,
+    "nearest_correct": 1560,
+    "nearest_wrong": 0,
+    "ties": 0,
+    "accepted_correct": 1527,
+    "wrong_accept": 0,
+    "rejected": 33,
+    "worst_world_correct": 65
+  }
+}

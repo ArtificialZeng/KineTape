@@ -1,0 +1,102 @@
+[
+  {
+    "name": "01_state",
+    "started": 1798704744.19806,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704865.440632,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "02_clock",
+    "started": 1798704744.193092,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704899.267763,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "03_boxes",
+    "started": 1798704744.197398,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704867.6690712,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "04_projection",
+    "started": 1798704744.1958919,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704852.573643,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "05_moments",
+    "started": 1798704744.2016928,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704887.064596,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "06_law",
+    "started": 1798704744.203189,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704887.588246,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "07_refine",
+    "started": 1798704744.206466,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704907.2057931,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "08_window",
+    "started": 1798704744.206303,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704871.090304,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "09_separator",
+    "started": 1798704744.2110112,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704896.706166,
+    "model_header": true,
+    "metadata_timeout": true
+  },
+  {
+    "name": "10_feedback",
+    "started": 1798704744.211642,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": 0,
+    "finished": 1798704857.3707142,
+    "model_header": true,
+    "metadata_timeout": true
+  }
+]

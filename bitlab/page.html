@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape · 16 次提问</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11283a;--light:#e1e8eb;--teal:#067963;--orange:#cb4513}
+body{margin:0;background:#f2f4f5;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1190px;margin:auto;padding:20px 32px 48px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c8d3db;padding-bottom:16px;font-weight:700}header span{font:600 23px system-ui;letter-spacing:-1px}small{color:#526779;font-size:13px;line-height:1.6}h1{margin:27px 0 2px;letter-spacing:-.04em;font-size:clamp(29px,4vw,44px);line-height:1.24}p{margin:6px 0 15px}h2{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns: .94fr 1.22fr;gap:18px;margin-top:22px}
+section{border:1px solid #d7e0e6;border-radius:17px;padding:24px;background:white;min-width:0}
+.fleet{background:#102b3a;color:white;border-color:#102b3a}
+.fleet small{color:#b4ced8}.road{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:20px 0}
+button{border:1px solid #c9d8df;background:white;color:inherit;border-radius:8px;padding:9px 14px;font:600 14px system-ui;cursor:pointer}
+button:hover{box-shadow:0 0 0 2px #71bfbe}button:focus-visible{outline:3px solid #37aba4}
+.road button{font:600 14px ui-monospace,monospace;background:#284957;color:#cef0f4;border:1px solid #456674;padding:8px 0}
+.road .truth{background:#ff996b;color:#381809;border-color:#ff996b}
+.road .safe{background:#63e0c9;color:#03322f;border-color:#63e0c9}
+.road .fail{outline:2px solid #fb5568}
+#none{background:transparent;border-color:#64828e;padding:6px 11px}#none.active{color:#ff996b;border-color:#ff996b}
+.flip{color:#a5330b}b{font-weight:700}strong{color:var(--teal)}.bad{color:#bb3914}
+#deck{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:20px 0 13px}
+#deck button{min-width:0;display:flex;flex-direction:column;align-items:center;padding:7px 0;border:1px solid #cbdde2;background:#f1f7f7;font:650 26px/1.35 ui-monospace,monospace}
+#deck small{font-size:11px;font-weight:500}
+#deck .changed{background:#fff0e9;color:var(--orange);border-color:#f6ac8b}#deck .changed small{color:#9a3d1c}
+#deck button:disabled{opacity:.35;cursor:default}
+#msg{padding:13px 16px;background:#e7f5ee;border-radius:9px;margin:19px 0 13px}#msg h2{font-size:22px}#msg.warn{background:#fff1e3}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.prime{background:var(--ink);color:white;border-color:var(--ink)}
+#score{font-weight:750}.panel{margin-top:18px}.panel p{color:#526779}
+.bar{display:grid;grid-template-columns:minmax(130px,1fr) 3fr 82px 112px;gap:12px;align-items:center;padding:9px 0;font-variant-numeric:tabular-nums}
+.track{background:#eff3f5;height:11px;border-radius:4px;overflow:hidden}.track div{background:#8399aa;height:100%}.selected .track div{background:var(--teal)}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;margin-top:12px}td,th{padding:7px;border-bottom:1px solid #e5edf0}.table{overflow:auto}footer{margin-top:20px;color:#526779;font-size:13px}
+@media(max-width:860px){main{padding:16px}.grid{grid-template-columns:1fr}section{padding:17px}.road,#deck{gap:6px}.bar{grid-template-columns:1.7fr 1fr 65px 78px;gap:6px;font-size:12px}.bar b{font-size:12px}.actions button{font-size:13px;padding:8px}h2{font-size:16px}}
+@media(max-width:420px){.bar{grid-template-columns:1.5fr 70px 78px}.track{display:none}.road button{font-size:12px}.line small{font-size:12px}}
+</style>
+<main><header><span>KineTape</span><small>物理交互实验　/　MuJoCo 离线回放</small></header>
+<h1>16 次提问，能护住哪辆车？</h1>
+<p>每次只回答一个“是”或“否”。试着改错三次，让系统在 64 台车中找出限速车，并给它的后车多留一段制动距离。</p>
+<div class="grid"><section class="fleet">
+<div class="line"><h2>① 选择限速车</h2><button id="none">全部正常</button></div>
+<small>每行一条车道，头车在左端，行进方向 ←</small>
+<div id="cars" class="road"></div><span style="color:#ff996b">● 设定限速</span>　<span style="color:#63e0c9">● 额外留距</span>
+<p><small>点车号设置实验真值。每 8 台车共用一组快慢指令。控制器只读取右侧的回答。</small></p>
+</section><section>
+<div class="line"><h2>② 点任意回答，模拟传错</h2><span id="score"></span></div>
+<div id="deck"></div><small>1 代表是，0 代表否。改动一次，后面的问题和答案也会随之改变。提前得到唯一结果时会停止提问。</small>
+<div id="msg" aria-live="polite"></div><div class="actions"><button class="prime" id="three">随机翻转三次</button><button id="counter">试试四错反例</button><button id="clear">恢复回答</button></div>
+<details><summary>查看每一步的提问</summary><p>问题统一为“全队纵向速度超过指定阈值的车辆数，是否少于指定数量？”表中速度以米／秒计，时间从预热结束后算起，展示值已四舍五入。</p><div class="table"><table><thead><tr><th>序号</th><th>秒</th><th>速度阈值</th><th>少于</th><th>原值</th><th>收到</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section></div>
+<section class="panel"><h2>③ 比较同一场景下的制动结果</h2><p>限速车在 1.60 秒后单独急停，其他车的轮速指令保持 0.48 秒才开始制动。横条显示急停前这 1.60 秒内 64 台车行程之和。下表取自车道独立、车道内有接触求解的仿真。</p><div id="bars"></div>
+</section>
+<footer>限定条件　已知队形、控制与时序，最多一台持续限速，接收端按收到的回答选择下一题。16 次是最坏上限。3 次纠错保证限于固定模型与采样条件。车距、时钟或动力参数变化时可能误判。此页直接读取预计算数据，未进行实体车实验。</footer>
+</main>
+<script>
+const db=/*MEASUREMENTS*/;
+const el=id=>document.getElementById(id),num=x=>String(x).padStart(2,'0');
+let truth=20,flips=new Set([1,4,8]);
+function trial(h,errors){
+ let a=db.tree,path=[];
+ while(Array.isArray(a)){
+   const id=a[0],raw=+db.bits[id][h],bit=raw^(+errors.has(path.length));
+   path.push([...db.q[id],raw,bit]);a=a[1+bit]
+ }
+ const action=a<=0||a%8===0?0:7*Math.floor(a/8)+a%8;
+ return {a,path,action}
+}
+function pick(h){truth=h;flips.clear();draw()}
+function draw(){
+ const {a,path,action}=trial(truth,flips),follower=action?8*Math.floor((action-1)/7)+(action-1)%7+1:-1;
+ const used=path.filter(x=>x[3]!==x[4]).length;
+ el('none').className=truth?'':'active';
+ el('cars').innerHTML=Array.from({length:64},(_,i)=>'<button class="'+(i===truth-1?'truth ':'')+(i===follower?'safe ':'')+(i===truth-1&&a!==truth?'fail':'')+'" onclick="pick('+ (i+1)+')">'+num(i)+'</button>').join('');
+ el('deck').innerHTML=Array.from({length:16},(_,i)=>'<button '+(i>=path.length?'disabled':'')+' class="'+(flips.has(i)?'changed':'')+'" onclick="toggle('+i+')"><small>'+num(i+1)+'</small>'+(path[i]?path[i][4]:'·')+'</button>').join('');
+ el('score').textContent='已翻转 '+used+' 次';
+ el('rows').innerHTML=path.map(([t,v,k,x,y],j)=>'<tr class="'+(x!==y?'flip':'')+'"><td>'+(j+1)+'</td><td>'+((t+1)*.04).toFixed(2)+'</td><td>'+v.toFixed(5)+'</td><td>'+k+'</td><td>'+x+'</td><td>'+y+'</td></tr>').join('');
+ el('msg').className=used>3?'warn':'';
+ el('msg').innerHTML='<h2>'+(a<0?'无有效候选':a===0?'判定全队正常':'判定 '+num(a-1)+' 号限速')+'</h2>'+ (a<0?'无额外干预':follower<0?'无需额外留距':'给 '+num(follower)+' 号车额外留距')+'　·　'+path.length+' 次提问<br>'+(used>3?'已超出纠错保证。':'在三错保证内。')+(a===truth?'判定正确。':'判定与真值不符。');
+ el('bars').innerHTML=[['常规跟车',0],['自适应策略',action],['全部后车留距',57]].map(([name,j],i)=>{
+ const [hits,x]=db.trials[truth][j];return '<div class="bar '+(i===1?'selected':'')+'"><b>'+name+'</b><div class="track"><div style="width:'+Math.min(100,x*100/98)+'%"></div></div><b>'+x.toFixed(2)+' 米</b><strong class="'+(hits?'bad':'')+'">'+(hits?'发生接触':'未接触')+'</strong></div>'}).join('')
+}
+function toggle(i){if(flips.has(i))flips.delete(i);else flips.add(i);const n=trial(truth,flips).path.length;flips=new Set([...flips].filter(x=>x<n));draw()}
+el('none').onclick=()=>pick(0);el('clear').onclick=()=>{flips.clear();draw()};
+el('three').onclick=()=>{flips.clear();while(flips.size<3)flips.add(Math.floor(Math.random()*11));draw()};
+el('counter').onclick=()=>{
+ truth=20;
+ for(let i=0;i<13;i++)for(let j=i+1;j<14;j++)for(let k=j+1;k<15;k++)for(let l=k+1;l<16;l++){
+ let z=new Set([i,j,k,l]);const r=trial(truth,z);if(r.path.length>l&&r.a>0&&db.trials[truth][r.action][0]){flips=z;draw();return}
+ }};
+draw();
+</script></html>

@@ -1,0 +1,46 @@
+{
+  "lane_inputs": 2048,
+  "lane_continuations": 6144,
+  "masks": 18446744073709551616,
+  "boundary_matches": 18446744073709551616,
+  "lane_boundary_mismatches": 0,
+  "worst_signed_margin_m": 0.04010070571537461,
+  "distinct_commands_by_lane": [
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34
+  ],
+  "distinct_commands": 1785793904896,
+  "bits_to_index_commands": 41,
+  "max_guards": 32,
+  "mean_guards": 14.0,
+  "lanes_with_contacts": [
+    1976,
+    0,
+    0
+  ],
+  "masks_without_contact": [
+    43046721,
+    18446744073709551616,
+    18446744073709551616
+  ],
+  "mean_approach_m": [
+    56.32352737953701,
+    51.732917062873966,
+    48.06107507323133
+  ],
+  "uniform_penalty_recovered": 0.44440099059214966,
+  "ordinary_contact_disagreements": 0,
+  "min_travel_gain_over_all_m": 0.0,
+  "multi_floor_contacts": [
+    14,
+    0,
+    0
+  ],
+  "multi_floor_max_travel_delta_m": 2.842170943040401e-14
+}

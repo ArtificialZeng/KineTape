@@ -1,0 +1,92 @@
+[
+  {
+    "study": "01_wave",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:01:33+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "02_context",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:02:12+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "03_paired",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:02:59+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "04_adapt",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:02:50+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "05_transfer",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:00:31+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "06_control",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:02:56+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "07_latent",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:01:37+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "08_repair",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:01:44+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "09_switch",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:02:08+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  },
+  {
+    "study": "10_audit",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "start_utc": "2026-12-31T05:50:45+00:00",
+    "finish_utc": "2026-12-31T06:04:08+00:00",
+    "exit": 0,
+    "metadata_refresh_timeout": true
+  }
+]

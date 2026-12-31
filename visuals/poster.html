@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>KineTape · Count-only fleet diagnosis</title>
+<style>
+*{box-sizing:border-box}body{color:#f7fbff;margin:0;background:#03090e;font-family:"Helvetica Neue","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+main{width:1280px;height:720px;position:relative;overflow:hidden}img{position:absolute;inset:0;width:100%;height:100%}
+.brand,.body,.signal,.fine{position:absolute;left:55px}
+.brand{top:54px;display:flex;align-items:center;gap:11px;font:650 22px "Helvetica Neue";letter-spacing:-.9px}
+.logo{display:flex;gap:3px;transform:skew(-19deg);margin-right:2px}.logo i{display:block;width:6px;height:20px;background:#86f3ff}.logo i:nth-child(2){opacity:.65}.logo i:nth-child(3){opacity:.35}
+.body{top:195px}small,.detail,.fine{font:500 11px Menlo,monospace;letter-spacing:1.7px}
+small{color:#85edff}h1{font-weight:650;letter-spacing:-2px;font-size:57px;margin:17px 0 22px;line-height:1.17}
+p{margin:0;font-size:17px;line-height:1.65;color:#d5e5ef;font-weight:450}
+.signal{width:315px;top:506px}.detail{display:flex;justify-content:space-between;letter-spacing:.2px;color:#b7c9d6}.trace{display:flex;gap:4px;height:54px;align-items:start;margin:11px 0 0}
+.trace i{background:#74e3fc;flex:1}.trace i.peak{background:#ff976c}
+.fine{bottom:45px;color:#a5becc;font-size:11px;letter-spacing:.5px}.fine b{color:#ff9c70;font-weight:500}
+.en h1{font-size:57px;line-height:1.04;letter-spacing:-2.6px}.en p{font-size:16px;line-height:1.5}
+.tall main{width:720px;height:1280px}.tall .brand,.tall .body,.tall .signal,.tall .fine{left:50px}
+.tall .brand{top:863px;font-size:25px}.tall .body{top:922px}.tall small{display:none}.tall h1{margin:0 0 12px;font-size:52px;letter-spacing:-1.5px}
+.tall p{font-size:22px;line-height:1.55}.tall .signal{top:1104px;width:620px}.tall .detail{font-size:14px}
+.tall .fine{bottom:49px;font-size:14px}.tall .trace{gap:7px}.tall.en h1{letter-spacing:-2px;font-size:51px}.tall.en p{font-size:21px}
+</style>
+<main>
+<img alt="A simulated fleet with eight highlighted robots">
+<div class="brand"><div class="logo"><i></i><i></i><i></i></div>KineTape</div>
+<div class="body"><small>MUJOCO &nbsp; / &nbsp; FLEET DIAGNOSTICS</small><h1></h1><p></p></div>
+<div class="signal"><div class="detail"><span></span><span>32 → 29</span></div><div class="trace"></div></div>
+<div class="fine"></div>
+</main>
+<script>
+function typeset({portrait,en,source,counts}){
+ const q=s=>document.querySelector(s)
+ document.body.className=(portrait?'tall ':'')+(en?'en':'')
+ document.documentElement.lang=en?'en':'zh-CN'
+ q('img').src=source
+ q('h1').innerHTML=en?(portrait?'Which robot is capped?':'Which robot<br>is capped?'):(portrait?'64 台车，谁被限速了？':'64 台车，<br>谁被限速了？')
+ q('p').innerHTML=en?(portrait?'Eight command patterns for 64 robots. With 24 fleet counts,<br>we can find the capped robot even if three counts are wrong.':'64 robots share 8 command patterns.<br>24 counts locate the capped robot,<br>even with 3 errors.'):(portrait?'64 台车共用 8 组指令，只看 24 次全队计数。<br>即使读错 3 次，仍能找出那台被限速的车。':'8 组指令，24 次全队计数。<br>即使读错 3 次，仍能找出那一台。')
+ q('.detail span').textContent=en?'CART 19  /  ABOVE THRESHOLD':'19 号限速时，每轮超阈值车数'
+ q('.detail span:last-child').textContent=en?'RANGE 29–32':'范围 29–32'
+ q('.fine').innerHTML=en?'MuJoCo simulation &nbsp; / &nbsp; fixed setup &nbsp; / &nbsp; <b>cart 19 capped</b>':'MuJoCo 固定场景仿真　·　亮圈代表同组　·　<b>19 号限速</b>'
+ q('.trace').innerHTML=counts.map(x=>'<i class="'+(x===29?'peak':'')+'" style="height:'+(6+(32-x)*12)+'px" title="'+x+'"></i>').join('')
+ return q('img').decode()
+}
+</script></html>

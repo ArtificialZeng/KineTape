@@ -2,6 +2,40 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When local predictions agree and fleet risks diverge
+
+Two constructed laws give identical joint delay distributions at every eight-cart window of a single 64-cart line. The probability of any contact is **1/9 versus 9/9**. We give a sharp diameter theorem, a two-flow algorithm for identified bounds and minimax regret results for limited interventions.
+
+[Interactive example](results/local-risk.html) · [Research draft PDF](horizon/local-risk.pdf) · [Algorithms and scope](horizon/README.md) · [中文](docs/local-risk.zh-CN.md)
+
+[![Two response laws with the same local predictions](docs/local-risk.png)](results/local-risk.html)
+
+## Can a single range reading tell a follower when to leave more room?
+
+[![Local decisions for multiple simultaneous stops](docs/one-snapshot.png)](results/one-snapshot.html)
+
+At 1.28 s after warm-up, a follower uses one gap reading and its own command bit to decide on extra headway. Continuous driving feedback remains active. Under nominal parameters the training-free selector matches every capped-to-uncapped boundary on 2,048 lane inputs. With independent lanes these compose into 2⁶⁴ assignments. On 2,340 additional healthy and single-cap cases every action was correctly selected, yet one rear contact still occurred.
+
+## A contact intervention in 16 adaptive bits
+
+A dispatcher can give just one follower extra headway. In the fixed simulator and binary sensing model, the exact worst-case cost is **16 adaptive answers with three arbitrary flips**. No fixed comparator schedule works even with all 24 slots.
+
+**Each follower can instead decide locally from one gap reading.** Conditioning on its current command bit increases the optimal readout error radius by a factor of 5.11 on the 27-layout grid. This changes the sensing interface and the decision site.
+
+[Local control demo](results/one-snapshot.html) · [Dispatcher demo](results/one-bit.html) · [Proof and limitations](bitlab/README.md) · [Ten related studies](studies/README.md)
+
+![Adaptive questions and headway intervention](docs/one-bit.png)
+
+## Research preview · Which robot has a speed cap?
+
+![64 robots sharing eight speed patterns](docs/probe-en.png)
+
+Eight carts receive each of eight forward-speed sequences. With range feedback off, 64 single-cap locations give only eight distinct traces. A designed lane order and following responses separate all 64 using 24 fleet counts. For this fixed simulation, even three arbitrary wrong counts are correctable. The [technical report](docs/probes.md) gives a checkable optimality bound for the sampler and shows where that guarantee weakens.
+
+[Open the offline demo after download](results/probe.html) · [Check the certificates](benchmarks/check_probes.py) · [Rebuild the Blender renders](visuals/README.md)
+
+## Earlier experiments
+
 [Interactive experiments](https://artificialzeng.github.io/KineTape/) · [Download v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [Validation record](docs/validation.md) · [Check the release offline](benchmarks/check_release.py)

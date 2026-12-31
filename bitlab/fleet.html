@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KineTape · 后车只看一眼</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#142b40;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main{max-width:1220px;margin:auto;padding:20px 38px 48px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #bdccd2;padding:0 0 14px}header b{font:650 24px system-ui;letter-spacing:-1px}
+h1{font-size:clamp(30px,4vw,47px);line-height:1.2;letter-spacing:-.05em;margin:28px 0 6px}h2{font-size:18px;margin:0}p{margin:6px 0 14px;color:#496176}
+button{cursor:pointer;background:white;color:inherit;border:1px solid #c2d0d7;border-radius:9px;padding:8px 12px;font:600 14px system-ui}
+button:hover,button:focus-visible{outline:2px solid #27b698;outline-offset:2px}button.primary{background:#0f705f;color:white;border-color:#0f705f}
+small,footer{font-size:13px;color:#5b7181}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;gap:17px}
+section{border:1px solid #d4dfe3;background:white;border-radius:18px;padding:22px;min-width:0}
+.dark{background:#102c3d;color:white;border-color:#102c3d}
+.dark small{color:#bacfda}
+#cars{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:20px 0 15px}
+#cars button{padding:10px 0;font:600 16px ui-monospace,monospace;min-width:0;background:#294b5e;color:#d6f3f7;border-color:#466778;border-radius:8px}
+#cars .cap{background:#ffab74;color:#391a08;border-color:#ffab74}
+#cars .safe{background:#6de5c7;color:#0c352b;border-color:#6de5c7}#cars .cap.safe{outline:3px solid #ffab74}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 21px}.values div{border-radius:12px;padding:13px;background:#eef3f4}
+strong{color:#096953}.values strong{display:block;font-size:31px;line-height:1.1;margin-bottom:5px}
+code{font:600 clamp(12px,1.45vw,16px) ui-monospace,monospace;color:#0f7965}
+.output{border-top:1px solid #d5dee1;margin-top:15px;padding-top:13px}
+.row{margin:14px 0;font-variant-numeric:tabular-nums}.row .line{gap:5px;font-size:14px}.bad{color:#bb3d09}
+.track{height:8px;background:#edf1f1;margin-top:6px;border-radius:5px;overflow:hidden}.track div{height:100%;background:#8ca4b2}.row:nth-child(2) .track div{background:#0d8b75}
+.panel{margin-top:17px}
+#readings{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+#readings div{border-radius:9px;background:#f0f4f6;padding:12px;font-variant-numeric:tabular-nums}
+#readings b{font-size:17px}#readings .target{background:#dcf6ec;color:#095a46}
+select{font:inherit;color:inherit;background:white;border:1px solid #a9bdc7;border-radius:9px;padding:5px}
+footer{margin-top:20px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}main{padding:16px}#readings{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:570px){section{padding:16px}#cars{gap:5px}#cars button{font-size:13px}.legend{font-size:13px;gap:10px}#readings{grid-template-columns:1fr 1fr}.row .line{font-size:13px}.values strong{font-size:28px}.actions button{font-size:13px}#readings b{font-size:15px}}
+</style>
+<main>
+<header><b>KineTape</b><small>多车急停实验　 /　 MuJoCo 离线回放</small></header>
+<h1>哪辆车该多留一段距离？</h1>
+<p>点选任意多台限速车。它们会同时急停，其他车晚 0.48 秒制动。每台后车只凭一次车距读数和自己的快慢指令，决定是否提前留距。</p>
+<div class="actions"><button class="primary" id="random">随机限速</button><button id="mixed">连续多车</button><button id="alternate">隔车限速</button><button id="all">全队限速</button><button id="clear">全部正常</button></div>
+<div class="grid">
+<section class="dark">
+<div class="line"><h2>① 设定限速位置</h2><small>每行一条车道，向左行驶 ←</small></div>
+<div id="cars"></div>
+<div class="legend"><span style="color:#ffab74">● 限速</span><span style="color:#6de5c7">● 主动留距</span><span style="color:#bad1db">● 正常跟车</span></div>
+<small>限速位置只用于选择对应的仿真记录。每台后车独立做决定，读取不到限速名单。车号从 00 开始。</small>
+</section>
+<section>
+<h2>② 一行决策规则</h2>
+<p>预热后第 1.28 秒，后车测量与前车的纵向车心间距。刚收到快指令取 1，慢指令取 0。间距低于阈值就留距。</p>
+<code>gap_m &lt; 0.550 + 0.032 * fast</code>
+<div class="values" aria-live="polite"><div><strong id="limited"></strong>限速车辆</div><div><strong id="selected"></strong>主动留距车辆</div></div>
+<div class="output"><h2>③ 对比三种跟车策略</h2>
+<small>急停前 1.60 秒的全队行程与急停过程中的车间接触</small>
+<div id="results"></div>
+<small id="explain"></small></div>
+</section></div>
+<section class="panel">
+<div class="line"><h2>④ 逐车检查测距和阈值</h2><select id="lane" aria-label="查看车道"></select></div>
+<p>每条车道有一台头车和七台后车。以下是所选车道七台后车的实际模拟读数，单位为毫米。决策采用未取整的数值。</p>
+<div id="readings"></div>
+</section>
+<footer>实验边界　8 条车道互相独立，车道内每种限速组合都在八车接触模型中求解。此页按车道查表合并 8 × 256 条记录。每台车可独立留距，没有单车名额限制。限速为 0.48 米／秒，初始车距 0.70 米，急停与限速位置一致。其他时刻仍使用连续跟车反馈。结论限于所设仿真和离散接触检测，未经真机验证。</footer>
+</main>
+<script>
+const db=/*LANES*/;
+const el=id=>document.getElementById(id), num=x=>String(x).padStart(2,'0');
+const mixed=[51,14,17,7,80,18,108,193];
+let masks=mixed.slice();
+function evaluate(ms){
+ const travel=[0,0,0],hits=[0,0,0],caps=[],guards=[];
+ ms.forEach((v,l)=>{
+  for(let i=0;i<8;i++){
+   let id=8*l+i;
+   if(v&(1<<i))caps.push(id);
+   if(i&&db.gaps[l][v][i-1]<.550+.032*db.fast[l][i-1])guards.push(id);
+  }
+  for(let k=0;k<3;k++){travel[k]+=db.travel[l][v][k];hits[k]+=db.hits[l][v][k]}
+ });
+ return {travel,hits,caps,guards}
+}
+function flip(i){const l=i>>3;masks[l]^=1<<(i%8);el('lane').value=l;draw();el('car'+i).focus({preventScroll:true})}
+function inspectLane(){
+ const l=+el('lane').value;
+ el('readings').innerHTML=db.gaps[l][masks[l]].map((g,i)=>{
+ const f=db.fast[l][i],active=g<.550+.032*f;
+ return '<div class="'+(active?'target':'')+'"><small>'+num(8*l+i+1)+' 号 · '+(f?'快':'慢')+'</small><br><b>'+(g*1000).toFixed(1)+'</b> mm<br><small>阈值 '+(550+32*f)+' mm</small><br>'+(active?'额外留距':'正常跟车')+'</div>'
+ }).join('')
+}
+function draw(){
+ const {travel,hits,caps,guards}=evaluate(masks);
+ el('cars').innerHTML=Array.from({length:64},(_,i)=>'<button id="car'+i+'" aria-pressed="'+caps.includes(i)+'" class="'+(caps.includes(i)?'cap ':'')+(guards.includes(i)?'safe':'')+'" onclick="flip('+i+')">'+num(i)+'</button>').join('');
+ el('limited').textContent=caps.length;el('selected').textContent=guards.length;
+ el('results').innerHTML=['常规跟车','单次测距决策','所有后车留距'].map((s,i)=>'<div class="row"><div class="line"><b>'+s+'</b><span>'+travel[i].toFixed(2)+' 米</span>'+(hits[i]?'<b class="bad">'+hits[i]+' 条车道接触</b>':'<strong>无车间接触</strong>')+'</div><div class="track"><div style="width:'+travel[i]/87.04*100+'%"></div></div></div>').join('');
+ el('explain').textContent='与所有后车额外留距相比，全队多行驶 '+(travel[1]-travel[2]).toFixed(2)+' 米。接触按车道统计。';
+ inspectLane()
+}
+el('lane').innerHTML=Array.from({length:8},(_,i)=>'<option value="'+i+'">车道 '+(i+1)+' · '+num(i*8)+' 至 '+num(i*8+7)+' 号</option>').join('');
+el('lane').onchange=inspectLane;
+el('mixed').onclick=()=>{masks=mixed.slice();draw()};
+el('random').onclick=()=>{masks=Array.from({length:8},()=>Math.floor(256*Math.random()));draw()};
+for(const [id,m] of [['all',255],['alternate',85],['clear',0]])el(id).onclick=()=>{masks=Array(8).fill(m);draw()};
+draw();
+</script></html>

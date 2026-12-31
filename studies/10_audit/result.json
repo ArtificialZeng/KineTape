@@ -1,0 +1,1164 @@
+{
+  "inputs": {
+    "shared_book.json": "1e56ee9e77be6c92be6e53331697ad23fc168a297cc197d4d37206a7c95495c3",
+    "shared_speeds.npz": "622196b9e1dc6d2e81b0acd053b6df4e7dc58b3102d56f65453190a98a6aa314"
+  },
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "mujoco": "4.2.0",
+  "max_speed_delta": 1.9837465004002297e-12,
+  "nominal_min_spacing": 0.45348171703892515,
+  "attack": {
+    "first_abs_ms": 32,
+    "scan": [
+      {
+        "ms": -40,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -38,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -36,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -34,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -32,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -30,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -28,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -26,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -24,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -22,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -20,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -18,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -16,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -14,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -12,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -10,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -8,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -6,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -4,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": -2,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 0,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 2,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 4,
+        "nearest_other": 7,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 6,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 8,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 10,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 12,
+        "nearest_other": 6,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 14,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 16,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 18,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 20,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 22,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 4160
+      },
+      {
+        "ms": 24,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 3666
+      },
+      {
+        "ms": 26,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 3167
+      },
+      {
+        "ms": 28,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 3167
+      },
+      {
+        "ms": 30,
+        "nearest_other": 5,
+        "wrong": 0,
+        "correct": 3167
+      },
+      {
+        "ms": 32,
+        "nearest_other": 3,
+        "wrong": 8,
+        "correct": 2169
+      },
+      {
+        "ms": 34,
+        "nearest_other": 3,
+        "wrong": 8,
+        "correct": 1659
+      },
+      {
+        "ms": 36,
+        "nearest_other": 3,
+        "wrong": 8,
+        "correct": 1659
+      },
+      {
+        "ms": 38,
+        "nearest_other": 3,
+        "wrong": 8,
+        "correct": 1659
+      },
+      {
+        "ms": 40,
+        "nearest_other": 2,
+        "wrong": 8,
+        "correct": 1659
+      }
+    ],
+    "true_cart": 31,
+    "late_sensor": 4,
+    "predicted_cart": 22,
+    "slots_one_based": [
+      9,
+      12,
+      16,
+      19
+    ],
+    "actual": [
+      32,
+      31,
+      32,
+      31,
+      31,
+      32,
+      32,
+      31,
+      31,
+      32,
+      32,
+      31,
+      32,
+      31,
+      31,
+      32,
+      31,
+      32,
+      31,
+      32,
+      32,
+      31,
+      31,
+      32
+    ],
+    "observed": [
+      32,
+      31,
+      32,
+      31,
+      31,
+      32,
+      32,
+      31,
+      30,
+      32,
+      32,
+      30,
+      32,
+      31,
+      31,
+      31,
+      31,
+      32,
+      30,
+      32,
+      32,
+      31,
+      31,
+      32
+    ],
+    "target": [
+      32,
+      31,
+      32,
+      31,
+      31,
+      32,
+      32,
+      31,
+      30,
+      32,
+      32,
+      30,
+      32,
+      31,
+      31,
+      31,
+      31,
+      31,
+      30,
+      32,
+      32,
+      30,
+      31,
+      31
+    ]
+  },
+  "search": [
+    {
+      "advance_ms": 0,
+      "size": 2054,
+      "distance": 2,
+      "pair": [
+        22,
+        31
+      ],
+      "traces": [
+        [
+          32,
+          31,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          30,
+          32,
+          32,
+          30,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31
+        ],
+        [
+          32,
+          31,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          30,
+          32,
+          32,
+          30,
+          32,
+          31,
+          31,
+          31,
+          31,
+          32,
+          30,
+          32,
+          32,
+          30,
+          31,
+          32
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 155092,
+        "wrong": 40,
+        "reject": 15428
+      }
+    },
+    {
+      "advance_ms": 2,
+      "size": 2000,
+      "distance": 3,
+      "pair": [
+        22,
+        31
+      ],
+      "traces": [
+        [
+          32,
+          31,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          30,
+          32,
+          32,
+          30,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31
+        ],
+        [
+          32,
+          31,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          30,
+          32,
+          32,
+          30,
+          32,
+          31,
+          31,
+          31,
+          31,
+          32,
+          30,
+          32,
+          32,
+          31,
+          31,
+          32
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 157593,
+        "wrong": 32,
+        "reject": 12935
+      }
+    },
+    {
+      "advance_ms": 4,
+      "size": 2063,
+      "distance": 3,
+      "pair": [
+        13,
+        41
+      ],
+      "traces": [
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          32,
+          30,
+          30,
+          30,
+          30,
+          32,
+          31,
+          30,
+          30,
+          30
+        ],
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          31,
+          30,
+          30,
+          31,
+          29,
+          32,
+          31,
+          30,
+          30,
+          30
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 160094,
+        "wrong": 24,
+        "reject": 10442
+      }
+    },
+    {
+      "advance_ms": 6,
+      "size": 1932,
+      "distance": 3,
+      "pair": [
+        13,
+        41
+      ],
+      "traces": [
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          32,
+          30,
+          30,
+          30,
+          30,
+          32,
+          31,
+          30,
+          30,
+          30
+        ],
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          31,
+          30,
+          30,
+          31,
+          29,
+          32,
+          31,
+          30,
+          30,
+          30
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 162595,
+        "wrong": 16,
+        "reject": 7949
+      }
+    },
+    {
+      "advance_ms": 8,
+      "size": 1850,
+      "distance": 3,
+      "pair": [
+        13,
+        41
+      ],
+      "traces": [
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          32,
+          30,
+          30,
+          30,
+          30,
+          32,
+          31,
+          30,
+          30,
+          30
+        ],
+        [
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          32,
+          31,
+          31,
+          30,
+          30,
+          31,
+          29,
+          32,
+          31,
+          30,
+          30,
+          30
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 165096,
+        "wrong": 8,
+        "reject": 5456
+      }
+    },
+    {
+      "advance_ms": 10,
+      "size": 1567,
+      "distance": 4,
+      "pair": [
+        0,
+        38
+      ],
+      "traces": [
+        [
+          31,
+          32,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          30,
+          31,
+          31,
+          30,
+          30,
+          30,
+          30,
+          31
+        ],
+        [
+          32,
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31,
+          31,
+          30,
+          30,
+          32,
+          30,
+          31
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 167087,
+        "wrong": 0,
+        "reject": 3473
+      }
+    },
+    {
+      "advance_ms": 12,
+      "size": 1565,
+      "distance": 4,
+      "pair": [
+        0,
+        38
+      ],
+      "traces": [
+        [
+          31,
+          32,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          30,
+          31,
+          31,
+          30,
+          30,
+          30,
+          30,
+          31
+        ],
+        [
+          32,
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31,
+          31,
+          30,
+          30,
+          32,
+          30,
+          31
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 168080,
+        "wrong": 0,
+        "reject": 2480
+      }
+    },
+    {
+      "advance_ms": 14,
+      "size": 1625,
+      "distance": 4,
+      "pair": [
+        0,
+        38
+      ],
+      "traces": [
+        [
+          31,
+          32,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          30,
+          31,
+          31,
+          30,
+          30,
+          30,
+          30,
+          31
+        ],
+        [
+          32,
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31,
+          31,
+          30,
+          30,
+          32,
+          30,
+          31
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 169073,
+        "wrong": 0,
+        "reject": 1487
+      }
+    },
+    {
+      "advance_ms": 16,
+      "size": 1710,
+      "distance": 4,
+      "pair": [
+        0,
+        38
+      ],
+      "traces": [
+        [
+          31,
+          32,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          30,
+          31,
+          31,
+          30,
+          30,
+          30,
+          30,
+          31
+        ],
+        [
+          32,
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          32,
+          30,
+          32,
+          32,
+          30,
+          31,
+          31,
+          31,
+          30,
+          30,
+          32,
+          30,
+          31
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 169567,
+        "wrong": 0,
+        "reject": 993
+      }
+    },
+    {
+      "advance_ms": 18,
+      "size": 1521,
+      "distance": 4,
+      "pair": [
+        8,
+        45
+      ],
+      "traces": [
+        [
+          32,
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          31,
+          30,
+          31,
+          31,
+          31,
+          31,
+          31,
+          29,
+          31,
+          31,
+          31,
+          29,
+          29,
+          31,
+          31,
+          30
+        ],
+        [
+          31,
+          32,
+          31,
+          32,
+          31,
+          31,
+          31,
+          31,
+          32,
+          30,
+          30,
+          31,
+          31,
+          31,
+          31,
+          29,
+          31,
+          31,
+          31,
+          29,
+          29,
+          31,
+          31,
+          30
+        ]
+      ],
+      "nominal_decoder": {
+        "correct": 169068,
+        "wrong": 0,
+        "reject": 1492
+      }
+    }
+  ],
+  "selected_advance_ms": 16,
+  "advanced_margin": 0.0023005165499440094,
+  "nominal": {
+    "original": {
+      "correct": 155092,
+      "wrong": 40,
+      "reject": 15428
+    },
+    "advance_alone": {
+      "correct": 169567,
+      "wrong": 0,
+      "reject": 993
+    },
+    "dictionary_alone": {
+      "correct": 170560,
+      "wrong": 0,
+      "reject": 0
+    },
+    "combined": {
+      "correct": 170560,
+      "wrong": 0,
+      "reject": 0
+    }
+  },
+  "holdout_seed": 317004,
+  "held": [
+    {
+      "world": 0,
+      "cap": 0.4921763771570659,
+      "mass": 1.0376450849142802,
+      "min_spacing": 0.4532649677269216,
+      "scores": {
+        "original": {
+          "correct": 145878,
+          "wrong": 32,
+          "reject": 24650
+        },
+        "advance_alone": {
+          "correct": 157418,
+          "wrong": 0,
+          "reject": 13142
+        },
+        "dictionary_alone": {
+          "correct": 92602,
+          "wrong": 0,
+          "reject": 77958
+        },
+        "combined": {
+          "correct": 147286,
+          "wrong": 0,
+          "reject": 23274
+        }
+      }
+    },
+    {
+      "world": 1,
+      "cap": 0.47585091972799,
+      "mass": 0.9092178212832548,
+      "min_spacing": 0.45341993978753736,
+      "scores": {
+        "original": {
+          "correct": 151774,
+          "wrong": 32,
+          "reject": 18754
+        },
+        "advance_alone": {
+          "correct": 166919,
+          "wrong": 0,
+          "reject": 3641
+        },
+        "dictionary_alone": {
+          "correct": 122717,
+          "wrong": 0,
+          "reject": 47843
+        },
+        "combined": {
+          "correct": 158661,
+          "wrong": 0,
+          "reject": 11899
+        }
+      }
+    },
+    {
+      "world": 2,
+      "cap": 0.48293075460288204,
+      "mass": 1.0997121241747327,
+      "min_spacing": 0.4534553105461039,
+      "scores": {
+        "original": {
+          "correct": 151114,
+          "wrong": 24,
+          "reject": 19422
+        },
+        "advance_alone": {
+          "correct": 160108,
+          "wrong": 0,
+          "reject": 10452
+        },
+        "dictionary_alone": {
+          "correct": 110884,
+          "wrong": 0,
+          "reject": 59676
+        },
+        "combined": {
+          "correct": 148255,
+          "wrong": 0,
+          "reject": 22305
+        }
+      }
+    }
+  ],
+  "holdout_total": {
+    "original": {
+      "correct": 448766,
+      "wrong": 88,
+      "reject": 62826
+    },
+    "advance_alone": {
+      "correct": 484445,
+      "wrong": 0,
+      "reject": 27235
+    },
+    "dictionary_alone": {
+      "correct": 326203,
+      "wrong": 0,
+      "reject": 185477
+    },
+    "combined": {
+      "correct": 454202,
+      "wrong": 0,
+      "reject": 57478
+    }
+  }
+}

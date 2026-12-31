@@ -1,0 +1,141 @@
+{
+  "structure": {
+    "transitions": 262140,
+    "lane_types_by_length": [
+      2,
+      4,
+      7,
+      12,
+      20,
+      33,
+      54,
+      88,
+      143,
+      232,
+      376,
+      609,
+      986,
+      1596,
+      2583,
+      4180
+    ],
+    "cardinalities": [
+      {
+        "length": 5,
+        "lanes": 3,
+        "labeled": 32768,
+        "unlabeled": 5984,
+        "quotient": 1540,
+        "lane_types": 20
+      },
+      {
+        "length": 8,
+        "lanes": 4,
+        "labeled": 4294967296,
+        "unlabeled": 183181376,
+        "quotient": 2672670,
+        "lane_types": 88
+      },
+      {
+        "length": 12,
+        "lanes": 8,
+        "labeled": 79228162514264337593543950336,
+        "unlabeled": 1978454467884214565470720,
+        "quotient": 491251523439922245,
+        "lane_types": 609
+      },
+      {
+        "length": 20,
+        "lanes": 8,
+        "labeled": 1461501637330902918203684832716283019655932542976,
+        "unlabeled": 36248528374578726340284849023835911533756416,
+        "quotient": 11288294731431908766070699446342,
+        "lane_types": 28656
+      }
+    ]
+  },
+  "tomography": [
+    {
+      "length": 8,
+      "lanes": 511,
+      "scalar_probes": 87,
+      "reset_ticks": 696,
+      "exact_histogram": true,
+      "all_nonempty_words": 65534,
+      "nonprobe_words": 65447
+    },
+    {
+      "length": 12,
+      "lanes": 8191,
+      "scalar_probes": 608,
+      "reset_ticks": 7296,
+      "exact_histogram": true
+    }
+  ],
+  "planning": {
+    "starts": 32768,
+    "horizon": 7,
+    "quotient": 1540,
+    "passive_classes": 945,
+    "ambiguous": 389,
+    "strict_classes": 41,
+    "strict_starts": 2304,
+    "open_loop_words": 128,
+    "no_info_fixed": 0,
+    "no_info_feedback": 16230,
+    "passive_fixed": 55851,
+    "passive_feedback": 56622,
+    "revealed": 58923,
+    "all_green": -6840,
+    "witness_passive": [
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0
+    ],
+    "witness": [
+      {
+        "masks": [
+          0,
+          15,
+          28
+        ],
+        "multiplicity": 24,
+        "fixed": [
+          6,
+          "0111111",
+          "0111111"
+        ],
+        "feedback": [
+          6,
+          "0111111",
+          "0111111"
+        ]
+      },
+      {
+        "masks": [
+          1,
+          28,
+          28
+        ],
+        "multiplicity": 3,
+        "fixed": [
+          -2,
+          "0111111",
+          "0120202"
+        ],
+        "feedback": [
+          0,
+          "0110000",
+          "0120000"
+        ]
+      }
+    ]
+  },
+  "tape_fork_and_rerun": 256
+}

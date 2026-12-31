@@ -2,6 +2,40 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 局部预测完全相同，整队接触风险可以相差多少？
+
+64 辆车在一条车道上行驶。两个世界中，每个连续八车窗口的联合制动延迟分布都相同。整队发生首次接触的概率却分别为 **1/9 与 9/9**。研究给出达到上限的构造、两次最大流求风险区间的方法，以及干预名额受限时的最坏决策损失。
+
+[互动实验](results/local-risk.html) · [中文解读](docs/local-risk.zh-CN.md) · [英文研究稿 PDF](horizon/local-risk.pdf) · [十路分工与源码](horizon/README.md)
+
+[![两个局部预测一致的世界](docs/local-risk.png)](results/local-risk.html)
+
+## 后车测一次距离，能找出哪几辆车要留距吗？
+
+[![多车急停实验](docs/one-snapshot.png)](results/one-snapshot.html)
+
+预热后第 1.28 秒，后车读取一次车距，结合自己的快慢指令，独立决定是否额外留距。保留连续跟车反馈，无需训练。在标称参数下，共求解 2,048 种车道输入，规则恰好选中每组限速车后第一台正常车。车道互相独立时，组合覆盖 2⁶⁴ 种限速排列。另测 2,340 个新单车限速或正常场景，选车全对，仍有一次后方接触。
+
+## 16 个是非问题，能否做对一次制动干预？
+
+64 台车中至多一台被持续限速。只允许调度器给一台后车增加跟车距离。限定在预先给定的二元测量族和仿真条件内，即使任意三个回答传错，自适应提问最坏恰好需要 **16 次**。固定提问用完 24 个时段仍不够。
+
+**允许每台后车自行判断时，只需一次测距。** 后车用自己刚收到的快慢指令选择阈值。在 27 组仿真参数里，这一个已知指令位使最优抗测距误差半径提高到原来的 5.11 倍。两种方法使用不同传感器，通信量不能直接换算。
+
+[多车急停](results/one-snapshot.html) · [中央调度](results/one-bit.html) · [结论与边界](docs/one-bit.zh-CN.md) · [英文证明](bitlab/README.md) · [十路对照](studies/README.md)
+
+![二元提问与制动干预](docs/one-bit.png)
+
+## 研究预览 · 64 台车，谁被限速了？
+
+![单车限速诊断实验](docs/probe-zh.png)
+
+每 8 台车收到完全相同的快慢指令。关掉跟车反馈，64 种单车限速只产生 8 种计数序列。按相邻关系排好车队再打开跟车，只看 24 次全队计数就能区分 64 种情况。在固定仿真条件下，任意改错 3 次仍可定位。报告给出采样最优性证明，也记录了改变车距后必须拒答的案例。
+
+[下载后打开离线实验](results/probe.html) · [研究报告](docs/probes.zh-CN.md) · [核验程序](benchmarks/check_probes.py) · [Blender 复现](visuals/README.md)
+
+## 早期实验
+
 [在线体验](https://artificialzeng.github.io/KineTape/) · [下载 v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [测试范围与记录](docs/validation.md) · [标准库离线核验器](benchmarks/check_release.py)
