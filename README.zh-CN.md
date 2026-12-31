@@ -2,6 +2,16 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 研究预览 · 64 台车，谁被限速了？
+
+![单车限速诊断实验](docs/probe-zh.png)
+
+每 8 台车收到完全相同的快慢指令。关掉跟车反馈，64 种单车限速只产生 8 种计数序列。按相邻关系排好车队再打开跟车，只看 24 次全队计数就能区分 64 种情况。在固定仿真条件下，任意改错 3 次仍可定位。报告给出采样最优性证明，也记录了改变车距后必须拒答的案例。
+
+[下载后打开离线实验](results/probe.html) · [研究报告](docs/probes.zh-CN.md) · [核验程序](benchmarks/check_probes.py) · [Blender 复现](visuals/README.md)
+
+## 早期实验
+
 [在线体验](https://artificialzeng.github.io/KineTape/) · [下载 v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [测试范围与记录](docs/validation.md) · [标准库离线核验器](benchmarks/check_release.py)

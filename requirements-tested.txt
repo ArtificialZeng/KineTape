@@ -3,3 +3,5 @@ numpy==2.6.0
 mujoco==4.2.0
 pytest==9.2.0
 maturin>=1.7,<2
+# Optional probe design and stress tests
+scipy==1.18.1

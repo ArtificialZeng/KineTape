@@ -12,6 +12,7 @@ dependencies = ["numpy>=1.24"]
 [project.optional-dependencies]
 test = ["pytest>=8"]
 robot = ["mujoco>=3.3"]
+probes = ["mujoco>=3.3", "scipy>=1.9"]
 
 [tool.maturin]
 module-name = "kinetape._core"

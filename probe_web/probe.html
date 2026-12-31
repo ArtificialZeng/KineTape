@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KineTape · 车队匿名计数实验</title>
+<style>
+:root{--ink:#122640;--dim:#516781;--blue:#1255dc;--line:#dce4ee;--mint:#65ead2;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3f6fa;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1190px,94%);margin:auto;padding-bottom:30px}
+header,.row,.brand,.hero,.title,.key,.actions,.control,.bottom,.tabs{display:flex;align-items:center;gap:10px}
+header,.hero,.row,.title,.bottom{justify-content:space-between}
+header{height:68px;border-bottom:1px solid #d4dfeb}
+.brand{font:bold 25px Arial;letter-spacing:-1.1px}
+.brand small{font:500 14px/1.35 system-ui;letter-spacing:.5px;margin-left:8px;padding-left:18px;border-left:1px solid #c9d4e3}
+.offline{font-size:13px;font-weight:600;color:#037266}
+.offline:before{content:'';display:inline-block;width:7px;height:7px;background:#03a88a;border-radius:50%;margin-right:7px}
+.hero{padding:22px 0 18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.6vw,36px);letter-spacing:-1px;line-height:1.25}
+h2{font-size:18px;display:flex;align-items:center;gap:10px}
+h3{font-size:16px}
+p,small{color:var(--dim)}
+small{font-size:13px}
+.hero p{margin-top:7px}
+button,input{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button{font-weight:600;border-radius:10px;padding:9px 14px;background:white;line-height:1.4;font-size:14px;border:1px solid #cfdbe9;cursor:pointer;white-space:nowrap}
+button:hover:enabled{border-color:#2a6be6;color:#1255dc;background:#f1f6ff}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ed951d;outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover:enabled{color:white;background:#1046b7}
+button.link{color:var(--blue);padding:6px 3px;background:none;border-color:transparent}
+.num{font:700 12px var(--mono);background:#eaf1ff;color:var(--blue);padding:5px 7px;border-radius:6px}
+.grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px}
+.panel,aside,dialog{border:1px solid var(--line);border-radius:20px;padding:20px 23px;background:white;min-width:0;box-shadow:0 2px 5px #17365404}
+aside{grid-row:span 2;background:radial-gradient(ellipse at 35% 30%,#193f5b 0,#10273f 65%,#0d2137 100%);border-color:#10273f;color:white;display:flex;flex-direction:column}
+aside .num{color:#71eddb;background:#23475b}
+#clock{font:600 14px var(--mono);color:var(--mint)}
+.key{font-size:12px;color:#c7d9eb;gap:16px;flex-wrap:wrap;margin:12px 0}
+.key span:before{display:inline-block;content:'';width:10px;height:10px;margin-right:6px;border-radius:3px;background:var(--mint)}
+.key span:nth-child(2):before{background:#617c97}
+.key span:nth-child(3):before{background:transparent;border:2px solid #ffbb59;width:8px;height:8px}
+.fleet{display:grid;grid-template-columns:repeat(8,1fr);gap:13px 11px;padding:8px 3px;margin:auto 0}
+.cart{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;height:clamp(27px,2.45vw,34px);border:1px solid #66809a;border-radius:8px 5px 5px 8px;color:#edf6ff;font:600 14px var(--mono);letter-spacing:.5px;background:linear-gradient(#536f89,#3b5774);box-shadow:0 2px 5px #00122d66,inset 3px 0 #88a7c599,inset -3px 0 #304960}
+.cart:before,.cart:after{content:'';height:3px;width:21%;background:#071728;border-radius:2px;position:absolute;left:14%;top:-4px;box-shadow:clamp(16px,1.45vw,23px) 0 #071728}
+.cart:after{top:auto;bottom:-4px}
+.cart.fast{color:#042f3a;border-color:#90f6e8;background:linear-gradient(150deg,#95f2df,#48d6c5);box-shadow:0 1px 12px #4ffdd62b,inset 3px 0 #cdfff5,inset -3px 0 #2dada6}
+.cart.guess{outline:2px solid #ffbf5b;outline-offset:3px}
+aside footer{margin-top:16px;padding-top:14px;border-top:1px solid #315069}
+aside footer p{font-size:13px;color:#c4d9eb;margin-bottom:10px}
+aside button{background:#203e58;border-color:#40627f;color:white;padding:8px 12px}
+.tabs{gap:2px;padding:3px;background:#0b1c30;border-radius:10px}
+.tabs button{padding:5px 10px;background:none;border-color:transparent;color:#bad0e3;border-radius:7px}
+.tabs button[aria-pressed=true]{background:#376387;color:white}
+.meter{font:600 14px var(--mono);color:var(--dim)}
+.meter strong{font-size:19px;color:var(--blue)}
+#chart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:13px 0 11px}
+.bar{padding:0;background:none!important;border:0;color:var(--dim);display:grid;grid-template-rows:20px 77px 22px;align-items:end;justify-items:center;line-height:1;font:600 12px var(--mono);border-radius:4px}
+.bar b{color:#1f4dbc;font-size:13px;align-self:start}
+.bar i{position:relative;width:min(85%,20px);height:100%;overflow:hidden;border-radius:5px;background:#edf2f8}
+.bar i:before{content:'';display:block;background:linear-gradient(#679cff,#1d5dea);position:absolute;bottom:0;left:0;right:0;height:var(--value);border-radius:4px}
+.bar.current i{outline:2px solid #4789ff;outline-offset:1px}
+.bar.dirty b{color:#a94704}
+.bar.dirty i{background:#fff0d8}
+.bar.dirty i:before{background:#e9802b}
+.bar:hover i{outline:2px solid #8ab2fd}
+#meta{font-size:13px;color:var(--dim);background:#f3f6fa;padding:8px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+.control{justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.actions{gap:7px}
+.metrics{display:grid;grid-template-columns:1fr .9fr 1.2fr;gap:12px;margin:14px 0}
+.metrics div{border-right:1px solid var(--line)}
+.metrics div:last-child{border:0}
+.metrics b{display:block;font-size:25px;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.4}
+#best{color:var(--blue)}
+#notice{padding:11px 14px;background:#edf4ff;color:#224d93;border-radius:11px;font-size:14px}
+#notice[data-state=ok]{background:#e4f8f2;color:#006454}
+#notice[data-state=warn]{background:#fff2de;color:#883900}
+#check,#ties{font-size:14px;font-weight:600;margin-top:8px}
+.bottom{gap:8px;margin-top:12px}
+.bottom span{font-size:13px;color:var(--dim)}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+details .explain{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px;font-size:14px}
+details p{margin-top:5px}
+dialog{width:min(94%,430px);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#07193380;backdrop-filter:blur(3px)}
+dialog p{font-size:14px;margin:10px 0 15px}
+dialog .actions{justify-content:end;margin-top:18px}
+#picks{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#picks button{padding:9px 0;font:600 14px var(--mono);border-radius:7px}
+#picks [aria-pressed=true]{background:var(--blue);color:white}
+input{border:1px solid #b6cbe0;border-radius:10px;text-align:center;font:600 24px var(--mono);min-width:0;width:100%;padding:8px}
+@media(min-width:921px) and (max-width:1100px){
+.panel,aside{padding:16px}.fleet{gap:11px 8px}.cart{font-size:13px}.key{gap:8px}.actions{gap:4px}
+button,aside button{padding:8px;font-size:13px}.tabs button{padding:5px 7px}
+}
+@media(max-width:920px){
+main{width:min(94%,680px)}.grid{grid-template-columns:1fr;gap:12px}
+.fleet{gap:11px}.key{margin-top:10px}aside footer{margin-top:12px;padding-top:12px}.panel,aside{padding:16px}
+details .explain{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:570px){
+header{height:54px}.brand{font-size:21px;gap:6px}.brand small{font-size:12px;padding-left:10px;margin-left:4px}.offline{font-size:12px}
+.hero{padding:16px 2px}.hero p{font-size:14px}.hero h1{font-size:clamp(20px,5.6vw,26px)}
+.fleet{gap:10px 7px}.cart{font-size:12px;height:23px;letter-spacing:0}.cart:before,.cart:after{box-shadow:12px 0 #071728}
+aside,.panel{padding:14px}.key{gap:8px;font-size:11px}.key span:before{margin-right:4px}h2{font-size:16px;gap:7px}
+button,aside button{padding:8px 10px;font-size:13px}.actions{gap:5px}.tabs button{padding:5px 7px}
+#chart{grid-template-columns:repeat(12,1fr);row-gap:10px}.bar{grid-template-rows:18px 44px 18px;font-size:11px}
+.control{gap:6px}.metrics{gap:8px}.metrics b{font-size:21px}.metrics small{font-size:12px}.bottom{flex-wrap:wrap}
+}
+@media(max-width:380px){
+aside .row{flex-wrap:wrap}.key{gap:6px}.cart{font-size:11px}.fleet{gap:10px 6px}.cart:before,.cart:after{box-shadow:10px 0 #071728}
+.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(2){border:0}.metrics div:last-child{grid-column:span 2}.brand small{display:none}
+}
+[hidden]{display:none!important}
+.switch{display:flex;align-items:center;gap:3px;border:1px solid #d7e2ef;background:#e8eff8;padding:3px;border-radius:12px}
+.switch button{background:transparent;color:#465e78;border-color:transparent;border-radius:9px;padding:8px 13px}
+.switch button[aria-pressed=true],#groups button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.hero .switch{flex:none}
+.hero p{font-size:14px}
+.key #openCompare{background:none;padding:0;color:var(--mint);border-color:transparent;font-size:12px;margin-left:auto}
+.cart{padding:0}
+.cart:hover:enabled,.cart.member{outline:2px solid #b0e4ff;outline-offset:1px}
+.cart.guess{outline:2px solid #ffbf5b;outline-offset:3px}
+.cart:disabled{opacity:1}
+#comparison{margin-top:16px;scroll-margin-top:12px}
+#comparison>.title,.groupLine{flex-wrap:wrap}
+#comparison h2{font-size:19px}
+#comparison p{font-size:14px;margin-top:10px}
+.groupLine{margin:14px 0;gap:12px}
+#groups{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#groups button{font-family:var(--mono);padding:7px 12px}
+#variation{font-weight:600;color:#1757b4;font-size:14px}
+#matrix{display:grid;grid-template-columns:96px repeat(24,1fr);gap:4px;font:600 14px var(--mono);text-align:center}
+#matrix span{padding:7px 0;border-radius:5px}
+#matrix .name{font:600 13px system-ui;text-align:left}
+#matrix .number{color:var(--dim);font-size:12px;line-height:17px}
+#matrix .order{font-size:12px;color:#346177;background:#e8f0f7}
+#matrix .fastOrder{color:#005349;background:#9deeda}
+.level0{color:#476783;background:#e8f0f7}
+.level1{color:#1041aa;background:#c9ddff}
+.level2{color:#0c337c;background:#93bafa}
+.level3{color:white;background:#316cda}
+.level4{color:white;background:#153b85}
+#comparison .bottom{flex-wrap:wrap}
+#pages{display:none}
+@media(max-width:1100px){
+.hero{flex-wrap:wrap}
+#matrix{grid-template-columns:80px repeat(24,1fr);gap:3px;font-size:13px}
+}
+@media(max-width:760px){
+#matrix{grid-template-columns:78px repeat(12,1fr)}
+#matrix[data-half="0"] .last,#matrix[data-half="1"] .first{display:none}
+#pages{display:flex}
+}
+@media(max-width:570px){
+.switch button{font-size:13px;padding:7px 10px}.hero .switch{width:100%}.hero .switch button{flex:1}
+#groups{width:100%;gap:4px}#groups button{padding:7px 0}
+#comparison h2{font-size:16px}
+#matrix{grid-template-columns:64px repeat(12,1fr);font-size:11px;gap:2px}
+#matrix .name,#matrix .number,#matrix .order{font-size:11px}
+#matrix .number{line-height:14px}
+.key #openCompare{font-size:11px}
+}
+@media(max-width:370px){
+#matrix{grid-template-columns:55px repeat(12,1fr);gap:1px}
+#matrix .name,#matrix .number,#matrix .order,#matrix{font-size:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="30" height="29" viewBox="0 0 30 29" fill="none" aria-hidden="true">
+<path fill="#195bea" d="M0 1h7v27H0zM10 11 20 1h9L15 15l14 13h-9L10 18z"/>
+<path fill="#00ab98" d="M20 14.5 29 6v17z"/>
+</svg>
+KineTape <small>车队诊断实验室</small>
+</div>
+<span class="offline">离线仿真数据</span>
+</header>
+<div class="hero">
+<div>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+</div>
+<div class="switch" aria-label="诊断协议">
+<button id="single">8 组同令 · 单车诊断</button><button id="double">双车诊断</button>
+</div>
+</div>
+<div class="grid">
+<aside>
+<div class="title"><h2><span class="num">01</span>车队指令</h2><span id="clock"></span></div>
+<div class="key"><span>高速指令</span><span>低速指令</span><span>解码推断</span><button id="openCompare">同组对照 ↓</button></div>
+<div class="fleet" id="fleet" aria-label="按车号排列的指令示意，颜色不代表实际速度"></div>
+<footer>
+<p id="caseHint"></p>
+<div class="row">
+<div class="tabs" aria-label="限速车数量">
+<button data-n="0">0 辆</button><button data-n="1">1 辆</button><button data-n="2">2 辆</button>
+</div>
+<div class="actions"><button id="shuffle">随机换车</button><button id="manual">手动选车</button></div>
+</div>
+</footer>
+</aside>
+<section class="panel">
+<div class="title"><h2><span class="num">02</span>匿名计数</h2><div class="meter"><strong id="progress"></strong> / 24</div></div>
+<div id="chart" aria-label="24 次采样，每根柱子的量程为 0 到 64 辆"></div>
+<div id="meta"></div>
+<div class="control">
+<div class="actions">
+<button id="reset">重读</button><button id="next">读下一次</button><button class="primary" id="all">读完 24 次</button>
+</div>
+<button class="link" id="restore">还原改动</button>
+</div>
+</section>
+<section class="panel">
+<div class="title"><h2><span class="num">03</span>反推车号</h2><button class="link" id="verify">核对真值</button></div>
+<div class="metrics" aria-live="polite">
+<div><small id="remainingLabel"></small><b id="remaining"></b></div>
+<div><small>最少不符次数</small><b id="distance"></b></div>
+<div><small>最接近的组合</small><b id="best"></b></div>
+</div>
+<div id="notice"></div>
+<p id="ties" hidden></p>
+<div id="check" hidden></div>
+<div class="bottom"><span id="proof"></span><button id="boundary">挑战纠错边界</button></div>
+</section>
+</div>
+<section class="panel" id="comparison">
+<div class="title">
+<h2><span class="num">04</span>同样的指令，谁跟在后面？</h2>
+<div class="switch" aria-label="同组对照中的跟车反馈"><button id="off">关闭跟车</button><button id="on">开启跟车</button></div>
+</div>
+<p>每条车道最左侧是头车。箭头指向紧随后车所属的组，末车没有后车。同组 8 辆车在 24 轮里收到完全相同的指令，但后车分属不同组。前车限速时，后车的反应会改变全队计数。</p>
+<div class="row groupLine">
+<div id="groups" aria-label="同指令车组"></div>
+<span id="variation" aria-live="polite"></span>
+<div class="switch" id="pages" aria-label="计数列"><button aria-pressed="true">01–12</button><button aria-pressed="false">13–24</button></div>
+</div>
+<div id="matrix" data-half="0" aria-label="八辆同组车分别限速时的全队计数序列"></div>
+<div class="bottom"><span>每行单独让一辆车限速，数字是超过阈值的全队车辆数。颜色越深，计数越低。对照开关仅影响此表。</span><button class="link" id="back">返回诊断 ↑</button></div>
+</section>
+<details class="panel">
+<summary>为什么总数能透露车号？哪些情况超出保证？</summary>
+<div class="explain">
+<div><h3>主动提问</h3><p>控制器按车号发送高低速指令，车队图表示这些指令。前车会影响后车，实际速度还受反馈控制影响。每轮有四个控制步。传感器在指定步骤只报超过本轮速度阈值的车辆总数。单次读数没有身份字段，连续读数仍可用于识别。</p></div>
+<div><h3>逐条比较</h3><p><span id="scope"></span>每读一次，就把读数和每种记录对应位置比较。一次不符记一分，无论差几辆。总分最低的就是汉明距离最近的组合，并列时不强行选一个。</p></div>
+<div><h3>保证边界</h3><p id="limit"></p></div>
+</div>
+</details>
+</main>
+<dialog id="picker">
+<h2>指定限速车</h2>
+<p id="pickerHint"></p>
+<div id="picks"></div>
+<div class="actions"><button id="clear">清空</button><button data-close>取消</button><button class="primary" id="apply">开始实验</button></div>
+</dialog>
+<dialog id="editor">
+<h2 id="editTitle"></h2>
+<p id="editNote"></p>
+<form id="editForm">
+<div class="row"><button type="button" id="minus">−1</button>
+<input id="value" type="number" min="0" max="64" step="1" required inputmode="numeric" aria-label="修改后的计数">
+<button type="button" id="plus">+1</button></div>
+<div class="actions"><button type="button" id="original">恢复此点</button><button type="button" data-close>取消</button><button class="primary">应用读数</button></div>
+</form>
+</dialog>
+<script>
+'use strict';
+const books = KINETAPE_BOOK;
+const lengthOfRun = books.single.thresholds.length;
+let counts, hypotheses, thresholds, schedule, sample_ticks, pair, minimum, radius, maxFaults;
+const $ = id => document.getElementById(id);
+const pad = value => String(value).padStart(2, '0');
+const label = ids => ids.length ? ids.map(pad).join(' + ') : '全队正常';
+const indexOf = ids => hypotheses.findIndex(h => h.length === ids.length && ids.every(i => h.includes(i)));
+const range = n => Array.from({length:n}, (_, i) => i);
+const format = n => n.toLocaleString('en-US');
+const threshold = t => {
+    const original = thresholds[t], rounded = Number(original.toFixed(5));
+    return (rounded === original ? '' : '≈ ') + rounded + ' m/s';
+};
+
+// This function receives only a prefix of counts. Neither the simulator's case,
+// number of faults, altered indices nor ground truth enter the minimization.
+function decode(observations) {
+    let best = Infinity, closest = [], plausible = 0;
+    counts.forEach((signature, i) => {
+        let distance = 0;
+        for (let t = 0; t < observations.length; ++t) {
+            if (observations[t] !== signature[t]) ++distance;
+        }
+        if (distance <= Math.max(0, radius)) ++plausible;
+        if (distance < best) {
+            closest = [i];
+            best = distance;
+        } else if (distance === best) {
+            closest.push(i);
+        }
+    });
+    return {best, closest, plausible};
+}
+
+// A separate simulator supplies readings and, only on request, checks the answer.
+let scenario, samples, cursor, revealed, challenge, editing, selection;
+function loadCase(i, prefix=4) {
+    scenario = i;
+    samples = counts[i].slice();
+    cursor = prefix;
+    revealed = challenge = false;
+    draw();
+}
+function randomCase(n) {
+    const choices = range(hypotheses.length).filter(i => hypotheses[i].length === n && i !== scenario);
+    loadCase(choices.length ? choices[Math.floor(Math.random() * choices.length)] : indexOf([]));
+}
+function step(n) {
+    cursor = Math.min(lengthOfRun, n);
+    revealed = false;
+    draw();
+}
+function updateReading(number) {
+    samples[editing] = number;
+    revealed = challenge = false;
+    $('editor').close();
+    draw();
+}
+function edit(t) {
+    if (t >= cursor) return step(t + 1);
+    editing = t;
+    $('editTitle').textContent = '修改第 ' + pad(t+1) + ' 次计数';
+    $('editNote').textContent = '阈值 ' + threshold(t) + '，原始读数 ' + counts[scenario][t] + ' 辆。可输入 0 至 64 的整数。';
+    $('value').value = samples[t];
+    $('editor').showModal();
+    $('value').select();
+}
+function challengeLimit() {
+    scenario = pair[0];
+    samples = counts[scenario].slice();
+    let changed = 0;
+    for (let t = 0; t < lengthOfRun && changed <= radius; ++t) {
+        if (samples[t] !== counts[pair[1]][t]) {
+            samples[t] = counts[pair[1]][t];
+            ++changed;
+        }
+    }
+    challenge = true;
+    step(lengthOfRun);
+}
+const cars = range(64).map(i => {
+    const cart = document.createElement('button');
+    cart.textContent = pad(i);
+    cart.onclick = () => openComparison(books.single.groups[i]);
+    $('fleet').append(cart);
+    return cart;
+});
+const bars = range(lengthOfRun).map(t => {
+    const bar = document.createElement('button');
+    bar.innerHTML = '<b></b><i></i><span>' + pad(t+1) + '</span>';
+    bar.onclick = () => edit(t);
+    $('chart').append(bar);
+    return bar;
+});
+
+function draw() {
+    const {best, closest, plausible} = decode(samples.slice(0,cursor));
+    const winner = closest.length === 1 ? closest[0] : null;
+    const chosen = hypotheses[scenario].length;
+    document.querySelectorAll('[data-n]').forEach(button =>
+        button.setAttribute('aria-pressed', Number(button.dataset.n) === chosen));
+    $('shuffle').disabled = !chosen;
+    const active = Math.max(cursor - 1, 0);
+    $('clock').textContent = (cursor ? '第 ' : '预览 ') + pad(active+1) + ' 次';
+    cars.forEach((car,i) => {
+        const high = schedule[active][i];
+        const inferred = winner !== null && hypotheses[winner].includes(i);
+        car.className = 'cart' + (high ? ' fast' : '') + (inferred ? ' guess' : '');
+        car.disabled = maxFaults !== 1;
+        car.classList.toggle('member', maxFaults === 1 && inspected && books.single.groups[i] === currentGroup);
+        car.title = pad(i) + (high ? ' 高速指令' : ' 低速指令') + (inferred ? ' · 推断限速' : '')
+            + (car.disabled ? '' : ' · 点击对比 ' + letters[books.single.groups[i]] + ' 组');
+        car.setAttribute('aria-label', car.title);
+    });
+    const dirty = samples.map((n,t) => n !== counts[scenario][t]);
+    const errors = dirty.slice(0,cursor).filter(Boolean).length;
+    bars.forEach((bar,t) => {
+        const read = t < cursor;
+        const text = read ? '第 ' + (t+1) + ' 次，' + samples[t] + ' 辆，第 ' + sample_ticks[t] + ' 步采样，阈值 ' + threshold(t)
+            + (dirty[t] ? '，已改动' : '') + '，点击修改' : '读取至第 ' + (t+1) + ' 次';
+        bar.className = 'bar' + (read && dirty[t] ? ' dirty' : '') + (cursor === t+1 ? ' current' : '');
+        bar.firstChild.textContent = read ? samples[t] : '·';
+        bar.style.setProperty('--value', (read ? samples[t] / 64 * 100 : 0) + '%');
+        bar.title = text;
+        bar.setAttribute('aria-label', text);
+    });
+    $('progress').textContent = pad(cursor);
+    $('meta').textContent = (cursor ? '本轮' : '首轮') + '第 ' + sample_ticks[active] + ' 步采样，阈值 ' + threshold(active)
+        + '　·　点已读柱改数，点空柱继续读入';
+    $('restore').disabled = !dirty.some(Boolean);
+    $('restore').textContent = dirty.some(Boolean) ? '还原改动 (' + dirty.filter(Boolean).length + ')' : '还原改动';
+    $('next').disabled = $('all').disabled = cursor === lengthOfRun;
+    $('reset').disabled = cursor === 0;
+    $('distance').textContent = best;
+    $('remaining').textContent = format(plausible);
+    $('best').textContent = winner !== null ? label(hypotheses[winner]) : format(closest.length) + ' 组并列';
+    $('ties').hidden = winner !== null || closest.length > 4;
+    $('ties').textContent = $('ties').hidden ? '' :
+        '并列组合　' + closest.map(i => label(hypotheses[i])).join('　或　');
+    const full = cursor === lengthOfRun;
+    const guaranteed = errors <= radius;
+    const result = $('notice');
+    result.dataset.state = guaranteed ? (full ? 'ok' : '') : 'warn';
+    const progress = winner !== null ? '目前最接近的组合唯一。' : '目前有多个组合同样接近。';
+    if (challenge && full) {
+        result.textContent = '选取最难区分的两组，将 ' + errors + ' 次计数改为另一组的值。'
+            + (winner === null ? '现在出现并列。' : '唯一解也可能出错。') + (revealed ? '' : '点击「核对真值」验证。');
+    } else if (minimum === 0) {
+        result.textContent = '有不同组合产生相同的完整记录，不能保证唯一识别。' + progress;
+    } else if (!guaranteed) {
+        result.textContent = '已读数据改动 ' + errors + ' 次，超出保证范围。' + progress + '即使唯一也可能误判。';
+    } else if (full) {
+        result.textContent = '已读完，' + errors + ' 次改动在保证范围内。完整记录足以唯一识别当前仿真故障组合。';
+    } else {
+        result.textContent = progress + '已读 ' + cursor + ' 次，改动 ' + errors + ' 次。读完 24 次后再检查纠错保证。';
+    }
+    $('verify').textContent = revealed ? '隐藏真值' : '核对真值';
+    $('check').hidden = !revealed;
+    $('check').textContent = revealed ? '仿真真值为 ' + label(hypotheses[scenario]) + '。'
+        + (winner === null ? '解码未唯一确定。' : winner === scenario ? '解码吻合。' : '解码有误。') : '';
+}
+function setMode(name) {
+    const single = name === 'single';
+    maxFaults = single ? 1 : 2;
+    ({counts, hypotheses, thresholds, schedule, sample_ticks, pair, minimum} = books[name]);
+    radius = Math.floor((minimum - 1) / 2);
+    $('single').setAttribute('aria-pressed', single);
+    $('double').setAttribute('aria-pressed', !single);
+    $('comparison').hidden = $('openCompare').hidden = !single;
+    document.querySelector('[data-n="2"]').hidden = single;
+    $('heading').textContent = single ? '只用 8 组指令，能区分 64 辆车吗？' : '只看总数，能找出哪两辆车被限速吗？';
+    $('intro').textContent = single
+        ? '只数超过速度阈值的车。关闭跟车时，64 种单车故障只产生 8 种计数序列。开启跟车后，64 种都能区分。'
+        : '64 辆车分组变速。传感器每次只报超过阈值的车辆总数，解码器用最多 24 个数寻找故障车。';
+    $('caseHint').textContent = single
+        ? '每组 8 辆车共用指令。点车号看同组对照。'
+        : '随机或手动指定限速车。解码器检索全部 2,081 种情况。';
+    $('pickerHint').textContent = '点击车号选中或取消，最多' + (single ? '一辆' : '两辆') + '。留空代表全队正常。';
+    $('scope').textContent = '本模式包含 1 种正常、64 种单车' + (single ? '' : '和 2,016 种双车') + '限速的仿真记录。';
+    $('remainingLabel').textContent = '候选 (≤' + Math.max(0,radius) + ' 处不符)';
+    $('proof').textContent = '最小距离 ' + minimum + '　·　' + (radius < 0 ? '无唯一保证' : '可纠正 ' + radius + ' 次计数错误');
+    $('limit').textContent = '完整记录的最小汉明距离 d = ' + minimum + '。'
+        + (radius >= 0 ? '最多改错 ⌊(d−1)/2⌋ = ' + radius + ' 个位置时，一定可以还原。' : '存在相同记录，无法保证唯一识别。')
+        + '候选数统计已读部分不符次数未超预算的组合。保证仅适用于表内仿真，未覆盖额外故障、时序错位或真实车队的模型偏差。';
+    inspected = false;
+    if (single) compareGroup(0, true);
+    loadCase(indexOf(single ? [19] : [19,36]));
+}
+$('single').onclick = () => setMode('single');
+$('double').onclick = () => setMode('double');
+$('next').onclick = () => step(cursor + 1);
+$('all').onclick = () => step(lengthOfRun);
+$('reset').onclick = () => step(0);
+$('restore').onclick = () => loadCase(scenario, cursor);
+$('boundary').onclick = challengeLimit;
+$('verify').onclick = () => { revealed = !revealed; draw(); };
+$('shuffle').onclick = () => randomCase(hypotheses[scenario].length);
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => randomCase(Number(b.dataset.n)));
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('editForm').onsubmit = event => {
+    event.preventDefault();
+    updateReading($('value').valueAsNumber);
+};
+$('minus').onclick = () => $('value').stepDown();
+$('plus').onclick = () => $('value').stepUp();
+$('original').onclick = () => updateReading(counts[scenario][editing]);
+const options = range(64).map(i => {
+    const button = document.createElement('button');
+    button.textContent = pad(i);
+    button.onclick = () => {
+        if (selection.has(i)) selection.delete(i);
+        else selection.add(i);
+        showChoices();
+    };
+    $('picks').append(button);
+    return button;
+});
+function showChoices() {
+    options.forEach((button,i) => {
+        button.setAttribute('aria-pressed', selection.has(i));
+        button.disabled = !selection.has(i) && selection.size === maxFaults;
+    });
+    $('apply').textContent = '开始实验 · ' + selection.size + ' 辆';
+}
+$('manual').onclick = () => {selection = new Set(); showChoices(); $('picker').showModal();};
+$('clear').onclick = () => {selection.clear(); showChoices();};
+$('apply').onclick = () => {loadCase(indexOf(Array.from(selection))); $('picker').close();};
+
+// Independent counterfactuals, one row per simulated fault. They never alter
+// the observations in the diagnosis panel.
+const letters = 'ABCDEFGH';
+let currentGroup = 0, following = true, inspected = false;
+const groupButtons = range(8).map(i => {
+    const button = document.createElement('button');
+    button.textContent = letters[i];
+    button.onclick = () => { inspected = true; compareGroup(i, following); draw(); };
+    $('groups').append(button);
+    return button;
+});
+function compareGroup(group, enabled) {
+    const {groups, solo, counts, schedule, hypotheses} = books.single;
+    currentGroup = group;
+    following = enabled;
+    groupButtons.forEach((button,i) => button.setAttribute('aria-pressed', i === group));
+    $('off').setAttribute('aria-pressed', !enabled);
+    $('on').setAttribute('aria-pressed', enabled);
+    const members = range(64).filter(i => groups[i] === group);
+    const data = enabled ? counts : solo;
+    const rows = members.map(i => data[hypotheses.findIndex(h => h[0] === i)]);
+    const distinct = traces => new Set(traces.map(row => row.join(','))).size;
+    const total = distinct(data.filter((_, j) => hypotheses[j].length === 1));
+    $('variation').textContent = letters[group] + ' 组 8 辆有 ' + distinct(rows)
+        + ' 种序列　·　全队 64 辆有 ' + total + ' 种';
+    const mat = $('matrix');
+    mat.replaceChildren();
+    function cell(text, kind, col = -1) {
+        const item = document.createElement('span');
+        item.className = kind + (col < 0 ? '' : col < 12 ? ' first' : ' last');
+        item.textContent = text;
+        mat.append(item);
+        return item;
+    }
+    cell('采样轮次','name');
+    range(lengthOfRun).forEach(t => cell(pad(t+1), 'number', t));
+    cell(letters[group] + ' 组指令', 'name');
+    schedule.forEach((commands, t) => {
+        const high = commands[members[0]];
+        cell(high ? '快' : '慢', 'order' + (high ? ' fastOrder' : ''), t);
+    });
+    members.forEach((i, j) => {
+        const follower = i % 8 === 7 ? '无' : letters[groups[i+1]];
+        cell(pad(i) + (i % 8 === 7 ? ' · 末车' : ' → ' + follower), 'name').title =
+            i % 8 === 7 ? '没有后车' : '后车 ' + pad(i+1) + ' 属于 ' + follower + ' 组';
+        rows[j].forEach((n,t) => {
+            cell(n, 'level' + Math.min(4,Math.max(0,32-n)), t).title =
+                pad(i) + ' 号限速，第 ' + (t+1) + ' 次有 ' + n + ' 辆车超过阈值';
+        });
+    });
+}
+function openComparison(group) {
+    inspected = true;
+    compareGroup(group, following);
+    draw();
+    $('comparison').scrollIntoView({block:'start'});
+}
+$('back').onclick = () => {
+    inspected = false;
+    draw();
+    $('heading').scrollIntoView({block:'start'});
+};
+$('openCompare').onclick = () => openComparison(currentGroup);
+$('off').onclick = () => compareGroup(currentGroup, false);
+$('on').onclick = () => compareGroup(currentGroup, true);
+const halves = Array.from($('pages').children);
+halves.forEach((button,i) => button.onclick = () => {
+    $('matrix').dataset.half = i;
+    halves.forEach((b,j) => b.setAttribute('aria-pressed', i === j));
+});
+setMode('single');
+</script>
+</body>
+</html>

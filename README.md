@@ -2,6 +2,16 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Research preview · Which robot has a speed cap?
+
+![64 robots sharing eight speed patterns](docs/probe-en.png)
+
+Eight carts receive each of eight forward-speed sequences. With range feedback off, 64 single-cap locations give only eight distinct traces. A designed lane order and following responses separate all 64 using 24 fleet counts. For this fixed simulation, even three arbitrary wrong counts are correctable. The [technical report](docs/probes.md) gives a checkable optimality bound for the sampler and shows where that guarantee weakens.
+
+[Open the offline demo after download](results/probe.html) · [Check the certificates](benchmarks/check_probes.py) · [Rebuild the Blender renders](visuals/README.md)
+
+## Earlier experiments
+
 [Interactive experiments](https://artificialzeng.github.io/KineTape/) · [Download v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
 [Validation record](docs/validation.md) · [Check the release offline](benchmarks/check_release.py)
