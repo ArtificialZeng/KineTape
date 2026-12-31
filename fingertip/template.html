@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>One point, a hidden arm · KineTape</title>
+<style>
+*{box-sizing:border-box}body{background:#071324;color:#f2f7ff;font:16px/1.5 -apple-system,system-ui,sans-serif;width:min(1180px,94%);margin:0 auto;padding:22px 0 28px}h1,p,h2{margin:0}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.15;margin:16px 0 10px}h2{font-size:17px}p,footer{color:#b3c6dd}
+nav,header,section,.line,.controls,.toggle{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line{justify-content:space-between}header{border-bottom:1px solid #29405a;padding-bottom:12px}
+a{color:#94f6d9;text-decoration:none}header b{font:700 14px monospace;letter-spacing:.07em;color:#71dfd6}button,select{font:600 14px system-ui;color:inherit;cursor:pointer;padding:8px 12px;background:#14283f;border:1px solid #365068;border-radius:7px}button:hover,select:hover{border-color:#67ded0}button[aria-pressed=true]{color:#061d28;background:#67ead0;border-color:#67ead0}nav{margin:18px 0 12px}select{max-width:100%}
+main{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}article,aside{min-width:0;border:1px solid #294360;background:#0d1e33;border-radius:16px;overflow:hidden}article{background:radial-gradient(80% 75% at 48% 46%,#183758,#0b1a2e);position:relative}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}aside{padding:21px 22px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+small{font-size:13px;color:#a9bed6}#ports{margin:10px 0 6px;font:700 20px monospace;color:#72f4d3;letter-spacing:.02em}
+section{padding:0 18px 13px}input{accent-color:#71f7d0}#time{min-width:40px;flex:1}output{font:15px monospace;color:#7cf1db}label{cursor:pointer;display:flex;gap:5px;align-items:center;color:#c7d8e8;font-size:14px}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}tr>*{border-bottom:1px solid #253b54;padding:9px 2px}th{font-weight:500;color:#afc7df}tr>*:first-child{text-align:left}.ok{color:#79f0cf}.bad{color:#ffb672}.tag{font:600 12px monospace;color:#b8cff0}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:8px}strong{font-size:21px;font-weight:680}.controls{justify-content:space-between;border-top:1px solid #28415e;padding:12px 18px}footer{font-size:14px;margin-top:14px;line-height:1.7}.summary{padding:14px 17px;background:#12273d;margin:14px 0 0;color:#d5e9ff;border-radius:9px;font-size:15px}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{padding:17px}header b{font-size:12px}nav{gap:6px}button,select{font-size:13px;padding:7px 9px}.controls{gap:4px;padding:11px}section{padding:0 10px 10px}label{font-size:13px}}
+</style>
+<header><b>KINETAPE &nbsp; / &nbsp; ONE POINT</b><div><a id="study" href="https://github.com/ArtificialZeng/KineTape/tree/main/fingertip"></a> &nbsp; <button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav><select aria-label="Trial" id="trial"></select><div id="methods" class="toggle"></div><button id="example"></button><button id="refusal"></button></nav>
+<main>
+<article>
+<canvas width="1500" height="826" id="fig" aria-label="Reconstructed axes at recorded joint positions. Drag to rotate."></canvas>
+<section><button id="play"></button><input type="range" step="1" min="0" id="time" aria-label="Time"><output id="clock"></output></section>
+<div class="controls"><label><input type="checkbox" id="seen"><span id="only"></span></label><label><input type="checkbox" id="truth"><span id="overlay"></span></label><label><span id="rotate"></span><input type="range" min="-180" max="180" value="108" id="yaw" aria-label="Yaw"></label></div>
+</article>
+<aside>
+<div><div class="line"><h2 id="order"></h2><span class="tag" id="count"></span></div><div id="ports"></div><small id="agree"></small></div>
+<div><h2 id="check"></h2><table id="log"></table><small id="desc"></small></div>
+<div id="score"></div>
+</aside>
+</main>
+<div class="summary" id="summary"></div><footer id="notes"></footer>
+<script>
+const records=/*DATA*/;
+const $=id=>document.getElementById(id),put=(i,s)=>$(i).textContent=s;
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh");
+let method="active",row,d,order,angle,hull,playing=false,origin;
+const t=(z,e)=>zh?z:e;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,s)=>a.map(v=>v*s),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const norm=a=>Math.hypot(...a),unit=a=>mul(a,1/norm(a)),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+function rotate(p,w,a){
+ const h=unit(w),s=a*norm(w);
+ return add(add(mul(p,Math.cos(s)),mul(cross(h,p),Math.sin(s))),mul(h,dot(h,p)*(1-Math.cos(s))));
+}
+function pose(i,truth){
+ const q=d.q[i],seq=truth?row.truth:order;
+ const w=truth?seq.map(m=>row.axes[m]):d.w;
+ const c=truth?seq.map(m=>row.origin[m]):w.map((a,k)=>mul(cross(a,d.v[k]),1/dot(a,a)));
+ // Display a point on each infinite home line near a common interpolating guide.
+ const joints=c.map((a,k)=>{
+    const h=unit(w[k]);
+    let point=add(a,mul(h,dot(sub(mul(d.home,k/w.length),a),h))),dir=h;
+    for(let j=k-1;j>=0;--j){
+        point=add(c[j],rotate(sub(point,c[j]),w[j],q[seq[j]]));
+        dir=rotate(dir,w[j],q[seq[j]]);
+    }
+    return {point,dir};
+ });
+ return joints;
+}
+const canvas=$("fig"),ctx=canvas.getContext("2d");
+ctx.scale(2,2);
+function draw(){
+ const i=+$("time").value;
+ put("clock",(i*.02).toFixed(2)+" / "+d.seconds.toFixed(2)+" s");
+ ctx.clearRect(0,0,750,413);
+ const a=+$("yaw").value*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+ const point=([x,y,z])=>[ca*x-sa*y,.39*(sa*x+ca*y)-.92*z];
+ const joints=pose(i,false), list=hull;
+ const projected=list.map(point),bounds=[0,1].map(j=>[Math.min(...projected.map(p=>p[j])),Math.max(...projected.map(p=>p[j]))]);
+ const S=Math.min(565/(bounds[0][1]-bounds[0][0]+.18),303/(bounds[1][1]-bounds[1][0]+.18));
+ const proj=x=>point(x).map((v,j)=>(v-(bounds[j][0]+bounds[j][1])/2)*S+[370,211][j]);
+ function path(arr,color,width,dash=[]){
+    ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;
+    arr.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([]);
+ }
+ function circ(p,r,color){ctx.beginPath();ctx.fillStyle=color;ctx.arc(...p,r,0,Math.PI*2);ctx.fill()}
+ function txt(p,s,color,size=14){ctx.fillStyle=color;ctx.font="600 "+size+"px system-ui";ctx.fillText(s,...p)}
+ for(let j=-22;j<=22;j++){
+    path([proj([j*.15,-3.3,0]),proj([j*.15,3.3,0])],"#88b6cb1f",1);
+    path([proj([-3.3,j*.15,0]),proj([3.3,j*.15,0])],"#88b6cb1f",1);
+ }
+ const tip=d.tip.map(proj);
+ path(tip.slice(0,i+1),"#62edd98c",1.5);
+ for(let j=0;j<=i;j+=2)circ(tip[j],1.75,"#7dffe3");
+ if(!$("seen").checked){
+    const bones=[...joints.map(v=>proj(v.point)),tip[i]];
+    ctx.lineJoin="round";ctx.lineCap="round";
+    path(bones,"#020e1eaa",14);path(bones,"#5179a5",10);path(bones,"#99bfe0",4);
+    function pins(parts,truth){
+      parts.forEach(({point:p,dir:h},k)=>{
+        let x=proj(add(p,mul(h,-.09))),y=proj(add(p,mul(h,.09))),c=proj(p);
+        path([x,y],truth?"#ff906a":"#f7c666",truth?2.7:4,truth?[5,5]:[]);
+        if(truth)return;
+        circ(c,9,"#192d42");circ(c,6,"#ffce74");circ(c,2,"#172c43");
+      });
+    }
+    pins(joints,false);if($("truth").checked)pins(pose(i,true),true);
+ }
+ circ(tip[i],14,"#39efc649");circ(tip[i],7,"#67f6d1");circ(tip[i],3,"#f1ffee");
+ txt([20,28],t("●  单点实测轨迹","●  Measured point"),"#70f3d4",16);
+ if(!$("seen").checked)txt([215,28],t("━  估计轴线","━  Estimated axes"),"#ffce74",16);
+ if($("truth").checked&&!$("seen").checked)txt([425,28],t("┅  真值","┅  True axes"),"#ff926b",16);
+ txt([20,394],t("模拟观测 · 50 Hz","SIMULATED DATA · 50 Hz"),"#aac6e5",14);
+ txt([546,394],t("拖动视角 ↔","Drag to rotate ↔"),"#aac6e5",14);
+}
+function gate(d){return d.ready?t("放行","Ready"):t("等待","Wait")}
+function render(reset=false){
+ row=records[+$("trial").value];d=row[method]==="active"?row.active:row[method];order=d.attempts.at(-1).order;
+ hull=d.tip.slice();for(let i=0;i<d.q.length;i+=5)hull.push(...pose(i,false).map(v=>v.point));
+ $("time").max=d.q.length-1;if(reset)$("time").value=d.q.length-1;
+ document.documentElement.lang=zh?"zh":"en";
+ put("lang",t("English","中文"));put("study",t("研究说明 ↗","Study ↗"));
+ $("study").href="https://github.com/ArtificialZeng/KineTape/"+t("blob/main/docs/fingertip.zh-CN.md","tree/main/fingertip");
+ put("title",t("只看一个点，能认出自己的手臂吗？","Can one moving point reveal the arm?"));
+ put("sub",t("打乱电机顺序，隐藏所有连杆。机械臂只能跟踪托盘中心，结合关节读数推断结构。装货后关闭视觉。","All links hidden, motor ports shuffled. Track the tray center alongside joint readings, then carry a free box without vision."));
+ $("methods").replaceChildren();
+ for(const [key,label] of [["short",t("立即执行","Short")],["active",t("主动选择","Active")],["matched",t("等时对照","Time matched")]]){
+    const btn=document.createElement("button");btn.textContent=label;btn.setAttribute("aria-pressed",key===method);btn.onclick=()=>{stop();method=key;render(true)};$("methods").append(btn);
+ }
+ put("example",t("查看大偏差","Large miss"));put("refusal",t("查看拒答","Refusal"));
+ put("only",t("只看传感器","Point only"));put("overlay",t("叠加真值","True axes"));put("rotate",t("视角","View"));
+ put("play",playing?t("暂停","Pause"):t("播放","Play"));
+ put("order",t("推断的电机顺序","Inferred port order"));put("count",d.q.length+t(" 帧"," frames"));put("ports",order.join(" → "));
+ put("agree",t("从基座到末端 · 真值 ","Base to tip · true ")+row.truth.join(" → "));
+ put("check",t("何时停止辨识？","When to stop sensing?"));
+ $("log").innerHTML="<tr>"+[t("秒","Time"),t("点误差","Fit"),t("任务敏感度","Sensitivity"),t("判断","Gate")].map(v=>"<th>"+v+"</th>").join("")+"</tr>"+d.attempts.map((z,k)=>'<tr><td>'+(2.2+1.4*k).toFixed(1)+'</td><td>'+Math.round(z.tip*1e6)+'</td><td>'+Math.round(z.risk*1e6)+'</td><td class="'+(z.ready?'ok':'bad')+'">'+gate(z)+'</td></tr>').join("");
+ put("desc",t("两列误差量均为微米。只有主动组按判断停止。","Fit and sensitivity in µm. Only Active obeys the gate."));
+ const stat=(s,v,c="")=>'<div class="stat"><small>'+s+'</small><strong class="'+c+'">'+v+'</strong></div>';
+ $("score").innerHTML=stat(t("估重 / 真值","Mass / label"),(1000*d.estimate).toFixed(1)+" / "+(1000*row.mass).toFixed(1)+" g")+stat(d.refused?t("强制执行偏差","Forced error"):t("送达最大偏差","Peak delivery error"),d.error==null?t("姿态越界","Limit"):(d.error*1000).toFixed(2)+" mm")+stat(t("任务结果","Result"),d.refused?t("拒答","Declined"):d.passed?t("通过","Pass"):t("失败","Fail"),d.passed?"ok":"bad");
+ put("summary",t("21 个场景，三种策略均找对了全部关节顺序。立即执行通过 12 次，主动选择通过 17 次、拒答 4 次，等时对照通过 19 次。若在仿真中强制执行，主动组也能通过 19 次。","All methods recovered the order in 21/21 scenes. Short passed 12, Active passed 17 with 4 refusals, and the time-matched control passed 19. Forced launch gave Active 19 passes."));
+ put("notes",t("回放显示辨识阶段。金色轴线使用该组最终估计，蓝色连线仅示意关节顺序，不能恢复真实外壳。点击“只看传感器”可隐藏重建。装货后只靠关节读数，应对一次未知侧推。这里使用改造后的 MuJoCo 模型，计算耗时未计入仿真。","This replays identification using the final fit for each branch. Blue connections show order only. Housing shape and the original link endpoints are unknown. Hide the reconstruction with Point only. After loading the controller uses joint signals through one hidden push. Modified MuJoCo models, no compute delay."));
+ draw();
+}
+records.forEach((r,i)=>$("trial").add(new Option(r.seed+" · "+r.source.split("/").at(-1).replace(".xml",""),i)));
+function stop(){playing=false;put("play",t("播放","Play"))}
+function go(seed){stop();method="active";$("trial").value=records.findIndex(r=>r.seed===seed);render(true)}
+function tick(now){if(!playing)return;const i=Math.floor((now-origin)/20);$("time").value=i;draw();if(i>=d.q.length-1)stop();else requestAnimationFrame(tick)}
+$("play").onclick=()=>{if(playing)return stop();playing=true;let i=+$("time").value;if(i>=d.q.length-1)i=0;origin=performance.now()-i*20;put("play",t("暂停","Pause"));requestAnimationFrame(tick)};
+$("trial").onchange=()=>{stop();render(true)};$("time").oninput=()=>{stop();draw()};$("lang").onclick=()=>{zh=!zh;render()};
+$("example").onclick=()=>go(110023);$("refusal").onclick=()=>go(110008);
+for(const el of ["yaw","truth","seen"])$(el).oninput=draw;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);angle=[e.clientX,+$("yaw").value]};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){$("yaw").value=angle[1]+(e.clientX-angle[0])*.6;draw()}};
+go(110023);
+</script>
+</html>

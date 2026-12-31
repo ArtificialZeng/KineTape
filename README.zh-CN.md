@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 只看一个点，能认出自己的手臂吗？
+
+一个托盘中心点加关节读数，21 次仿真初次接触都排对了电机顺序。主动策略放行 17 次，全部完成，拒答 4 次。等时对照成功 19 次。另给出单点辨识的四阶边界和反例。
+
+[旋转视角回放](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh) · [中文说明](docs/fingertip.zh-CN.md) · [理论与反例](fingertip/THEORY.md) · [数据包](https://github.com/ArtificialZeng/KineTape/releases/tag/fingertip-1)
+
+[![一个点和推断的机械臂](docs/fingertip.png)](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh)
+
 ## 拿起物体的途中，何时知道它有多重？
 
 使用两条标定记录，在 32 条去重的 Franka 真机记录中，进度 55% 时质量平均绝对误差为 26.25 克。查看一次错误的提前判断，以及它后来怎样答对了另一个问题。离线回放，未下发控制指令。
