@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## How early can the arm tell?
+
+Two calibration lifts and 32 distinct Franka recordings. At 55% progress the mass estimate averaged 26.25 g absolute error. Inspect an early mistake and a later correct decision from the same signals. Offline replay of physical measurements.
+
+[Replay the lifts](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=en) · [Study](prefix/README.md) · [Derivation](prefix/METHOD.md) · [Data audit](prefix/sensitivity.json) · [中文](docs/prefix.zh-CN.md)
+
+[![An early mistake on a 300 g lift](docs/prefix.png)](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=en)
+
 ## A slip out of sight
 
 An unfamiliar arm carries a free box with only noisy joint measurements after loading. The monitor passed 62/63 simulated continuations. A retrospective last-clock correction passed 63/63. Inspect the measured paths, the one missed event and a short certificate of model failure.

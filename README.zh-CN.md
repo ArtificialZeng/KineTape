@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 拿起物体的途中，何时知道它有多重？
+
+使用两条标定记录，在 32 条去重的 Franka 真机记录中，进度 55% 时质量平均绝对误差为 26.25 克。查看一次错误的提前判断，以及它后来怎样答对了另一个问题。离线回放，未下发控制指令。
+
+[回放真机记录](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh) · [研究说明](docs/prefix.zh-CN.md) · [推导](prefix/METHOD.md) · [数据审计](prefix/sensitivity.json)
+
+[![300 克抓举中的提前误判](docs/prefix.png)](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh)
+
 ## 看不见的滑移
 
 陌生机械臂用带噪关节读数搬运托盘上的自由箱体。21 个场景各测三种受扰情况。持续检查通过 62/63，追加的最后时刻补偿通过 63/63。可以逐帧查看物体实际轨迹和唯一一次漏判。
