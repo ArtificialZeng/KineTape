@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 还在运动，就断开反馈
+
+机器人第一次接触陌生身体，运动中一次锁定最后 950 毫秒的全部指令。主组仿真 48 次通过，速度扰动组 6 次通过、10 次拒绝。另给出所述理想模型下确定完整逆动力学的十次测量上界与下界。
+
+[查看轨迹](https://artificialzeng.github.io/KineTape/results/glide.html?lang=zh) · [研究说明](docs/glide.zh-CN.md) · [数学证明](glide/THEORY.md) · [代码与数据](glide/README.md)
+
+[![还在运动，就断开反馈](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=zh)
+
 ## 三帧都看不全，机器人怎样找出自己的身体？
 
 每段连杆在任意两帧间只有两个共同点，三帧合起来就有全部 15 条点间距离。8 种改造的 MuJoCo Menagerie 机构共 32 个场景，精确读数下全部通过。加噪后 17 次完整通过，12 次拒绝，3 次受力误差超标。评分器静态放置后测试开环保持。

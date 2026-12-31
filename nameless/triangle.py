@@ -7,7 +7,7 @@ import numpy as np
 from stranger.sense import Frame, Limits, detect, norm
 
 
-def unique_cover(sets, n, message):
+def covers(sets, n, limit):
     by_node = [[] for _ in range(n)]
     for i, row in enumerate(sets):
         for v in row:
@@ -15,7 +15,7 @@ def unique_cover(sets, n, message):
     answers = []
 
     def search(remaining, solution):
-        if len(answers) >= 2:
+        if len(answers) >= limit:
             return
         if not remaining:
             answers.append(solution)
@@ -33,12 +33,17 @@ def unique_cover(sets, n, message):
             search(remaining.difference(sets[i]), [*solution, i])
 
     search(set(range(n)), [])
+    return answers
+
+
+def unique_cover(sets, n, message):
+    answers = covers(sets, n, 2)
     if len(answers) != 1:
         raise ValueError(message)
     return answers[0]
 
 
-def bars(clouds, n, rho):
+def bars(clouds, n, rho, joint=False):
     """Each observed point belongs to exactly one pairwise overlap."""
     k = 4 * n
     if any(len(c) != k for c in clouds):
@@ -58,26 +63,39 @@ def bars(clouds, n, rho):
             for r in idx[left[l] : right[l]]:
                 rows.append((i * k + a[l], i * k + b[l], j * k + a[r], j * k + b[r]))
                 which.append(h)
-    solutions = unique_cover(rows, 3 * k, "ambiguous bar partition")
+    if joint:
+        # Retain the union of the small complete partitions. Assembly will
+        # cover the original observations, so no premature choice is needed.
+        possible = covers(rows, 3 * k, 33)
+        if not possible or len(possible) > 32:
+            raise ValueError("bar search budget")
+        solutions = sorted({i for sol in possible for i in sol})
+    else:
+        solutions = unique_cover(rows, 3 * k, "ambiguous bar partition")
     groups = [[] for _ in pairs]
     for s in solutions:
         groups[which[s]].append(np.array(rows[s]).reshape(2, 2) % k)
+    if joint:
+        if any(len(g) > 2 * n or not g for g in groups):
+            raise ValueError("bar candidate budget")
+        return [np.asarray(g) for g in groups]
     if not all(len(g) == n for g in groups):
         raise ValueError("missing bar")
     return np.array(groups)
 
 
-def assemble(clouds, n, rho):
-    matches = bars(clouds, n, rho)
+def assemble(clouds, n, rho, *, screen=None):
+    joint = screen is not None
+    matches = bars(clouds, n, rho, joint)
     # A and B occur at home. A and C occur in view 1. B and C occur in view 2.
     # Each later copy is unoriented, so there are eight possible endpoint flips.
     candidates = np.array(
-        list(product(range(n), range(n), range(n), range(2), range(2), range(2)))
+        list(product(*(range(len(g)) for g in matches), range(2), range(2), range(2)))
     )
     i, j, k, fa, fb, fc = candidates.T
 
     def pair(g, ids, flip):
-        z = matches[g, ids]
+        z = matches[g][ids]
         return z[:, 0], np.where(flip[:, None] > 0, z[:, 1, ::-1], z[:, 1])
 
     a, a1 = pair(0, i, fa)
@@ -100,8 +118,29 @@ def assemble(clouds, n, rho):
     maxerr = 4 * rho * (2 * np.sqrt(D) + 4 * rho)
     tol = 0.5 * np.linalg.norm(maxerr, axis=(1, 2)) + 1e-11
     keep = np.flatnonzero(rem <= tol)
-    rows = [(i[s], n + j[s], 2 * n + k[s]) for s in keep]
-    solution = keep[unique_cover(rows, 3 * n, "ambiguous rigid closure")]
+    if joint:
+        keep = np.array(
+            [
+                s
+                for s in keep
+                if all(len(set(ix[s])) == 4 for ix in indices)
+                and screen(
+                    gram[s],
+                    local,
+                    [x[ix[s]] for x, ix in zip(clouds, indices, strict=True)],
+                    rho,
+                )
+            ],
+            dtype=int,
+        )
+        rows = [
+            tuple(u + 4 * n * t for t, ix in enumerate(indices) for u in ix[s])
+            for s in keep
+        ]
+        solution = keep[unique_cover(rows, 12 * n, "ambiguous joint cover")]
+    else:
+        rows = [(i[s], n + j[s], 2 * n + k[s]) for s in keep]
+        solution = keep[unique_cover(rows, 3 * n, "ambiguous rigid closure")]
     view_ids = [z[solution] for z in indices]
     return gram[solution], view_ids, local, len(keep)
 
@@ -117,9 +156,9 @@ def align(x, y, proper):
     return r, b - r @ a
 
 
-def observe(clouds, coordinates, efforts, target, rho):
+def observe(clouds, coordinates, efforts, target, rho, *, screen=None):
     n = len(coordinates[0])
-    G, ids, local, kept = assemble(clouds, n, rho)
+    G, ids, local, kept = assemble(clouds, n, rho, screen=screen)
     w, V = np.linalg.eigh(G)
     points = V[:, :, 3:] * np.sqrt(np.maximum(0.0, w[:, None, 3:]))
     frames = [
