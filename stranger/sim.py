@@ -118,13 +118,17 @@ class Goal:
 
 
 class Bench:
+    factory = staticmethod(mount)
+
     def __init__(self, seed, n, shape, limits=None):
         self.limits = limits or Limits()
         self.seed = seed
         self.shape = shape
         self.n = n
         self.rng = np.random.default_rng(seed + 102044)
-        self.m, self.i, self.g, self.s, tips, target, self.truth = mount(seed, n, shape)
+        self.m, self.i, self.g, self.s, tips, target, self.truth = self.factory(
+            seed, n, shape
+        )
         # A separate configuration defines a reachable goal. No controls or data
         # from the goal generator reach the policy.
         self.audit = mj.MjData(self.m)
