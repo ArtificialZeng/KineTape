@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Fulcrum</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto 60px;width:min(1160px,94%);background:#f5f4ef;color:#142939;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line,.player,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}header{padding:16px 0;border-bottom:1px solid #c5d1d0;font-size:14px}header b,label,.tag{font:700 14px ui-monospace,monospace;letter-spacing:1px}a{color:#026955;font-weight:600;text-underline-offset:4px}h1{font-size:clamp(30px,4.2vw,50px);line-height:1.22;letter-spacing:-.04em;margin:24px 0 8px}
+h2{font-size:19px;margin:0}p{margin:4px 0 16px;color:#445867}button,select{cursor:pointer;padding:8px 13px;font:600 14px system-ui;color:inherit;border:1px solid #bbc9c7;border-radius:9px;background:transparent}button:hover{border-color:#099c82}button.active{background:#113846;border-color:#113846;color:white}button:disabled{opacity:.48;cursor:default}
+nav,.row{gap:6px;justify-content:flex-start}main{display:grid;grid-template-columns:1fr 1.05fr;gap:15px;margin:16px 0}
+article{background:white;padding:21px;border:1px solid #d2dddb;border-radius:18px;min-width:0}
+.night{display:flex;flex-direction:column;background:#102636;color:#edfff9;border:0}.night button{border-color:#758e99}.night p{color:#bdd5df;margin:12px 0 0;font-size:14px}
+canvas{display:block;width:100%}#dial{margin:auto 0}input{accent-color:#2ac19b;flex:1;min-width:65px}
+strong{color:#00765d}.night strong{color:#7de6c1}#note{margin:12px 0 0;padding:12px;background:#eaf6f0;border-radius:9px;color:#14594c;font-size:14px}#note.bad{background:#fff0dc;color:#844522}
+#ports{font-size:14px;margin:13px 0}.port{display:grid;grid-template-columns:44px 1fr 1.45fr .9fr;align-items:center;min-height:39px;border-bottom:1px solid #e4e9e8;gap:8px;text-align:right}.port span:first-child{text-align:left}.port.top{font-size:13px;color:#59717c}.axis{position:relative;background:#edf2f1;height:14px;border-radius:3px}.axis:before{content:"";position:absolute;left:50%;top:-3px;height:20px;border-left:1px solid #68818e}.axis i,.axis b{position:absolute;top:0;height:100%;border-radius:3px}.axis b{top:-3px;width:3px;height:20px;background:#182d42}
+#key{font-size:13px;color:#455d69}#foot{font-size:14px;margin:14px 0 20px}.metric{margin:8px 0;font-size:15px}
+aside{padding:16px 22px;border-radius:14px;background:#e5eceb;margin-bottom:13px}aside p{margin:8px 0 0;font-size:14px}footer{font-size:14px}
+@media(max-width:860px){main{grid-template-columns:1fr}article{padding:15px}nav,.row,header{gap:6px}button,select{font-size:13px;padding:7px 8px}.port{grid-template-columns:32px .96fr 1.22fr .88fr;gap:5px}.port.top{font-size:11px}.metric{font-size:14px}.line{gap:6px}#key{font-size:12px}}
+</style>
+<header><b>KINETAPE　/　FULCRUM</b><div class="line"><a id="study"></a><button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="line"><nav id="choices"></nav><div class="row"><label for="trial">ID</label><select id="trial"></select></div></div>
+<main>
+<article class="night">
+<div class="line"><h2 id="live"></h2><strong id="angle"></strong></div>
+<canvas width="1000" height="668" id="dial" aria-label="Measured cargo trajectory and planned tilt axis"></canvas>
+<div class="player"><button id="play"></button><input type="range" min="0" max="190" id="time" value="190" aria-label="Time in transfer"><span id="clock"></span></div>
+<p id="caption"></p>
+</article>
+<article>
+<div class="line"><h2 id="title2"></h2><span class="tag" id="count"></span></div>
+<div id="ports"></div><div id="key"></div>
+<div class="line metric"><span id="mass"></span><strong id="drift"></strong></div>
+<div class="line metric"><span id="decision"></span><strong id="radius"></strong></div>
+<div class="line metric"><span id="out"></span><strong id="error"></strong></div>
+<p id="note"></p>
+</article>
+</main>
+<div class="row" id="methods"></div><p id="foot"></p>
+<aside>
+<div class="line"><b id="what"></b><div class="player"><input id="turn" type="range" min="21.7" max="35.6" step=".1" value="27" aria-label="Hypothetical turn"><strong id="newturn"></strong></div></div>
+<p id="answer"></p>
+</aside>
+<footer><span id="chain"></span><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/fulcrum-1" id="packets"></a></footer>
+<script>
+const data=/*DATA*/;
+const $=k=>document.getElementById(k),say=(k,t)=>$(k).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),idx=0,key='aligned',timer=null;
+const tr=(a,b)=>zh?a:b,deg=r=>(r*180/Math.PI).toFixed(2)+'°',fmt=(x,n=3)=>x==null?'—':x.toFixed(n),sg=x=>x==null?'—':Math.abs(x)<1e-8?'0':(x>0?'+':'')+x.toFixed(3);
+const mint='#69f0c4',gold='#ffb468',ice='#bcd6e1',coral='#f28367';
+function dial(d,b){
+ const g=$('dial').getContext('2d'),i=+$('time').value,reads=b.reads,n=reads.length;
+ const line=(x,y,u,v,c,w=3)=>{g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const ring=(r,c,w=2)=>{g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const text=(x,y,t,c=ice,size=24,align='left')=>{g.fillStyle=c;g.font='600 '+size+'px system-ui,sans-serif';g.textAlign=align;g.fillText(t,x,y)};
+ g.clearRect(0,0,1000,668);
+ say('play',timer?tr('暂停','Pause'):tr('播放','Play'));$('time').disabled=$('play').disabled=!b.trace;
+ say('clock',b.trace?(i*.02).toFixed(2)+' s':'—');
+ say('angle',b.trace?deg(b.trace[i][2])+' / '+deg(d.turn):tr('未执行','Withheld'));
+ let [x0,y0]=b.trace?b.trace[0]:d.local,k=218/Math.hypot(x0,y0);
+ // Top view in the flange frame. The plan overlay uses reconstructed load coordinates.
+ g.save();g.translate(500,330);
+ for(let r of [66,130,218,284])ring(r,'#2f4c60',2);
+ for(let j=0;j<120;j++){let a=j*Math.PI/60,m=j%10===0?271:280;line(m*Math.cos(a),m*Math.sin(a),288*Math.cos(a),288*Math.sin(a),'#517585',2)}
+ let phi=Math.atan2(y0,x0),aim=phi+d.turn;
+ const box=(x,y,a,color,fill)=>{g.save();g.translate(k*x,-k*y);g.rotate(-a);g.strokeStyle=color;g.lineWidth=4;
+ if(fill){g.fillStyle=color;g.fillRect(-42,-30,84,60)}else g.strokeRect(-42,-30,84,60);
+ line(-23,0,23,0,fill?'#14394a':color,5);line(24,0,10,-12,fill?'#14394a':color,5);line(24,0,10,12,fill?'#14394a':color,5);g.restore()};
+ g.setLineDash([9,9]);line(0,0,218*Math.cos(aim),-218*Math.sin(aim),gold);g.setLineDash([]);
+ box(218*Math.cos(aim)/k,218*Math.sin(aim)/k,d.turn,gold,false);
+ line(0,0,x0*k,-y0*k,'#6790a4',4);g.save();g.translate(x0*k,-y0*k);ring(10,ice,4);g.restore();
+ for(let j=0;j<n;j++){
+    let [u,v]=reads[j].up,angle=-Math.atan2(v,u),length=144+Math.hypot(u,v)*460;
+    g.save();g.rotate(angle);let c=j?coral:'#76bafc';line(0,0,length,0,c,4);line(length,0,length-19,10,c,5);line(length,0,length-19,-10,c,5);
+    g.translate(length+26,0);g.rotate(-angle);text(0,10,String(j+1),c,26,'center');g.restore()
+ }
+ if(b.trace){
+    for(let j=1;j<=i;j++)line(k*b.trace[j-1][0],-k*b.trace[j-1][1],k*b.trace[j][0],-k*b.trace[j][1],mint,7);
+    let [x,y,a]=b.trace[i];line(0,0,k*x,-k*y,mint,3);box(x,y,a,mint,true)
+ }
+ ring(15,'#a4daca',5);g.restore();
+ text(6,43,tr('■ 载荷','■ Load'),mint);text(6,83,tr('□ 目标','□ Target'),gold);
+ text(990,43,tr('① 倾斜方向','① Tilt plan'),'#76bafc',24,'right');
+ if(n>1)text(990,83,tr('② 反向测量','② Reverse'),coral,24,'right');
+ text(4,643,tr('偏心距 ','Offset ')+(1000*Math.hypot(x0,y0)).toFixed(1)+' mm');
+ text(990,643,b.trace?tr('相对法兰角','Flange frame'):tr('计划示意','Plan only'),ice,24,'right')
+}
+function hypothetical(){
+ let d=data[idx],b=d.modes[key],beta=+$('turn').value;
+ say('newturn',beta.toFixed(1)+'°');
+ let rr=b.reads.map(q=>q.best==null?null:q.best*beta*Math.PI/(180*Math.abs(d.turn)));
+ let pass=rr.findIndex(x=>x!=null&&x<=.024);
+ let label=pass<0?tr('现有读数不足','Insufficient'):tr('第 '+(pass+1)+' 次已足够','Enough at reading '+(pass+1));
+ say('answer',label+' · '+tr('最小条件误差半径 ','Minimum conditional radius ')+rr.map(x=>x==null?'—':fmt(x*1000,2)).join(' → ')+tr(' mrad，阈值 24。固定已有读数，只改变目标角度。未重新运行物理仿真。',' mrad, limit 24. Readings held fixed. Only the goal angle changes. No new simulation.'))
+}
+function render(){
+ let d=data[idx],b=d.modes[key],t=b.reads.at(-1),gain=b.gain||t.gain,n=b.reads.length;
+ document.documentElement.lang=zh?'zh':'en';say('lang',zh?'English':'中文');say('study',tr('研究说明','Study'));
+ $('study').href=zh?'https://github.com/ArtificialZeng/KineTape/blob/main/docs/fulcrum.zh-CN.md':'https://github.com/ArtificialZeng/KineTape/tree/main/fulcrum';
+ say('title',tr('转动之前，先让重力找出传动轴','Let gravity reveal the drives before turning'));
+ say('intro',tr('托盘倾斜时，偏心载荷给每根传动轴留下不同的力矩信号。35 具陌生仿真身体，15 具存在多轴传动，15 具全部通过。','Tilting an eccentric load reveals which shafts turn it. The arm passed all 15 multi-drive cases among 35 simulated first encounters.'));
+ say('live',tr('实际转角 / 目标','Actual / target'));say('title2',tr('从承重力矩推断传动比','Transmission from holding effort'));
+ say('count',d.n+tr(' 个端口',' PORTS'));say('caption',tr('俯视回放。方块表示相对转角，箭头标出计划倾斜方向。控制器看不到箱子。','Top view. The box shows relative rotation. Numbered arrows show planned inclinations. The controller cannot see the box.'));
+ $('choices').innerHTML=[[116020,tr('五轴联动','Five drives')],[116004,tr('方向的影响','Tilt direction')],[116034,tr('再测一次','Second reading')],[116032,tr('认错关节','Wrong order')]].map(([id,s])=>'<button data-id="'+id+'" class="'+(id===d.seed?'active':'')+'">'+s+'</button>').join('');
+ $('methods').innerHTML=['aligned','fixed','early'].map((k,i)=>'<button class="'+(k===key?'active':'')+'" data-key="'+k+'">'+[tr('按载荷选方向','Load aligned'),tr('固定方向','Fixed direction'),tr('首次就执行','Commit early')][i]+'　'+data.filter(v=>v.modes[k].success).length+'/35</button>').join('');
+ $('ports').innerHTML='<div class="port top"><span>'+tr('端口','Port')+'</span><span>'+tr('力矩差 ×10³','Δ effort ×10³')+'</span><span>'+tr('估计传动比','Est. gain')+'</span><span>'+tr('动作','Command')+'</span></div>'+d.off.map((p,j)=>{
+ let v=gain?.[j],x=40*(v||0),a=40*d.true[j];
+ return '<div class="port"><span>P'+p+'</span><span>'+fmt(t.y[j]*1000,2)+'</span><div class="axis" title="'+sg(v)+' / '+sg(d.true[j])+'"><i style="background:'+(x<0?'#df734a':'#099d79')+';left:'+(50+Math.min(0,x))+'%;width:'+Math.abs(x)+'%"></i><b style="left:'+(50+a)+'%"></b></div><span>'+sg(b.command?.[j])+'</span></div>'}).join('');
+ say('key',tr('左橙为负，右绿为正，黑线为仿真真值。指向色条查看数值。','Orange is negative, green is positive. Black marks truth. Hover for values.'));
+ say('mass',tr('估计质量 ','Est. mass ')+fmt(d.estimate)+' kg');
+ say('drift',tr('轴最大偏移 ','Max drift ')+fmt(t.drift*1e6,1)+' ×10⁻⁶');
+ say('decision',tr(n+' 次测量 · 误差半径',n+' reading'+(n>1?'s':'')+' · radius'));
+ say('radius',b.radius!=null?fmt(b.radius*1000,2)+' / 24 mrad':b.command?tr('跳过判断','Bypassed'):tr('最低 ','Min ')+fmt(t.best*1000,2)+' / 24 mrad');
+ say('out',tr('保持期最大角误差','Peak hold error'));say('error',b.trace?deg(b.yaw_error):tr('拒绝转动','Declined'));
+ $('note').className=b.success?'':'bad';
+ let msg=b.success?tr('通过。','Pass. '):tr('未通过。','Failed. ');
+ msg+=b.failure?tr('测量仍不足以把角误差限制在预算内。','The uncertainty still exceeds the angle budget. '):tr('识别出 '+gain.filter(Boolean).length+' 根传动轴，搬运达标。','Identified '+gain.filter(Boolean).length+' active drives. Physical task passed. ');
+ if(d.seed===116032)msg+=tr('前两根关节顺序认反。切换到首次执行查看结果。','First two carrier joints reversed. Compare early commitment.');
+ if(!b.covered.every(Boolean))msg+=tr('首次读数超出模型假设。','First reading outside the assumed envelope.');
+ say('note',msg);say('foot',tr('严格计分同时要求关节顺序、参数与搬运达标。首次就执行完成 35 次搬运，其中一次认错关节。三组共用同一次接货。','Full credit requires the joint order, parameters and delivery. Committing early delivered 35 loads with one wrong chain. Policies share the same pickup.'));
+ say('what',tr('同一组读数，能支持更大的转角吗？','Would these readings support a bigger turn?'));
+ say('chain',tr('推断顺序 ','Inferred ')+d.order.join(' → ')+tr('　实际 ','　True ')+d.path.join(' → '));
+ say('packets',tr('测量数据与源码','Measurements and code'));dial(d,b);hypothetical()
+}
+function stop(){clearInterval(timer);timer=null}
+function choose(id,k='aligned'){stop();idx=data.findIndex(d=>d.seed===+id);key=k;$('trial').value=id;$('time').value=190;$('turn').value=Math.abs(data[idx].turn)*180/Math.PI;render()}
+$('trial').innerHTML=data.map(d=>'<option>'+d.seed+'</option>').join('');
+$('choices').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
+$('methods').onclick=e=>{if(e.target.dataset.key)choose(data[idx].seed,e.target.dataset.key)};
+$('trial').onchange=e=>choose(e.target.value);$('turn').oninput=hypothetical;$('lang').onclick=()=>{zh=!zh;render()};
+$('time').oninput=()=>{stop();dial(data[idx],data[idx].modes[key])};
+$('play').onclick=()=>{if(timer)stop();else{if(+$('time').value===190)$('time').value=0;timer=setInterval(()=>{if(+$('time').value>=189)stop();$('time').value=+$('time').value+1;dial(data[idx],data[idx].modes[key])},20)}dial(data[idx],data[idx].modes[key])};
+choose(116020);
+</script>
+</html>

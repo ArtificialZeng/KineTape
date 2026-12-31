@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 转动之前，先让重力找出传动轴
+
+机器人把手中的箱子稍稍倾斜，同时辨认多根轴的作用。35 具仿真身体中，按载荷选方向通过 34 例，包含全部 15 例多轴传动。方向固定通过 29 例。选好方向后首次就执行，35 次搬运全部达标，其中一次认错关节顺序。
+
+[改变任务转角](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh) · [研究说明](docs/fulcrum.zh-CN.md) · [数学推导](fulcrum/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/fulcrum-1) · [English](fulcrum/README.md)
+
+[![用重力同时识别五根传动轴](docs/fulcrum.png)](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh)
+
 ## 接到箱子后，才知道哪根轴在工作
 
 六个仿真世界空载时的 9,482 步读数完全相同。接货后，机器人借手中的箱子认出六种不同的传动关系。另测 35 具身体，三种方法各完成 30 次。切换策略比较动作量与测量次数。

@@ -1,0 +1,2218 @@
+{
+  "order": 34,
+  "ready": 35,
+  "pickup": 35,
+  "mass": 35,
+  "n": 35,
+  "multi": 15,
+  "loaded": 35,
+  "aligned": {
+    "support": 34,
+    "identified": 34,
+    "completed": 34,
+    "physical": 34,
+    "success": 34,
+    "reads": 45,
+    "radius_miss": 0,
+    "physical_miss": 0,
+    "outside": 0,
+    "accepted_outside": 0,
+    "multi_success": 15,
+    "first": 25,
+    "second": 10,
+    "gain_error": {
+      "n": 34,
+      "median": 0.005963649333410204,
+      "max": 0.03385437215356779
+    },
+    "yaw_error": {
+      "n": 34,
+      "median": 0.0028353052162528314,
+      "max": 0.01626922902035166
+    },
+    "dock_error": {
+      "n": 34,
+      "median": 5.8550300340854915e-05,
+      "max": 0.0001454441053298606
+    },
+    "position_error": {
+      "n": 34,
+      "median": 0.00016380436716927202,
+      "max": 0.0010959655311110425
+    },
+    "slip": {
+      "n": 34,
+      "median": 1.0667093387095594e-05,
+      "max": 0.00012963699725887512
+    },
+    "cost": {
+      "n": 34,
+      "median": 0.21778454492843335,
+      "max": 0.5768140117002225
+    },
+    "radius": {
+      "n": 34,
+      "median": 0.020648841122795927,
+      "max": 0.024000000000000004
+    },
+    "drift": {
+      "n": 35,
+      "median": 9.372497375592648e-06,
+      "max": 1.6445785564173088e-05
+    },
+    "first_signal": {
+      "n": 35,
+      "median": 0.03268500931506901,
+      "max": 0.06322496159225803
+    }
+  },
+  "fixed": {
+    "support": 29,
+    "identified": 29,
+    "completed": 29,
+    "physical": 29,
+    "success": 29,
+    "reads": 57,
+    "radius_miss": 0,
+    "physical_miss": 0,
+    "outside": 1,
+    "accepted_outside": 0,
+    "multi_success": 13,
+    "first": 13,
+    "second": 22,
+    "gain_error": {
+      "n": 29,
+      "median": 0.008198579095192171,
+      "max": 0.021323616218436148
+    },
+    "yaw_error": {
+      "n": 29,
+      "median": 0.0031844620571913618,
+      "max": 0.012365231647039066
+    },
+    "dock_error": {
+      "n": 29,
+      "median": 6.257249872874226e-05,
+      "max": 0.0001451023392275054
+    },
+    "position_error": {
+      "n": 29,
+      "median": 0.00021046110735187192,
+      "max": 0.0010907362416115222
+    },
+    "slip": {
+      "n": 29,
+      "median": 1.684989027350703e-05,
+      "max": 0.00015636182628453454
+    },
+    "cost": {
+      "n": 29,
+      "median": 0.21568259820333224,
+      "max": 0.5746017376841298
+    },
+    "radius": {
+      "n": 29,
+      "median": 0.019967475302731356,
+      "max": 0.024
+    },
+    "drift": {
+      "n": 35,
+      "median": 8.841243409357658e-06,
+      "max": 1.6454852763442274e-05
+    },
+    "first_signal": {
+      "n": 35,
+      "median": 0.025361409041333254,
+      "max": 0.0515637907392652
+    }
+  },
+  "early": {
+    "support": 35,
+    "identified": 35,
+    "completed": 35,
+    "physical": 35,
+    "success": 34,
+    "reads": 35,
+    "radius_miss": 0,
+    "physical_miss": 0,
+    "outside": 0,
+    "accepted_outside": 0,
+    "multi_success": 15,
+    "first": 34,
+    "second": 0,
+    "gain_error": {
+      "n": 35,
+      "median": 0.006638365837460025,
+      "max": 0.03385437215356779
+    },
+    "yaw_error": {
+      "n": 35,
+      "median": 0.0028914973435608116,
+      "max": 0.01626922902035166
+    },
+    "dock_error": {
+      "n": 35,
+      "median": 5.989100770032216e-05,
+      "max": 0.0006305254323861724
+    },
+    "position_error": {
+      "n": 35,
+      "median": 0.00016590378567259397,
+      "max": 0.0010959655311110425
+    },
+    "slip": {
+      "n": 35,
+      "median": 9.446897834886059e-06,
+      "max": 5.297291913020086e-05
+    },
+    "cost": {
+      "n": 35,
+      "median": 0.2213243804016379,
+      "max": 0.5774836155328283
+    },
+    "radius": {
+      "n": 25,
+      "median": 0.022427437124858195,
+      "max": 0.024000000000000004
+    },
+    "drift": {
+      "n": 35,
+      "median": 8.60464751534229e-06,
+      "max": 1.6445785564173088e-05
+    },
+    "first_signal": {
+      "n": 35,
+      "median": 0.03268500931506901,
+      "max": 0.06322496159225803
+    }
+  },
+  "results": [
+    {
+      "seed": 116000,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01041399749534444,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.005274887979110687,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008667555384798575,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.004426154063030929,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01041399749534444,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.005274887979110687,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116001,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004889477042783863,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0025170509464457202,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0034881203644403502,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.001894887577781501,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004889477042783863,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0025170509464457202,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116002,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00607922855463805,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.002886968673608936,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.005463935416718302,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0015359436420400718,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00607922855463805,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.002886968673608936,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116003,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.001556371617004615,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0010464260879474718,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0015610659446192443,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0010545738413783035,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.001556371617004615,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0010464260879474718,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116004,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004953622983992045,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0023128454369220064,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004953622983992045,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0023128454369220064,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116005,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0037350976252972234,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0019373663869164393,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002574900248360601,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0013611717714095417,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0037350976252972234,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0019373663869164393,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116006,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 3,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0058480701121823575,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.00110162307495415,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008198579095192171,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0018798640965931313,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0058480701121823575,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.00110162307495415,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116007,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.003942254272655044,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0014482711609964394,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.003942254272655044,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0014482711609964394,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116008,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0003660700904108971,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0005577507120791969,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0001268777404572763,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.00042702459939847337,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0006149908939053761,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0003538401654046286,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116009,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009545149417398369,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.005996760935544909,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.011478379289471263,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.007131407166657944,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009559056467793647,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.005653759066615915,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116010,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 3,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.013510644913119485,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.007503076252238006,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.014808910491575844,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.008198835250039505,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.013510644913119485,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.007503076252238006,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116011,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01769403597925634,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.008098619428340226,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01715053866310967,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.007746597396698474,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01769403597925634,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.008098619428340226,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116012,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009206419478080097,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004507206342477921,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008958328172981811,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004373788415070745,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009206419478080097,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004507206342477921,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116013,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0015591103407863738,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0009576213856164473,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00047421359375254823,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0002116622840575566,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116014,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0039919329277262605,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.002648350017542822,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0015258530261275105,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0012078026495164762,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.018415790964228407,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.011086089982644154,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116015,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0056559651323331295,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0030332344735883865,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.007871882285551246,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004061293327823234,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0056559651323331295,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0030332344735883865,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116016,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00036108575711490953,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.00018901113976443895,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00939094410053598,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.005934036865980152,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00036108575711490953,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.00018901113976443895,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116017,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.014504409436736032,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0054195716392616555,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.021323616218436148,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.008057976635752806,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.014504409436736032,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0054195716392616555,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116018,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00904276025670181,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.005501102636289001,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00904276025670181,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.005501102636289001,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116019,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002339222607396163,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.000992915193864241,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002339222607396163,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.000992915193864241,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116020,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 5,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008631807091917132,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0027160384224016454,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008634009940168275,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0027168124523304082,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008631807091917132,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0027160384224016454,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116021,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002410741241118952,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0017443639198250205,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004170986330624071,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0027976690300559603,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.008261675161240989,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004926483522254221,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116022,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.006411349904458907,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0038625813701603784,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.011692508800745571,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.006778369941939699,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00785777387555675,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004341942895170314,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116023,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.006638365837460025,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.002359976715559098,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.01190492578218183,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.003918610791386723,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.006638365837460025,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.002359976715559098,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116024,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.011580668576701814,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0031376808206033946,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.00588688895163747,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0028684182429902227,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.011580668576701814,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0031376808206033946,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116030,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0037878675445632837,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0021449228889385274,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0029421472945385663,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0016492898342903572,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0038619542035598364,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0016809216430733187,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116031,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.027362289774007786,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.012099581514442681,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.014424111205758927,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.006044022606212673,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.027362289774007786,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.012099581514442681,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116032,
+      "order": false,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "fixed": {
+        "success": false,
+        "physical": false,
+        "support": false,
+        "identified": false,
+        "gain_error": null,
+        "completed": false,
+        "failure": "angle unresolved",
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": null,
+        "radius_miss": null,
+        "physical_miss": null
+      },
+      "early": {
+        "success": false,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.004510926064361209,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.002686348025422558,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116033,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.03385437215356779,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.016268603484021482,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.011147237991575132,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          false,
+          true
+        ],
+        "ideal_error": 0.0049800629687053455,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.03385437215356779,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.016268603484021482,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116034,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009041275108590652,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.003542810190066026,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.009710730468025619,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.00382122999019463,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.03146404994075547,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.013460386367263377,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116035,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.010938255083209558,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004615410044300106,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0028583072311559876,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0007009452432559793,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.010938255083209558,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.004615410044300106,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116036,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 3,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.005563726663798452,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0013785075466646313,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.006256689293408169,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.001514391229336054,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.005563726663798452,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0013785075466646313,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116037,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.005221634549334109,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0031681156480966033,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.005339096834811929,
+        "completed": true,
+        "failure": null,
+        "reads": 2,
+        "covered": [
+          true,
+          true
+        ],
+        "ideal_error": 0.0032327445277571254,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0019914436106887035,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.001093116669283356,
+        "radius_miss": null,
+        "physical_miss": null
+      }
+    },
+    {
+      "seed": 116038,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 2,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002458426053709495,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0009701407418845065,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.0021335594447002837,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0008012226592443161,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.002458426053709495,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.0009701407418845065,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    },
+    {
+      "seed": 116039,
+      "order": true,
+      "ready": true,
+      "pickup": true,
+      "mass": true,
+      "drives": 1,
+      "failure": null,
+      "aligned": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.021311208877525134,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.012427252986714987,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "fixed": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.021201700874244667,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.012366587756429404,
+        "radius_miss": false,
+        "physical_miss": false
+      },
+      "early": {
+        "success": true,
+        "physical": true,
+        "support": true,
+        "identified": true,
+        "gain_error": 0.021311208877525134,
+        "completed": true,
+        "failure": null,
+        "reads": 1,
+        "covered": [
+          true
+        ],
+        "ideal_error": 0.012427252986714987,
+        "radius_miss": false,
+        "physical_miss": false
+      }
+    }
+  ]
+}
