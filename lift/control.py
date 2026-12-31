@@ -12,7 +12,7 @@ from transport.motion import Loaded, angular, fit
 from turn.control import log, unit
 
 
-def posture(b, tip, q, goal, target):
+def posture(b, tip, q, goal, target, *, retry=False):
     def residual(x):
         p, R, *_ = b.forward(x)
         return np.r_[p[tip] - goal, 0.23 * log(target.T @ R[tip]), 0.00002 * (x - q)]
@@ -20,6 +20,25 @@ def posture(b, tip, q, goal, target):
     res = least_squares(
         residual, q, bounds=(-0.87, 0.87), max_nfev=100, gtol=1.0e-12, ftol=1.0e-12
     )
+    if retry and max(abs(res.fun[:6])) > 0.0001:
+        seeds = [
+            np.zeros_like(q),
+            -q,
+            *np.random.default_rng(319).uniform(-0.65, 0.65, (8, len(q))),
+        ]
+        for start in seeds:
+            candidate = least_squares(
+                residual,
+                start,
+                bounds=(-0.87, 0.87),
+                max_nfev=100,
+                gtol=1e-12,
+                ftol=1e-12,
+            )
+            if candidate.cost < res.cost:
+                res = candidate
+            if max(abs(res.fun[:6])) <= 0.0001:
+                break
     if max(abs(res.fun[:6])) > 0.0001:
         raise ValueError("pose IK")
     return res.x
@@ -120,14 +139,16 @@ def mid(s, X, y):
 
 
 class Planner:
-    def __init__(self, p):
+    def __init__(self, p, *, robust=False):
+        self.robust = robust
+        self.adapted = False
         self.body, _, self.tip, _ = infer(p)
         self.theta = fit(self.body, p["measurements"])
         self.q = q = p["dock"]
         self.hold = p["hold"]
         self.goal = p["destination"]
         self.R = p["rotation"]
-        self.end = posture(self.body, self.tip, q, self.goal, self.R)
+        self.end = posture(self.body, self.tip, q, self.goal, self.R, retry=robust)
         Y = regressor(
             self.body,
             np.stack([q, q]),
@@ -171,6 +192,16 @@ class Planner:
             raise ValueError("collinear target")
         desire = np.linalg.pinv(W) @ (6 * unit(transverse))
         self.u2 = regressor(b, p, v, desire)[0] @ s.total
+        self.requested_peak = float(max(abs(self.u2)))
+        if self.robust and self.requested_peak > LIMIT:
+            # Keep the transverse objective, damping large joint accelerations.
+            self.adapted = True
+            axis = 6 * unit(transverse)
+            for d in (0.03, 0.10, 0.30, 1.0, 3.0):
+                desire = W.T @ np.linalg.solve(W @ W.T + d * d * np.eye(3), axis)
+                self.u2 = regressor(b, p, v, desire)[0] @ s.total
+                if max(abs(self.u2)) <= LIMIT:
+                    break
         return self.u2
 
     def identify(self, a):

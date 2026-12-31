@@ -56,11 +56,28 @@ def score(b, path, commands, orientation):
         return {"passed": False, "error": str(exc)}
 
 
-def trial(root, i, seed, *, sensitive=False):
+def trial(root, i, seed, *, sensitive=False, robust=False, prefix=None):
     rng = np.random.default_rng(seed * 77)
     b = Scene(root, i, seed, 0.0)
     R0 = b.d.xmat[b.bodies[-1]].reshape(3, 3).copy()
-    first, p = approach(root, i, seed, scene=b)
+    if prefix is None:
+        first, p = approach(root, i, seed, scene=b)
+    else:
+        # Replay only the continuation at the archived docking state.
+        with np.load(prefix, allow_pickle=False) as z:
+            p = {
+                k: z[k]
+                for k in (
+                    "goal",
+                    "measurements",
+                    "target",
+                    "cloud0",
+                    "cloud1",
+                    "cloud2",
+                )
+            }
+            b.pose(z["dock"], np.eye(3)[2])
+        first = {"name": str(i), "passed": True, "stop": "stored dock"}
     r = {
         "seed": seed,
         "model": first["name"],
@@ -94,7 +111,11 @@ def trial(root, i, seed, *, sensitive=False):
             ),
             mass=mass,
         )
-        planner = Planner(p)
+        if prefix is not None:
+            with np.load(prefix, allow_pickle=False) as z:
+                for key in ("dock", "destination", "rotation", "hold"):
+                    np.testing.assert_allclose(p[key], z[key], atol=1e-8)
+        planner = Planner(p, robust=robust)
         a1 = push(b, planner.first)
         p.update(a1=a1, u1=planner.first)
         path, commands, note = planner.after_one(a1)
@@ -148,6 +169,11 @@ def trial(root, i, seed, *, sensitive=False):
             }
             return r, p
         u2 = planner.second()
+        r.update(
+            requested=planner.requested_peak,
+            applied=float(max(abs(u2))),
+            adapted=planner.adapted,
+        )
         a2 = push(b, u2)
         p.update(a2=a2, u2=u2)
         r["reads"] = 2
@@ -181,13 +207,16 @@ def trial(root, i, seed, *, sensitive=False):
 
 if __name__ == "__main__":
     root, dest = map(Path, sys.argv[1:3])
-    sensitive = sys.argv[3:] == ["--pose"]
+    robust = sys.argv[3:] == ["--robust"]
+    sensitive = robust or sys.argv[3:] == ["--pose"]
     (dest / "packets").mkdir(parents=True, exist_ok=True)
     with (dest / "results.jsonl").open("w") as f:
         for i in [0, 1, 2, 3, 4, 6, 7]:
             for k in range(4):
-                seed = (106000 if sensitive else 105000) + 4 * i + k
-                r, p = trial(root, i, seed, sensitive=sensitive)
+                seed = (
+                    (107000 if robust else 106000 if sensitive else 105000) + 4 * i + k
+                )
+                r, p = trial(root, i, seed, sensitive=sensitive, robust=robust)
                 np.savez_compressed(dest / "packets" / str(seed), **p)
                 print(dump(r), file=f, flush=True)
                 print(
