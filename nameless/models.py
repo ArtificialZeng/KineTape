@@ -20,7 +20,7 @@ def check(name, content):
         raise ValueError(f"unexpected source {name}")
 
 
-def inertial(path, name):
+def inertial_tree(path, name):
     content = (path / name).read_bytes()
     check(name, content)
     root = ET.fromstring(content)
@@ -48,6 +48,11 @@ def inertial(path, name):
         for e in list(parent):
             if e.tag in remove or e.get("name", "").startswith("finger_joint"):
                 parent.remove(e)
+    return root
+
+
+def inertial(path, name):
+    root = inertial_tree(path, name)
     m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
     if m.nv != m.njnt or not np.all(m.jnt_type == mj.mjtJoint.mjJNT_HINGE):
         raise ValueError("expected independent hinges")
