@@ -50,7 +50,7 @@ def displacement(f0, f):
     return r, f.p - dot(r, f0.p)
 
 
-def detect(f0, history, lim):
+def detect(f0, history, lim, *, min_travel=0.005):
     """A candidate is rejected only if the measured projections rule it out."""
     n = len(f0.q)
     i, j = np.triu_indices(n + 1, 1)
@@ -71,7 +71,7 @@ def detect(f0, history, lim):
     radii = np.linalg.norm(bounds, axis=0)
     q = np.stack([f.q for f in history])
     speed = np.linalg.norm(q, axis=0)
-    if np.min(speed) < 0.005:
+    if np.min(speed) < min_travel:
         return None, {"reason": "small encoder travel"}
     # Fit each entire trajectory, one scalar input at a time.
     coef = np.einsum("spc,sm->mpc", logs, q) / speed[:, None, None] ** 2
