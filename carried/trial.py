@@ -110,19 +110,21 @@ def smooth(t):
     return t**3 * (10 + t * (-15 + 6 * t))
 
 
-def survey(m, d, old, meta, rng, record, ramp):
+def survey(
+    m, d, old, meta, rng, record, ramp, *, park=None, jump=WARM, correlated=False
+):
     n = len(old)
     P = design(meta["L"])
-    ref = H * P[:, 0]
+    ref = H * (np.ones(n) if park else P[:, 0])
     d.qpos[:n] = ref
     d.qpos[n + 2] = 0.021 + H - 2e-6
-    servo = split(meta, P[:, 0] == 1)
+    servo = split(meta, ref == H)
     meter = Meter(n, record)
     xbars = []
     ybars = []
     touch = []
     bad = 0
-    change_at = WARM
+    change_at = jump
 
     def regulate(goal):
         nonlocal ref
@@ -133,16 +135,27 @@ def survey(m, d, old, meta, rng, record, ramp):
         ref = goal
         return u
 
-    for _ in range(WARM):
+    for _ in range(jump):
         regulate(ref)
     base = m.jnt_stiffness[:n].copy(), m.tendon_stiffness.copy()
     after = change(m, old, rng)
+    if correlated:
+        m.jnt_stiffness[:n] = 1.37 * base[0]
+        after += np.diag(m.jnt_stiffness[:n] - after.sum(1))
     final = m.jnt_stiffness[:n].copy(), m.tendon_stiffness.copy()
     for j in range(1, ramp + 1):
         s = smooth(j / ramp)
         m.jnt_stiffness[:n] = (1 - s) * base[0] + s * final[0]
         m.tendon_stiffness[:] = (1 - s) * base[1] + s * final[1]
         regulate(ref)
+    if park is not None:
+        # Controller follows the same schedule without knowing the jump time.
+        for _ in range(360 - jump):
+            regulate(ref)
+        origin = ref
+        for j in range(1, MOVE + 1):
+            a = smooth(j / MOVE)
+            regulate((1 - a) * origin + a * H * P[:, 0])
     for k, mask in enumerate((P == 1).T):
         goal = H * P[:, k]
         if k:
@@ -188,6 +201,8 @@ def survey(m, d, old, meta, rng, record, ramp):
         max_edge_or_diag_error=float(abs(K - after).max()),
         changed_at=change_at * DT,
         scan_end=d.time,
+        lost_ticks=[k for k, row in enumerate(meter.rows, 1) if row[5] <= 0],
+        jump_min_N=min(row[5] for row in meter.rows[jump : jump + 30]),
     )
     return K, after, survey_metrics, meter.trace, X, Y
 
