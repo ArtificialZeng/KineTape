@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Torque-only discovery</title>
+<style>
+*{box-sizing:border-box}body{width:min(1190px,94%);margin:24px auto 70px;color:#152e3e;background:#f1f4f2;font:16px/1.5 -apple-system,system-ui,sans-serif}
+header,nav,.row,.group,.slider{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}.group{justify-content:flex-start}header{padding-bottom:16px;border-bottom:1px solid #b8cbc9}.mono,output{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.06em}
+button,select,a{font:inherit;font-size:14px;font-weight:540;cursor:pointer;border:1px solid #c4d3d3;border-radius:8px;padding:8px 12px;background:transparent;color:inherit;text-decoration:none}
+a{border:0;text-decoration:underline;text-underline-offset:4px}button:hover,select:hover,.on{border-color:#167f7a;background:#dbf7ec;color:#13584a}
+h1{font-size:clamp(30px,4vw,51px);letter-spacing:-.045em;line-height:1.15;margin:26px 0 14px}p{color:#496070;margin:6px 0 19px}main{display:grid;grid-template-columns:1.88fr 1fr;gap:16px;margin:16px 0}article{background:white;border-radius:17px;border:1px solid #d1dedf;padding:20px;min-width:0}.dark{background:#0d2235;color:#e3eeff;border:none}.dark p{color:#c3d2df}.muted,small{font-size:14px}h2{margin:0 0 12px;font-size:21px}canvas{width:100%;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}#panel{border-top:1px solid #335069;padding-top:12px;display:flex;justify-content:space-between;gap:9px;align-items:center}#panel b{color:#78f6d4;font-size:22px;white-space:nowrap}#results button{padding:8px 10px;display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:7px;text-align:left}
+#results b{font-family:ui-monospace,monospace;white-space:nowrap}#labels{color:#41617f;margin:6px 0 10px;font-size:14px}
+#why{padding:12px 14px;background:#f3f7f5;border-radius:10px;margin-top:15px;font-size:14px}#why.bad{background:#fff1e2;color:#8b471c}.strip{background:#f1f4f2;padding:16px 0;border-top:1px solid #c5d7d6}.slider input{flex:1;min-width:0;accent-color:#0b7f78}#path{max-width:480px;margin:0 auto}.rating{font-size:22px;color:#106b67;font-weight:650}#caption{margin:10px 0 0}#counts{margin:16px 0;border-top:1px solid #c5d7d6;padding-top:13px}#which{border-color:#5d798f;color:#d2edfb}#which:hover{color:#152e3e}
+@media(max-width:870px){main{grid-template-columns:1fr}article{padding:15px}.legend{gap:7px;font-size:12px}button,select{padding:7px;font-size:13px}#panel b{font-size:18px}.mono{font-size:12px}.row{gap:6px}header,nav,.group{gap:4px}a{padding:5px}.slider input{width:54%}}
+#depths{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}#depths div{flex:1 0 185px;background:#eef5f7;padding:10px 13px;border-radius:10px;font-size:14px}#depths b{display:block;font:600 17px/1.7 ui-monospace,monospace;color:#235077}#depths div:first-child{background:#dbf7ec}#explain{margin:0}#why{min-height:66px}
+</style>
+<header><b class="mono">KINETAPE　/　RIPPLE</b><div class="group"><a id="study"></a><button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav><div class="group"><select id="seed" aria-label="Scene"></select><button id="example"></button><button id="wrong"></button><button id="miss"></button><button id="fail"></button><button id="stop"></button></div><span class="mono" id="check"></span></nav>
+<main>
+<article class="dark">
+<div class="row"><b id="scheme"></b><button id="which"></button></div>
+<div class="legend"><span id="trunk" style="color:#9ac7fe"></span><span id="live" style="color:#79f8cf"></span><span id="held" style="color:#ffbe80"></span></div>
+<canvas id="graph" width="1440" height="674" aria-label="Measured tree, visible path and selected side motors"></canvas>
+<div id="panel"><span id="reading"></span><b id="jobs"></b></div>
+<p id="caption" class="muted"></p>
+</article>
+<article>
+<h2 id="heading"></h2><div id="results"></div><div id="labels"></div>
+<canvas id="path" width="750" height="277" aria-label="Measured horizontal distance to destination"></canvas>
+<div class="slider"><button id="play"></button><input type="range" id="time" min="0" max="101" value="101" aria-label="Transit clock"><output id="clock"></output></div>
+<div id="why"></div>
+</article>
+</main>
+<article id="signals">
+<div class="row"><h2 id="learn"></h2><span class="mono" id="elapsed"></span></div>
+<div id="depths"></div><p class="muted" id="explain"></p>
+</article>
+<div id="counts"  class="row"></div>
+<p id="scope" class="muted"></p>
+<script>
+const data=/*ROWS*/;
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),idx=32,key='cut',truth=false,playing;
+const tr=(a,b)=>zh?a:b,names=()=>({cut:tr('按分支位置','By attachment'),weak:tr('按耦合强弱','By strength'),random:tr('随机同数','Random subset'),all:tr('全部运动','Run all'),quiet:tr('全部保持','Hold all')});
+function label(g,x,y,s,c='#d8e8ef',size=26){g.fillStyle=c;g.font='580 '+size+'px system-ui,sans-serif';g.textAlign='center';g.fillText(s,x,y)}
+function line(g,pts,color,w=3){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=color;g.lineWidth=w;g.lineJoin='round';g.stroke()}
+function disk(g,x,y,r,c,fill=true,w=3){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=w;g.stroke()}}
+function graph(d,b){
+let g=$('graph').getContext('2d');g.clearRect(0,0,1440,674);
+let edges=truth?d.truth:d.parents,path=truth?d.path:d.order,active=b.mask,pts={},gap=1270/(path.length+1);
+pts[-1]=[74,326];path.forEach((p,i)=>pts[p]=[74+(i+1)*gap,326]);
+let side=edges.map((_,i)=>i).filter(i=>!path.includes(i)).sort((i,j)=>d.depth[d.off.indexOf(i)]-d.depth[d.off.indexOf(j)]||i-j);
+let levels=[[],[]],signs={};
+for(let i of side){let root=i;while(d.off.includes(edges[root]))root=edges[root];let k=signs[root]??(levels[0].length<=levels[1].length?0:1);signs[root]=k;levels[k].push(i)}
+for(let k of [0,1]){
+let list=levels[k],x0=list.length===1?Math.max(198,Math.min(1210,(d.depth[d.off.indexOf(list[0])]+1)*gap)):178;
+list.sort((a,b)=>{function rank(i){let val=0;while(d.off.includes(edges[i])){val++;i=edges[i]}return d.depth[d.off.indexOf(i)]*1000+i*10+val}return rank(a)-rank(b)});
+list.forEach((i,j)=>pts[i]=[x0+j*1060/Math.max(1,list.length-1),k?538:111]);
+}
+for(let x=0;x<1440;x+=38)for(let y=22;y<670;y+=38)disk(g,x,y,1.5,'#233e54');
+const mint='#77f2ce',blue='#96c5ff',orange='#ffbb77',tint=i=>path.includes(i)?blue:active.includes(i)?mint:orange;
+for(let i=0;i<edges.length;i++){
+let [a,h]=pts[edges[i]],[x,y]=pts[i],q=tint(i);
+if(d.truth[i]!==d.parents[i])q='#ff7b8a';
+if(h===y&&h!==326){let diff=Math.min(85,Math.abs(a-x)*.14);g.beginPath();g.moveTo(a,h);g.quadraticCurveTo((a+x)/2,h+(y<326?-1:1)*diff*2,x,y);g.strokeStyle=q;g.lineWidth=5;g.stroke()}
+else line(g,[[a,h],[x,y]],q,path.includes(i)?7:5)
+}
+let end=pts[path[path.length-1]][0];
+line(g,[[end,326],[1350,326]],blue,6);
+g.fillStyle='#96c5ff';g.fillRect(1293,319,114,16);g.fillStyle='#d5ebff';g.fillRect(1318,257,64,58);disk(g,1350,325,8,'#0d2235');
+label(g,1350,387,tr('托盘','Tray'));label(g,74,406,tr('基座','Base'));g.fillStyle='#a9c2cf';g.fillRect(47,300,54,52);
+for(let i=0;i<edges.length;i++){let [x,y]=pts[i],color=tint(i);disk(g,x,y,40,'#0d2235');disk(g,x,y,34,color,false,5);label(g,x,y+11,i,color,33);
+if(active.includes(i)){disk(g,x,y,45,mint,false,2);for(let dx of [-17,0,17])line(g,[[x+dx,y+62],[x+dx,y+76+10*Math.cos(dx/5)]],mint,7)}
+if(d.use.map(j=>d.ports[j]).includes(i))line(g,[[x-22,y+58],[x+22,y+58]],'#fff',6);
+}
+}
+function plot(d){
+let g=$('path').getContext('2d');g.clearRect(0,0,750,277);let x=+$('time').value;
+let norm=p=>Math.hypot(...p),a=d.branches[key].cargo,base=d.branches.quiet.cargo||a;
+say('clock',(x*.02+.005).toFixed(2)+' s');say('play',playing?tr('暂停','Pause'):tr('播放','Play'));if(!a){label(g,375,123,tr('未能生成可行的修正','Correction failed'),'#b15639');return}
+let max=Math.max(...a.map(norm),...base.map(norm),30),pt=(p,i)=>[55+6.5*i,235-norm(p)*182/max];
+for(let y of [53,144,235])line(g,[[55,y],[711,y]],'#dae2e6',2);
+label(g,125,32,Math.ceil(max)+' mm','#597184',23);
+for(let [t,c] of [[d.impact,'#d47d3a'],[1.51,'#7c91b2']])line(g,[[55+325*t,48],[55+325*t,235]],c,2.8);
+line(g,base.map(pt),'#a5b1c0',6);line(g,a.slice(0,x+1).map(pt),'#007e76',5);
+disk(g,...pt(a[x],x),8,'#007e76');label(g,95,266,'0 s','#597184',23);label(g,660,266,'2.02 s','#597184',23)
+}
+function head(){
+document.documentElement.lang=zh?'zh':'en';say('lang',tr('English','中文'));say('study',tr('实验与推导','Study'));$('study').href='https://github.com/ArtificialZeng/KineTape/'+tr('blob/main/docs/ripple.zh-CN.md','tree/main/ripple');
+say('title',tr('第一次伸手，能认出自己的身体吗？','Can a robot learn its body on its first reach?'));
+say('sub',tr('边接近取货点，边给电机施加短促的力矩变化。跟踪托盘上的一个点，结合电机读数决定哪些关节可以同时工作。','Brief torque changes during a reach reveal hidden connections. Change the active side motors and compare where a free box lands.'));
+$('seed').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d.seed+' · '+d.source.split('/').pop().split('.')[0]+'</option>').join('');
+say('example',tr('换一个电机','Switch one motor'));say('wrong',tr('认错仍送达','Wrong tree'));say('miss',tr('送偏','A miss'));say('stop',tr('树对了，任务拒绝','Correct tree, refusal'));say('fail',tr('求解失败','Solver failure'));
+say('trunk',tr('● 托盘路径','● Tray path'));say('live',tr('● 执行副任务','● Secondary job'));say('held',tr('● 保持位置','● Hold position'));
+say('heading',tr('最大送达误差','Peak delivery error'));say('labels',tr('点击上方策略切换 · 下图为箱子水平距离','Select a strategy above · Cargo XY distance below'));
+$('counts').innerHTML=Object.entries(names()).slice(0,4).map(([k,v],i)=>'<div>'+v+'　<span class="rating">'+[31,21,9,4][i]+' / 35</span></div>').join('');
+say('scope',tr('计入拒绝和失败。要求电机路径正确、接货及称重达标、送达及保持误差不超过 5 毫米，且至少一个副任务达标、所有指定副任务都达标。只有搬运任务时，侧枝全部保持也完成了 31 次。','Counts include refusals. Require correct path, pickup, mass, delivery within 5 mm throughout the hold, and successful tracking by all assigned secondary motors with at least one assigned. Holding all side joints also delivered 31 times.'));render()}
+function render(){
+let d=data[idx],b=d.branches[key];$('seed').value=idx;
+say('check',d.truth.length+tr(' 个电机　/　单点追踪',' PORTS　/　ONE POINT'));
+say('scheme',truth?tr('仿真真值 · 连接示意','True topology'):tr('机器人推断的连接 · 示意图','Inferred topology'));
+say('which',truth?tr('切回推断','Show inference'):tr('对照真值','Show truth'));
+say('reading',tr('白色短线标出参与估计的关节','White bars mark sensing joints'));say('jobs',!b?'—':b.mask.length+' / '+d.off.length+tr(' 路运动',' moving'));
+say('caption',tr('节点编号是打乱后的电机端口。仅画连接关系，不代表真实尺寸。灰线为全部保持时的距离，橙线和蓝线标记侧推与修正时刻。','Numbers are shuffled motor ports. Layout is schematic. Gray shows all held. Orange and blue mark the push and correction time.'));
+$('results').innerHTML=Object.entries(names()).map(([k,v])=>{let e=d.branches[k]?.error;return '<button data-k="'+k+'" class="'+(key===k?'on':'')+'"><span>'+v+'</span><b style="color:'+(e==null||e>.005?'#b24c26':'#057268')+'">'+(e==null?'×':(1000*e).toFixed(2)+' mm')+'</b></button>'}).join('');
+for(let btn of $('results').children)btn.onclick=()=>{stop();key=btn.dataset.k;render()};
+diagnostics(d,b)}
+function diagnostics(d,b){
+let aborted=!b;
+$('which').disabled=aborted;
+$('time').disabled=$('play').disabled=aborted;
+$('why').className=(!d.accepted||b.error==null||b.error>.005)?'bad':'';
+let outcome=aborted?tr('水平姿态求解失败，未进入搬运。','Level pose solver failed before pickup.'):d.seed===114032?tr('关节树正确，却漏掉了托盘路径末端的 0 号电机。模型未通过。上方仅为诊断。','Right tree, but the tray path missed port 0. Model refused. Diagnostics only.'):!d.accepted?tr('测量灵敏度不足，拒绝执行。上方仅为诊断。','Insufficient sensitivity. Refused. Diagnostics only.'):b.error==null?tr('修正失败。','Correction failed.'):!b.mask.length?tr('仅评估送达。','Delivery only.'):b.passed?tr('送达和所有指定副任务均达标。','Delivery and all secondary jobs passed.'):tr('未达到双任务标准。','Joint criterion failed.');
+if(d.seed===114017)outcome=tr('红线标出接错的 9 号电机。分工不变。','Port 9 attaches incorrectly in red. Same allocation. ')+outcome;
+if(d.seed===114037&&key==='cut')outcome+=tr(' 试试「按耦合强弱」，把 5 号换成 7 号。',' Try By strength to swap port 5 for 7.');
+say('why',outcome);
+if(aborted){
+say('scheme',tr('仿真真值 · 未完成建模','True topology · no final fit'));say('which','—');say('jobs','—');
+graph({...d,parents:d.truth,off:[],depth:[]},{mask:[]});
+$('path').getContext('2d').clearRect(0,0,750,277);say('clock','—');say('play',tr('播放','Play'))
+}else{graph(d,b);plot(d)}
+say('learn',tr('探索用了多久？','How long did discovery take?'));say('elapsed',d.seconds.toFixed(2)+' s　/　'+d.reach.length+tr(' 次检查',' CHECKS'));
+let cells=aborted?[[tr('初步路径','Initial path'),d.order]]:[[tr('隐藏电机编号','Hidden port IDs'),d.off],[tr('每 2.5 毫秒更新','2.5 ms signs'),d.depth],[tr('每 10 毫秒更新','10 ms signs'),d.slow],[tr('无附加扰动','No added torque'),d.plain]];
+$('depths').innerHTML=cells.map(([k,a])=>'<div>'+k+'<b>'+a.join('　')+'</b></div>').join('');
+say('explain',aborted?tr('前期探索结束，后续姿态求解失败。','The reach ended before the pose solver failed.'):tr('各列给出支路接入深度，0 表示基座。后两组仅重放相同参考动作，沿用主实验的任务路径。上方分工使用第一组结果。','Numbers give attachment depths, with 0 for the base. Controls replay the same references and reuse the primary task path. Only the fast probe drives the decisions above.')+' '+tr('附加力矩停止后还要继续拟合动力学。','Dynamics fitting continues after excitation ends.'))
+}
+function stop(){clearInterval(playing);playing=null}
+function select(seed){stop();truth=false;idx=data.findIndex(x=>x.seed===seed);key='cut';$('time').value=101;render()}
+$('lang').onclick=()=>{zh=!zh;head()};$('seed').onchange=e=>select(data[+e.target.value].seed);$('example').onclick=()=>select(114037);$('wrong').onclick=()=>select(114017);$('stop').onclick=()=>select(114032);$('miss').onclick=()=>select(114008);$('fail').onclick=()=>select(114022);$('which').onclick=()=>{truth=!truth;render()};$('play').onclick=()=>{if(playing)stop();else{$('time').value=0;playing=setInterval(()=>{let x=+$('time').value;if(x===101)stop();else $('time').value=x+1;plot(data[idx])},32)}plot(data[idx])};$('time').oninput=()=>{stop();plot(data[idx])};head()
+</script>

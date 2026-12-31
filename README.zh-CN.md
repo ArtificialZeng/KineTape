@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 第一次伸手，能认出自己的身体吗？
+
+从第一步开始只用力矩驱动。机器人跟踪托盘上的一个点，结合电机读数判断哪些关节能同时工作。35 具仿真身体中有 31 具完成双任务，按耦合强弱分工完成 21 具，随机分工完成 9 具。回放里有一例认错了树却成功，另一例认对了树却拒绝执行。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh) · [研究说明](docs/ripple.zh-CN.md) · [判断信息是否足够](ripple/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/ripple-1) · [English](ripple/README.md)
+
+[![力矩驱动与并行任务](docs/ripple.png)](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh)
+
 ## 搬箱子时，哪些关节还能做别的事？
 
 一个托盘点和电机读数让机器人识别了 35/35 条任务路径和 34/35 棵完整连接树。根据分支接入位置安排同步运动，双任务成功 32 次，按耦合强弱安排成功 20 次，随机安排成功 12 次。初始辨识采用理想位置驱动，均为仿真。

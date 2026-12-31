@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can a robot learn its body on its first reach?
+
+All motors run under torque control from the first tick. One tracked point and noisy motor readings guided simultaneous delivery and side jobs on 31 of 35 simulated bodies. Compare with 21 for the weakest couplings and 9 for a random subset. Explore why one wrong tree worked and a correct tree led to refusal.
+
+[Try the experiment](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=en) · [Study](ripple/README.md) · [When is a decision determined?](ripple/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/ripple-1) · [中文](docs/ripple.zh-CN.md)
+
+[![Torque control and side tasks](docs/ripple.png)](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=en)
+
 ## Which invisible limbs can keep moving?
 
 One tracked point and motor readings recovered the task path in 35/35 simulated first encounters and the entire tree in 34. Allocating concurrent side motions by inferred attachment completed both tasks on 32 bodies, compared with 20 by coupling strength and 12 at random. Discovery begins with an ideal position drive.
