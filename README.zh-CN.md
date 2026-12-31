@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 看不见的滑移
+
+陌生机械臂用带噪关节读数搬运托盘上的自由箱体。21 个场景各测三种受扰情况。持续检查通过 62/63，追加的最后时刻补偿通过 63/63。可以逐帧查看物体实际轨迹和唯一一次漏判。
+
+[回放 63 条记录](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh) · [中文说明](docs/tray.zh-CN.md) · [三页研究稿](tray/blind-transport.pdf) · [数学推导](tray/METHOD.md) · [完整对照](tray/watch_data/with_last.json)
+
+[![看不见的滑移](docs/tray.png)](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh)
+
 ## 同一个目标，什么时候必须再测一次
 
 静止承重后测过两个独立方向，目标恰好是绕未知轴转 30°。若要求所有相容物体共用一条精确轨迹，连续自由旋转的最短累计转角约为 143.875°。允许转 150° 就可以出发，限制为 90° 则必须补测。
