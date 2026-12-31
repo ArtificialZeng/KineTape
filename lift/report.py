@@ -8,8 +8,8 @@ from statistics import median
 DATA = Path(__file__).with_name("data")
 
 
-def read():
-    return [json.loads(s) for s in (DATA / "results.jsonl").read_text().splitlines()]
+def read(folder=DATA):
+    return [json.loads(s) for s in (folder / "results.jsonl").read_text().splitlines()]
 
 
 def stats(x):
@@ -66,12 +66,49 @@ def summary(rows):
         for k in ("gap", "peak", "travel"):
             s[k] = stats([z[k] for z in plans if k in z])
     out["gap_reduction"] = stats(
-        [r["direct"]["gap"] / r["lift"]["gap"] for r in rows if "lift" in r]
+        [
+            r["direct"]["gap"] / r["lift"]["gap"]
+            for r in rows
+            if "lift" in r and "direct" in r
+        ]
     )
     return out
+
+
+def paired(rows):
+    z = summary(rows)
+    old = []
+    changes = []
+    for r in rows:
+        if r.get("changed"):
+            old.append({**r, "chosen": "one"})
+            changes.append(
+                {
+                    "seed": r["seed"],
+                    "was": r["one"]["both"],
+                    "now": r.get(r["chosen"], {}).get("both", False),
+                    "separation": r.get("second_separation"),
+                }
+            )
+        else:
+            old.append(r)
+    a = summary(old)
+    z.update(
+        changes=changes,
+        previous={
+            "passes": a["passes"],
+            "missed": a["missed"],
+            "decisions": a["decisions"],
+            "denied": a["denied"],
+        },
+    )
+    return z
 
 
 if __name__ == "__main__":
     rows = read()
     assert len(rows) == 28
     (DATA / "summary.json").write_text(json.dumps(summary(rows), indent=2) + "\n")
+    more = read(DATA / "pose")
+    assert len(more) == 28
+    (DATA / "pose/summary.json").write_text(json.dumps(paired(more), indent=2) + "\n")
