@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## One unfamiliar body, three decisions
+
+The same first motion supplies the same measurements. Change which point has to move and the controller commits after 5, 8 or 10 observations. All 16 simulated fixed-base bodies gave this pattern. Explore the point matches, remaining ambiguity and 1,900-command continuation.
+
+[Change target](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=en) · [Study and data](orbit/README.md) · [Count theorem](orbit/COUNT.md) · [Eight-page note](orbit/first-contact.pdf) · [中文](docs/orbit.zh-CN.md)
+
+[![One unfamiliar body, three decisions](docs/orbit.png)](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=en)
+
 [Research note · PDF](handoff/ten-measurements.pdf) · [When is the model good enough?](handoff/README.md) · A new sensitivity check eliminated two failed launches in 48 paired trials. Passes held at 27 and refusals rose from 19 to 21.
 
 ## Finish with feedback switched off
