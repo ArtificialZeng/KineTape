@@ -57,19 +57,26 @@ def acquire(b, seed):
 
 
 def program(packet):
-    q, v, a, u = np.asarray(packet["measurements"]).transpose(1, 0, 2)
+    q, v, a, _u = np.asarray(packet["measurements"]).transpose(1, 0, 2)
     q0 = np.zeros_like(q[0])
     views = np.stack([q0, q[TIMES.index(480)], q[-1]])
-    body, ids, tip, _, _ = discover(
+    body, ids, tip, *_ = discover(
         [packet[f"cloud{i}"] for i in range(3)], views, int(packet["target"]), 0.0
     )
+    now = q[-1] + DT * (v[-1] + DT * a[-1])
+    end = targets(body, np.array([tip]), np.asarray(packet["goal"])[None], now)
+    path, forces, diag = finish(body, tip, end, packet)
+    return body, ids, path, forces, diag
+
+
+def finish(body, tip, end, packet):
+    q, v, a, u = np.asarray(packet["measurements"]).transpose(1, 0, 2)
     X = regressor(body, q, v, a)
     theta, ranks, sv = leaf_fit(body, X, u)
     # The last observed step is part of exploration. The next state follows
     # directly from its measured acceleration and the semi-implicit update.
     speed = v[-1] + DT * a[-1]
     now = q[-1] + DT * speed
-    end = targets(body, np.array([tip]), np.asarray(packet["goal"])[None], now)
     for order in (3, 5, 8, 12, 18, 24):
         path = trajectory(now, speed, end, order=order)
         forces = regressor(body, *path) @ theta
@@ -84,7 +91,7 @@ def program(packet):
         "peak_q": float(np.max(abs(path[0]))),
         "peak": float(np.max(abs(forces))),
     }
-    return body, ids, path, forces, diag
+    return path, forces, diag
 
 
 def trial(root, i, seed):
