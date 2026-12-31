@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Learning the arm during a reach
+
+With no fixed opening waveform, all 28 simulated encounters recovered the motor order. Median tray travel while sensing fell from 4.22 m to 0.83 m. The new policy passed 20 times and the multisine control passed 24. Examine the refusals and a separate minimax bound on the price of a sideways detour.
+
+[Replay and calculator](https://artificialzeng.github.io/KineTape/results/reach.html?lang=en) · [Study](reach/README.md) · [Derivation](reach/THEORY.md) · [Packets](https://github.com/ArtificialZeng/KineTape/releases/tag/reach-1) · [中文](docs/reach.zh-CN.md)
+
+[![Learning during the reach](docs/reach.png)](https://artificialzeng.github.io/KineTape/results/reach.html?lang=en)
+
 ## Can one moving point reveal the arm?
 
 One tracked XYZ point plus joint measurements recovered the port order in all 21 simulated first encounters. Active passed 17 with four refusals. The time-matched control passed 19. Explore a sharp fourth-order case for position-only identification.
