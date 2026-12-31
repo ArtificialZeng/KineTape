@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from .fixture import simulate
-from .route import CENTERS, DELTA, M, TOL
+from .route import CENTERS, DELTA, TOL, M
 
 
 def case(seed):
