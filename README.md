@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Let gravity reveal the drives before turning
+
+An arm inclines the load it must carry to identify several hidden transmission gains at once. On 35 simulated first encounters, load-directed tilt passed 34 cases including all 15 multi-drive cases. A fixed direction passed 29. Committing after one aligned tilt delivered all 35 loads with one incorrect carrier order.
+
+[Change the target angle](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=en) · [Study](fulcrum/README.md) · [Proof](fulcrum/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/fulcrum-1) · [中文](docs/fulcrum.zh-CN.md)
+
+[![A load reveals five working drives](docs/fulcrum.png)](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=en)
+
 ## Which motor turns the load?
 
 Six simulations had identical empty readings for 9,482 steps. After pickup the same controller identified a different working drive in each. Compare action designs during a blind transfer. On a separate 35-body study all three strategies passed 30 times.
