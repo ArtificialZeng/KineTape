@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · A decision in the dark</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 -apple-system,system-ui,sans-serif;background:#f6f5ef;color:#112d31;width:min(1170px,94%);margin:24px auto 90px}h1{letter-spacing:-.035em;font-size:clamp(31px,4vw,52px);line-height:1.14;margin:24px 0 12px}h2{font-size:23px;margin:6px 0 12px}p{margin:8px 0 16px;color:#416164}header,nav,.line,.control,.links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #cbd5cd;padding-bottom:14px}.label,output{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.05em}button,select{padding:8px 13px;border:1px solid #becdc7;border-radius:9px;background:transparent;color:inherit;font-weight:600;line-height:1.4;font-family:inherit;font-size:14px;cursor:pointer}button:hover,select:hover{background:#dbe9e1;color:#123}a{color:#126a62;text-underline-offset:4px}main,.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:15px 0 12px}article{border-radius:18px;padding:20px;min-width:0;background:#fff;border:1px solid #dce3d8}.panel{background:#0c2933;color:#bcdeda;border:none}.links{justify-content:flex-start}canvas{width:100%;display:block}#status{font-size:19px;color:#8efdd1;font-weight:650}.control{margin-top:9px}input[type=range]{flex:1;min-width:0;accent-color:#00a48b}#time{width:60px}.sub{font-size:14px;color:#536f70}#note{color:#bad3d1;font-size:14px;margin-bottom:3px}#audit{padding:10px 13px;border-radius:8px;background:#eff3eb;font-size:14px}#audit.bad{background:#fee3d5;color:#923716}.bar{background:#edf3f1;border-radius:5px;height:6px;margin:6px 0 9px;overflow:hidden}.bar div{height:100%;background:#079982}.bar .bad{background:#db633e}#arms{font-size:13px;letter-spacing:.02em}#summary{border-top:1px solid #c7d2c6;padding-top:12px;font-size:15px}#math{margin:36px 0 8px}.big{font-size:32px;font-weight:650;color:#116254}#sb{min-height:40px}#angle{width:100%;margin:18px 0}small{color:#487277}#key{color:#ffc884}#chart{margin:4px auto 0}#bounds{padding-top:24px}
+@media(max-width:850px){main,.pair{grid-template-columns:1fr}body{margin-top:14px}article{padding:14px}nav,.line,.control,.links{gap:7px}button,select{padding:7px;font-size:13px}h1{margin-top:18px}header{gap:4px}#status{font-size:16px}.label{font-size:12px}}
+</style>
+<header><b class="label">KINETAPE　/　COMPASS</b><div class="links"><a id="study"></a> <button id="lang"></button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav><div class="links"><select id="seed" aria-label="Case"></select><select id="case" aria-label="Disturbance"></select><button id="when"></button><button id="miss"></button></div><a href="#math" id="jump"></a></nav>
+<main>
+<article class="panel">
+<div class="line"><span id="status"></span><output id="clock"></output></div>
+<canvas id="chart" width="1300" height="700" aria-label="Joint torque constraints"></canvas>
+<div class="control"><button id="play"></button><input id="time" type="range" min="0" max="25" value="8" aria-label="Nominal motion time"><button id="decision"></button><button id="zoom"></button></div>
+<p id="note"></p>
+</article>
+<article>
+<div id="arms" class="label"></div><h2 id="head"></h2>
+<div id="measures"></div>
+<div id="audit"></div>
+<h3 id="err"></h3>
+<div id="scores"></div>
+<p class="sub" id="desc"></p>
+</article>
+</main>
+<p id="summary"></p>
+<h2 id="math"></h2><p id="basis"></p>
+<div class="pair">
+<article class="panel"><div class="line"><b id="key"></b><output id="theta"></output></div><canvas id="triangle" width="1200" height="650" aria-label="Indistinguishable centers"></canvas></article>
+<article id="bounds"><label id="slider" for="angle"></label><input type="range" min="20" max="180" value="120" step="1" id="angle"><div class="big" id="value"></div><p id="sb"></p><button id="opt"></button><p id="how"></p><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/compass/THEORY.md"></a></article>
+</div>
+<script>
+const data=/*ROWS*/;
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s;
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh"),ticker,wide=false;
+const tr=(cn,en)=>zh?cn:en,mm=x=>(x*1000).toFixed(2)+' mm';
+let idx=data.findIndex(d=>d.seed===112045),caseId='bias';
+function text(){
+document.documentElement.lang=zh?'zh':'en';
+say('lang',tr('English','中文'));say('study',tr('研究报告','Study'));$('study').href='https://github.com/ArtificialZeng/KineTape/'+tr('blob/main/docs/compass.zh-CN.md','tree/main/compass');
+say('title',tr('看不见箱子，什么时候能改道？','When is it time to correct course?'));
+say('sub',tr('关闭视觉后，机械臂第一次接货。每条色带来自一个关节的力矩读数。允许一条出错，看看剩下的证据能把箱子中心缩小到多大范围。','The camera is off during a first delivery. Each band comes from one joint. Allow one bad reading and see how precisely the arm can locate the box.'));
+$('seed').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d.seed+' · '+d.source.split('/').pop().split('.')[0]+(d.ready?'':' *')+'</option>').join('');
+$('case').innerHTML='<option value="bias">'+tr('侧推和电机偏差','Push + drive bias')+'</option><option value="push">'+tr('只有侧推','Push only')+'</option>';
+say('when',tr('时机改变结果','Timing matters'));say('miss',tr('查看失败','A miss'));say('jump',tr('试试 120° 问题 ↓','Try the 120° problem ↓'));
+say('decision',tr('决策时刻','Decision'));say('err',tr('送达最大误差','Peak delivery error'));
+say('summary',tr('42 次仿真中，同时发生侧推和电机偏差时，自适应策略成功 35 次，固定时刻剔除一路成功 34 次，旧方法成功 13 次。星号表示早期拒绝，回放展示强制继续的诊断分支。','Across 42 simulated first encounters with a push and drive bias, Adaptive passed 35, fixed trimming 34 and Legacy 13. An asterisk marks a declined reach. Its replay is a forced diagnostic.'));
+say('math',tr('转过多大的角度，才算看清？','How far must the sensing direction turn?'));
+say('basis',tr('独立的二维几何问题。一个固定中心，每次测量它在某个方向上的投影，误差最多 1 毫米。图中几个位置可以产生完全一样的读数。','Separate planar model. Measure a fixed center along different directions with up to 1 mm of error. The illustrated positions can all give identical readings.'));
+say('slider',tr('可用测量角度','Accessible arc'));say('key',tr('同一组读数能对应的位置','Positions compatible with the same readings'));
+say('opt',tr('回到 120°','Reset to 120°'));say('how',tr('120° 时，五个测量方向足够且必要。允许一次任意坏读数，预先排定的方案至少需要 15 次测量。浅绿色刻线标出一种最优方案。','At 120° exactly five headings suffice and are necessary. With one arbitrary error, a fixed schedule needs at least 15 readings. Mint ticks show an optimal design at 120°.'));
+say('proof',tr('数学推导与有理数检查 ↗','Derivation and exact check ↗'));
+geometry();render()
+}
+function line(g,pts,c,w=2){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function circle(g,x,y,r,c,fill=false,w=3){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=w;g.stroke()}}
+function label(g,x,y,s,c='#cae4df',a='left'){g.font='27px system-ui,sans-serif';g.textAlign=a;g.fillStyle=c;g.fillText(s,x,y)}
+function plot(w,d){
+let g=$('chart').getContext('2d');g.clearRect(0,0,1300,700);
+if(!w){label(g,650,340,tr('轨迹超出关节范围','Path exceeded a joint coordinate bound'),'#ffc884','center');return}
+let p=wide?[0,0]:(w.center||d.initial),extent=wide?.112:Math.max(.007,Math.min(.06,w.radius*1.7)),scale=260/extent;
+let tx=x=>650+(x-p[0])*scale,ty=y=>330-(y-p[1])*scale;
+g.save();g.beginPath();g.rect(0,40,1300,555);g.clip();
+for(let i=-10;i<11;i++){line(g,[[650+i*65,40],[650+i*65,595]],'#24454d',1.5);line(g,[[0,330+i*65],[1300,330+i*65]],'#24454d',1.5)}
+const col=['#ffce7b','#83bef5','#cda6ff','#72edd6','#f6a2b3','#c9e888','#d4caca'];
+for(let j=0;j<w.A.length;j++){
+const [a,b]=w.A[j],norm=Math.hypot(a,b); if(!norm)continue;
+const h=(w.b[j]-a*p[0]-b*p[1])*scale/norm,th=w.eps[j]*scale/norm;
+g.save();g.translate(650,330);g.rotate(Math.atan2(-b,a));g.fillStyle=col[j]+'28';g.fillRect(h-th,-1600,2*th,3200);for(let t of [h-th,h+th])line(g,[[t,-1600],[t,1600]],col[j]+'a4',2);g.restore()
+}
+if(w.center){circle(g,650+(w.center[0]-p[0])*scale,ty(w.center[1]),w.radius*scale,'#fff',false,5)}
+let [x,y]=w.truth;circle(g,tx(x),ty(y),15,'#122c35',true);circle(g,tx(x),ty(y),10,'#ffb35a',true);
+g.restore();line(g,[[40,559],[170,559]],'#fff',4);label(g,42,540,mm(130/scale),'#fff');
+label(g,10,653,tr('○  最小包围圆','○  Smallest disk'),'#fff');label(g,468,653,tr('●  仿真真值','●  Plant truth'),'#ffb35a');label(g,1290,653,tr('托盘局部坐标','Tray frame'),'#accccb','right')
+}
+function render(){
+const d=data[idx],s=d[caseId],k=+$('time').value,w=s?.windows[k],r=s?.rules.adaptive;
+$('seed').value=idx;$('case').value=caseId;
+for(let id of ['play','time','decision','zoom'])$(id).disabled=!s;
+say('play',ticker?tr('暂停','Pause'):tr('播放','Play'));say('zoom',wide?tr('放大','Zoom in'):tr('全景','Wide'));
+say('arms',d.seed+'　 /　 '+d.source.split('/').pop().replace('.xml','')+'　 /　 '+(d.mass*1000).toFixed(0)+' g');
+say('head',!d.ready?tr('早期拒绝 · 强制继续','Declined · forced reach'):!r?tr('规划失败','Planning failure'):r.mode==='fallback'?tr('到期采用备选估计','Deadline fallback'):tr('满足改道条件','Correction accepted'));
+say('status',w?({wait:tr('证据不足','Insufficient evidence'),correct:tr('可以修正','Ready to correct'),keep:tr('暂时保持','Hold course')})[w.status]:'—');
+say('clock',w?w.clock+' ms':'—');
+say('note',tr('按原计划继续时的观测。滑块可查看决策后未采用的读数，放大时部分色带和真值可能在画面外。','Nominal path. Readings after commitment are counterfactual. Bands and truth may be outside the zoomed view.'));
+plot(w,d);$('audit').className=w&&!w.valid?'bad':'';
+say('audit',!w?tr('没有负载运动记录','No transit record'):w.valid?tr('事后核对 · 真值符合误差假设','Post hoc check · truth fits the assumptions'):tr('事后核对 · 真值违反误差假设','Post hoc check · truth violates the assumptions'));
+$('measures').innerHTML=(w?[[tr('当前包围半径','Current radius'),w.radius==null?tr('无解','Empty'):mm(w.radius)],[tr('隐藏侧推','Hidden push'),Math.round(d.impact*1000)+' ms'],[tr('实际决策','Committed at'),r.clock+' ms']]:[]).map(([a,b])=>'<div class="line">'+a+'<b>'+b+'</b></div>').join('')+'<br>';
+$('scores').innerHTML=!s?'':[['adaptive',tr('自适应','Adaptive')],['trim',tr('固定剔除一路','Trim at deadline')],['all',tr('全部读数','All ports')],['legacy',tr('旧方法','Legacy')]].map(([name,title])=>{let e=s.rules[name].error;return '<div class="line"><span>'+title+'</span><b>'+(e==null?'—':mm(e))+'</b></div><div class="bar"><div class="'+(e>.005?'bad':'')+'" style="width:'+Math.min(100,e*4000)+'%"></div></div>'}).join('');
+say('desc',tr('要求送达及随后的 200 毫秒内，误差始终不超过 5 毫米。','Limit of 5 mm at arrival and through a 200 ms hold.'))
+}
+function geometry(){
+let g=$('triangle').getContext('2d'),t=+$('angle').value,b=(180-t)*Math.PI/360,a=1/Math.cos(b),r=t<=90?a:1/Math.sqrt(1-a*a/4),h=t<=90?0:Math.sqrt(4-a*a),cy=t<=90?0:(h*h-a*a)/(2*h),s=212/r;
+g.clearRect(0,0,1200,650);let xy=(x,y)=>[600+s*x,322-s*(y-cy)];
+circle(g,600,322,212,'#bcd9db',false,3);let p=[xy(-a,0),xy(a,0)];if(t>90)p.push(xy(0,h));
+line(g,[...p,p[0]],'#ffb96a',4);for(let v of p)circle(g,...v,11,'#ffb96a',true);
+for(let ang of [0,Math.PI]){g.beginPath();g.arc(600,322,264,b+ang,Math.PI-b+ang);g.strokeStyle='#558b8a';g.lineWidth=10;g.stroke()}
+if(t===120)for(let z of [b,Math.acos(1/Math.sqrt(3)),Math.PI/2,Math.acos(-1/Math.sqrt(3)),Math.PI-b]){line(g,[[600+247*Math.cos(z),322-247*Math.sin(z)],[600+284*Math.cos(z),322-284*Math.sin(z)]],'#92ffd4',8)}
+say('theta',t+'°');say('value',r.toFixed(4)+' mm');say('sb',tr('最坏情形的最小误差下确界。只看两点会得到 ','Optimal worst-case error (infimum). Pair bound alone gives ')+a.toFixed(4)+' mm.')
+}
+function stop(){clearInterval(ticker);ticker=null}
+function select(i,c){stop();idx=i;caseId=c;const s=data[idx][caseId];$('time').value=s?s.windows.findIndex(w=>w.clock===s.rules.adaptive.clock):0;render()}
+$('seed').onchange=e=>select(+e.target.value,caseId);$('case').onchange=e=>select(idx,e.target.value);
+$('when').onclick=()=>select(data.findIndex(x=>x.seed===112041),'bias');$('miss').onclick=()=>select(data.findIndex(x=>x.seed===112000),'bias');$('decision').onclick=()=>select(idx,caseId);
+$('time').oninput=()=>{stop();render()};$('zoom').onclick=()=>{wide=!wide;render()};
+$('play').onclick=()=>{if(ticker)stop();else{$('time').value=0;ticker=setInterval(()=>{let t=+$('time').value;if(t===25)stop();else $('time').value=t+1;render()},240)}render()};
+$('angle').oninput=geometry;$('opt').onclick=()=>{$('angle').value=120;geometry()};$('lang').onclick=()=>{zh=!zh;text()};text()
+</script>

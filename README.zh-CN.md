@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 看不见箱子，什么时候能改道？
+
+关掉视觉后，机器人根据第一次伸手时学到的关节响应，判断箱子可能滑到了哪里。侧推与电机偏差同时出现时，自选时机完成 35/42，固定时刻剔除一路完成 34/42，上一轮方法完成 13/42。另附独立的五方向测量下界。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh) · [中文说明](docs/compass.zh-CN.md) · [数学推导](compass/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/compass-1)
+
+[![根据负重读数判断改道时机](docs/compass.png)](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh)
+
 ## 一边伸手，一边认识自己的身体
 
 去掉预先指定的 2.2 秒探索动作。新控制器在全部 28 个仿真场景恢复了电机顺序，辨识阶段托盘中心路程中位数从 4.22 米降至 0.83 米。新策略完成 20 次，固定探索完成 24 次。查看拒答、误判和横向移动的几何下界。

@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When is it time to correct course?
+
+A robot uses the joint responses learned during its first reach to bound the position of a box after a hidden push. With an additional drive bias, Adaptive passed 35/42 simulations, fixed trimming 34/42 and the previous method 13/42. Explore the conditional decisions and a separate sharp five-heading result.
+
+[Inspect decisions](https://artificialzeng.github.io/KineTape/results/compass.html?lang=en) · [Study](compass/README.md) · [Proof](compass/THEORY.md) · [Packets](https://github.com/ArtificialZeng/KineTape/releases/tag/compass-1) · [中文](docs/compass.zh-CN.md)
+
+[![Joint readings and a load correction](docs/compass.png)](https://artificialzeng.github.io/KineTape/results/compass.html?lang=en)
+
 ## Learning the arm during a reach
 
 With no fixed opening waveform, all 28 simulated encounters recovered the motor order. Median tray travel while sensing fell from 4.22 m to 0.83 m. The new policy passed 20 times and the multisine control passed 24. Examine the refusals and a separate minimax bound on the price of a sideways detour.
