@@ -1,0 +1,24 @@
+{
+  "both": {
+    "n": 12,
+    "executable_in_two": 12,
+    "score_in_two": 12,
+    "queries": 18,
+    "passed": 12,
+    "certified": 12,
+    "exact": 12,
+    "max_excess_N": 0.0,
+    "max_bound_N": 0.14262730961275716
+  },
+  "test_only": {
+    "n": 12,
+    "executable_in_two": 0,
+    "score_in_two": 12,
+    "queries": 93,
+    "passed": 12,
+    "certified": 12,
+    "exact": 11,
+    "max_excess_N": 0.011462714533490015,
+    "max_bound_N": 0.14265829673952166
+  }
+}
