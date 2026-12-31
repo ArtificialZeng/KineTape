@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>KineTape · Which spring should move next?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#142949;font:16px/1.52 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1130px,94%);margin:auto;padding:0 0 30px}header,.row,.legend,.steps,.pair,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #cad5e6;padding:15px 0 13px;margin-bottom:24px}header b{letter-spacing:-1px;font:800 24px Arial}a,button{color:#1b52c0;text-decoration:none}b em{font-style:normal;color:#00877c}button,select{border:1px solid #c3d0e3;border-radius:8px;background:white;cursor:pointer;font:600 14px system-ui;padding:8px 13px}button:hover,select:hover{border-color:#225bea}h1,h2,p{margin:0}h1{font-size:clamp(29px,3.45vw,47px);letter-spacing:-.04em;line-height:1.22;margin:8px 0 10px}h2{font-size:22px;line-height:1.3}p,small{color:#506582}small{font-size:13px}.tag{font:700 12px ui-monospace,monospace;letter-spacing:1.2px;color:#07756a}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:20px 0}.panel,.night{border-radius:16px;padding:21px;background:white;border:1px solid #d5dfec;min-width:0}.night{background:linear-gradient(150deg,#101f3a,#153351);border:none;color:white}.night small{color:#c4d4eb}.night svg{width:100%;display:block}.legend{font-size:13px;color:#d5e5f8;justify-content:center;gap:20px}.slider{margin:16px 0 20px}label{font-weight:600}.slider b{color:#1c50c5}.slider input{width:100%;accent-color:#1c59db;cursor:pointer}.slider input:disabled{cursor:default}.choice{border-radius:12px;background:#edf4fe;padding:14px 16px;margin-top:14px}.choice b{font-size:21px}.choice p{font-size:14px;margin-top:4px}.flat{display:flex;gap:6px;flex-wrap:wrap}.flat button{font-size:13px;padding:6px 10px}.flat button:first-child{background:#1755cb;color:white;border-color:#1755cb}.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}.figures .panel{padding:15px 18px}.figures b{display:block;font-size:27px}.pair{align-items:start;margin:22px 0 15px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:13px 0}.r{display:grid;grid-template-columns:48px 1fr 84px;align-items:center;gap:8px;font-size:14px;border-bottom:1px solid #e2e8f1;padding:10px 0}.r span:last-child{text-align:right;font-weight:700}.id{display:inline-block;background:#edf2fa;border-radius:5px;margin:2px;padding:2px 5px;color:#29476f}.new{background:#ffebcf;color:#854408}.foot{font-size:14px;margin:14px 0;color:#4b617c}.small{font-size:13px;color:#536884}footer{margin-top:22px;font-size:14px}#third,#comparison{border-top:1px solid #cbd6e6}.steps{margin-top:6px}#station{font-size:16px}.hint{line-height:1.48;font-size:14px}.headline{font-size:16px;max-width:940px}.title2{margin:7px 0}.steps strong{color:#087363}.r:last-child{border:0}.lab{font-size:12px;font-weight:600;letter-spacing:.05em}
+@media(max-width:780px){.grid,.compare{grid-template-columns:1fr}.figures{gap:7px}.figures .panel{padding:11px}.figures b{font-size:21px}.figures small{font-size:12px}.legend{gap:8px;font-size:12px}.panel,.night{padding:14px}.r{font-size:13px;grid-template-columns:40px 1fr 74px}header a{font-size:14px}p,.headline{font-size:14px}.small{font-size:12px}header b{font-size:20px}h2{font-size:19px}.grid{margin:15px 0}.choice b{font-size:17px}}
+</style>
+<main>
+<header><b><em>⌁</em> KineTape</b><div class="row"><a id="source" href="https://github.com/ArtificialZeng/KineTape/tree/main/ask"></a><button id="lang"></button></div></header>
+<div class="tag">PHYSICAL AI &nbsp; / &nbsp; 06 &nbsp; · &nbsp; ACTIVE SENSING</div>
+<h1 id="title"></h1><p class="headline" id="intro"></p>
+<div class="grid">
+<div class="night"><div class="row"><b id="station"></b><small id="model"></small></div><div id="chart"></div><div class="legend" id="legend"></div></div>
+<div class="panel">
+<div class="tag" id="lab"></div>
+<div class="slider"><div class="row"><label for="gate" id="glabel"></label><b id="gvalue"></b></div>
+<input id="gate" type="range" min="290" max="1130" step="1" value="650">
+<div class="flat"><button id="next"></button><button id="skip"></button><button id="reset"></button></div>
+</div>
+<div class="slider"><div class="row"><label for="local" id="xlabel"></label><b id="xvalue"></b></div>
+<input id="local" type="range" min="-20" max="20" step="1" value="-16">
+<p class="hint" id="reason"></p></div>
+<div class="choice"><div class="row"><b id="pick"></b><b id="force"></b></div><p id="desc"></p></div>
+</div></div>
+<div class="figures" id="figures"></div>
+<section id="comparison"><div class="pair"><div><div class="tag">MUJOCO &nbsp; / &nbsp; 12 × 12</div><h2 class="title2" id="actual"></h2></div><div class="row"><label for="seed" id="seedlab"></label><select id="seed"></select><button id="pairnext">→</button></div></div>
+<p id="explain"></p><div class="compare" id="paths"></div><p id="analysis" class="hint"></p>
+</section>
+<section id="third">
+<div class="pair"><div><div class="tag">THEORY &nbsp; / &nbsp; 02 → 03</div><h2 class="title2" id="why"></h2></div></div>
+<p id="setup"></p>
+<div class="grid">
+<div class="night"><div class="row"><b id="phase"></b><small id="domain"></small></div>
+<div id="boundary"></div><div class="legend" id="caption"></div></div>
+<div class="panel">
+<div class="row"><div class="tag" id="ideal"></div><button id="edge"></button></div>
+<div class="slider"><div class="row"><label for="offset" id="offsetname"></label><b id="tv"></b></div>
+<input id="offset" type="range" min="-20" max="20" step="1" value="0"></div>
+<div class="slider"><div class="row"><label for="hidden" id="hiddenname"></label><b id="xv"></b></div>
+<input id="hidden" type="range" min="-20" max="20" step="1" value="17"></div>
+<div class="slider"><div class="row"><label for="allow" id="allowname"></label><b id="ev"></b></div>
+<input id="allow" type="range" min="0" max="19" step="1" value="0"></div>
+<div class="choice"><div class="row"><b id="number"></b><b id="which"></b></div><p id="sequence"></p></div>
+</div></div><p class="hint" id="prediction"></p>
+</section>
+<footer><a id="theory" href="https://github.com/ArtificialZeng/KineTape/blob/main/ask/THEORY.md"></a><span id="scope" class="small"></span><a id="download" href="https://github.com/ArtificialZeng/KineTape/tree/main/ask/data"></a></footer>
+</main>
+<script>
+const histories=__HISTORIES__;
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const params=new URLSearchParams(location.search);
+let zh=(params.get("lang")||navigator.language).startsWith("zh");
+const tr=(a,b)=>zh?a:b, fmt=n=>(n/100).toFixed(2)+" N";
+function draw(){
+ const g=+el("gate").value,x=+el("local").value;
+ const range=Array.from({length:8},(_,i)=>i), P=i=>690-60*i,Q=i=>1000+60*i;
+ const F=range.map(i=>Math.max(g+P(i),Q(i))),best=Math.min(...F),k=F.indexOf(best);
+ const j=range.find(i=>g+P(i)<best&&Q(i)-20<best)??-1;
+ const test=j<0?Infinity:Math.max(g+P(j),Q(j)+x), use=test<best,chosen=use?j:k;
+ const W=11.772, Y=i=>.125*P(i)/100/(W-P(i)/100);
+ const pt=(x,y)=>[265+x*1000,167-y*900], gate=pt(0,.125),v=pt(0,0);
+ const pad=(p,r,color,outer="none")=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+color+'" stroke="'+outer+'" stroke-width="2"/>';
+ const label=(x,y,str,c="#b2c8e4",size=12)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" text-anchor="middle" fill="'+c+'">'+str+'</text>';
+ const xy=(i,x)=>pt(x,-Y(i));
+ let s='<svg viewBox="0 0 530 379" role="img" aria-label="'+tr('支撑三角形与测量位置','Support triangle and sensed pairs')+'"><rect x="46" y="23" width="438" height="343" rx="11" fill="#132c48" stroke="#3b5776"/>';
+ for(let x=65;x<480;x+=20)s+='<path d="M'+x+' 24v341" stroke="#243f5b"/>';
+ for(let y=43;y<365;y+=20)s+='<path d="M47 '+y+'h436" stroke="#243f5b"/>';
+ let a=use ? .15 : .185, left=xy(chosen,-a),right=xy(chosen,a);
+ s+='<polygon points="'+[gate,left,right].join(" ")+'" fill="#5fe1c9" fill-opacity=".11" stroke="#66e9d0" stroke-width="2.5"/>';
+ s+=pad(v,5,"#102640","white")+'<path d="M255 167h20 M265 157v20" stroke="white" stroke-width="1.8"/>';
+ for(let i of range){
+  let yy=xy(i,0)[1];
+  s+='<path d="M68 '+yy+'h394" stroke="#7e98b3" stroke-dasharray="2 5" opacity=".42"/>';
+  s+=label(25,yy+4,"0"+(i+1),i===chosen?"#69efda":i===j?"#ffbd72":"#96adc8");
+  for(let x of [-.185,.185,-.15,.15,-.13])s+=pad(xy(i,x),3.8,"#8ca9c5");
+  if(i===j)s+='<path d="M115 '+yy+'h20" stroke="#ffb768" stroke-width="3"/>'+pad(xy(i,-.15),6,"#ffb768")+pad(xy(i,-.13),5,"#ffb768");
+ }
+ s+='<path d="M265 54.5h20" stroke="#ffb768" stroke-width="3"/>'+pad(gate,6,"#ffb768")+pad(pt(.02,.125),5,"#ffb768");
+ for(let p of [gate,left,right])s+=pad(p,8.5,"none","#5cf3d5");
+ s+=label(364,58,tr("第一对","First pair")+" · "+fmt(g),"#ffcb90",13);
+ s+=label(265,354,tr("选择位置 ","Station ")+(chosen+1)+"  /  "+(use?tr("内侧","inner"):tr("外侧","outer")),"#68e6d2",13);
+ el("chart").innerHTML=s+"</svg>";
+ put("gvalue",fmt(g));put("xlabel",j<0?tr("② 停止测量","② Stop sensing"):tr("② 只测第 "+(j+1)+" 对局部弹簧","② Read local pair "+(j+1)));
+ el("local").disabled=j<0;
+ put("xvalue",j<0?"—":(x>0?"+":"")+fmt(x));
+ put("reason",j<0?tr("其余弹簧无论取什么允许值，都无法改善当前方案。","No allowed value of the remaining springs can improve the current plan."):tr("只有这个位置可能比最好的外侧方案更省力。拖动第二个滑块，看看最终选择。","Only this station could improve on the best outer triangle. Move the second slider to change the decision."));
+ put("pick",tr("位置 "+(chosen+1),"Station "+(chosen+1))+"  ·  "+(use?tr("内侧","inner"):tr("外侧","outer")));
+ put("force",fmt(Math.min(best,test)));
+ put("desc",tr("静态最大推力 · 测了 "+(j<0?1:2)+" / 9 对","Static maximum · "+(j<0?1:2)+" / 9 pairs sensed"));
+}
+function paths(){
+ const [,a,b]=histories[+el("seed").value];
+ el("paths").innerHTML=[a,b].map((w,i)=>'<div class="panel"><div class="row"><b>'+tr("变化 ","Change ")+(i?"B":"A")+'</b><span class="tag">'+w.total+' / '+w.all+' '+tr("对","pairs")+'</span></div>'+
+ w.line.map(([c,ids],t)=>'<div class="r"><small>'+(ids.length?tr("第"+(t+1)+"轮","R"+(t+1)):tr("停止","Stop"))+'</small><span>'+(ids.length?ids.map(x=>'<span class="id '+((i?a:b).line[t]?.[1].includes(x)?'':'new')+'">'+x+'</span>').join(""):'<b>△ '+w.pick.join(" · ")+'</b>')+'</span><span>'+c.toFixed(3)+' N</span></div>').join("")+'<small>'+tr("固定顺序测了 "+w.fixed+" 对，完整测量 "+w.all+" 对","Fixed order "+w.fixed+" · Full "+w.all)+'</small></div>').join("");
+}
+function frontier(){
+ const t=+el("offset").value,x=+el("hidden").value,e=+el("allow").value;
+ const a=20-e, third=Math.abs(t)<a && x>t+e, left=t<=-a||third;
+ const X=v=>280+10*v,Y=v=>173-6*v;
+ const txt=(x,y,v,c="#c2d9ee")=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="14" text-anchor="middle" font-weight="600">'+v+'</text>';
+ let s='<svg viewBox="0 0 530 360" role="img" aria-label="'+tr("第三次测量的必要条件","Where a third read is necessary")+'"><rect x="80" y="53" width="400" height="240" fill="#13555c"/>';
+ s+='<polygon points="'+[[X(-a),Y(20)],[X(a),Y(20)],[X(-a),Y(-a+e)]].join(" ")+'" fill="#ba5d16"/><path d="M'+X(a)+' 53 L'+X(-a)+' '+Y(-a+e)+' V53" fill="none" stroke="#ffc584" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ for(let i of [-20,-10,0,10,20]){
+  s+='<path d="M80 '+Y(i)+'h400 M'+X(i)+' 53v240" stroke="#fff" stroke-opacity=".21"/>'+txt(48,Y(i)+5,(i/100).toFixed(2))+txt(X(i),316,(i/100).toFixed(2));
+ }
+ s+=txt(280,28,tr("第二个位置的隐藏偏差 x  /  N","Hidden local shift x  /  N"))+txt(280,347,tr("公共读数相对交点的偏差 t  /  N","Gate offset from crossing t  /  N"));
+ s+='<path d="M80 '+Y(x)+'h400 M'+X(t)+' 53v240" stroke="white" stroke-opacity=".63" stroke-dasharray="2 5"/><circle cx="'+X(t)+'" cy="'+Y(x)+'" r="8" fill="#142949" stroke="white" stroke-width="3"/>';
+ el("boundary").innerHTML=s+"</svg>";
+ put("tv",fmt(t));put("xv",fmt(x));put("ev",fmt(e));
+ put("number",third?tr("必须测三次","Three required"):tr("两次足够","Two suffice"));
+ put("which",tr("选位置 ","Station ")+(left?"A":"B"));
+ put("sequence",third?tr("先测公共点，再测 B，确认选 A。还需测 A 才能给出它的前馈力。","Read shared, then B. Commit to A. Read A for its feedforward force."):left?tr("公共读数已足以选 A，第二次测 A 算力。","The shared reading allows A. Read A for its force."):tr("先测公共点，再测 B，所得读数足够执行 B。","Read shared, then B. The two readings suffice to execute B."));
+ put("prediction",tr("整个等间距模型中，若所有未知数独立均匀分布，此容差下最少平均测量 "+(2+a*a/2400).toFixed(4)+" 次。图只显示交点附近。另有 24 次带噪声仿真，8 次用了第三次测量。两者的采样和策略不同。","Over the full equally spaced family with independent uniform inputs, the minimum mean is "+(2+a*a/2400).toFixed(4)+" reads. Only the crossing neighborhood is plotted. A separate noisy simulation used three reads in 8 of 24 cases under a different policy and sampling design."));
+}
+function show(){
+ document.documentElement.lang=zh?"zh":"en";put("lang",zh?"English":"中文");put("source",tr("中文研究说明","Research note"));
+ el("source").href="https://github.com/ArtificialZeng/KineTape/"+(zh?"blob/main/docs/ask.zh-CN.md":"tree/main/ask");
+ put("title",tr("测完第一根弹簧，下一根测哪里？","Which spring should move next?"));
+ put("intro",tr("一块刚板有 16 种三点支撑方案。先测公共支点，机器会决定再测哪一对，或直接停止。拖动滑块试试。","A plate has 16 possible support triangles. One shared pad tells the controller where to measure next, or whether it can stop. Try the sliders."));
+ put("station",tr("八个位置 · 俯视示意","Eight stations · Top view"));put("model",tr("理想模型，省略周边支点","Ideal model · Perimeter omitted"));
+ el("legend").innerHTML='<span style="color:#ffbd72">● '+tr("已测弹簧","Sensed")+'</span><span style="color:#6af5d6">△ '+tr("最终承重","Supports")+'</span><span>⊕ '+tr("重心","Mass center")+'</span>';
+ put("lab",tr("交互推导  /  无噪声","EXPLORE  /  NOISELESS"));put("glabel",tr("① 公共支点的弹性力","① Shared elastic force"));put("next",tr("换个位置","Next station"));put("skip",tr("只测一次","One reading"));put("reset",tr("复位","Reset"));
+ el("figures").innerHTML=[["116 / 576",tr("64 次仿真中的测量数 · 自适应 / 全测","64 simulations · Adaptive / full reads")],["64 / 64",tr("完成交接和抬升 · 自适应组","Adaptive transfers and lifts passed")],["0.0214 N",tr("自适应组最坏静态超额推力","Worst observed static excess")]].map(([v,t])=>'<div class="panel"><b>'+v+'</b><small>'+t+'</small></div>').join("");
+ put("actual",tr("同一段历史，后面的动作分叉了","Same history, different next moves"));put("seedlab",tr("配对编号","Pair"));el("pairnext").setAttribute("aria-label",tr("下一组","Next pair"));
+ put("explain",tr("下面是另一批随机网格的真实仿真记录。数字是提前上升的支点编号，橙色表示同轮选择不同。右边是测量前的最坏静态超额推力上界，降到 0.40 N 以内即可停止。","Separate randomized lattice simulations. Numbers identify pads advanced in each round. Orange marks different choices. At right is the pre-round upper bound on excess static effort. Stop at or below 0.40 N."));
+ put("analysis",tr("每个候选支点先读两个公共窗口。表中只计追加的错开动作。全测、固定顺序、自适应组的总数分别为 1,492、474、410。","Every candidate starts with two common readings. Only extra pair splits are counted. Full, fixed-order and adaptive totals were 1,492, 474 and 410."));
+ put("theory",tr("数学推导 ↗","Proofs ↗"));put("download",tr("原始数据 ↗","Raw records ↗"));put("scope",tr("理论与 MuJoCo 仿真 · 尚无实机验证","Theory and MuJoCo · No hardware trial"));put("why",tr("选好了支点，为什么还要再测一次？","Why measure again after choosing?"));
+ put("setup",tr("现在撤掉全部外侧方案。相邻的 A 和 B 竞争，在交点附近，两者的峰值分别是同一个常数加 t 和加 x。控制器需要选对方案，还要把所选支点的前馈力误差控制在 0.20 N 以内（严格小于）。拖动容差，观察必须补测的橙色区域。","Remove the outer triangles. Near a crossing, neighboring A and B have peaks equal to a common constant plus t and x respectively. Choose within tolerance and compute the chosen nominal forces with error strictly below 0.20 N. Change the tolerance to see where a third measurement is unavoidable."));
+ put("phase",tr("最少测量次数","Minimum number of reads"));put("domain",tr("仅限单项精确读数","Exact individual reads"));
+ el("caption").innerHTML='<span style="color:#7ce2dd">● '+tr("两次","Two")+'</span><span style="color:#ffbf7e">▲ '+tr("三次（不含虚线斜边及左边）","Three (exclude left and diagonal)")+'</span><span>◎ '+tr("当前","Current")+'</span>';
+ put("ideal",tr("理论模型 · 无噪声","IDEAL MODEL · NOISELESS"));put("edge",tr("重置交点","Reset crossing"));put("offsetname",tr("公共读数偏差 t","Shared offset t"));put("hiddenname",tr("B 的隐藏偏差 x","Hidden shift x of B"));put("allowname",tr("选点允许的额外推力 ε","Allowed excess ε"));paths();draw();frontier();
+}
+histories.forEach((r,i)=>el("seed").add(new Option(r[0],i)));
+el("seed").value=String(Math.max(0,histories.findIndex(r=>String(r[0])===params.get("seed"))));
+el("seed").onchange=paths;el("pairnext").onclick=()=>{el("seed").value=String((+el("seed").value+1)%histories.length);paths()};
+el("lang").onclick=()=>{zh=!zh;show()};el("gate").oninput=draw;el("local").oninput=draw;
+el("skip").onclick=()=>{el("gate").value=340;draw()};el("reset").onclick=()=>{el("gate").value=650;el("local").value=-16;draw()};
+el("next").onclick=()=>{el("gate").value=290+120*((Math.round((+el("gate").value-290)/120)+1)%8);draw()};
+for(let id of ["offset","hidden","allow"])el(id).oninput=frontier;
+el("edge").onclick=()=>{el("offset").value=0;el("hidden").value=17;el("allow").value=0;frontier()};
+show();
+</script>
+</html>
