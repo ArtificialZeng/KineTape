@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 第一次使用这副身体
+
+给出目标坐标，打乱端口和标记编号。36 个模拟身体都在运动中两次取样后辨认出关节树和电机映射，只有 12 个已经能确定保持力。其余机器继续测量，最终全部通过关掉位置反馈后的 0.4 秒保持测试。另在位姿噪声放大十倍的停稳实验中，12 台里有 8 台拒绝执行。当前模型依赖精确编码器与质心位姿跟踪。
+
+[三维回放](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh) · [中文研究说明](docs/stranger.zh-CN.md) · [推导与反例](stranger/THEORY.md) · [源码和数据](stranger/README.md)
+
+[![从十个乱序电机端口推断身体结构](docs/stranger.png)](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh)
+
 ## 测完第一根弹簧，下一根测哪里？
 
 在一类有八个位置的承重平台上，机器根据读数改变下一步运动，最坏测 **2** 项就能选好支点，任何固定顺序最坏都要测 **9** 项。撤掉标定过的备用方案，有时选好了还要测第 **3** 项才能算出前馈力。另在 48 个随机网格仿真中，主动改序比同样允许早停的固定顺序少测 13.50%，两组都完成全部抬升。

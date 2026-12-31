@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KineTape · First encounter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07131c;color:#f3f7fa;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1180px,94%);margin:auto}header,.line,footer,.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #263b48;padding:18px 0;margin-bottom:24px}a{color:#75e7cc;text-decoration:none}header strong{font:800 23px Arial;letter-spacing:-1px}button,select{border:1px solid #365361;border-radius:8px;background:#102532;color:white;font:600 14px system-ui;padding:9px 12px;cursor:pointer}button:hover,select:hover{border-color:#70e6ca}.tag{color:#61dac2;font:600 12px ui-monospace,monospace;letter-spacing:1.3px}h1{font-size:clamp(29px,4vw,48px);line-height:1.25;letter-spacing:-.04em;margin:9px 0}h2{font-size:22px;margin:6px 0}p{margin:6px 0;color:#b2c6d2}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:17px;margin:20px 0}.card,.stage{min-width:0;border:1px solid #2b4353;border-radius:17px;background:#10232f;padding:19px}.stage{background:radial-gradient(ellipse at top,#17374b,#0c1c29 85%)}.plot{position:relative}canvas{display:block;width:100%;height:403px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.legend{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;color:#c5d7e6;font-size:13px}.legend b{color:#62edd1}.legend em{color:#ffc172;font-style:normal}#slider{flex:1;width:50px;accent-color:#6ae9c7}#play{background:#65e7c9;color:#0b2530;min-width:78px}#hops button{font-size:13px;padding:7px 10px}.strip{margin-top:12px;justify-content:flex-start}.box{padding:12px 14px;background:#0a1a25;border-radius:10px;margin:12px 0}.small,small{font-size:13px;color:#a2bdcc}.num{font-size:27px;color:#75edd3;font-weight:720}.warn{color:#ffc47b}#stops{display:flex;gap:7px}#stops button{padding:7px 0;flex:1;border-color:#304f5e;line-height:1.6}#stops button.on{border-color:#6ee3c5}#stops small{display:block;font-size:11px}.tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.tr .card{padding:14px 20px}.tr b{display:block;font-size:26px}.rule{border-top:1px solid #315060;margin:15px 0;padding-top:12px}#matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}#matrix button{padding:6px 0;font-size:13px}#matrix button.on{background:#27504e;color:#95f1df;border-color:#82e6ca}.meter{border-radius:10px;background:#203c4a;overflow:hidden;margin:8px 0}.meter div{height:7px;background:#6ee4c5;border-radius:8px}footer{border-top:1px solid #253946;margin:18px 0;padding-top:14px;font-size:14px}.intro{margin-right:4px}#info{max-width:980px}#clock{font-size:13px;min-width:55px}#step{color:#ffd093;font-size:15px}.box p{font-size:14px}.rowtag{font-size:14px}#metric{padding-top:10px}#caption{margin:15px auto 4px}.stage .small{margin-top:10px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}canvas{height:325px}.tr{grid-template-columns:1fr}.card,.stage{padding:13px}header{margin-bottom:16px}body{font-size:15px}.tag{font-size:11px}#hops{gap:5px}#hops button{font-size:12px;padding:6px}#step{font-size:13px}.strip{gap:6px}.legend{gap:8px;font-size:12px}footer{font-size:13px}}
+</style>
+<main><header><strong>⌁ KineTape</strong><div class="line"><a id="paper"></a><button id="lang"></button></div></header>
+<div class="tag">PHYSICAL AI &nbsp; / &nbsp; 07 &nbsp; · &nbsp; FIRST ENCOUNTER</div>
+<div class="line"><h1 id="title"></h1><select id="shape" aria-label="Trial"></select></div>
+<p id="info"></p>
+<div class="grid">
+<div class="stage"><div class="line"><b id="step"></b><small id="rotate"></small></div>
+<div class="plot"><canvas id="view" aria-label="3D tracked marker trajectory"></canvas></div>
+<div class="legend" id="legend"></div>
+<div class="strip"><button id="play"></button><input type="range" id="slider" aria-label="Time" min="0" max="1000" step="1"><b id="clock"></b></div>
+<div id="hops" class="strip"></div>
+</div>
+<div class="card">
+<div class="tag" id="infer"></div><h2 id="identified"></h2>
+<p class="small" id="line1"></p>
+<div class="box"><div class="line"><b class="rowtag" id="limit"></b><span id="status" class="tag"></span></div><div class="num" id="bound"></div><div class="meter"><div id="bar"></div></div><div class="small" id="threshold"></div></div>
+<div id="stops"></div>
+<div class="rule"><div class="line"><b id="ports"></b><small id="click"></small></div><div id="matrix"></div><p id="details"></p><p id="range" class="small"></p></div>
+<div class="line"><b id="hold"></b><span id="error"></span></div><p class="small" id="prior"></p>
+</div></div>
+<div class="tr" id="stats"></div><p class="small" id="caption"></p>
+<div class="box"><a id="stress" href="https://github.com/ArtificialZeng/KineTape/blob/main/stranger/data/summary.json"></a></div><footer><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/stranger/THEORY.md"></a><span id="scope"></span><a id="data" href="https://github.com/ArtificialZeng/KineTape/tree/main/stranger/data"></a></footer>
+</main>
+<script>
+const logs=__DATA__,params=new URLSearchParams(location.search),$=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+let zh=(params.get('lang')||navigator.language).startsWith('zh'), tr=(z,e)=>zh?z:e;
+let trial=logs.find(s=>''+s.seed===params.get('seed'))||logs[3],time=trial.commit+.03,yaw=-.50,elev=.31,running=false,pressed=null,motor=0,old=-1;
+const icons=['长链','二叉树','多分支','不规则分支','滑动关节','平面机械臂'],eng=['Chain','Binary tree','Multi-root branches','Irregular tree','Slides','Planar arm'];
+function link(id,name,url){put(id,name);$(id).href=url}
+function now(){return Math.min(trial.bounds.length-1,Math.floor((time+.00000001)/.285))}
+function frames(t){
+ let a=trial.frames,i=a.findIndex(f=>f[0]>=t);
+ if(i<0)i=a.length-1;
+ if(i===0)return [[0,0,0],...a[0][1]];
+ let m=(t-a[i-1][0])/Math.max(1e-8,a[i][0]-a[i-1][0]);
+ return [[0,0,0],...a[i][1].map((p,j)=>p.map((v,k)=>v*m+a[i-1][1][j][k]*(1-m)))];
+}
+const canvas=$('view'),c=canvas.getContext('2d');
+function plot(){
+ let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=w*dpr;canvas.height=h*dpr}
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),se=Math.sin(elev),ce=Math.cos(elev);
+ function project([x,y,z]){let u=sy*x+cy*y;return [cy*x-sy*y,-z*ce+se*u,u*ce+z*se]}
+ const cloud=[...trial.goal,[0,0,0],...trial.frames.filter((_,i)=>i%4===0).flatMap(f=>f[1])].map(project);
+ const axis=k=>cloud.map(z=>z[k]),lo=k=>Math.min(...axis(k)),hi=k=>Math.max(...axis(k));
+ let s=Math.min((w-76)/Math.max(.01,hi(0)-lo(0)),(h-68)/Math.max(.01,hi(1)-lo(1)));
+ let cx=w/2-s*(lo(0)+hi(0))/2,cy0=h/2-s*(lo(1)+hi(1))/2;
+ function pos(v){let [x,y,d]=project(v);return [x*s+cx,y*s+cy0,d]}
+ function segment(a,b,color,width){c.beginPath();c.moveTo(...a.slice(0,2));c.lineTo(...b.slice(0,2));c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.stroke()}
+ function dot(p,r,fill,o,weight=1){c.beginPath();c.arc(p[0],p[1],r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(o){c.strokeStyle=o;c.lineWidth=weight;c.stroke()}}
+ c.fillStyle='#2b4655';for(let x=12;x<w;x+=27)for(let y=12;y<h;y+=27)c.fillRect(x,y,1.4,1.4);
+ let P=frames(time).map(pos),ready=now()>=2;
+ for(let id of trial.tips){
+   let prev=null;
+   for(let [t,f] of trial.frames){if(t>time)break;let v=pos(f[id-1]);if(prev)segment(prev,v,'#f7b4649a',1.8);prev=v}
+ }
+ let selected=trial.edges.find(e=>e[2]===motor);
+ if(ready)for(let [a,b,m] of trial.edges){
+   let u=P[a],v=P[b],highlight=m===motor;
+   segment(u,v,'#05131f',highlight?13:10);segment(u,v,highlight?'#70ead0':'#52778b',highlight?9:6);
+   segment([u[0],u[1]-1],[v[0],v[1]-1],highlight?'#d7fff1':'#aac7d6',1.6);
+ }
+ for(let [i,p] of P.map((p,i)=>[i,p]).sort((a,b)=>a[1][2]-b[1][2])){
+   let tip=trial.tips.includes(i),active=ready&&selected[1]===i;
+   dot(p,i===0?13:10,'#0d2230',tip?'#f6c476':active?'#70fadd':'#7694a6',2);
+   dot(p,i===0?8:4.8,i===0?'#85a2b2':tip?'#ffbe6c':active?'#7cf4d5':'#e2eff4');
+   c.font='600 12px ui-monospace,monospace';c.fillStyle='#d9edf8';c.fillText(i===0?'B':'M'+i,p[0]+(tip?12:-28),p[1]+(tip?18:-12))
+ }
+ trial.goal.forEach(g=>{let p=pos(g);dot(p,16,null,'#70f4d2',2);for(let a=0;a<6.28;a+=Math.PI/2){let move=r=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)];segment(move(12),move(21),'#70f4d2',2)}})
+}
+function seek(t){running=false;time=Math.max(0,Math.min(trial.end,t));old=-1;paint()}
+function paint(){
+ let i=now(),ready=i>=2,done=time>=trial.end-.4,release=time>=trial.commit,phase=done?4:release?3:ready?2:time>=.285?1:0;
+ put("clock",time.toFixed(3)+' s');put("play",running?tr("暂停","Pause"):time>=trial.end?tr("重播","Replay"):tr("播放","Play"));
+ $('slider').value=Math.round(time/trial.end*1000);plot();
+ let state=phase*20+i;if(old===state)return;old=state;
+ put("step",tr(["初见 · 连接关系未知","读到第一次运动","已发现结构 · 继续辨识受力","已确定指令 · 接近目标","位置反馈已关闭 · 恒力保持"][phase],["First sight · Unknown links","First motion observed","Structure found · Measuring forces","Committed · Reaching","Feedback off · Constant effort"][phase]));
+ put("identified",ready?tr("10 条连接已确定","10 connections inferred"):tr("还不知道谁连着谁","Connections unknown"));
+ put("line1",ready?tr("旋转 R 和滑动 P 均由运动推断。","Hinges R and slides P inferred from motion."):tr("只有跟踪点、端口和目标坐标。","Tracked markers, ports and goals only."));
+ const val=trial.bounds[i];put("bound",ready?val.toFixed(5):'—');
+ $('bound').className='num'+(val>.019?' warn':'');$('bar').style.width=(ready?Math.min(100,val/.019*100):0)+'%';$('bar').style.background=val>.019?'#ffb665':'#6ee4c5';
+ put("status",!ready?tr("待测","PENDING"):release?tr("可执行","READY"):tr("需补测","MORE"));
+ $('stops').innerHTML=trial.bounds.slice(2).map((b,k)=>'<button class="'+(k+2===i?'on':'')+'" data-t="'+(k+2)*.285+'"><small>'+((k+2)*.285).toFixed(3)+' s</small>'+(i>=k+2?b.toFixed(4):'···')+'</button>').join('');
+ $('stops').querySelectorAll('button').forEach(b=>b.onclick=()=>seek(+b.dataset.t));
+ $('matrix').innerHTML=Array.from({length:10},(_,j)=>'<button data-m="'+j+'" class="'+(j===motor?'on':'')+'">'+String(j).padStart(2,'0')+'</button>').join('');
+ $('matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{motor=+b.dataset.m;old=-1;paint()});
+ let [a,b,m,k]=trial.edges.find(e=>e[2]===motor);
+ put("details",ready? (a?'M'+a:'B')+'  →  M'+b+'   ·   '+(k==='R'?tr("旋转关节","Hinge"):tr("滑动关节","Slide")):tr("尚无唯一匹配","No unique match yet"));
+ put("range",release?tr("质量范围 ","Mass range ")+(trial.lo[b-1]*1000).toFixed(1)+' – '+(trial.hi[b-1]*1000).toFixed(1)+' g':tr("确定指令后显示质量区间","Mass interval shown upon commitment"));
+ put("error",time>=trial.end?trial.held.toFixed(4)+' mm':'—');
+ put("prior",time>=trial.end?tr("用先验中点代替估计值 ","Using midpoint priors ")+trial.prior.toFixed(3)+' mm':tr("播放至结尾查看恒力保持结果","Play to the end for the hold result"));
+}
+function show(){
+ document.documentElement.lang=zh?'zh':'en';put('lang',tr('English','中文'));
+ link('paper',tr("研究说明","Study"),"https://github.com/ArtificialZeng/KineTape/"+tr('blob/main/docs/stranger.zh-CN.md','tree/main/stranger'));
+ put("title",tr("第一次使用这副身体","A body it has never seen"));
+ put("info",tr("从十个乱序电机端口和十个标记点开始。把橙色点送到绿色目标，最后关掉位置反馈，保持 0.4 秒。","Start with ten shuffled motor ports and ten tracked markers. Reach the green targets with the orange markers, then hold for 0.4 seconds without active feedback."));
+ $('shape').innerHTML=logs.map((d,i)=>'<option value="'+d.seed+'">'+tr(icons[i],eng[i])+' · '+d.seed+'</option>').join('');$('shape').value=trial.seed;
+ put('rotate',tr("拖动旋转视角","Drag to rotate"));put('infer',tr("实时记录 / 推断结果","LOG / INFERENCE"));
+ $('legend').innerHTML=tr('<b>◎ 目标</b><em>● 目标点轨迹</em><span>━ 推断的连接</span>','<b>◎ Target</b><em>● Tracked path</em><span>━ Inferred edge</span>');
+ put("limit",tr("标称保持力误差上界","Effort error bound"));put("threshold",tr("上限 0.019 · 电机广义力单位","Limit 0.019 · motor effort units"));
+ put("ports",tr("电机端口","Motor ports"));put("click",tr("点选查看连接","Select to inspect"));put("hold",tr("保持期间最大偏差","Peak hold error"));
+ $('hops').innerHTML=[0,.57,trial.commit,trial.end].map((t,i)=>'<button data-at="'+t+'">'+tr(["初见","识别结构","停止测量","保持结束"][i],["Start","Structure","Commit","End"] [i])+'</button>').join('');
+ $('hops').querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.at));
+ $('stats').innerHTML=[['36 / 36',tr("运动中完成辨识并保持达标","Moving trials certified and held")],['0.570 s',tr("本批次都在第 2 次观测时识别结构","All structures identified at second observation")],['2 – 5',tr("决定执行前使用的运动观测次数","Moving observations before commitment")]].map(([v,t])=>'<div class="card"><b>'+v+'</b><small>'+t+'</small></div>').join('');
+ put("caption",tr("回放取自 36 次 MuJoCo 仿真中的 6 次十关节记录。图中连线表示推断出的拓扑，长度不是连杆实长。采用质心位姿标记、精确编码器与已知部分动力学参数。时间为仿真时间，未计计算延迟。","Six ten-joint records from 36 MuJoCo runs. Edges show inferred connectivity between tracked centers, with no link-length interpretation. Assumes center-of-mass pose tracking, exact encoders and known partial dynamics. Simulation time excludes compute latency."));
+ put('stress',tr('独立压力测试 · 位姿噪声放大十倍，停稳观测组中 4 个完成、8 个拒绝执行。查看记录 ↗','Separate stress test · At 10× pose noise, 4 settled trials succeeded and 8 declined to execute. See records ↗'));
+ put('proof',tr('理论与反例 ↗','Theory and limits ↗'));put('data',tr('测量记录 ↗','Records ↗'));put('scope',tr('仿真研究 · 无实机结果','Simulation study · No hardware'));old=-1;paint()
+}
+$('lang').onclick=()=>{zh=!zh;show()};$('slider').oninput=()=>seek(trial.end*+$('slider').value/1000);
+$('shape').onchange=()=>{trial=logs.find(d=>d.seed===+$('shape').value);motor=0;time=0;running=false;show()};
+$('play').onclick=()=>{if(time>=trial.end)time=0;running=!running;old=-1;paint()};
+canvas.onpointerdown=e=>{pressed=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!pressed)return;yaw+=(e.clientX-pressed[0])*.01;elev=Math.max(-1.5,Math.min(1.5,elev+(e.clientY-pressed[1])*.01));pressed=[e.clientX,e.clientY];plot()};
+canvas.onpointerup=canvas.onpointercancel=()=>pressed=null;
+let last=0;function tick(t){if(running){time=Math.min(trial.end,time+Math.min(60,t-last)*.00033);if(time>=trial.end){running=false;old=-1}paint()}last=t;requestAnimationFrame(tick)}
+window.onresize=plot;show();requestAnimationFrame(tick)
+</script></html>

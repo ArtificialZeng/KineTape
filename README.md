@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## A body it has never seen
+
+On 36 new simulated robots the controller recovered the joint tree, types and motor assignments from two moving observations, then decided whether it had enough information to reach and hold. Only 12 could commit at that point. All 36 completed the task with active feedback disabled for the final 400 ms. A separate tenfold-noise experiment triggered eight refusals in 12 bodies. The model assumes precise encoders and tracked centers of mass.
+
+[Rotate and replay](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=en) · [Study and data](stranger/README.md) · [What two transitions can identify](stranger/THEORY.md) · [中文](docs/stranger.zh-CN.md)
+
+[![Reconstruction from a moving ten-joint body](docs/stranger.png)](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=en)
+
 ## Which spring should move next?
 
 One reading changes the next move in a loaded handoff. On a designed family with eight stations, choosing a support takes at most **two** individual measurements, while every fixed order needs **nine** in the worst case. Remove the calibrated alternatives and a third measurement can be necessary to compute the chosen forces. On 48 separate randomized MuJoCo worlds, adapting the measurement order saved 13.50% of pair splits over fixed priority with the same early stopping rule. Both passed all 48 lifts.

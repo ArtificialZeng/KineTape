@@ -59,6 +59,7 @@ class Evidence:
         self.C = np.vstack([self.X, -self.X])
         self.b = np.r_[self.y + self.d, -self.y + self.d]
         self.bounds = list(zip(self.lo, self.hi))
+        self.highs_options = {"threads": 1}
 
     def upper(self, a):
         with warnings.catch_warnings():
@@ -72,10 +73,19 @@ class Evidence:
                 b_ub=self.b,
                 bounds=self.bounds,
                 method="highs",
-                options={"threads": 1},
+                options=self.highs_options,
             )
-        if not sol.success:
+        # A previous SciPy user may have initialized a different process-wide
+        # HiGHS thread pool. Follow that setting if the solver did not start.
+        if sol.status == 4 and "Not Set" in sol.message and self.highs_options:
+            self.highs_options = {}
+            return self.upper(a)
+        if sol.status == 2:
             raise ValueError("inconsistent observations")
+        if not sol.success:
+            raise RuntimeError(
+                f"effort LP failed with status {sol.status}: {sol.message}"
+            )
         # Re-evaluate a valid upper bound from any dual coefficients and box slack.
         w = np.maximum(0.0, -sol.ineqlin.marginals)
         z = a - w @ self.C
