@@ -1,0 +1,9 @@
+# Follow-up · Compensation at a known shape
+
+The first study accumulated acceleration error over 24 B probe and return intervals. Lower noise yielded 7 false stops on 96 shifted bodies, higher noise 12 on 24. Retain those data. Freeze this follow-up separately. Exploratory angular planning on seeds 100–139 is not part of this test.
+
+Use 80 fresh shift bodies starting at 2315000 and 40 noise bodies at 2316000 under the same generator and 9 mm shift. Keep the original identification, controller, 20 mm objective, noise settings, paired branch design and completion criterion. Both arms use balance feedback. The only action-relevant change is replacing pre-delivery translation by a conservation estimate from the measured final attitude of the closed joint path. This assumes no persistent relative slide by the end of the probes. It does not require the base to return to its starting orientation.
+
+Compare first-action observation error (median, 90th percentile and worst, conditional on attempting delivery), declared completion with actual error within 1 mm and false stops. Use a two-sided exact paired test on delivery success over the full group. No re-selection of group or cutoff.
+
+Separately count which stops would be accepted if estimated residual plus a noise reserve were within 1 mm. Estimate the noise scale from the last 80 acceleration samples of each identification leg, pooling within-leg variances. Use 3.5 times the constant-attitude, independent sample SD of integrated translation after bias correction, multiplied by the estimated empty-to-payload mass ratio and square root of integrated leg count. This is a heuristic veto after stopping. It does not bound body fit, adaptive selection, rotation, or IMU systematics. Expose correct stops lost as well as false stops removed. No extra commands after a veto.

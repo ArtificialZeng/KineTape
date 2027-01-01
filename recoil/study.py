@@ -24,7 +24,7 @@ def plain(x):
     raise TypeError(type(x))
 
 
-def trial(args):
+def trial(args, identify=learn, act=deliver, arms=("balance", "rigid")):
     seed, kind, directory = args
     r = Rig(
         seed,
@@ -32,7 +32,7 @@ def trial(args):
         flat=kind == "flat",
         noise=0.006 if kind == "noise" else 0.001,
     )
-    model = learn(r.n, r.move, r.latch)
+    model = identify(r.n, r.move, r.latch)
     path = np.zeros(r.n, bool)
     j = r.holder
     while j != -1:
@@ -94,12 +94,12 @@ def trial(args):
         )
         initial = r.state.copy(), r.sensor.bit_generator.state, r.route, r.peak
         r.slide_at = cut
-        for strategy in ("balance", "rigid"):
-            if strategy == "rigid":
+        for strategy in arms:
+            if strategy == arms[1]:
                 r.raw, r.truth, r.shift = r.raw[:cut], r.truth[:cut], r.shift[:cut]
                 r.state, r.sensor.bit_generator.state, r.route, r.peak = initial
                 r.command = np.zeros(r.n)
-            ans = deliver(model, r.goal, r.move, strategy == "rigid")
+            ans = act(model, r.goal, r.move, strategy == arms[1])
             save(strategy + "_", r.raw[cut:], r.truth[cut:], r.shift[cut:])
             obs = np.array([t[3] for t in ans["trace"]])
             fixed = np.array([t[4] for t in ans["trace"]])
@@ -114,6 +114,8 @@ def trial(args):
                 "peak": r.peak,
                 "length": r.route,
             }
+            if "reserve" in ans:
+                row[strategy]["reserve"] = ans["reserve"]
     if directory:
         np.savez(Path(directory) / f"{kind}-{seed}.npz", **arrays)
     return row
