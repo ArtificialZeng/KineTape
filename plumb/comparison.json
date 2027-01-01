@@ -1,0 +1,220 @@
+{
+  "delivery": {
+    "mixed_only": 10,
+    "fast_only": 4,
+    "both": 11,
+    "neither": 15,
+    "two_sided_exact_sign_p": 0.1795654296875
+  },
+  "forecast": {
+    "mixed_only": 16,
+    "fast_only": 0,
+    "both": 3,
+    "neither": 21,
+    "two_sided_exact_sign_p": 3.0517578125e-05
+  },
+  "fast": {
+    "bodies": 40,
+    "support": 40,
+    "exact_parent": 28,
+    "slide_only_or_exact": 33,
+    "commits": 15,
+    "early": 9,
+    "passed": 15,
+    "false_commits": [],
+    "declines": {
+      "unstable": 8,
+      "physics": 14,
+      "rank": 3
+    },
+    "forced_on_declines": 14,
+    "forced_on_all": {
+      "gravity": 0,
+      "first": 20,
+      "bend": 18,
+      "proposed": 29
+    },
+    "same_commits": {
+      "gravity": 0,
+      "first": 11,
+      "bend": 9,
+      "proposed": 15
+    },
+    "models": {
+      "projected": {
+        "available": 37,
+        "all_12": 3,
+        "poses_pass": 161,
+        "median_mm": 0.6679841934031314,
+        "median_deg": 0.7580814195925694,
+        "median_mass_pct": 0.02313891399011725,
+        "median_I_pct": 15.563525397563879,
+        "correct_types_on_correct_sets": 248,
+        "types_on_correct_sets": 302
+      },
+      "raw": {
+        "available": 37,
+        "all_12": 0,
+        "poses_pass": 0,
+        "median_mm": 18.075194903910365,
+        "median_deg": 16.541349287877118,
+        "median_mass_pct": 0.02313891399011725,
+        "median_I_pct": 180.7585669437743,
+        "correct_types_on_correct_sets": 112,
+        "types_on_correct_sets": 302
+      },
+      "cold": {
+        "available": 37,
+        "all_12": 8,
+        "poses_pass": 214,
+        "median_mm": 0.44400533120688845,
+        "median_deg": 0.523930294619172,
+        "median_mass_pct": 0.02313891399011725,
+        "median_I_pct": 9.88738064827436,
+        "correct_types_on_correct_sets": 270,
+        "types_on_correct_sets": 302
+      }
+    },
+    "delivered_with_all_12": 3,
+    "held_median_mm": 0.030397700627152,
+    "held_median_deg": 0.03858908886920985,
+    "by_axes_n_commit_deliver_forecast": {
+      "6": [
+        8,
+        2,
+        2,
+        0
+      ],
+      "7": [
+        8,
+        4,
+        4,
+        1
+      ],
+      "8": [
+        8,
+        4,
+        4,
+        1
+      ],
+      "9": [
+        8,
+        3,
+        3,
+        1
+      ],
+      "10": [
+        8,
+        2,
+        2,
+        0
+      ]
+    },
+    "mean_loaded_ticks": 3847.5,
+    "median_peak_probe": 44.85577733818775,
+    "median_rms_excursion": 0.0024161767505414423,
+    "median_rms_effort": 8.26188208195617
+  },
+  "mixed": {
+    "bodies": 40,
+    "support": 40,
+    "exact_parent": 31,
+    "slide_only_or_exact": 37,
+    "commits": 21,
+    "early": 11,
+    "passed": 21,
+    "false_commits": [],
+    "declines": {
+      "unstable": 12,
+      "physics": 3,
+      "rank": 4
+    },
+    "forced_on_declines": 14,
+    "forced_on_all": {
+      "gravity": 0,
+      "first": 19,
+      "bend": 26,
+      "proposed": 35
+    },
+    "same_commits": {
+      "gravity": 0,
+      "first": 12,
+      "bend": 17,
+      "proposed": 21
+    },
+    "models": {
+      "projected": {
+        "available": 36,
+        "all_12": 19,
+        "poses_pass": 323,
+        "median_mm": 0.18534358272666784,
+        "median_deg": 0.22421923311998354,
+        "median_mass_pct": 0.01995937805916448,
+        "median_I_pct": 4.562671362816812,
+        "correct_types_on_correct_sets": 288,
+        "types_on_correct_sets": 296
+      },
+      "raw": {
+        "available": 36,
+        "all_12": 0,
+        "poses_pass": 1,
+        "median_mm": 6.03929374736556,
+        "median_deg": 5.956049109565834,
+        "median_mass_pct": 0.01995937805916448,
+        "median_I_pct": 64.21034724094743,
+        "correct_types_on_correct_sets": 146,
+        "types_on_correct_sets": 296
+      },
+      "cold": {
+        "available": 36,
+        "all_12": 17,
+        "poses_pass": 302,
+        "median_mm": 0.20711109346251066,
+        "median_deg": 0.2436367183347364,
+        "median_mass_pct": 0.01995937805916448,
+        "median_I_pct": 5.965257478006265,
+        "correct_types_on_correct_sets": 279,
+        "types_on_correct_sets": 296
+      }
+    },
+    "delivered_with_all_12": 9,
+    "held_median_mm": 0.02770742436366327,
+    "held_median_deg": 0.04726978514906331,
+    "by_axes_n_commit_deliver_forecast": {
+      "6": [
+        8,
+        2,
+        2,
+        0
+      ],
+      "7": [
+        8,
+        4,
+        4,
+        5
+      ],
+      "8": [
+        8,
+        5,
+        5,
+        5
+      ],
+      "9": [
+        8,
+        4,
+        4,
+        6
+      ],
+      "10": [
+        8,
+        6,
+        6,
+        3
+      ]
+    },
+    "mean_loaded_ticks": 3742.5,
+    "median_peak_probe": 46.99223672361468,
+    "median_rms_excursion": 0.009282691922371855,
+    "median_rms_effort": 8.290152792637375
+  }
+}

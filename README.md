@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## What can a robot learn from one pickup?
+
+With only motor readings, 82 of 100 simulated robots chose to lift and delivered within 1 mm and 0.5°. Separately, 72 predicted all 12 unseen poses. In the noisy group only 6 of 40 delivered. Explore the exact six-axis example, the cost of slow motion and the limits of the stopping rule.
+
+[Move the inferred axes](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=en) · [Study](plumb/README.md) · [Derivation](plumb/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/plumb-1) · [中文](docs/plumb.zh-CN.md)
+
+[![Adjust the inferred load path and compare with the hidden model](docs/plumb.png)](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=en)
+
 ## Same body, different stopping point
 
 With the same initial readings, 71 of 72 simulated robots could certify a near goal with several joint orders still possible and took one measurement during the move for the far goal. Inspect 132 paired machines, the cost of overconservative error bounds and a case in which extra information is provably needed.
