@@ -86,7 +86,7 @@ def error(k, h, q, yaw, goal):
     return h * (z - position(k)) - goal
 
 
-def run(hist, goal, turn, move, mode, log):
+def run(hist, goal, turn, move, mode, log, *, revise=refit, decide=None):
     k, h = hist.model, hist.ratio
     action = target(k, goal, turn, h)
     approach = travel(k.law, k.last, (position(k) + goal / h) / k.body.delta)
@@ -114,14 +114,17 @@ def run(hist, goal, turn, move, mode, log):
         item = {"tick": sum(map(len, blocks)), "stage": stage, "gap": float(gap)}
         if mode != "frozen":
             try:
-                updated, ratio = refit(hist, blocks)
+                updated, ratio = revise(hist, blocks)
                 action = target(updated, goal, turn, ratio)
                 k, h = updated, ratio
             except Wait as ex:
                 item["fallback"] = str(ex)
         miss = error(k, h, q, yaw, goal)
         prior = error(hist.model, hist.ratio, q, yaw, goal)
-        residual = -miss / (np.exp(1j * yaw) * k.body.delta * h)
+        planned = (
+            miss if decide is None else decide(prior, miss, gap, item, k, h, q, yaw)
+        )
+        residual = -planned / (np.exp(1j * yaw) * k.body.delta * h)
         u, kind = tail(k.law, q, residual, gap, mode)
         blocks.append(move(u))
         item.update(
