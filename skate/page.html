@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Skate · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#192f37;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1310px;margin:auto;padding:24px 40px 50px}header,.line,.filters,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header a{letter-spacing:.08em;text-decoration:none}a{color:inherit;font-weight:650}header span{font-size:13px;margin-left:13px;color:#547061}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd5ce;background:white;border-radius:9px;color:inherit;padding:7px 14px;max-width:100%}button:hover,select:focus{border-color:#057560}h1{font-size:clamp(30px,3.25vw,46px);margin:22px 0 4px;letter-spacing:-.04em;line-height:1.23}p{margin:6px 0;color:#52656b}h2{font-size:21px;line-height:1.26;margin:0}h3{font-size:15px;margin:0}section{border:1px solid #d8dfdc;background:white;border-radius:20px;padding:22px}article{display:grid;grid-template-columns:1.43fr 1fr;gap:16px;margin:18px 0}.plot{background:#102f37;color:#f6fbf7;border:0;min-width:0;padding:24px}.plot p{color:#c1d4d5;font-size:14px}.label{font:550 12px/1.5 ui-monospace,monospace;color:#597070;letter-spacing:.055em}#badge{display:inline-block;border-radius:30px;font-size:13px;font-weight:700;padding:6px 14px;background:#dbefe2;color:#11624c}#badge.fail{color:#8a3817;background:#fee2ce}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.metric div{border-radius:12px;background:#f3f5f1;padding:12px 14px;color:#4f626a;font-size:14px}.metric b{display:block;font-size:clamp(23px,2.25vw,31px);font-weight:650;line-height:1.23;color:#112f37;letter-spacing:-.04em}.metric div:nth-child(2){background:#e1f2e7}.metric div:nth-child(2) b{color:#087157}#physical{font-size:14px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e8e2;padding:8px 0}.row b{text-align:right}svg{width:100%;display:block;overflow:visible;font-family:inherit}#chart{margin:3px 0}#summary{margin-top:12px;font-size:14px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#sheet p{font-size:14px}#cases{margin:20px 0}.buttons{justify-content:flex-start;gap:6px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin-top:16px}#list button{background:#dbefe4;border:2px solid transparent;padding:4px;color:#0b5748;font-size:12px}#list .bad{background:#ffe0ce;color:#902900}#list .chosen{border-color:#102f37}#cases p,footer{font-size:14px}footer{margin-top:18px}#timing{margin-top:6px}.plot .label{color:#afcbca}.plot .line{margin-bottom:6px}
+@media(max-width:860px){main{padding:15px 18px 26px}article,#sheet{grid-template-columns:1fr}section,.plot{padding:17px}.plot{padding-bottom:14px}#sheet{gap:12px}h1{margin-top:18px}.label{font-size:11px}#chart text{font-size:19px}#timing text{font-size:16px}.row{line-height:1.35}.filters select{max-width:100%}header span{margin-left:7px}}
+
+
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}nav button,.switch button{border-radius:30px;font-size:14px;padding:6px 15px}.on{background:#172f39;color:white;border-color:#172f39}article{margin-top:14px;grid-template-columns:1.48fr 1fr}.plot{background:#102936}#right{min-width:0}#right svg{margin-top:10px}.plot .label{color:#99b7c2;font-weight:500}#chart{margin:10px 0 0}#key{color:white;font-size:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}#key b{display:inline-block;width:18px;height:4px;border-radius:5px;margin-right:6px;vertical-align:middle}#hint,#info{font-size:14px}#chart .lab{font-size:14px}.switch{display:flex;gap:4px;flex-wrap:wrap}.switch button{font-size:13px;padding:5px 11px}#info{margin-top:10px}.metric div{padding:9px 13px}.metric b{font-size:clamp(21px,2vw,29px)}.short{font-size:13px;color:#71818c}#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:start;padding:16px 0}#sheet div{padding:0 23px;border-left:1px solid #e6e8e6}#sheet div:first-child{border:none}#sheet b{font-size:23px;color:#1e594f;display:block;margin-bottom:2px}#sheet p{margin:0;line-height:1.55}footer a{margin-right:20px}#case{width:128px}#list .neutral{background:#e4ebed;color:#294350}
+@media(max-width:860px){article,#sheet{grid-template-columns:1fr}#sheet{gap:10px}#sheet div{border:none}.plot{padding:16px}#chart .lab{font-size:20px}#right svg text{font-size:15px}nav button{font-size:13px;padding:6px 11px}.line h2{font-size:18px}}
+</style><main>
+<header><div><a id="home" href="../index.html">KINETAPE</a><span>57　/　SKATE</span></div><button id="lang">English</button></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav id="nav"></nav>
+<article><section class="plot"><div class="line"><h2 id="head"></h2><span id="sample" class="label"></span></div>
+<p id="desc"></p><svg viewBox="0 0 650 286" id="chart" role="img"></svg><div id="key"></div></section>
+<section id="right"><div class="line"><h2 id="question"></h2><div id="action" class="switch"></div><span id="badge"></span></div>
+<div id="small"></div><div class="metric" id="numbers"></div><div id="detail"></div><p id="info"></p></section></article>
+<section id="sheet"></section>
+<section id="cases"><div class="line"><h2 id="choose"></h2><div class="buttons"><button id="miss"></button><select id="case" aria-label="Seed"></select></div></div><p id="hint"></p><div id="list"></div></section>
+<footer id="foot"></footer></main>
+<script>
+const R=/*DATA*/, $=x=>document.getElementById(x),mint='#63e1bb',gold='#ffbd69'
+let zh=new URLSearchParams(location.search).get('lang')!=='en',i=0,mode=0
+const t=(a,b)=>zh?a:b,norm=v=>Math.hypot(...v),fix=(v,k=2)=>v==null?'—':v.toFixed(k),pct=x=>x==null?'—':fix(100*x)+'%',exp=x=>x.toExponential(1),batch=x=>x.g
+function key(a,b){$('key').innerHTML='<span><b style="background:'+mint+'"></b>'+a+'</span>'+(b?'<span><b style="background:'+gold+'"></b>'+b+'</span>':'')}
+function num(a,b,c,d){$('numbers').innerHTML=`<div>${a}<b>${b}</b></div><div>${c}<b>${d}</b></div>`}
+function row(a,b){return `<div class="row"><span>${a}</span><b>${b}</b></div>`}
+function label(x,y,txt,color,anchor='start'){return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" class="lab">${txt}</text>`}
+function line(x,y,u,v,c,dash=''){return `<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-dasharray="${dash}"/>`}
+function plot(id,series,xmax,unit,small=false,markers=[],lower=0){
+ let w=small?414:650,h=small?142:286,l=small?52:56,b=h-34,e=w-14,top=17,ink=small?'#5b7278':'#b2cad4',grid=small?'#d7e2e0':'#33505c',all=series.flat()
+ let hi=Math.max(.001,...all,...markers),lo=Math.min(...all,lower),gap=(hi-lo)*.04||1
+ hi+=gap
+ let X=x=>l+x*(e-l)/xmax,Y=y=>b-(y-lo)*(b-top)/(hi-lo)
+ let out=''
+ for(let j=0;j<=4;j++){
+ let x=X(xmax*j/4),z=lo+(hi-lo)*j/4,y=Y(z)
+ if(!small||j%2===0)out+=line(l,y,e,y,grid)+label(l-9,y+5,fix(z,small?2:1),ink,'end')
+ out+=line(x,top,x,b,grid,'3 5')+label(x,b+24,fix(xmax*j/4,2)+(j===4?unit:''),ink,j===4?'end':'middle')
+ }
+ for(let z of markers)out+=line(l,Y(z),e,Y(z),'#ffac6f','6 5')
+ series.forEach((arr,k)=>{
+ let c=small?['#00937d','#de7a2e'][k]:[mint,gold][k],u=arr.map((v,j)=>[X(xmax*j/(arr.length-1)),Y(v)])
+ out+=`<polyline fill="none" stroke="${c}" stroke-width="${small?3:3.6}" stroke-linejoin="round" stroke-dasharray="${k?'7 4':''}" points="${u.join(' ')}"/><circle cx="${e}" cy="${Y(arr.at(-1))}" r="4" fill="${c}"/>`
+ })
+ $(id).innerHTML=out
+}
+function toggle(a,b){$('action').innerHTML=[a,b].map((v,j)=>`<button data-mode="${j}" class="${mode===j?'on':''}">${v}</button>`).join('')}
+
+function names(){return [t('渐变','Gradual'),t('突变','Abrupt'),t('无变化','Unchanged'),t('主实验','Primary'),t('稳定组','Stable'),t('分叉','Fork'),t('随机树','Trees')]}
+function panel(r){
+ let a=r.arms[mode],g=r.g,transfer=g<3
+ let opts=transfer?[t('多尺度','Multiscale'),t('单次突变','Step')]:g<5?[t('更新','Update'),'Pivot',t('冻结','Frozen')]:[t('自主','Adaptive'),t('始终','Always'),t('从不','Never')]
+ $('action').innerHTML=opts.map((s,k)=>`<button data-mode="${k}" class="${mode===k?'on':''}">${s}</button>`).join('')
+ $('question').textContent=transfer?t('重建方法','Estimator'):g<5?t('控制器','Controller'):t('支撑策略','Guide')
+ $('head').textContent=transfer?t('货物内部发生了什么？','What changed inside the load?'):t('从接货到保持','From pickup through hold')
+ $('desc').textContent=transfer?t('弹簧平衡位置的第二次变化 · 沿真实滑轨投影，单位毫米','Second change in spring reference  ·  mm along the true slide'):t('到目标的三维距离 · 毫米，含最后 0.2 秒保持','Actual 3D error in mm, including the final 0.2 s hold')
+ if(!a.hold){
+  $('chart').innerHTML=label(325,146,t('未进入纠偏阶段','No correction attempted'),'#dbebf2','middle')
+  key(t('按失败计入总数','Counted as a failure'))
+ }else if(transfer){
+  let actual=Array.from({length:455},(_,k)=>r.truth[r.ticks.filter(t=>t<=k).length-1]||0)
+  plot('chart',[actual,a.profile],.908,' s')
+  key(t('仿真真值','Simulator truth'),t('由动作和惯性记录反推','Recovered from motion'))
+ }else{
+  let data=[20,...a.distances]
+  plot('chart',[data],(data.length-1)*.01,' s',false,[1])
+  key(t('实际距离','Actual distance'),t('1 毫米容差','1 mm tolerance'))
+ }
+ let status=a.hit?t('通过','Pass'):a.state==='stop'?t('误报完成','False stop'):a.state==='budget'?t('用尽预算','Budget spent'):t('未接受','Withheld')
+ $('small').innerHTML=''
+ if(a.hold){
+  $('small').innerHTML=`<p class="short">${t('保持期间的实际误差 · 毫米，虚线为容差','Hold error in mm  ·  Dashed line at 1 mm')}</p><svg viewBox="0 0 414 142" id="signal"></svg>`
+  plot('signal',[a.hold],.2,' s',true,[1])
+ }
+ num(t('最大保持误差','Peak hold error'),a.mm==null?'—':fix(a.mm,3)+' mm',t('判定','Outcome'),status)
+ $('numbers').lastElementChild.style.background=a.hit?'#e1f2e7':'#ffebde'
+ $('numbers').lastElementChild.querySelector('b').style.color=a.hit?'#087157':'#94451d'
+ $('detail').innerHTML=transfer?row(t('整段重建均方根误差','Profile RMS error'),a.net_mm==null?'—':fix(a.profile_rms_mm,3)+' mm'):row(t('实际支撑方式','Support'),g<5&&mode===1?t('球铰','Ball joint'):a.guide?t('单向','One normal'):t('自由运动','Free'))+row(t('归一化刚度相对误差','Relative error in K'),pct(a.k_error))
+ $('info').textContent=transfer?t('机器人看不到滑轨。图中重建发生在首次纠偏动作结束时，随后用于决定下一步动作。','The robot cannot see the slide. It reconstructs this history at the end of the first correction to guide its next action.'):t('比较相同身体和目标。保持期间不再纠偏，任一采样点超过 1 毫米即失败。','Same body and target. A single sample outside 1 mm over the open-loop hold fails the trial.')
+}
+function show(j){
+ i=j
+ let r=R[i],g=batch(r),list=R.filter(x=>batch(x)===g)
+ $('nav').innerHTML=names().map((s,k)=>`<button class="${g===k?'on':''}" data-g="${k}">${s}　${R.filter(x=>batch(x)===k).length}</button>`).join('')
+ $('sample').textContent='#'+r.seed
+ $('action').innerHTML=$('small').innerHTML=$('detail').innerHTML=''
+ $('badge').style.display='none'
+ panel(r)
+ $('chart').setAttribute('aria-label',$('desc').textContent)
+ $('choose').textContent=names()[g]+' · '+t('逐例查看','Case browser')
+ $('hint').textContent=t('当前方法下，绿色为通过，橙色为未通过。前三组为追加实验，后四组为主实验。','Green marks a pass with the selected method. The first three groups are the separate transfer cohort.')
+ $('miss').textContent=t('下一次失败','Next failure')
+ $('case').innerHTML=list.map(x=>`<option ${x===r?'selected':''}>${x.seed}</option>`).join('')
+ $('list').innerHTML=list.map((x,k)=>`<button data-i="${R.indexOf(x)}" class="${x.arms[mode].hit?'':'bad'} ${x===r?'chosen':''}">${String(k+1).padStart(2,'0')}</button>`).join('')
+}
+function init(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='https://artificialzeng.github.io/KineTape/?lang='+document.documentElement.lang
+ $('lang').textContent=zh?'English':'中文'
+ $('title').textContent=t('货物悄悄滑动，机器人能自己纠正吗？','Can a robot correct for motion it cannot see?')
+ $('sub').textContent=t('空间机械臂仿真 · 未知身体，六倍加速度噪声，移动 20 毫米后保持 0.2 秒','Spatial robot simulation  ·  Unknown body, 6× acceleration noise, 20 mm delivery and 0.2 s hold')
+ let cards=[['42 / 64',t('渐变时，多尺度估计送准 42 台，单次突变模型为 0 台。','Gradual changes. Multiscale delivered 42, the step model zero.')],['89 / 96',t('主实验两次突变。上一版 Pivot 送准 25 台，冻结更新为 0 台。','Two shifts in the main test. Pivot delivered 25 and the frozen controller zero.')],['39 / 78',t('分叉组自主支撑 39 次，始终支撑 78 次。分别送准 52 和 54 台。','Forks used 39 guides versus 78 when forced. Deliveries fell from 54 to 52.')]]
+ $('sheet').innerHTML=cards.map(([v,s])=>`<div><b>${v}</b><p>${s}</p></div>`).join('')
+ $('foot').innerHTML=`<a href="https://github.com/ArtificialZeng/KineTape/blob/main/${t('docs/skate.zh-CN.md','skate/README.md')}">${t('研究说明','Study')}</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/skate/THEORY.md">${t('推导','Theory')}</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/skate-1">${t('原始记录','Records')}</a>`
+ show(i)
+}
+$('case').onchange=e=>show(R.findIndex(x=>x.seed===+e.target.value))
+$('list').onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)}
+$('miss').onclick=()=>{let g=batch(R[i]);let x=R.slice(i+1).concat(R.slice(0,i+1)).find(r=>batch(r)===g&&!r.arms[mode].hit);if(x)show(R.indexOf(x))}
+$('nav').onclick=e=>{if(e.target.dataset.g){mode=0;show(R.findIndex(x=>batch(x)===+e.target.dataset.g))}}
+$('action').onclick=e=>{if(e.target.dataset.mode){mode=+e.target.dataset.mode;show(i)}}
+$('lang').onclick=()=>{zh=!zh;init()}
+init()
+</script></html>
