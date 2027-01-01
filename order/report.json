@@ -1,0 +1,130 @@
+{
+  "archive": {
+    "tree": 10,
+    "threshold": 19,
+    "dp": 19,
+    "peel": 19,
+    "order": 20
+  },
+  "n": 30,
+  "detected": 30,
+  "exact_time": 30,
+  "pull_alarms": 0,
+  "support": 30,
+  "order": {
+    "tree": 15,
+    "threshold": 27,
+    "dp": 27,
+    "peel": 30,
+    "order": 30
+  },
+  "order_paired": {
+    "tree": {
+      "gain": 15,
+      "loss": 0,
+      "two_sided_p": 6.103515625e-05
+    },
+    "threshold": {
+      "gain": 3,
+      "loss": 0,
+      "two_sided_p": 0.25
+    },
+    "dp": {
+      "gain": 3,
+      "loss": 0,
+      "two_sided_p": 0.25
+    },
+    "peel": {
+      "gain": 0,
+      "loss": 0,
+      "two_sided_p": 1.0
+    }
+  },
+  "unique_optima": 25,
+  "unique_wrong": 0,
+  "slides": {
+    "true": 43,
+    "found": 41,
+    "extra": 0,
+    "measured": 41,
+    "false_measurements": 0,
+    "median_relative": 0.0002138720705260333,
+    "worst_relative": 0.01611641539403541
+  },
+  "transfer": {
+    "old": {
+      "pass": 16,
+      "false_commit": 0,
+      "decline": 14,
+      "forced_success": 17,
+      "stops": {
+        "measure": 15,
+        "home": 14,
+        "error": 1
+      },
+      "after_visit_pass": 2,
+      "errors": {
+        "weak": 1
+      },
+      "failed_seeds": [
+        480610,
+        480611,
+        480615,
+        480618,
+        480624,
+        480626,
+        480628,
+        480629,
+        480630,
+        480631,
+        480632,
+        480634,
+        480635,
+        480638
+      ]
+    },
+    "new": {
+      "pass": 27,
+      "false_commit": 0,
+      "decline": 3,
+      "forced_success": 27,
+      "stops": {
+        "measure": 4,
+        "home": 25,
+        "error": 1
+      },
+      "after_visit_pass": 2,
+      "errors": {
+        "weak": 1
+      },
+      "failed_seeds": [
+        480610,
+        480615,
+        480630
+      ]
+    },
+    "paired": {
+      "gain": 11,
+      "loss": 0,
+      "two_sided_p": 0.0009765625
+    }
+  },
+  "stress": {
+    "stops": {
+      "refuse": 6,
+      "direct": 21,
+      "reroute": 2,
+      "unavailable": 1
+    },
+    "max_orders_searched": 6,
+    "baseline_pass": 21,
+    "pass": 23,
+    "false_commit": [],
+    "rerouted": [
+      480614,
+      480621
+    ],
+    "shared": 21,
+    "truth_outside": []
+  }
+}

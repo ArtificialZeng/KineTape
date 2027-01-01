@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 关节顺序还没弄清，货能送到吗？
+
+30 台陌生仿真机器都找对了承重顺序，**27 台在 1 毫米、0.5° 内完成交付**。旧方法完成 16 台，只提高连边阈值就能完成 26 台。另测 36 台更难的机器，省去 13 次补测，保住了原有的 18 次成功交付。逐台查看机器人如何应对几种都说得通的身体结构。
+
+[逐台回放](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh) · [研究说明](docs/order.zh-CN.md) · [控制器](order/agent.py) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/order-1) · [English](order/README.md)
+
+[![同一次接货中的多种顺序和替代动作](docs/order.png)](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh)
+
 ## 转到哪里，就知道够了？
 
 陌生机器自行选一个承重电机，在一次向前转动中推断每走一个单位会转多少度。规定运动、读数误差有界时，匀速组 93/100、变速组 37/40 在 0.5° 内完成。另一个只读编码器的三维搬运实验通过 9/20 对。逐次查看停止判断、放弃记录和补测后变差的动作。
