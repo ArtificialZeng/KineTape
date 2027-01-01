@@ -32,7 +32,7 @@ def spin_guess(p, t, d):
     return y.reshape(3, 3)
 
 
-def fit_pose(g, d, K, order):
+def fit_pose(g, d, K, order, tracking=None):
     e, V = np.linalg.eigh(g)
     if len(e) < 6 or e[-6] < 4.0e-6:
         raise ValueError("weak")
@@ -42,6 +42,12 @@ def fit_pose(g, d, K, order):
     I = np.eye(3)
     F = np.eye(6)[:, 3:]
     R = np.eye(6)[:, :3]
+    if tracking is not None:
+        axis = np.linalg.lstsq(X, tracking, rcond=None)[0]
+        axis /= np.linalg.norm(axis)
+        axes = np.linalg.svd(F - np.outer(axis, axis @ F), full_matrices=False)[0]
+        F = np.column_stack([axes[:, :2], axis])
+        R = np.linalg.qr(F, mode="complete")[0][:, 3:]
 
     def unpack(x):
         M = x[:9].reshape(3, 3)
@@ -57,7 +63,10 @@ def fit_pose(g, d, K, order):
         h = np.zeros_like(d)
         h[i, :, k] = l @ p.T + c @ t.T
         curvature = np.cross(w[a], p[b]) @ x[-3:]
-        return np.r_[(h + h.swapaxes(0, 1) - d).ravel(), 0.22 * (curvature - K[a, b])]
+        inertia = (h + h.swapaxes(0, 1) - d).ravel()
+        if tracking is not None:
+            inertia = np.r_[inertia, 4.0 * (p @ x[-3:] - tracking)]
+        return np.r_[inertia, 0.22 * (curvature - K[a, b])]
 
     init_y = spin_guess(X @ F, X @ R, d)
     u, s, v = np.linalg.svd(init_y)
@@ -96,11 +105,12 @@ def fit_pose(g, d, K, order):
             e,
         )
 
-    return to_frame(sol.x), Sensitivity(sol, to_frame, d, K)
+    return to_frame(sol.x), Sensitivity(sol, to_frame, d, K, tracking)
 
 
 class Sensitivity:
-    def __init__(self, sol, to_frame, d, K):
+    def __init__(self, sol, to_frame, d, K, tracking=None):
+        self.tracking = tracking
         self.sol = sol
         self.to_frame = to_frame
         self.K = K
@@ -116,6 +126,12 @@ class Sensitivity:
         )
         _, s, Vt = np.linalg.svd(H, full_matrices=False)
         rho = sigma / s[-1]
+        if self.tracking is not None:
+            U = f.P * np.sqrt(f.mass)
+            noise = np.linalg.norm(
+                U @ (np.sqrt(f.mass) * f.up) - self.tracking
+            ) / np.sqrt(len(U) - 3)
+            rho = min(rho, noise / np.linalg.svd(U, compute_uv=False)[-1])
 
         def pose(x):
             return error(self.to_frame(x), q, q0, dq, height)
@@ -136,7 +152,7 @@ class Sensitivity:
         return rho, position, angle, at, Vt[-1]
 
 
-def recover(A, B):
+def recover(A, B, tracking=False):
     G = B.mass - A.mass
     D = B.derivative - A.derivative
     K = (B.stiffness - A.stiffness) / 9.81
@@ -144,5 +160,11 @@ def recover(A, B):
     parent, _, _ = infer(A, B, active)
     ids = np.flatnonzero(active)
     o = ids[np.argsort(related(parent).sum(axis=0)[ids])]
-    f, err = fit_pose(G[np.ix_(o, o)], D[np.ix_(o, o, o)], K[np.ix_(o, o)], o)
+    f, err = fit_pose(
+        G[np.ix_(o, o)],
+        D[np.ix_(o, o, o)],
+        K[np.ix_(o, o)],
+        o,
+        (B.static - A.static)[o] / 9.81 if tracking else None,
+    )
     return f, parent, err

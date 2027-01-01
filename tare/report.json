@@ -1,0 +1,152 @@
+{
+  "pairs": 100,
+  "pair_success": 74,
+  "strict_pair_success": 74,
+  "detected": 100,
+  "missed": 0,
+  "premature": 0,
+  "wrong_timestamps": {},
+  "alarm_ms_min_med_max": [
+    13,
+    34.0,
+    82
+  ],
+  "pull_alarm": [],
+  "pull_commit": [],
+  "commits": 77,
+  "deliveries": 74,
+  "false_commits": [
+    327416,
+    327452,
+    327489
+  ],
+  "early_commits": 63,
+  "early_deliveries": 62,
+  "decisions": {
+    "accept": 77,
+    "reach": 5,
+    "angle": 6,
+    "fit": 3,
+    "physics": 4,
+    "scale": 4,
+    "position": 1
+  },
+  "final_forced": {
+    "available": 97,
+    "success": 79,
+    "median_mm": 0.38846402231130794,
+    "median_deg": 0.14862271383789055
+  },
+  "committed": {
+    "available": 77,
+    "success": 74,
+    "median_mm": 0.3419741779191599,
+    "median_deg": 0.11869663315176926
+  },
+  "horizontal_mm_min_med_max": [
+    0.06303437673250396,
+    4.8948619029101765,
+    28.74306773404049
+  ],
+  "vertical_mm_min_med_max": [
+    13.003573152368359,
+    31.251040070933684,
+    57.79407993489168
+  ],
+  "tilt_deg_min_med_max": [
+    0.027618146331253816,
+    2.1446553343350967,
+    12.593608310852515
+  ],
+  "nontrivial_targets": 89,
+  "models": 97,
+  "support": 97,
+  "exact_tree": 72,
+  "mass_error_pct": 0.8891105068760341,
+  "I_error_pct": 4.3232483160762945,
+  "kinds_correct": 772,
+  "kinds_total": 782,
+  "forecast_all_12": 51,
+  "forecast_mm": 0.4603880728999436,
+  "forecast_deg": 0.21400692249843606,
+  "both": 44,
+  "first": {
+    "matched": {
+      "available": 98,
+      "success": 69,
+      "median_mm": 0.40022519996366224,
+      "median_deg": 0.17735120668980692
+    },
+    "all_free": {
+      "available": 97,
+      "success": 59,
+      "median_mm": 0.610452299241139,
+      "median_deg": 0.24131749584705806
+    },
+    "discordant": {
+      "both": 54,
+      "neither": 26,
+      "two_sided_exact_sign_p": 0.04138946533203125,
+      "all_free_only": 5,
+      "matched_only": 15
+    }
+  },
+  "extension": {
+    "n": 37,
+    "targeted": {
+      "available": 34,
+      "success": 17,
+      "median_mm": 0.7502472755807732,
+      "median_deg": 0.49276847809475344
+    },
+    "fixed": {
+      "available": 34,
+      "success": 18,
+      "median_mm": 0.789133381392477,
+      "median_deg": 0.35855042367317136
+    },
+    "discordant": {
+      "both": 16,
+      "neither": 18,
+      "two_sided_exact_sign_p": 1.0,
+      "fixed_only": 2,
+      "targeted_only": 1
+    },
+    "fixed_accepted": 14,
+    "fixed_delivered": 11,
+    "targeted_accepted": 14,
+    "targeted_delivered": 12
+  },
+  "by_axes_commit_pair_strict_forecast": {
+    "6": [
+      13,
+      13,
+      13,
+      11
+    ],
+    "7": [
+      13,
+      12,
+      12,
+      15
+    ],
+    "8": [
+      14,
+      13,
+      13,
+      7
+    ],
+    "9": [
+      19,
+      19,
+      19,
+      11
+    ],
+    "10": [
+      18,
+      17,
+      17,
+      7
+    ]
+  }
+}

@@ -10,10 +10,10 @@ from .recover import recover
 from .sense import search, wave
 
 
-def inspect(A, data, start, dq, height):
+def inspect(A, data, start, dq, height, tracking=False):
     try:
         B = fit(data, width=1.65)
-        f, parent, r = recover(A, B)
+        f, parent, r = recover(A, B, tracking=tracking)
         q = command(f, start, dq, height)
         rho, pos, angle, ex, v = r.evaluate(q, start, dq, height)
         clearance, bound = envelope(f, q, start, dq, height, rho * 2.4)
