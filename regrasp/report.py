@@ -139,5 +139,29 @@ def report(data):
     return out
 
 
+def forecast(data):
+    result = {}
+    for label in ("regular", "stress"):
+        d = [r for r in data if r["group"] == label]
+        line = {
+            "trials": len(d),
+            "declines": Counter(r["reason"] for r in d if "reason" in r),
+        }
+        for name in ("predicted", "unchanged"):
+            available = [r[name] for r in d if name in r]
+            line[name] = {
+                "simulated": len(available),
+                "passed": sum(r["success"] for r in available),
+                "position_mm": stats([r["peak"] for r in available], 1000),
+                "yaw_rad": stats([r["yaw"] for r in available]),
+                "slide": stats([r["slide"] for r in available]),
+                "whole_seeds": sum(all(win(r, name) for r in u) for u in groups(d)),
+            }
+        result[label] = line
+    return result
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(rows()), indent=2, allow_nan=False))
+    out = report(rows())
+    out["forecast"] = forecast(json.loads((BASE / "forecast.json").read_text()))
+    print(json.dumps(out, indent=2, allow_nan=False))
