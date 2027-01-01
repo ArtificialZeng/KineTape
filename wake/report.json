@@ -1,0 +1,679 @@
+{
+  "1": {
+    "near": {
+      "wake": {
+        "draws": 32,
+        "passed": 32,
+        "ci95": [
+          0.8911188393206472,
+          1.0
+        ],
+        "bodies": 64,
+        "individual": 64,
+        "outcomes": {
+          "pass": 64
+        },
+        "complete": 64,
+        "median_completed": {
+          "fraction_error": 0.00080670885536549,
+          "mass_error": 0.004447426120491649,
+          "stroke_error": 0.0011370554220772318,
+          "final": 2.2865896525407368e-05,
+          "seconds": 27.0,
+          "turn": 7.192794935648172e-06,
+          "peak_drift": 0.0005037930182903096
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 127872
+        },
+        "exact_tree_and_site": 64,
+        "exact_frame": 64
+      },
+      "keystone": {
+        "draws": 32,
+        "passed": 32,
+        "ci95": [
+          0.8911188393206472,
+          1.0
+        ],
+        "bodies": 64,
+        "individual": 64,
+        "outcomes": {
+          "pass": 64
+        },
+        "complete": 64,
+        "median_completed": {
+          "fraction_error": 0.0005865049000779998,
+          "mass_error": 0.00336402095877026,
+          "stroke_error": 0.0009554874186350158,
+          "final": 5.50571004165617e-05,
+          "seconds": 27.0,
+          "turn": 7.739297143524726e-06,
+          "peak_drift": 0.0005000267792210171
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 234272
+        },
+        "exact_tree_and_site": 64,
+        "exact_frame": 64
+      },
+      "routes": {
+        "burst": 64
+      },
+      "correct_choice": 64,
+      "all_routed": 32,
+      "exact_delay": 64,
+      "times": {
+        "8.0": 64
+      },
+      "gains": 0,
+      "losses": 0,
+      "min_fixed_miss_mm": 1.3898700267760877
+    },
+    "far": {
+      "wake": {
+        "draws": 32,
+        "passed": 31,
+        "ci95": [
+          0.8378290058184885,
+          0.9992091314020474
+        ],
+        "bodies": 64,
+        "individual": 63,
+        "outcomes": {
+          "pass": 63,
+          "corridor": 1
+        },
+        "complete": 64,
+        "median_completed": {
+          "fraction_error": 0.001817961535861723,
+          "mass_error": 0.005336791826514586,
+          "stroke_error": 0.0009886183535820475,
+          "final": 0.00019941625694435487,
+          "seconds": 29.675,
+          "turn": 8.822306300962368e-06,
+          "peak_drift": 0.0005807616628230545
+        },
+        "samples": {
+          "reads": 1651,
+          "acc": 102272
+        },
+        "exact_tree_and_site": 64,
+        "exact_frame": 62
+      },
+      "keystone": {
+        "draws": 32,
+        "passed": 30,
+        "ci95": [
+          0.7919305701049926,
+          0.9923392636535436
+        ],
+        "bodies": 64,
+        "individual": 62,
+        "outcomes": {
+          "pass": 62,
+          "corridor": 2
+        },
+        "complete": 64,
+        "median_completed": {
+          "fraction_error": 0.0017928099105225387,
+          "mass_error": 0.004883536531213942,
+          "stroke_error": 0.0009736070487018271,
+          "final": 0.00022000764506219483,
+          "seconds": 30.77,
+          "turn": 8.26790886050699e-06,
+          "peak_drift": 0.0006167709973477205
+        },
+        "samples": {
+          "reads": 1643,
+          "acc": 343308
+        },
+        "exact_tree_and_site": 64,
+        "exact_frame": 62
+      },
+      "routes": {
+        "switch": 64
+      },
+      "correct_choice": 64,
+      "all_routed": 32,
+      "exact_delay": 64,
+      "times": {
+        "8.0": 64
+      },
+      "gains": 1,
+      "losses": 0,
+      "min_fixed_miss_mm": 5.289597994091783
+    },
+    "tree": {
+      "wake": {
+        "draws": 32,
+        "passed": 28,
+        "ci95": [
+          0.7100515798092443,
+          0.9648693468966886
+        ],
+        "bodies": 32,
+        "individual": 28,
+        "outcomes": {
+          "pass": 28,
+          "turn": 3,
+          "heading": 1
+        },
+        "complete": 32,
+        "median_completed": {
+          "fraction_error": 4.647454737162493e-05,
+          "mass_error": 0.004499007957325968,
+          "stroke_error": 0.0018602347963472448,
+          "final": 1.370965032907276e-05,
+          "seconds": 29.625,
+          "turn": 1.1962465524165133e-05,
+          "peak_drift": 0.0002716252682145641
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 51136
+        },
+        "exact_tree_and_site": 32,
+        "exact_frame": 32
+      },
+      "keystone": {
+        "draws": 32,
+        "passed": 28,
+        "ci95": [
+          0.7100515798092443,
+          0.9648693468966886
+        ],
+        "bodies": 32,
+        "individual": 28,
+        "outcomes": {
+          "pass": 28,
+          "turn": 3,
+          "heading": 1
+        },
+        "complete": 32,
+        "median_completed": {
+          "fraction_error": 0.0007155260524277507,
+          "mass_error": 0.007279660509013422,
+          "stroke_error": 0.002126025077329341,
+          "final": 9.182107660461446e-05,
+          "seconds": 31.125,
+          "turn": 1.0160170182446637e-05,
+          "peak_drift": 0.00032311745935083617
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 117936
+        },
+        "exact_tree_and_site": 32,
+        "exact_frame": 31
+      },
+      "routes": {
+        "none": 32
+      },
+      "correct_choice": 32,
+      "all_routed": 32,
+      "exact_delay": 32,
+      "times": {
+        "8.0": 32
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "quartets": {
+      "wake": {
+        "draws": 32,
+        "passed": 31,
+        "ci95": [
+          0.8378290058184885,
+          0.9992091314020474
+        ],
+        "bodies": 128,
+        "individual": 127,
+        "outcomes": {
+          "pass": 127,
+          "corridor": 1
+        },
+        "complete": 128,
+        "median_completed": {
+          "fraction_error": 0.0014227778509024597,
+          "mass_error": 0.004732396154524282,
+          "stroke_error": 0.0009971740271801162,
+          "final": 7.258910807053862e-05,
+          "seconds": 27.0,
+          "turn": 8.211546377659418e-06,
+          "peak_drift": 0.0005382679172106488
+        },
+        "samples": {
+          "reads": 1651,
+          "acc": 230144
+        },
+        "exact_tree_and_site": 128,
+        "exact_frame": 126
+      },
+      "keystone": {
+        "draws": 32,
+        "passed": 30,
+        "ci95": [
+          0.7919305701049926,
+          0.9923392636535436
+        ],
+        "bodies": 128,
+        "individual": 126,
+        "outcomes": {
+          "pass": 126,
+          "corridor": 2
+        },
+        "complete": 128,
+        "median_completed": {
+          "fraction_error": 0.0009440341510809358,
+          "mass_error": 0.004231087338134959,
+          "stroke_error": 0.0009649408619238564,
+          "final": 0.00010606563316018831,
+          "seconds": 27.0,
+          "turn": 8.153479341771463e-06,
+          "peak_drift": 0.000550858516435683
+        },
+        "samples": {
+          "reads": 1643,
+          "acc": 577580
+        },
+        "exact_tree_and_site": 128,
+        "exact_frame": 126
+      },
+      "routes": {
+        "burst": 64,
+        "switch": 64
+      },
+      "correct_choice": 128,
+      "all_routed": 32,
+      "exact_delay": 128,
+      "times": {
+        "8.0": 128
+      },
+      "gains": 1,
+      "losses": 0
+    },
+    "last": {
+      "complete": 160,
+      "median_segment_distance_mm": 0.04386609812743561,
+      "within_0.1mm": 107,
+      "held_mm": 0.19158027728107657,
+      "after": {
+        "median_mm": 0.04521162872681629,
+        "closer": 130,
+        "enter": 0,
+        "exit": 0
+      },
+      "projected": {
+        "median_mm": 0.05152053841197335,
+        "closer": 130,
+        "enter": 0,
+        "exit": 0
+      }
+    },
+    "max_difference": {
+      "empty_pose": 5.6066262743570405e-14,
+      "empty_acc": 1.8287006617732218e-06,
+      "blank_gap": 1.177946629127291e-13
+    }
+  },
+  "10": {
+    "near": {
+      "wake": {
+        "draws": 20,
+        "passed": 19,
+        "ci95": [
+          0.7512672372279723,
+          0.9987349105020502
+        ],
+        "bodies": 40,
+        "individual": 38,
+        "outcomes": {
+          "pass": 38,
+          "metric": 2
+        },
+        "complete": 38,
+        "median_completed": {
+          "fraction_error": 0.0033488159397624534,
+          "mass_error": 0.04629864609543606,
+          "stroke_error": 0.013428414796886525,
+          "final": 0.00014940806704157776,
+          "seconds": 27.0,
+          "turn": 6.641700007214979e-05,
+          "peak_drift": 0.0005878451398543996
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 79120
+        },
+        "exact_tree_and_site": 38,
+        "exact_frame": 32
+      },
+      "keystone": {
+        "draws": 20,
+        "passed": 11,
+        "ci95": [
+          0.3152781330405485,
+          0.7694221032240759
+        ],
+        "bodies": 40,
+        "individual": 24,
+        "outcomes": {
+          "pass": 24,
+          "terminal": 14,
+          "metric": 2
+        },
+        "complete": 38,
+        "median_completed": {
+          "fraction_error": 0.0018489183797442549,
+          "mass_error": 0.0317816951276987,
+          "stroke_error": 0.011692347201892054,
+          "final": 0.0004883479544685566,
+          "seconds": 29.0,
+          "turn": 9.014268024146177e-05,
+          "peak_drift": 0.0010958248586524781
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 167520
+        },
+        "exact_tree_and_site": 38,
+        "exact_frame": 36
+      },
+      "routes": {
+        "burst": 38,
+        "refused": 2
+      },
+      "correct_choice": 38,
+      "all_routed": 19,
+      "exact_delay": 38,
+      "times": {
+        "8.0": 38,
+        "0.0": 2
+      },
+      "gains": 8,
+      "losses": 0,
+      "min_fixed_miss_mm": 1.518791919953255
+    },
+    "far": {
+      "wake": {
+        "draws": 20,
+        "passed": 12,
+        "ci95": [
+          0.3605425873074897,
+          0.8088099392746928
+        ],
+        "bodies": 40,
+        "individual": 29,
+        "outcomes": {
+          "pass": 29,
+          "placement": 5,
+          "metric": 2,
+          "terminal": 1,
+          "corridor": 1,
+          "turn": 2
+        },
+        "complete": 38,
+        "median_completed": {
+          "fraction_error": 0.003506743591580666,
+          "mass_error": 0.010850781931233816,
+          "stroke_error": 0.0020874913991520702,
+          "final": 0.0003871277649247347,
+          "seconds": 23.89,
+          "turn": 9.074532284528147e-05,
+          "peak_drift": 0.0007992468918461191
+        },
+        "samples": {
+          "reads": 1325,
+          "acc": 63920
+        },
+        "exact_tree_and_site": 38,
+        "exact_frame": 26
+      },
+      "keystone": {
+        "draws": 20,
+        "passed": 14,
+        "ci95": [
+          0.4572108177237109,
+          0.8810684095942722
+        ],
+        "bodies": 40,
+        "individual": 31,
+        "outcomes": {
+          "pass": 31,
+          "guard": 1,
+          "placement": 2,
+          "terminal": 1,
+          "metric": 2,
+          "corridor": 1,
+          "no scan": 2
+        },
+        "complete": 36,
+        "median_completed": {
+          "fraction_error": 0.0040262096479148635,
+          "mass_error": 0.010094843426774525,
+          "stroke_error": 0.002029408059375034,
+          "final": 0.0004319450230624606,
+          "seconds": 29.85,
+          "turn": 9.470447996212661e-05,
+          "peak_drift": 0.0007942280427662827
+        },
+        "samples": {
+          "reads": 1340,
+          "acc": 237264
+        },
+        "exact_tree_and_site": 38,
+        "exact_frame": 30
+      },
+      "routes": {
+        "switch": 38,
+        "refused": 2
+      },
+      "correct_choice": 38,
+      "all_routed": 19,
+      "exact_delay": 38,
+      "times": {
+        "8.0": 38,
+        "0.0": 2
+      },
+      "gains": 1,
+      "losses": 3,
+      "min_fixed_miss_mm": 5.49538301183204
+    },
+    "tree": {
+      "wake": {
+        "draws": 20,
+        "passed": 9,
+        "ci95": [
+          0.23057789677592416,
+          0.6847218669594515
+        ],
+        "bodies": 20,
+        "individual": 9,
+        "outcomes": {
+          "turn": 4,
+          "terminal": 2,
+          "pass": 9,
+          "range": 1,
+          "diagonal": 2,
+          "heading": 1,
+          "metric": 1
+        },
+        "complete": 16,
+        "median_completed": {
+          "fraction_error": 0.0016983017057503047,
+          "mass_error": 0.2892110928685891,
+          "stroke_error": 0.06699738239262917,
+          "final": 0.00016932637461960706,
+          "seconds": 36.875,
+          "turn": 0.00019097195747952433,
+          "peak_drift": 0.0003684577795400841
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 31960
+        },
+        "exact_tree_and_site": 17,
+        "exact_frame": 12
+      },
+      "keystone": {
+        "draws": 20,
+        "passed": 7,
+        "ci95": [
+          0.15390920478454118,
+          0.592188534532828
+        ],
+        "bodies": 20,
+        "individual": 7,
+        "outcomes": {
+          "turn": 4,
+          "terminal": 4,
+          "pass": 7,
+          "range": 1,
+          "diagonal": 2,
+          "heading": 1,
+          "metric": 1
+        },
+        "complete": 16,
+        "median_completed": {
+          "fraction_error": 0.0018703924519063164,
+          "mass_error": 0.10934012353676317,
+          "stroke_error": 0.062283511046094156,
+          "final": 0.00025470930632906833,
+          "seconds": 40.375,
+          "turn": 0.00021015510543626048,
+          "peak_drift": 0.00043633794974422973
+        },
+        "samples": {
+          "reads": 0,
+          "acc": 78760
+        },
+        "exact_tree_and_site": 17,
+        "exact_frame": 14
+      },
+      "routes": {
+        "none": 17,
+        "refused": 3
+      },
+      "correct_choice": 17,
+      "all_routed": 17,
+      "exact_delay": 17,
+      "times": {
+        "8.0": 17,
+        "0.0": 3
+      },
+      "gains": 3,
+      "losses": 1
+    },
+    "quartets": {
+      "wake": {
+        "draws": 20,
+        "passed": 12,
+        "ci95": [
+          0.3605425873074897,
+          0.8088099392746928
+        ],
+        "bodies": 80,
+        "individual": 67,
+        "outcomes": {
+          "pass": 67,
+          "placement": 5,
+          "metric": 4,
+          "terminal": 1,
+          "corridor": 1,
+          "turn": 2
+        },
+        "complete": 76,
+        "median_completed": {
+          "fraction_error": 0.0033998588516441636,
+          "mass_error": 0.020003384137283753,
+          "stroke_error": 0.0037626567150228444,
+          "final": 0.00022971947615992814,
+          "seconds": 27.0,
+          "turn": 8.1413524020163e-05,
+          "peak_drift": 0.0006522360035868086
+        },
+        "samples": {
+          "reads": 1325,
+          "acc": 143040
+        },
+        "exact_tree_and_site": 76,
+        "exact_frame": 58
+      },
+      "keystone": {
+        "draws": 20,
+        "passed": 7,
+        "ci95": [
+          0.15390920478454118,
+          0.592188534532828
+        ],
+        "bodies": 80,
+        "individual": 55,
+        "outcomes": {
+          "pass": 55,
+          "terminal": 15,
+          "guard": 1,
+          "placement": 2,
+          "metric": 4,
+          "corridor": 1,
+          "no scan": 2
+        },
+        "complete": 74,
+        "median_completed": {
+          "fraction_error": 0.0025681171925504287,
+          "mass_error": 0.01428602677379226,
+          "stroke_error": 0.004135957697830359,
+          "final": 0.000453007915801192,
+          "seconds": 29.0,
+          "turn": 9.168300330228418e-05,
+          "peak_drift": 0.0008738594142971346
+        },
+        "samples": {
+          "reads": 1340,
+          "acc": 404784
+        },
+        "exact_tree_and_site": 76,
+        "exact_frame": 66
+      },
+      "routes": {
+        "burst": 38,
+        "switch": 38,
+        "refused": 4
+      },
+      "correct_choice": 76,
+      "all_routed": 19,
+      "exact_delay": 76,
+      "times": {
+        "8.0": 76,
+        "0.0": 4
+      },
+      "gains": 6,
+      "losses": 1
+    },
+    "last": {
+      "complete": 92,
+      "median_segment_distance_mm": 0.172015970312414,
+      "within_0.1mm": 29,
+      "held_mm": 0.25750683814995634,
+      "after": {
+        "median_mm": 0.21707756411336393,
+        "closer": 51,
+        "enter": 1,
+        "exit": 1
+      },
+      "projected": {
+        "median_mm": 0.24691388591830118,
+        "closer": 40,
+        "enter": 0,
+        "exit": 0
+      }
+    },
+    "max_difference": {
+      "empty_pose": 2.281855260299892e-14,
+      "empty_acc": 2.126956307056383e-06,
+      "blank_gap": 1.1474154959500993e-13
+    }
+  }
+}
