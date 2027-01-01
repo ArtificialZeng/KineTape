@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Sounding · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+
+.board{grid-template-columns:52% 1fr}.dark{background:radial-gradient(ellipse at 60% 40%,#173d4c,#101e32 75%)}#tree{margin:9px 0}.dark .legend{color:#cfdfec}.status{font-size:14px}.light{display:flex;flex-direction:column;justify-content:space-between}.light .line{gap:4px}#tag{padding:6px 11px;font-size:13px}.line h2{font-size:18px}#chart{margin:10px 0}#cases{margin-top:20px}#jumps{display:flex;flex-wrap:wrap;gap:7px}.row{padding:9px 12px;font-size:14px}select{font:inherit;max-width:100%;background:#fff;border:1px solid #b5caca;border-radius:7px;padding:8px;color:inherit}#note{min-height:0;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf;text-align:right}table{width:100%;font-size:14px;border-collapse:collapse}#context{margin:8px 0 16px}#status{font-weight:bold}#group{flex:1}#port{font-size:14px;margin-top:9px}#stats{margin-top:20px}button[aria-pressed=true]{background:#dfeee4}.rail{overflow:auto}#stats p{line-height:1.3}#stat{white-space:nowrap}.fine{color:#c4d7e3;font-size:13px}#legend{gap:8px}#legend span{white-space:nowrap}#caption{min-height:40px;line-height:1.45;font-size:14px;margin-top:10px}#tag.warn{background:#f5e7df;color:#9d3b2c}
+@media(max-width:850px){.board{grid-template-columns:1fr}#group{flex:none;max-width:100%}#tree{max-height:340px}.light .line{gap:8px}}@media(max-width:480px){.panel{padding:12px}main{padding:13px}.legend{font-size:12px}#stats{gap:8px}.line h2{font-size:16px}.row{font-size:13px}header strong{font-size:10px}#tag{font-size:12px}#stat{white-space:normal}#caption{font-size:13px}}
+
+.board{grid-template-columns:49% 1fr}#dial{margin:2px auto 0;max-height:320px}.dark{background:radial-gradient(ellipse at 30% 54%,#163f4c 10%,#0c2034 72%)}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}#metrics div{padding:8px 12px;border-radius:10px;background:#edf5f3}#metrics div:last-child{background:#fff3ec}#metrics small{display:block;font-weight:bold}#keys{gap:13px}#note{line-height:1.45;min-height:38px;margin-top:4px}#stats{margin-top:14px}.bar{margin:12px 0}.bar button{min-width:78px}#stamp{font-size:14px;font-weight:650;min-width:75px;text-align:right}#cursor{width:50%}select{font-size:15px}#chart{margin:2px auto}#chart:focus,#dial:focus{outline:2px solid #0e9c86}#stage{font-size:13px;color:#c3dce6}#cases{padding:4px 0}#details{display:flex;gap:13px;flex-wrap:wrap;align-items:center}#details strong{font-size:14px;color:#0d6372}#details a{font-size:14px}#group{max-width:330px}th,td{white-space:nowrap}#stats big{display:inline-block}h2#titleL{font-size:17px}
+@media(max-width:850px){.board{grid-template-columns:1fr}.dark{padding:12px}.dark .line{gap:6px}#stats big{display:block}.bar label{display:none}#stamp{min-width:48px}#metrics big{font-size:21px}#stats{margin-top:9px}#stats big{margin:0;font-size:21px}#metrics small{font-size:11px}#tag{font-size:11px}#titleL{font-size:15px}#note{font-size:12px}.bar{flex-wrap:wrap}#group{max-width:100%}}
+#vs{font:inherit;font-size:14px;border:1px solid #99b2b0;border-radius:7px;padding:5px 8px;background:white}#note{display:block;min-height:0}#jumps{display:flex;gap:6px;flex-wrap:wrap}#jumps button{font-size:13px;padding:5px 9px}#legend{color:#d5e3e9}#chart{margin-top:10px}#caption{font-size:14px}#params{width:100%}#tag{font-size:13px}#details{margin:10px 0}#stats p{display:inline-block}#metrics big{font-size:23px}svg{font-family:inherit}#legend{gap:15px;margin-top:3px}#note{color:#d2dfe6;margin:7px 0 0}#tag{padding:5px 11px}#stats p{display:block}#titleL{font-size:16px}.bar #time{max-width:260px}#chart{margin-top:2px}.dark button{font-size:13px}</style><main>
+<header><a id="home" href="../index.html">KINETAPE <strong>SOUNDING　/　01</strong></a><button id="language"></button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="board">
+<section class="panel dark"><div class="line"><h2 id="titleL"></h2><div><button id="far"></button> <button id="side"></button></div></div>
+<svg id="dial" role="img" viewBox="0 0 530 313"></svg>
+<div id="legend" class="legend"></div><small id="note"></small>
+</section>
+<section class="panel light"><div class="line"><h2 id="titleR"></h2><span id="tag"></span></div>
+<svg id="chart" role="img" viewBox="0 0 520 230"></svg>
+<div id="metrics"></div><p id="caption"></p></section></div>
+<div class="bar"><button id="play"></button><label for="cursor" id="time"></label><input id="cursor" aria-label="Time" type="range" min="0" step="1"><output id="stamp"></output></div>
+<div id="stats"></div>
+<section id="cases"><div class="line"><h2 id="picker"></h2><select id="group" aria-label="Group"></select><div><button id="prev" aria-label="Previous">←</button> <select id="case" aria-label="Seed"></select> <button id="next" aria-label="Next">→</button></div></div>
+<div id="jumps"></div><div id="details"></div><p id="context"></p>
+<div class="rail"><table id="params"></table></div>
+<details open><summary id="how"></summary><p id="limit"></p><p id="links"></p></details></section></main>
+<script>
+const R=/*DATA*/,T=/*TAPES*/, $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s
+const teal='#008578',coral='#ca502d',sun='#ffcb77',mint='#69efcd',silver='#c0d9e1',ink='#12273c',degree=x=>(x*180/Math.PI).toFixed(1)+'°'
+const tr=(a,b)=>zh?a:b,format=(x,n=3)=>Number(x).toFixed(n),pct=(x,n=3)=>format(x*100,n)+'%',point=x=>x.map(t=>format(t)).join(', ')
+const line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const label=(x,y,s,c='#536777',size=14,a='middle',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,r,c,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`
+
+
+let i=0,zh=new URLSearchParams(location.search).get('lang')!=='en',frames=[],taskTimer=null
+const group=r=>['far','side','any'].indexOf(r.layout)+(r.noise===10?3:0),abbr=r=>({light:'A',heavy:'B',tree:'T'})[r.kind],hash=r=>[r.seed,r.kind,r.layout].join('-')
+const names=()=>zh?['对端','换位','分支','对端 · 强噪声','换位 · 强噪声','分支 · 强噪声']:['Far end','Relocated','Branched','Far · stress','Moved · stress','Tree · stress']
+const mm=(x,n=2)=>format(x*1000,n)+' mm',tag=(s,c)=>`<span style="color:${c}">● ${s}</span>`
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,v)=>a.map(x=>x*v),rot=(a,t)=>[a[0]*Math.cos(t)-a[1]*Math.sin(t),a[0]*Math.sin(t)+a[1]*Math.cos(t)]
+const path=(points,c,w,opacity)=>`<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`
+function decode(r){
+ let b=Uint8Array.from(atob(T[i]),c=>c.charCodeAt(0)),view=new DataView(b.buffer)
+ let a=[],all=[add(r.start,r.goal)]
+ for(let j=0;j<b.length;j+=2*(r.n+3)){
+  const val=k=>view.getInt16(j+2*k,true)/1e4,yaw=val(0),cargo=[val(1),val(2)]
+  const root=add(cargo,rot(mul(r.delta,-1/r.theta),yaw))
+  const link=h=>h<0?root:add(link(r.parent[h]),rot(mul(r.v[h],val(3+h)),yaw))
+  const links=r.parent.map((_,k)=>link(k)),sensor=add(link(r.site),rot(r.offset,yaw))
+  a.push({links,cargo,sensor,root})
+  all.push(...links,cargo,sensor,root)
+ }
+ let lo=[0,1].map(k=>Math.min(...all.map(p=>p[k]))),hi=[0,1].map(k=>Math.max(...all.map(p=>p[k])))
+ let sc=Math.min(436/(hi[0]-lo[0]),218/(hi[1]-lo[1]))
+ const px=([x,y])=>[265+sc*(x-(hi[0]+lo[0])/2),150-sc*(y-(hi[1]+lo[1])/2)]
+ return a.map(v=>({root:px(v.root),links:v.links.map(px),cargo:px(v.cargo),sensor:px(v.sensor),target:px(add(r.start,r.goal)),sc}))
+}
+function draw(){
+ let r=R[i],a=r.active,t=Number($('cursor').value),f=frames[t]
+ if(!f){put('dial',label(265,150,tr('未生成送达动作','No delivery motion'),sun,23));$('stamp').value='—';return}
+ const atRead=a.queries&&t===15,arm=h=>h<0?f.root:f.links[h]
+ let chart=''
+ for(let x=15;x<530;x+=25)for(let y=32;y<294;y+=25)chart+=dot(x,y,.95,'#335669')
+ const p=frames.map(a=>a.cargo)
+ chart+=path(p,mint,1.5,.18)+path(p.slice(0,t+1),mint,2,.65)
+ chart+=line(...f.root,...f.cargo,'#497889',6)+line(...arm(r.site),...f.sensor,'#eaba69',2,'4 4')
+ for(let j=0;j<r.n;j++)chart+=line(...arm(r.parent[j]),...arm(j),'#5d96a7',7)+line(...arm(r.parent[j]),...arm(j),'#d3f1f7',2)
+ for(let j=-1;j<r.n;j++)chart+=dot(...arm(j),j<0?8:5.6,'#142b3b',j===r.site?sun:silver,2)
+ chart+=dot(...f.target,8,'none','#f0b3fe',1.6)+line(f.target[0]-11,f.target[1],f.target[0]+11,f.target[1],'#f0b3fe')+line(f.target[0],f.target[1]-11,f.target[0],f.target[1]+11,'#f0b3fe')
+ if(atRead)chart+=line(...f.cargo,...f.sensor,sun,2,'6 5')
+ for(const [point,c]of [[f.cargo,mint],[f.sensor,sun]])chart+=dot(...point,17,c+'33')+dot(...point,8,c,'white',1.6)
+ chart+=label(10,18,(atRead?tr('一次测距　','One range　')+mm(a.distance,1):tr('世界坐标 · 机构示意','World XY · schematic')),atRead?sun:silver,16,'start',700)
+ chart+=label(517,18,'#'+r.seed+' · '+abbr(r),silver,15,'end',650)
+ const length=[.01,.02,.05,.1,.2].find(x=>f.sc*x>=38)||.2
+ chart+=line(12,291,12+length*f.sc,291,silver,2.4)+label(13,310,mm(length,0),silver,13,'start')
+ const phase=atRead?tr('读取距离','Read range'):a.queries&&t<15?tr('选择测量姿态','Positioning'):!a.turn?tr('测量','Measurement'):tr('送达与转向','Delivery and turn')
+ chart+=label(517,305,phase,mint,15,'end',670)
+ put('dial',chart);$('stamp').value=format(t/5,1)+' s'
+}
+function comparison(r){
+ const a=r.active,q=r.layout==='far'
+ let out='',data=[]
+ if(q){
+  data=['active','home','instant','random'].map((k,j)=>[tr(['主动选姿态','回到零位','立即测距','随机姿态'][j],['Active','Home','Immediate','Random'][j]),r[k]?.placement?.error,r[k]?.status])
+ }else{
+  data=[[tr('送达时','Delivery'),a?.placement?.error],[tr('转向结束','End of turn'),a?.turn?.error],[tr('转向峰值','Turn peak'),a?.turn?.peak]]
+ }
+ const bound=Math.max(q ? .0015 : .0024,...data.map(x=>x[1]||0))*1.08
+ const dx=x=>x*295/bound
+ let bar=dx(.001)+117
+ out+=line(bar,24,bar,204,coral,1.2,'4 4')+label(bar,17,'1 mm',coral,14,'middle',700)
+ for(let j=0;j<data.length;j++){
+  let [name,v,s]=data[j],y=54+j*(q?44:58)
+  out+=label(3,y+4,name,ink,15,'start',650)
+  if(v===undefined){out+=label(117,y+4,s==='ambiguous'?tr('有两个可行解','Two possible solutions'):tr('未执行','No action'),coral,14,'start');continue}
+  let c=v<=(j===2&&!q ? .002 : .001)?teal:coral
+  out+=`<rect x="117" y="${y-9}" width="${Math.max(.8,dx(v))}" height="18" rx="4" fill="${c}"/>`+label(514,y+5,mm(v,3),c,16,'end',700)
+ }
+ out+=label(117,224,q?tr('竖线为送达误差上限','Vertical line marks delivery tolerance'):tr('末段上限 1 mm · 途中上限 2 mm','1 mm at checkpoints · 2 mm during turn'),'#526778',14,'start')
+ put('chart',out)
+ put('titleR',q?tr('送达误差 · 四种测距姿态','Placement error by pose'):tr('货物偏移','Cargo error'))
+ put('tag',a?.success?tr('整项通过','Task passed'):tr('未完成','Incomplete'));$('tag').className=a?.success?'':'warn'
+ const stats=[[tr('货物占比 · 估计 / 真值','Payload · estimate / true'),(a?.theta?pct(a.theta,1):'—')+' / '+pct(r.theta,1)],[tr('测距次数','Range queries'),(a?.queries||0)+' / 1']]
+ put('metrics',stats.map(([n,v],j)=>`<div><small>${n}</small><big class="${j?'coral':'teal'}">${v}</big></div>`).join(''))
+ put('caption',a?.placement?tr('送达阶段最远偏离 ','Maximum during delivery ')+mm(a.placement.peak,1)+tr('，转向期间最大偏移 ',' · Turn peak ')+mm(a.turn.peak,2)+tr('。转角误差 ',' · Yaw error ')+format(a.turn.yaw*1000,2)+' mrad':tr('停止原因　','Stop reason　')+({range:tr('行程不足','Travel limit'),precision:tr('辨识精度不足','Insufficient precision')}[a?.status||r.state]||r.state))
+}
+
+function pause(){clearInterval(taskTimer);taskTimer=null;put('play',tr('播放','Play'))}
+function select(j,change=true){
+ if(j<0)return
+ i=j;pause()
+ const r=R[j],g=group(r),pair=r.kind!=='tree',a=r.active
+ if(change)history.replaceState(null,'','#'+hash(r))
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='../index.html?lang='+(zh?'zh':'en')
+ put('language',zh?'English':'中文')
+ put('title',tr('只准测一次，机器人该怎样摆动身体？','One range reading. How should the robot move?'))
+ put('intro',tr('给它一个陌生的身体，要求把货物移动 20 毫米，再绕货物转身。它得先找到自己的加速度计，判断是否还需要测距。','Move a load 20 mm and turn around it. First the robot must locate its accelerometer and decide if it needs a distance reading.'))
+ put('titleL',tr('传感器位置','Sensor location'))
+ for(let layout of ['far','side']){
+  $(layout).hidden=!pair
+  put(layout,layout==='far'?tr('链条对端','Far end'):tr('移到其他连杆','Relocated'))
+  $(layout).setAttribute('aria-pressed',layout===r.layout)
+  $(layout).onclick=()=>select(R.findIndex(b=>b.seed===r.seed&&b.kind===r.kind&&b.layout===layout))
+ }
+ put('legend',tag(tr('加速度计','Sensor'),sun)+tag(tr('货物','Load'),mint)+tag(tr('目标','Target'),'#f0b3fe'))
+ put('note',r.state==='direct'?tr('传感器所在路径没有经过全部滑轨，机内运动已经给出尺度。','Some slides lie outside the sensor path. Internal motion gives scale.'):r.state==='range'?tr('传感器路径覆盖全部滑轨。机器人主动伸展，再测量传感器到接货点的距离。','All slides lie on the sensor path. The robot extends before ranging to the latch.'):tr('第 13 秒仍未通过精度检查。','Precision gate stayed closed at 13 s.'))
+ frames=decode(r)
+ $('cursor').max=Math.max(0,frames.length-1)
+ $('cursor').value=a?.queries?15:0
+ $('cursor').disabled=$('play').disabled=!frames.length
+ put('time',tr('辨识后的动作','After identification'))
+ put('picker',tr('全部 320 次仿真','All 320 simulations'))
+ put('group',names().map((s,k)=>`<option value="${k}">${s}</option>`).join(''));$('group').value=g
+ put('case',R.map((x,k)=>group(x)===g?`<option value="${k}">${x.seed} · ${abbr(x)} ${x.active?.success?'✓':'×'}</option>`:'').join(''));$('case').value=i
+ const stats=[['61 / 64',tr('对端 · 主动选择测量姿态','Far end · active pose')],['44 / 64',tr('对端 · 同行程随机姿态','Far end · random pose')],['63 / 64',tr('同批机器 · 换位后零次测距','Same pairs · relocated, no ranges')]]
+ put('stats',stats.map(([n,s])=>`<div><big>${n}</big><p>${s}</p></div>`).join(''))
+ put('jumps',[[2191000,'heavy',tr('主动测距','Active range')],[2191001,'heavy',tr('随机姿态有歧义','Ambiguity')],[2191015,'light',tr('转向超限','Peak failure')],[2191020,'heavy',tr('送达超差','Missed delivery')],[2192007,'tree',tr('转角不足','Short turn')],[2194018,'tree',tr('主动停下','Abstention')]].map(([seed,k,s])=>`<button onclick="select(R.findIndex(a=>a.seed===${seed}&&a.kind==='${k}'))">${s}</button>`).join(''))
+ const twin=R.findIndex(b=>b.seed===r.seed&&b.kind!==r.kind&&b.layout===r.layout)
+ const site=x=>x===undefined?'—':x<0?tr('根部','Root'):'#'+x
+ put('details',`<strong>${r.seed} · ${abbr(r)}　${r.n} ${tr('条滑轨','slides')}　${tr('传感器估计 / 真值','Sensor estimate / true')}　${site(r.fit_site)} / ${site(r.site)}</strong>`+(pair?`<button id="twin" onclick="select(${twin})">${tr('切换配对机','Other twin')} ${abbr(R[twin])} · ${pct(R[twin].theta,1)}</button>`:''))
+ put('context',r.layout==='far'?tr('这对机器如果不测距，至少一台的理论误差下界为 ','Without range, the worst member of this pair must miss by at least ')+mm((r.hypothetical_lower||R[twin].hypothetical_lower),3):tr('机构从接货前后的惯性记录估计自身尺度。','Scale is inferred from inertial records across pickup.'))
+ put('params','<tr>'+[tr('时刻','Time'),tr('接货帧估计','Capture frame'),tr('突变强度','Contrast'),tr('敏感度指标','Sensitivity'),tr('判断','Decision')].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.history.map(h=>'<tr>'+[h.seconds+' s',h.event,format(h.contrast,2),h.risk===undefined?'—':mm(h.risk,3),zh?({direct:'直接行动',range:'需要测距',impulse:'信号弱',precision:'精度不足',confirm:'等待确认',structure:'结构变化',short:'记录太短',rank:'激励不足',location:'位置不明',scale:'尺度未定',fit:'拟合失败',inertia:'惯量异常'}[h.state]||h.state):h.state].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join(''))
+ put('how',tr('如何读图','Reading this exhibit'))
+ put('limit',tr('64 对串联机构各跑两种传感器位置，另有 64 台独立分支机构。每对两台都通过才计成功。回放从辨识结束开始，按 5 Hz 抽样显示世界坐标中的关节原点、传感器和货物。虚线标示测距，图中姿态取邻近采样，数值来自实际读数。送达前不限偏移。平面仿真使用理想焊接和模拟加速度计。','64 pairs run at two sensor locations, plus 64 independent trees. Both members must pass. The 5 Hz schematic shows joint origins, sensor and cargo in world XY after discovery. The range line uses a nearby frame and the recorded reading. Pre-placement excursions are unrestricted. Planar simulation, ideal weld and modeled acceleration.'))
+ const base='https://github.com/ArtificialZeng/KineTape/'
+ put('links',`<a href="${base}blob/main/${zh?'docs/sounding.zh-CN.md':'sounding/README.md'}">${tr('报告','Study')}</a>　<a href="${base}blob/main/sounding/THEORY.md">${tr('推导','Theory')}</a>　<a href="${base}releases/tag/sounding-1">${tr('实验数据','Data')}</a>`)
+ comparison(r);draw()
+}
+$('play').onclick=()=>{
+ if(taskTimer){pause();return}
+ const c=$('cursor');if(c.value===c.max)c.value=0
+ put('play',tr('暂停','Pause'));taskTimer=setInterval(()=>{c.value=Number(c.value)+1;draw();if(c.value===c.max)pause()},110)
+}
+$('cursor').oninput=()=>{pause();draw()}
+$('language').onclick=()=>{zh=!zh;select(i,false)}
+$('case').onchange=e=>select(Number(e.target.value))
+$('group').onchange=e=>select(R.findIndex(r=>group(r)===Number(e.target.value)))
+$('prev').onclick=()=>select((i+R.length-1)%R.length)
+$('next').onclick=()=>select((i+1)%R.length)
+const j=R.findIndex(r=>hash(r)===location.hash.slice(1))
+select(j<0?1:j,false)
+</script></html>
