@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Preload · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#192f37;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1310px;margin:auto;padding:24px 40px 50px}header,.line,.filters,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header a{letter-spacing:.08em;text-decoration:none}a{color:inherit;font-weight:650}header span{font-size:13px;margin-left:13px;color:#547061}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd5ce;background:white;border-radius:9px;color:inherit;padding:7px 14px;max-width:100%}button:hover,select:focus{border-color:#057560}h1{font-size:clamp(30px,3.25vw,46px);margin:22px 0 4px;letter-spacing:-.04em;line-height:1.23}p{margin:6px 0;color:#52656b}h2{font-size:21px;line-height:1.26;margin:0}h3{font-size:15px;margin:0}section{border:1px solid #d8dfdc;background:white;border-radius:20px;padding:22px}article{display:grid;grid-template-columns:1.63fr 1fr;gap:16px;margin:18px 0}.plot{background:#102f37;color:#f6fbf7;border:0;min-width:0;padding:24px}.plot p{color:#c1d4d5;font-size:14px}.label{font:550 12px/1.5 ui-monospace,monospace;color:#597070;letter-spacing:.055em}#badge{display:inline-block;border-radius:30px;font-size:13px;font-weight:700;padding:6px 14px;background:#dbefe2;color:#11624c}#badge.fail{color:#8a3817;background:#fee2ce}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.metric div{border-radius:12px;background:#f3f5f1;padding:12px 14px;color:#4f626a;font-size:14px}.metric b{display:block;font-size:clamp(23px,2.25vw,31px);font-weight:650;line-height:1.23;color:#112f37;letter-spacing:-.04em}.metric div:nth-child(2){background:#e1f2e7}.metric div:nth-child(2) b{color:#087157}#physical{font-size:14px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e8e2;padding:8px 0}.row b{text-align:right}svg{width:100%;display:block;overflow:visible;font-family:inherit}#chart{margin:3px 0}#summary{margin-top:12px;font-size:14px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#sheet p{font-size:14px}#cases{margin:20px 0}.buttons{justify-content:flex-start;gap:6px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin-top:16px}#list button{background:#dbefe4;border:2px solid transparent;padding:4px;color:#0b5748;font-size:12px}#list .bad{background:#ffe0ce;color:#902900}#list .chosen{border-color:#102f37}#cases p,footer{font-size:14px}footer{margin-top:18px}#timing{margin-top:6px}.plot .label{color:#afcbca}.plot .line{margin-bottom:6px}
+@media(max-width:860px){main{padding:15px 18px 26px}article,#sheet{grid-template-columns:1fr}section,.plot{padding:17px}.plot{padding-bottom:14px}#sheet{gap:12px}h1{margin-top:18px}.label{font-size:11px}#chart text{font-size:19px}#timing text{font-size:16px}.row{line-height:1.35}.filters select{max-width:100%}header span{margin-left:7px}}
+</style>
+<main>
+<header><a id="home" href="https://artificialzeng.github.io/KineTape/">KINETAPE <span>PRELOAD　/　52</span></a><button id="lang"></button></header>
+<h1 id="title"></h1><p id="lede"></p>
+<article>
+<section class="plot"><div class="line"><h2 id="name"></h2><span class="label" id="units"></span></div>
+<svg id="chart" viewBox="0 0 670 300" role="img"></svg><p id="legend"></p>
+</section>
+<section><div class="line"><h2 id="case"></h2><span id="badge"></span></div><p class="label" id="seed"></p>
+<div class="metric" id="metric"></div>
+<div id="physical"></div><p id="summary"></p></section>
+</article>
+<section id="sheet"><div><h2 id="why"></h2><p id="method"></p></div><div><svg id="timing" viewBox="0 0 492 97" role="img"></svg><p id="brake"></p></div></section>
+<section id="cases"><div class="filters"><select id="group" aria-label="Group"></select><select id="pick" aria-label="Trial"></select>
+<div class="buttons"><button id="prev">←</button><button id="next">→</button><button id="miss"></button></div></div>
+<p id="result"></p><div id="list"></div></section>
+<footer><p id="notes"></p><a id="study"></a>　<a id="data" href="https://github.com/ArtificialZeng/KineTape/releases/tag/preload-1"></a></footer>
+</main>
+<script>
+const R=/*RECORDS*/
+let zh=(new URLSearchParams(location.search).get('lang')!=='en'), i=35,subset=[]
+const $=s=>document.getElementById(s),tr=(a,b)=>zh?a:b,put=(s,v)=>$(s).textContent=v
+const mm=(x,d=3)=>x==null?'—':(x*1000).toFixed(d)+' mm',seconds=x=>x.toFixed(2).replace(/\.00$/,'')+' s'
+const groupNames=()=>({receiver:tr('原接收端','Previous receivers'),regular:tr('常规新样本','Fresh regular'),early:tr('最早到货','Earliest pickup'),stress:tr('高噪声','Stress')})
+const where=r=>({tree:tr('分支','Tree'),far:tr('对端','Opposite end'),near:tr('同端','Same end')})[r.layout]+({light:tr(' · 轻',' · Light'),heavy:tr(' · 重',' · Heavy'),tree:''})[r.kind]
+const status=r=>({pass:tr('通过','Pass'),guard:tr('转向漂移','Drift'),turn:tr('转角超差','Turn'),metric:tr('拒绝辨识','Metric'),corridor:tr('越界','Corridor'),travel:tr('路径受限','Travel'),uncertain:tr('不确定','Uncertain'),range:tr('行程受限','Range'),terminal:tr('终点超差','Terminal')})[r.score.reason]||r.score.reason
+const txt=(x,y,t,fill='#c5d8d8',anchor='start',weight=500,size=14)=>`<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}">${t}</text>`
+const line=(x,y,a,b,c,w=1,d='')=>`<path d="M${x} ${y}L${a} ${b}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const plot=(a,y,color,tag,time,low,high,h)=>{
+ let v=(z)=>y+24+h*(high-z)/(high-low)
+ let s=txt(46,y+12,tag,color,'start',650,16)+txt(651,y+12,time,color,'end',650,16)
+ for(let n of [0,10,20]){
+  s+=line(46,v(n),649,v(n),n===20?'#7b9b99':'#32525b',1,n===20?'4 4':'')+txt(33,v(n)+5,n,'#b5cbcb','end')
+ }
+ if(!a.length)return s+txt(320,v(10),tr('接货前已退出','Stopped before pickup'),'#ffbc8d','middle')
+ let points=a.map((n,j)=>((46+603*j/(a.length-1)).toFixed(2)+','+v(n/100).toFixed(2))).join(' ')
+ return s+`<polyline points="${points}" stroke="${color}" fill="none" stroke-width="2.25" stroke-linejoin="round"/><circle cx="649" cy="${v(a.at(-1)/100)}" r="4" fill="${color}"/>`
+}
+function choose(j,reset=false){
+ i=j
+ let r=R[i],o=r.old,s=r.score,g=groupNames()
+ subset=R.flatMap((v,k)=>v.group===r.group?[k]:[])
+ if(reset){
+  $('group').innerHTML=Object.entries(g).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')
+  $('group').value=r.group
+  $('pick').innerHTML=subset.map(k=>`<option value="${k}">${R[k].seed} · ${where(R[k])} · ${status(R[k])}</option>`).join('')
+  $('list').innerHTML=subset.map((k,n)=>`<button data-index="${k}" class="${R[k].score.success?'':'bad'}" title="${R[k].seed} · ${where(R[k])} · ${status(R[k])}">${n+1} ${R[k].score.success?'✓':'×'}</button>`).join('')
+ }
+ $('pick').value=i
+ for(let e of $('list').children)e.classList.toggle('chosen',+e.dataset.index===i)
+ let wins=subset.filter(k=>R[k].score.success).length
+ put('result',tr(g[r.group]+'通过 '+wins+'/'+subset.length+'。每格一台机器，点击切换。',g[r.group]+' · '+wins+'/'+subset.length+' passed. Select any trial below.'))
+ put('name',tr('沿目标方向的位移','Travel along the goal axis'))
+ put('units',tr('投影 / 毫米','PROJECTION / mm'))
+ let duration=x=>seconds(x-r.event_ref/400)
+ let early=tr('提前装载','Early loading'),gold='#ffbc84',jade='#6ee3bf'
+ let set=r.trace.concat(r.prior||[]),l=Math.min(-3,Math.min(...set)/100),h=Math.max(23,Math.max(...set)/100)
+ let one=o?plot(r.prior,10,gold,tr('接货后装载','Late loading'),duration(o.seconds),l,h,96):''
+ $('chart').innerHTML=one+plot(r.trace,o?160:10,jade,early,r.trace.length?duration(r.seconds):'—',l,h,o?96:245)
+ $('chart').setAttribute('aria-label',$('name').textContent)
+ put('legend',(o?tr('两行分别铺满各自的接货后时长。','Time is scaled separately after pickup. '):'')+tr('虚线为 20 毫米目标。曲线按 5 Hz 抽样，判分用完整 400 Hz 轨迹。','Dashed line at 20 mm. Display at 5 Hz, scoring at 400 Hz.'))
+ put('case',where(r))
+ put('badge',status(r))
+ $('badge').className=s.success?'':'fail'
+ put('seed','MUJOCO   /   '+r.seed+'   ·   '+r.n+' '+tr('路驱动','drives')+'   ·   '+r.kg.toFixed(3)+' kg')
+ let label=tr(' 轮',''),card=(name,x)=>`<div>${name}<b>${x}</b></div>`
+ $('metric').innerHTML=o?card(tr('原方案装卸','Late cycles'),o.cycles+label)+card(tr('提前装卸','Early cycles'),r.events.length/2+label):card(tr('装卸次数','Helper cycles'),r.events.length/2+label)+card(tr('全程用时','Total time'),seconds(r.seconds))
+ let row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
+ $('physical').innerHTML=(o?row(tr('总仿真时间','Total sim time'),seconds(o.seconds)+' → '+seconds(r.seconds)):row(tr('承诺执行','Commit'),r.commit?seconds(r.commit/400):'—'))+
+ row(tr('货物质量占比 · 真值 / 估计','Target share · true / fit'),(r.theta*100).toFixed(3)+'% / '+(r.fraction==null?'—':(r.fraction*100).toFixed(3)+'%'))+
+ row(tr('放置 / 终点误差','Placement / final'),mm(s.placement)+' / '+mm(s.final))+
+ row(tr('转向中最大偏离','Peak pivot drift'),mm(s.peak_drift))
+ put('summary',o?tr('接货后方案'+(o.local?'通过':'失败')+'，两次任务用相同公斤数。控制策略和允许装载的时间不同。','Late protocol '+(o.local?'passed':'failed')+'. Same kilograms, different control and access times.'):tr('拓扑、传感器安装点与全部驱动延迟'+(r.identified?'均正确。':'未全部辨识正确。'),r.identified?'Correct tree, sensor site and every drive delay.':'Incomplete or incorrect structure, site or delay recovery.'))
+ let dark='#152e39',blue='#29776d',tt=txt(5,19,tr('空载','Empty'),dark)+txt(119,19,tr('仅配重','Helper'),dark)+txt(270,19,tr('双载','Both'),dark)+txt(482,19,tr('仅货物','Target'),dark,'end')
+ for(let [x,y,c] of [[6,111,'#b9c7c8'],[117,177,'#df985d'],[183,255,'#f3d7bd'],[261,365,'#29776d'],[371,486,'#2e647d']])tt+=line(x,39,y,39,c,14)
+ tt+=txt(6,68,'0 s',dark)+txt(115,68,'4 s',dark,'middle')+txt(218,68,'4.6 – 6.6 s','#a95519','middle',700)+txt(368,68,r.release?seconds((r.release+1)/400):'—',dark,'middle')+txt(219,92,tr('到货窗口','Pickup window'),blue,'middle')
+ $('timing').innerHTML=tt
+ $('timing').setAttribute('aria-label',tr('计划中的装载顺序，非等比例','Planned sequence, schematic'))
+ put('brake',r.active?tr('窗口内估算起点的半径，滑行 '+mm(r.coast[0],4)+' → 减振 '+mm(r.active[0],4),'Pickup radius, coast '+mm(r.coast[0],4)+' → braking '+mm(r.active[0],4)):tr('首次激励前退出。','Stopped before first pulse.'))
+}
+function draw(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='https://artificialzeng.github.io/KineTape/?lang='+document.documentElement.lang
+ put('lang',zh?'English':'中文')
+ put('title',tr('提前装一次配重，能省多少次装卸？','How much work can one early load save?'))
+ put('lede',tr('48 台仿真接收端，同样的配重公斤数。接货后反复装卸通过 46 台，提前装卸一次通过 47 台。','Same helper kilograms across protocols. Of 48 simulated receivers, 46 passed with repeated late loading and 47 with one early cycle.'))
+ put('why',tr('把接货时刻留作未知量','Leave the pickup time unknown'))
+ put('method',tr('控制器只用 0.2 秒激励配重，再用 0.4 秒主动减振。它跳过整个到货窗口来拟合身体，用窗口中所有候选位置的范围判断能否出发。右图为计划顺序，时长不按比例。','A 0.2 s pulse and 0.4 s of braking precede the unknown capture. The fit omits the whole window. The controller checks the spread across possible pickup poses. Timings are schematic.'))
+ put('miss',tr('下一次失败','Next failure'))
+ put('notes',tr('388 次独立控制的仿真按随机种子分组。常规新样本的 32 组中有 29 组全部通过。起点半径用评估端的真实运动学计算，仅比较减振前后的姿态范围。两种方案都使用理想外部装载站。','388 separately controlled simulations grouped by seed. All five machines passed in 29 of 32 fresh regular groups. The radius compares braking against coasting using evaluator kinematics. Both protocols require an ideal external loading station.'))
+ $('study').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+tr('docs/preload.zh-CN.md','preload/README.md')
+ put('study',tr('阅读推导与局限 ↗','Study and limitations ↗'))
+ put('data',tr('下载完整记录 ↗','Full records ↗'))
+ choose(i,true)
+}
+$('lang').onclick=()=>{zh=!zh;draw()}
+$('group').onchange=e=>choose(R.findIndex(r=>r.group===e.target.value),true)
+$('pick').onchange=e=>choose(+e.target.value)
+$('list').onclick=e=>{if(e.target.dataset.index)choose(+e.target.dataset.index)}
+const step=j=>subset[(subset.indexOf(i)+j+subset.length)%subset.length]
+$('next').onclick=()=>choose(step(1))
+$('prev').onclick=()=>choose(step(-1))
+$('miss').onclick=()=>{for(let j=1;j<=subset.length;j++)if(!R[step(j)].score.success){choose(step(j));break}}
+draw()
+</script></html>
