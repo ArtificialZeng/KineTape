@@ -93,7 +93,9 @@ class Result:
     homes: tuple
 
 
-def fit(hist, f, grasp, release, blocks=(), initial=None, sealed=False):
+def fit(
+    hist, f, grasp, release, blocks=(), initial=None, sealed=False, *, same_point=False
+):
     """All time indices refer to the last sample before a mode change."""
     x = np.vstack([hist.obs, *blocks])
     u = np.vstack([hist.cmds, *hist.moves])
@@ -191,6 +193,9 @@ def fit(hist, f, grasp, release, blocks=(), initial=None, sealed=False):
             )
             h.extend([l.real, l.imag, A.real, A.imag])
         y.append(np.einsum("ijk,ik->ij", D, np.column_stack(h)).ravel() * 3)
+        if same_point:
+            diff = modes[1][4] - modes[2][4]
+            y.append(np.array([diff.real, diff.imag]) * 1.0e5)
         if locked:
             y.append([scale / nominal - 1])
         return np.concatenate(y)
@@ -202,6 +207,15 @@ def fit(hist, f, grasp, release, blocks=(), initial=None, sealed=False):
     lam, l, A, b, p = modes[-1]
     a = modes[1][3]
     c = modes[2][3] if joint else None
+    if same_point:
+        if joint or not locked:
+            raise Wait("requires two aligned ambiguous modes")
+        laws = []
+        for lam, l, A, r, _ in modes[1:]:
+            laws.append(
+                Law(z / p, l / lam, A / lam, e.lag, None, lam, r * abs(p) ** 2 / scale)
+            )
+        return laws, a, b, p
     raw_a, raw_b, raw_c = a, b, c
     y = 1.0
     homes = tuple(s[4] for s in modes[1:])
