@@ -1,0 +1,34 @@
+{
+  "runs": 320,
+  "peak_norm_g": [
+    5.906659041066951,
+    18.269987798379496,
+    93.42927552057765
+  ],
+  "by_axis_limit_g": {
+    "16": {
+      "affected": 178,
+      "clipped": 11776,
+      "censored": 35,
+      "admit": 284,
+      "correct": 284,
+      "wrong": 0
+    },
+    "8": {
+      "affected": 312,
+      "clipped": 181119,
+      "censored": 196,
+      "admit": 124,
+      "correct": 124,
+      "wrong": 0
+    },
+    "4": {
+      "affected": 320,
+      "clipped": 580098,
+      "censored": 293,
+      "admit": 26,
+      "correct": 26,
+      "wrong": 0
+    }
+  }
+}

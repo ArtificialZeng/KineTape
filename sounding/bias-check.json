@@ -1,0 +1,10 @@
+{
+  "runs": 128,
+  "changes_in_drawn_bias": 128,
+  "changes_in_unused_range_error": 126,
+  "matching_gate_and_structure": 128,
+  "matching_result": 128,
+  "max_command_difference": 3.552713678800501e-15,
+  "max_target_difference": 5.359292653758785e-14,
+  "max_peak_difference": 1.8884850280787013e-14
+}
