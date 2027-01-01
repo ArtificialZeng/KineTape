@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Chord · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#142f3b;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1350px;padding:20px 38px 45px}header,.line,.controls,.buttons,.key{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #ccd6d5;padding-bottom:14px}header a{letter-spacing:2px;text-decoration:none}a{color:inherit;font-weight:700}header span{font-weight:500;letter-spacing:.04em;margin-left:11px;font-size:13px}button,select{color:inherit;background:white;border:1px solid #c7d4d3;border-radius:8px;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:#008878}button.on{background:#163c49;color:#fff;border-color:#163c49}h1{font-size:clamp(30px,3vw,45px);line-height:1.28;letter-spacing:-.04em;margin:22px 0 7px}p{margin:5px 0;color:#4d6267}h2{font-size:20px;margin:0;line-height:1.36}.cards,.plots{display:grid;gap:16px;margin:16px 0}.cards{grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #d2dcdc;background:white;border-radius:14px;overflow:hidden}.cards div{padding:15px 22px;border-right:1px solid #dfebea}.cards div:first-child{background:#133746;color:#8cf2d2}.cards div:last-child{border:none}.cards b{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.035em;line-height:1.17;display:block}.cards span{font-size:14px;font-weight:550;opacity:.9}.cards div:first-child span{color:#e6f8fa}.plots{grid-template-columns:1fr 1fr}.box{padding:18px;border:1px solid #d2dddc;border-radius:15px;background:#fff;min-width:0}#scene{background:radial-gradient(ellipse at 52% 35%,#214b57,#0a2534 84%);color:#f4fbf9;position:relative;overflow:hidden;border-color:#0f3745}svg{width:100%;display:block}#body{touch-action:none;cursor:grab}#body:active{cursor:grabbing}#chart text{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#54707a}#scene small{color:#a8d2d6}#scene h2{font-weight:580}#cut,#failed{font-size:14px;font-weight:680;color:#ffb278}#play{color:#153543}#time{min-width:68px;text-align:right}#scrub{min-width:0;width:30%;flex:1;accent-color:#77e7c7}.key{font-size:13px;gap:16px}.key b:before{display:inline-block;width:9px;height:9px;border-radius:12px;content:"";background:currentColor;margin-right:6px}#plot p,#notes p{font-size:14px}#plot .key{margin:9px 0 4px}#chart{margin-top:4px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.kpis div{background:#f3f6f5;padding:9px 10px;border-radius:9px}.kpis b{display:block;font-size:22px}.kpis span{font-size:13px;color:#587075}#counter{color:#9f431b;background:#fdf3e9;border-color:#e3c7ae}.buttons{gap:6px}.buttons button{font-size:13px}#notes{margin-top:16px}table{width:100%;border-collapse:collapse;margin:14px 0 8px}td,th{border-bottom:1px solid #e5ebea;padding:9px;text-align:right;font-size:15px}td:first-child,th:first-child{text-align:left}td b{color:#007968}th{font-size:14px;color:#617476}#foot{font-size:14px;margin:15px 0}#legend{font-size:13px;color:#9ac5d0}#verdict{font-weight:680;font-size:14px}#body text{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+@media(max-width:930px){main{padding:14px}.plots{grid-template-columns:1fr}.line{gap:7px}.box{padding:14px}.cards div{padding:10px 8px}.cards b{font-size:22px}.cards span{font-size:12px;line-height:1.35;display:block;margin-top:4px}h2{font-size:18px}header span{margin-left:5px;font-size:11px}button,select,.buttons button{font-size:12px;padding:6px 8px}.key{gap:8px}#chart text,#body text{font-size:16px}.kpis b{font-size:18px}.kpis span,th,td{font-size:12px}.kpis div{padding:7px}td,th{padding:7px 3px}#legend{font-size:12px}}
+</style></head><body><main>
+<header><a id="home" href="../index.html">KINETAPE <span> /　CHORD　 01 / 59</span></a><div class="controls"><span id="type"></span><button id="lang">English</button></div></header>
+<h1 id="title"></h1><p id="sub"></p>
+<div class="cards"><div><b>126 / 144</b><span id="win"></span></div><div><b>0.0104°</b><span id="deg"></span></div><div><b>140 / 141</b><span id="edit"></span></div></div>
+<div class="line"><div class="buttons" id="modes"><button class="on" id="m0"></button><button id="m1"></button><button id="m2"></button></div>
+<div class="buttons"><button id="prev" aria-label="Previous">←</button><select id="select" aria-label="Body"></select><button id="next" aria-label="Next">→</button><button id="counter"></button><button id="reset"></button></div></div>
+<div class="plots">
+<section id="scene" class="box">
+<div class="line"><h2 id="label"></h2><span id="cut"></span></div>
+<svg id="body" viewBox="0 0 568 308" role="img"></svg>
+<div id="legend"></div><div class="controls" style="margin-top:10px"><button id="play"></button><input type="range" aria-label="Time" id="scrub" min="0" max="60" value="60"><span id="time"></span></div>
+</section>
+<section class="box" id="plot"><div class="line"><h2 id="heading"></h2><span id="verdict"></span></div>
+<div class="key"><b style="color:#008274" id="real"></b><b style="color:#db6a2c" id="imagined"></b><b style="color:#6a869c" id="tol"></b></div>
+<svg id="chart" viewBox="0 0 568 249" role="img"></svg>
+<div class="kpis"><div><span id="metric1"></span><b id="hold"></b></div><div><span id="metric2"></span><b id="peak"></b></div><div><span id="metric3"></span><b id="calls"></b></div></div>
+<p id="chartnote"></p></section></div>
+<div id="notes" class="box"><h2 id="evidence"></h2><p id="task"></p><table id="scores"></table><p id="limits"></p></div>
+<div id="foot"></div>
+</main>
+<script>
+const dataset=__DATA__;
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
+const records=dataset.filter(x=>x[4]),fail=records.filter(x=>x[4][0][3]>.25),base=records.find(x=>x[0]===2381051)
+let en=params.get("lang")==="en",item=records.find(r=>r[0]==+params.get("seed"))||base,mode=0,frame=60,playing=false,angle=-.85,pitch=1.15,anim=0
+const tr=(a,b)=>en?b:a
+const line=(x,y,u,v,col,w,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`
+const txt=(x,y,s,anchor="middle",c='currentColor')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}">${s}</text>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const F=(v)=>v.toFixed(3)+'°'
+const color=['#008274','#df6c2f'],index=i=>item[3][i-1]+1
+function scene(){
+ let r=item[4][mode][0],p=r[frame]
+ const rotate=([x,y,z])=>{let a=x*Math.cos(angle)-y*Math.sin(angle),b=x*Math.sin(angle)+y*Math.cos(angle)
+ return [a,b*Math.sin(pitch)-z*Math.cos(pitch),b*Math.cos(pitch)+z*Math.sin(pitch)]}
+ let all=r.flatMap(f=>f.map(rotate)),xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),scale=Math.min(431/Math.max(w,1),225/Math.max(h,1))
+ const proj=u=>{let [x,y,z]=rotate(u);return [284+scale*(x-Math.min(...xs)-w/2),149+scale*(y-Math.min(...ys)-h/2),z]}
+ let svg=`<defs><radialGradient id="m" cx=".31" cy=".23" r=".82"><stop stop-color="#fbfffe"/><stop offset=".55" stop-color="#adc9ce"/><stop offset=".91" stop-color="#5b7c8d"/><stop offset="1" stop-color="#b3d2d7"/></radialGradient><radialGradient id="hot" cx=".3" cy=".26" r=".87"><stop stop-color="#ffdfa9"/><stop offset=".63" stop-color="#f4934f"/><stop offset="1" stop-color="#843829"/></radialGradient></defs>`
+ for(let i=-16;i<=16;i++){let k=i*30;svg+=line(k-90,298,k+255,42,'#86bdc115',1)+line(k+290,299,k-135,100,'#86bdc115',1)}
+ let xy=p.map(proj),start=r[0].map(proj)
+ for(let i=1;i<p.length;i++){
+  const [x,y]=start[i],[a,b]=start[index(i)]
+  svg+=line(x,y,a,b,'#aff9e865',2,'4 6')+dot(x,y,4,'#96c2c8')
+  let pts=r.slice(0,frame+1).map(f=>proj(f[i]).slice(0,2).join(',')).join(' ')
+  svg+=`<polyline points="${pts}" fill="none" stroke="#83ecd8" opacity=".7" stroke-width="2.2"/>`
+ }
+ let layers=[]
+ for(let i=1;i<p.length;i++){
+  let [x,y,z]=xy[i],[a,b,c]=xy[index(i)]
+  let edge=line(x,y+2,a,b+2,'#071e2a',16)+line(x,y,a,b,'#638794',14)+line(x,y-1,a,b-1,'#bddbde',9)+line(x,y-3,a,b-3,'#f3fffe',2)
+  layers.push([(z+c)/2,edge])
+ }
+ for(let i=0;i<p.length;i++){
+  let [x,y,z]=xy[i],hot=item[2].includes(i-1),size=i?13:21
+  let k=dot(x,y+2,size+3,'#061e28')+dot(x,y,size,hot?'url(#hot)':'url(#m)')+dot(x,y,size*.59,'#163a46')+dot(x,y,size*.36,hot?'#ffa065':i?'#91efdb':'#d9fafb')
+  if(hot) k+=`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#ffac6d" stroke-width="1.6" stroke-dasharray="5 3"/>`
+  layers.push([z+4,k])
+ }
+ svg+=layers.sort((a,b)=>a[0]-b[0]).map(v=>v[1]).join('')
+ for(let j of item[2]){
+  let [x,y]=xy[j+1],sgn=x<284?-1:1,end=x+sgn*58,dy=y<72?25:-25
+  svg+=line(x+sgn*14,y,end,dy+y,'#ffb575',1.4)+txt(end,dy+y-6,'P'+j,sgn>0?'end':'start','#ffc486')
+ }
+ $('body').innerHTML=svg;$('time').textContent=(frame*.02).toFixed(2)+' s';$('scrub').value=frame
+}
+function chart(){
+ const [pose,actual,sim,hold,peak,calls]=item[4][mode],max=Math.max(10,...actual,...sim),ys=v=>208-181*Math.log1p(v*4)/Math.log1p(max*4),x=i=>49+503*i/60
+ let s=`<rect x="${x(50)}" y="15" width="${x(60)-x(50)}" height="193" fill="#e6f1ed"/>`+txt(510,12,tr('保持','Hold'))
+ for(let v of [0,.25,1,3,8])s+=line(49,ys(v),552,ys(v),v==.25?'#7494aa':'#dde8eb',1.1,v==.25?'5 4':'')+txt(43,ys(v)+4,v+'°','end')
+ for(let i=0;i<=60;i+=10)s+=txt(x(i),232,(i*.02).toFixed(1)+'s')
+ for(let j of [0,1]){
+  let points=(j?sim:actual).map((v,i)=>x(i)+','+ys(v)).join(' ')
+  s+=`<polyline points="${points}" fill="none" stroke="${color[j]}" stroke-width="${j?2.3:3.5}" stroke-dasharray="${j?'7 5':''}" stroke-linejoin="round"/>`
+ }
+ s+=line(x(frame),23,x(frame),209,'#193a4b88',1.2)+dot(x(frame),ys(actual[frame]),4,color[0])
+ $('chart').innerHTML=s;$('hold').textContent=F(hold);$('peak').textContent=F(peak);$('calls').textContent=calls
+ $('verdict').style.color=hold<=.25?'#087266':'#ac501c'
+ $('verdict').textContent=hold<=.25?tr('通过','Pass'):tr('未通过','Miss')
+}
+function paint(){
+ const zh=['串联','随机树','双断电'],eng=['Serial','Tree','Two cuts']
+ let group=['serial','tree','double'].indexOf(item[1])
+ $('select').value=item[0];$('label').textContent=tr(zh[group],eng[group])+'  /  '+item[3].length+tr(' 个关节',' hinges')
+ $('cut').textContent=tr('断电 ','Power off ')+item[2].map(n=>'P'+n).join(' + ')
+ for(let j=0;j<3;j++)$('m'+j).className=mode==j?'on':''
+ $('play').textContent=playing?tr('暂停','Pause'):tr('播放','Play')
+ scene();chart()
+}
+function draw(){
+ document.documentElement.lang=en?'en':'zh';$('home').href='../index.html?lang='+document.documentElement.lang
+ const phrases={
+ type:['MuJoCo 零重力仿真','MuJoCo · Zero gravity'],lang:['English','中文'],
+ title:['一台电机即将断电，机器人只试一次','One motor loses power. The robot gets one try.'],
+ sub:['先用正常运动建立身体模型，再告知断电端口。机器人须提前算好整段动作，在没有反馈的情况下转动 8°，并保持 200 毫秒。','The robot learns while intact, then gets the failed port ID. It plans the entire 8° turn before the cut and holds for 200 ms without feedback.'],
+ win:['单电机断电后保持在 0.25° 内','Single-cut trials held within 0.25°'],deg:['预测与实际姿态的峰值偏差中位数','Median peak attitude prediction error'],edit:['模拟断电后，同一段指令预测更准','Same tape predicted better with the cut modeled'],
+ m0:['完整动力学','Full dynamics'],m1:['按通电计算','Power left on in model'],m2:['一次线性近似','One linear step'],counter:['查看失败','Show misses'],reset:['默认','Reset'],
+ heading:['与目标朝向的夹角','Angle to target'],real:['实际执行','Executed'],imagined:['执行前预测','Forecast'],tol:['容差 0.25°','0.25° limit'],
+ legend:['橙色为断电关节，虚线为初始姿态。拖动可旋转视角。','Orange marks power loss. Dashed lines show the start. Drag to rotate.'],
+ metric1:['保持段最大偏差','Worst held error'],metric2:['预测峰值误差','Peak model error'],metric3:['虚拟试跑次数','Virtual trials'],
+ chartnote:['纵轴按 log(1 + 4 × 角度) 缩放。每 20 毫秒绘图，评分每 2 毫秒采样。','Height uses log(1 + 4 × degrees). Charts sample every 20 ms. Scoring uses 2 ms intervals.'],
+ evidence:['三种策略在不同身体上的表现','How the policies transfer across bodies'],
+ task:['192 台陌生身体。可回放 175 台实际生成的动作。其余 17 台辨识或电机拟合失败，全部计为失败。','192 unfamiliar bodies. The viewer includes all 175 with actions. The other 17 failed identification or drive checks and count as misses.'],
+ limits:['图中连杆连接仿真关节中心，外观为示意。控制器可读取精确姿态、带噪声的关节角和加速度，并能借助一个平面支撑。尚未验证实机。','Links connect simulated hinge centers. Appearance is illustrative. Identification uses exact attitude, noisy encoders and acceleration, and access to a plane guide. Hardware transfer is untested.']}
+ for(let [key,v] of Object.entries(phrases))$(key).textContent=v[+en]
+ $('body').setAttribute('aria-label',$('legend').textContent);$('chart').setAttribute('aria-label',$('heading').textContent)
+ let rows=[tr(['身体','完整模型','按通电计算','一次线性近似'],['Body','Full','Powered','Linear']),[tr('串联','Serial'),'68/72','11/72','5/72'],[tr('随机树','Tree'),'58/72','34/72','2/72'],[tr('两台同时断电','Two cuts'),'30/48','7/48','2/48']]
+ $('scores').innerHTML=rows.map((r,i)=>'<tr>'+r.map((v,j)=>i?'<td>'+(j==1?'<b>'+v+'</b>':v)+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')
+ $('foot').innerHTML=`<a href="https://github.com/ArtificialZeng/KineTape/tree/main/chord">${tr('代码、推导与带载实验','Code, theory and delivery experiment')}</a>　·　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/chord-1">${tr('下载 320 份记录','Download all 320 records')}</a>`
+ paint()
+}
+function stop(){playing=false;cancelAnimationFrame(anim)}
+function choose(x){stop();item=x;frame=60;paint()}
+$('select').innerHTML=records.map(r=>`<option value="${r[0]}"># ${r[0]}</option>`).join('')
+$('select').onchange=e=>choose(records.find(r=>r[0]==+e.target.value))
+$('next').onclick=()=>choose(records[(records.indexOf(item)+1)%records.length])
+$('prev').onclick=()=>choose(records[(records.indexOf(item)+records.length-1)%records.length])
+$('counter').onclick=()=>{mode=0;choose(fail[(fail.indexOf(item)+1)%fail.length])}
+$('reset').onclick=()=>{angle=-.85;pitch=1.15;mode=0;choose(base)}
+$('lang').onclick=()=>{en=!en;draw()}
+$('scrub').oninput=e=>{stop();frame=+e.target.value;paint()}
+$('play').onclick=()=>{
+ if(playing){stop();paint();return}
+ if(frame==60)frame=0;playing=true;let t0=performance.now()-frame*50
+ function tick(){frame=Math.min(60,Math.floor((performance.now()-t0)/50));if(frame>=60)stop();paint();if(playing)anim=requestAnimationFrame(tick)}
+ tick()
+}
+for(let j=0;j<3;j++)$('m'+j).onclick=()=>{mode=j;paint()}
+let last=null
+$('body').onpointerdown=e=>{last=[e.clientX,e.clientY];$('body').setPointerCapture(e.pointerId)}
+$('body').onpointermove=e=>{if(last){angle+=(e.clientX-last[0])*.009;pitch+=(e.clientY-last[1])*.009;last=[e.clientX,e.clientY];scene()}}
+$('body').onlostpointercapture=()=>last=null
+draw()
+</script></body></html>
