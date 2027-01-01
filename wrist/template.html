@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>KineTape · Wrist</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto 50px;width:min(1160px,94%);font:16px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f2f3f0;color:#12293c}header,nav,footer,.row,.line,#player{display:flex;align-items:center;flex-wrap:wrap;gap:9px;justify-content:space-between}header{padding:15px 0;border-bottom:1px solid #c0cdd3}header b,.mono{font:700 14px ui-monospace,monospace;letter-spacing:1px}nav,.line{justify-content:flex-start;gap:7px}
+button,select{font:600 14px system-ui;color:inherit;border-radius:8px;background:transparent;cursor:pointer;border:1px solid #a9bdc2;padding:8px 12px}
+button:hover{border-color:#08a681}.active{color:white;background:#14364c}a{color:#006958;font-weight:600;text-underline-offset:4px}h1{margin:22px 0 7px;font-size:clamp(31px,4.1vw,49px);line-height:1.2;letter-spacing:-.043em}p{margin:0 0 16px;color:#475e6c}
+main{background:#0e2335;color:#ecf7fa;margin:16px 0;border-radius:17px;padding:18px 22px;box-shadow:0 8px 20px #21486210}main button,main select{border-color:#577286}main select{background:#17374d;color:white}main b{font-size:20px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px}article{min-width:0}canvas{width:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.mode{font-size:14px;color:#bdd2e4}input{accent-color:#5adec0;flex:1;min-width:90px}#player{margin-top:14px;padding-top:12px;border-top:1px solid #39586d}#guide{margin:9px 0 0;font-size:13px;color:#c5d5e0}aside{border:1px solid #d5dee0;background:white;border-radius:14px;padding:13px 20px;margin-bottom:16px}aside p{font-size:14px;margin:8px 0 0}strong{color:#006e60}#rates{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}#rates div{flex:1;min-width:118px;border-top:2px solid #0a8a73;padding-top:4px;font-size:14px}#rates b{display:block;font-size:19px}footer{font-size:14px}
+@media(max-width:800px){main{padding:15px}.cards{grid-template-columns:1fr;gap:18px}button,select{font-size:13px;padding:7px 8px}.mode{font-size:13px}main b{font-size:16px}article+article{border-top:1px solid #36566b;padding-top:15px}aside{padding:13px}header{gap:6px}}
+</style>
+<header><b>KINETAPE　/　WRIST</b><nav><a id="study"></a><button id="lang"></button></nav></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="row"><nav id="quick"></nav><div class="line"><label for="trial" class="mono">ID</label><select id="trial"></select></div></div>
+<main>
+<div class="cards">
+<article><div class="row"><select id="sel0" aria-label="First method"></select><b id="err0"></b></div><canvas width="1000" height="478" id="box0" aria-label="First relative rotation"></canvas><div class="mode row"><span id="st0"></span><span id="peak0"></span></div></article>
+<article><div class="row"><select id="sel1" aria-label="Second method"></select><b id="err1"></b></div><canvas width="1000" height="478" id="box1" aria-label="Second relative rotation"></canvas><div class="mode row"><span id="st1"></span><span id="peak1"></span></div></article>
+</div>
+<div id="player"><button id="play"></button><input id="time" type="range" min="0" max="190" value="190" aria-label="Transfer time"><span id="clock"></span><button id="reset"></button></div>
+<p id="guide"></p>
+</main>
+<aside><div class="row"><b id="path"></b><strong id="goal"></strong></div><p id="explain"></p></aside>
+<aside><div class="row"><b id="label"></b><span id="kind"></span></div><div id="rates"></div><p id="foot"></p></aside>
+<footer><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/wrist/THEORY.md"></a><a id="download" href="https://github.com/ArtificialZeng/KineTape/releases/tag/wrist-1"></a></footer>
+<script>
+const data=/*DATA*/;
+const $=k=>document.getElementById(k),say=(k,t)=>$(k).textContent=t;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),d,keys,timer,az=.48,el=.55;
+const tr=(a,b)=>zh?a:b,deg=x=>(x*180/Math.PI).toFixed(2)+'°',title=k=>({ordered:tr('按推断顺序','Inferred order'),averaged:tr('平均所有顺序','Average over orders'),linear:tr('线性近似','Linear inverse'),reverse:tr('倒序','Reverse'),magnitude:tr('按惯性强弱','Raw inertia rank'),early:tr('接货即执行','Commit at pickup'),original:tr('原方法','Original'),recent:tr('缩短拟合时段','Recent samples'),joint:tr('联合校准','Joint calibration')})[k];
+const sum=(x,y)=>x.map((a,i)=>a+y[i]),scale=(x,t)=>x.map(v=>v*t),dot=(x,y)=>x.reduce((r,v,i)=>r+v*y[i],0);
+function spin(v,w){
+ const a=Math.hypot(...w);if(a<1e-9)return v;
+ const n=scale(w,1/a),c=Math.cos(a),s=Math.sin(a);
+ let cross=[n[1]*v[2]-n[2]*v[1],n[2]*v[0]-n[0]*v[2],n[0]*v[1]-n[1]*v[0]];
+ return sum(sum(scale(v,c),scale(cross,s)),scale(n,dot(n,v)*(1-c)))
+}
+function paint(j){
+ const b=d.modes[keys[j]],i=+$('time').value,g=$('box'+j).getContext('2d'),col=b.physical?'#65edc0':'#ff947b',gold='#ffd275';
+ g.clearRect(0,0,1000,478);
+ const label=(x,y,t,c,size=25,align='left')=>{g.fillStyle=c;g.textAlign=align;g.font='600 '+size+'px system-ui,sans-serif';g.fillText(t,x,y)};
+ say('err'+j,b.trace?deg(b.trace[i][3]):'—');$('err'+j).style.color=col;
+ say('st'+j,(b.fail?tr('未完成','Incomplete'):b.pass?tr('通过','Passed'):tr('未通过','Failed'))+' · '+b.tilts+tr(' 次倾斜',' tilts'));
+ say('peak'+j,b.error!=null?tr('保持期峰值 ','Peak hold ')+deg(b.error):'—');
+ if(!b.trace){
+    const msg={'carrier fit rejected':tr('承重模型未通过','Carrier rejected'),'uncertain transmission':tr('误差预算不足，拒绝转动','Insufficient certainty'),'no observed output':tr('未测到工作轴','No drive observed'),'lost load':tr('载荷滑落','Lost load'),'wrist travel bound':tr('超出手腕行程','Wrist travel bound')};
+    label(500,240,msg[b.fail]||b.fail||tr('无轨迹','No trace'),'#ffd2a0',33,'center');return
+ }
+ const r=b.trace[i].slice(0,3),target=[0,0,d.turn];
+ function proj(v){let [x,y,z]=v,a=x*Math.cos(az)-y*Math.sin(az),t=x*Math.sin(az)+y*Math.cos(az);
+  return [500+160*a,217-160*(t*Math.sin(el)+z*Math.cos(el)),-t*Math.cos(el)+z*Math.sin(el)]}
+ function lines(points,c,w,fill,loop=false){
+    g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    if(loop)g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(c){g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ }
+ const circle=Array.from({length:121},(_,i)=>{let a=i*Math.PI/60;return proj([1.7*Math.cos(a),1.7*Math.sin(a),0])});
+ lines(circle,'#385871',2,null,true);
+ for(let i=0;i<120;i++){let a=i*Math.PI/60,k=i%10===0?1.58:1.65;lines([circle[i],proj([k*Math.cos(a),k*Math.sin(a),0])],'#54728a',2)}
+ const corners=[[-1,-.60],[1,-.60],[1,.60],[-1,.60]];
+ const model=w=>[-.28,.28].flatMap(z=>corners.map(([x,y])=>proj(spin([x,y,z],w))));
+ const verts=model(r),ghost=model(target);
+ const sides=[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];
+ let faces=sides.map((face,k)=>({face,k,z:face.reduce((s,h)=>s+verts[h][2],0)})).sort((a,b)=>a.z-b.z);
+ for(let {face,k} of faces){
+  let colors=b.physical?['#166881','#1f987d','#36b493','#146f67','#258c89','#6be9c1']:['#743f50','#b75244','#dc7056','#964950','#b95748','#ff9b7c'];
+  lines(face.map(h=>verts[h]),'#12283b',3,colors[k],true);
+  if(k===5)lines([[-.62,-.073],[.22,-.073],[.22,-.255],[.72,0],[.22,.255],[.22,.073],[-.62,.073]].map(([x,y])=>proj(spin([x,y,.283],r))),null,0,'#12364a',true)
+ }
+ g.setLineDash([13,9]);for(const face of sides.slice(1))lines(face.map(h=>ghost[h]),gold,2.6,null,true);g.setLineDash([]);
+ label(12,47,tr('虚线为目标','Dashed target'),gold,24);
+ const curve=b.trace.map((row,k)=>[13+974*k/190,464-65*Math.min(1,row[3]/.88)]);
+ lines(curve,'#3b5871',3);lines(curve.slice(0,i+1),col,4);
+ let [x,y]=curve[i];g.beginPath();g.arc(x,y,7,0,2*Math.PI);g.fillStyle=col;g.fill();
+ label(12,390,tr('姿态误差','Angle error'),'#c2d8e3',22);
+}
+function draw(){paint(0);paint(1);say('clock',(Number($('time').value)*.02).toFixed(2)+' s');say('play',timer?tr('暂停','Pause'):tr('回放','Play'));$('play').disabled=$('time').disabled=keys.every(k=>!d.modes[k].trace)}
+
+function render(){
+ const two=d.lower==null,group=data.filter(v=>(v.lower==null)===two);
+ document.documentElement.lang=zh?'zh':'en';say('lang',zh?'English':'中文');say('study',tr('研究说明','Study'));$('study').href=zh?'https://github.com/ArtificialZeng/KineTape/blob/main/docs/wrist.zh-CN.md':'https://github.com/ArtificialZeng/KineTape/tree/main/wrist';
+ say('title',two?tr('手腕能帮机械臂校准自己吗？','Can a wrist calibrate the arm?'):tr('同一组转轴，先后顺序有多重要？','Same axes. What changes with order?'));
+ say('intro',two?tr('另测 35 具新身体。三个控制器共用伸手和接货时的原始记录，此后各自选择测量和动作。','35 fresh bodies. Three policies share the reach and pickup, then choose their own measurements and actions.'):tr('第一次接到箱子时，机器人看不到手腕。比较同一次搬运中，不同控制方法产生的三维姿态误差。','The robot has no view of its wrist after pickup. Compare relative 3D orientation errors on the same first transfer.'));
+ $('quick').innerHTML=[[117007,tr('四轴排序','Order matters')],[117032,tr('六轴联动','Six axes')],[117000,tr('同轴对照','Parallel')],[117019,tr('过度自信','Overconfidence')],[118016,tr('联合校准','Calibration')],[118032,tr('送到仍超差','Model miss')]].map(([id,s])=>'<button data-id="'+id+'" class="'+(d.seed===id?'active':'')+'">'+s+'</button>').join('');
+ for(let i=0;i<2;i++){
+  $('sel'+i).innerHTML=Object.keys(d.modes).map(k=>'<option value="'+k+'">'+title(k)+'</option>').join('');
+  $('sel'+i).value=keys[i]
+ }
+ say('reset',tr('重置视角','Reset view'));say('guide',tr('拖动方块旋转视角。几何体只展示箱子相对初始姿态的变化，忽略平移和实际尺寸。下方曲线为角误差。','Drag to orbit. Glyphs show recorded changes in box orientation, omitting translation and actual dimensions. Curves show angular error.'));
+ say('path',tr('工作路径真值　','True drive path　')+d.chain.map(v=>'P'+v).join(' → '));
+ say('goal',tr('目标转角 ','Target ')+deg(d.turn)+tr('　容差 1.72°','　Tolerance 1.72°'));
+ let msg=two?tr('联合校准用同一组电机读数修正机械臂几何。原方法沿用首次拟合。另一项对照只缩短动力学拟合时段。','The joint fit uses motor reactions to update carrier geometry. The recent-sample control changes only the dynamics fitting window.'):tr('若要一个动作适用于所有排列，本例最坏姿态误差的理论下界为 ','For a single command valid across all permutations, the worst-case error here is at least ')+deg(d.lower)+(d.lower>.0300001?tr('，已经超过容差。',' which exceeds tolerance.'):tr('。这一界不能排除存在通用动作。','. This bound cannot exclude a universal command.'));
+ if(d.seed===117019)msg+=tr(' 原方法估计的误差半径只有 0.58°，实际达到 5.54°。',' The ordered policy predicted a 0.58° radius and reached 5.54°.');
+ if(d.seed===118032)msg+=tr(' 联合校准后，载荷姿态达标，但最差转轴参数仍偏差约 16.9%。',' Calibration passed the physical task but the largest axis-vector error was about 16.9%.');
+ say('explain',msg);say('label',tr('严格通过次数','Full passes')+(two?tr(' · 第二批',' · Study B'):tr(' · 第一批',' · Study A')));
+ say('kind',d.parallel?tr('当前为同轴手腕','Parallel wrist'):tr('当前为空间手腕','Spatial wrist'));
+ $('rates').innerHTML=Object.keys(d.modes).map(k=>'<div>'+title(k)+'<b>'+group.filter(v=>v.modes[k].pass).length+' / '+group.length+'</b></div>').join('');
+ say('foot',tr('严格评分同时检查身体模型和搬运。绿色表示物理任务通过，橙色表示物理未达标。倾斜次数不含接货读数。','Full scores require both identification and delivery. Color indicates physical delivery only. Tilt counts exclude the initial reading.'));
+ say('proof',tr('数学推导','Derivation'));say('download',tr('原始记录与代码','Measurements and code'));draw()
+}
+function stop(){clearInterval(timer);timer=null}
+function choose(id){
+ stop();d=data.find(a=>a.seed===+id);$('trial').value=id;$('time').value=190;
+ keys=d.lower==null?['joint','original']:['ordered',d.seed===117007?'magnitude':d.seed===117021?'early':'averaged'];render()
+}
+$('trial').innerHTML=data.map(a=>'<option>'+a.seed+'</option>').join('');
+$('trial').onchange=e=>choose(e.target.value);$('lang').onclick=()=>{zh=!zh;render()};
+$('quick').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
+for(let j of [0,1]){
+ $('sel'+j).onchange=e=>{keys[j]=e.target.value;draw()};
+ let g=$('box'+j),last=null;
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ g.onpointermove=e=>{if(last){az+=(e.clientX-last[0])*.012;el=Math.min(1.55,Math.max(.04,el+(e.clientY-last[1])*.012));last=[e.clientX,e.clientY];draw()}};
+ g.onlostpointercapture=()=>{last=null};
+}
+$('reset').onclick=()=>{az=.48;el=.55;draw()};
+$('time').oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)stop();else{if(+$('time').value===190)$('time').value=0;timer=setInterval(()=>{if(+$('time').value>=189)stop();$('time').value=+$('time').value+1;draw()},20)}draw()};
+choose(117007);
+</script>
+</html>

@@ -1,0 +1,512 @@
+[
+  {
+    "seed": 117000,
+    "original": {
+      "axis_error": 0.0029364396350195425,
+      "ideal": 0.0058165616388321465,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.00038697237398856074,
+      "ideal": 0.002471555910554284,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117001,
+    "original": {
+      "axis_error": 0.004198074230213947,
+      "ideal": 0.002196452074910104,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0015297861246142005,
+      "ideal": 0.000933737569774928,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117002,
+    "original": {
+      "axis_error": 0.003173507460821556,
+      "ideal": 0.00505373446879229,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0018293565287374018,
+      "ideal": 0.004314527744238194,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117003,
+    "original": {
+      "axis_error": 0.008777243120802015,
+      "ideal": 0.001074983399249258,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0015005571923125498,
+      "ideal": 0.002065163124934518,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117004,
+    "original": {
+      "axis_error": 0.007635523235031194,
+      "ideal": 0.0015896156409263534,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.001579392082347534,
+      "ideal": 0.0003640229257331435,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117005,
+    "original": {
+      "axis_error": 0.001086545449567326,
+      "ideal": 0.0022928931827770416,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0011442225962055592,
+      "ideal": 0.0029467715229235993,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117006,
+    "original": {
+      "axis_error": 0.004302258332729739,
+      "ideal": 0.006618786011965585,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0019501419405728024,
+      "ideal": 0.00024227453143600076,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117007,
+    "original": {
+      "axis_error": 0.007059340669848962,
+      "ideal": 0.008051475037759194,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.00189484768817,
+      "ideal": 0.006548690064926567,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117008,
+    "original": {
+      "axis_error": 0.002113667941245389,
+      "ideal": 0.0011822178173851708,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0031274847583343756,
+      "ideal": 0.0017352145646356235,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117010,
+    "original": {
+      "axis_error": 0.0027283947220195204,
+      "ideal": 0.004695453785872913,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.001168124947254353,
+      "ideal": 0.0028943944315822875,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117011,
+    "original": {
+      "axis_error": 0.004604586286739499,
+      "ideal": 0.0074480693959209305,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0019813012796447696,
+      "ideal": 0.0028794212364318407,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117012,
+    "original": {
+      "axis_error": 0.01053161287516107,
+      "ideal": 0.014957323242717422,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0012581251141741327,
+      "ideal": 0.001346723877617381,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117013,
+    "original": {
+      "axis_error": 0.047114877482130925,
+      "ideal": 0.06939828270427043,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.012548195358553152,
+      "ideal": 0.015186730031356333,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117014,
+    "original": {
+      "axis_error": 0.006840481805670567,
+      "ideal": 0.0024250927617006607,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0037193118308197306,
+      "ideal": 0.0014904888013237087,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117015,
+    "original": {
+      "axis_error": 0.00047116000029451976,
+      "ideal": 0.0008211056728728339,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.001822252435664445,
+      "ideal": 0.0011299655189534877,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117016,
+    "original": {
+      "axis_error": 0.0036919159864279463,
+      "ideal": 0.0029581665745323942,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0018281997495445228,
+      "ideal": 0.0012470805661565713,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117017,
+    "original": {
+      "axis_error": 0.005293882149148839,
+      "ideal": 0.002822373510527935,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0030308147901374058,
+      "ideal": 0.006219101917754301,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117018,
+    "original": {
+      "axis_error": 0.0024794737514819793,
+      "ideal": 0.002128220216522982,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0026295579252911634,
+      "ideal": 0.004426767711241241,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117019,
+    "original": {
+      "axis_error": 0.08515768680095562,
+      "ideal": 0.09671424236120618,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.002491471680640692,
+      "ideal": 0.0045227775316273875,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117020,
+    "original": {
+      "axis_error": 0.006616185633094395,
+      "ideal": 0.005804127671964838,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0030089324218987947,
+      "ideal": 0.003768867093800643,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117021,
+    "original": {
+      "axis_error": 0.0028159932234377992,
+      "ideal": 0.006356716904335037,
+      "approved": false,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.002032717092850416,
+      "ideal": 0.004656378193419711,
+      "approved": false,
+      "order": true
+    }
+  },
+  {
+    "seed": 117022,
+    "original": {
+      "axis_error": 0.006969750439414247,
+      "ideal": 0.0036663446267854016,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0024747445299995187,
+      "ideal": 0.0007305481014234571,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117023,
+    "original": {
+      "axis_error": 0.010346823476321347,
+      "ideal": 0.010671550571508443,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0012318919219537258,
+      "ideal": 0.004655244000058395,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117024,
+    "original": {
+      "axis_error": 0.0035508147278411734,
+      "ideal": 0.0019596844930812618,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0010487415309197127,
+      "ideal": 0.0006698641318686573,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117030,
+    "original": {
+      "axis_error": 0.010674235403770781,
+      "ideal": 0.004943434313127815,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0014517843650439213,
+      "ideal": 0.00693436973022627,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117031,
+    "original": {
+      "axis_error": 0.005852144990500942,
+      "ideal": 0.008598880173695542,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0016316050305803115,
+      "ideal": 0.003739511730312672,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117032,
+    "original": {
+      "axis_error": 0.00619412888522163,
+      "ideal": 0.0051079866900702745,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0023611496366726333,
+      "ideal": 0.006238079337709744,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117033,
+    "original": {
+      "axis_error": 0.007146918719501256,
+      "ideal": 0.003654712422558157,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0030955498220766034,
+      "ideal": 0.0019926326276076553,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117034,
+    "original": {
+      "axis_error": 0.00500407720442483,
+      "ideal": 0.006629037272065294,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0031588402944026715,
+      "ideal": 0.005402407519005992,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117035,
+    "original": {
+      "axis_error": 0.008145676382293774,
+      "ideal": 0.004371404393628901,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0021474621512480117,
+      "ideal": 0.0026244904435319583,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117036,
+    "original": {
+      "axis_error": 0.004841561582341038,
+      "ideal": 0.01842117446784422,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0019051609003671638,
+      "ideal": 0.015107619350010738,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117037,
+    "original": {
+      "axis_error": 0.007527717802287106,
+      "ideal": 0.007951246221024505,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.0022751946189618942,
+      "ideal": 0.0037253965436443675,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117038,
+    "original": {
+      "axis_error": 0.0074608722067279944,
+      "ideal": 0.005532138801976926,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.00281122581297965,
+      "ideal": 0.006190186300445006,
+      "approved": true,
+      "order": true
+    }
+  },
+  {
+    "seed": 117039,
+    "original": {
+      "axis_error": 0.00362646813980695,
+      "ideal": 0.0038021422287370134,
+      "approved": true,
+      "order": true
+    },
+    "joint": {
+      "axis_error": 0.002320811331056419,
+      "ideal": 0.002924735096645669,
+      "approved": true,
+      "order": true
+    }
+  }
+]
