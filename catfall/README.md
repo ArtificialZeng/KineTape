@@ -1,6 +1,6 @@
 # Catfall · Turn without a steering motor
 
-[Interactive trajectories](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en) · [中文](../docs/catfall.zh-CN.md) · [Proofs](THEORY.md) · [Protocol](PROTOCOL.md) · [Release](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1)
+[Interactive trajectories](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en) · [中文](../docs/catfall.zh-CN.md) · [Proofs](THEORY.md) · [Protocol](PROTOCOL.md) · [Release](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [Free translation and a shared task equation](AFLOAT.md)
 
 A bearing turns freely. A stationary payload locks to an unknown moving branch at an unannounced instant. The robot reads only its yaw angle and slide positions. It has to find the event, discover its body, move the loaded and idle tips in opposite directions and finish at a requested heading. There is **no motor on the bearing**. The robot turns by moving internal slides in closed loops. During this final steering phase the cargo must remain within 5 mm of its target on the deck.
 

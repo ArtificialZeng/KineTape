@@ -60,7 +60,7 @@
 
 底座没有电机。机器人在运动中接货，只读位置，找出哪些滑轨在承重，再用其他支路转向。**常规组 128 台仿真机器全部认对接货时刻、端口和结构，126 台完成转向并把货物偏移控制在 5 毫米内**。允许承重电机相互抵消的对照组有 104 台通过。十倍噪声下，新方法完成 33/64。
 
-[交互实验](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=zh) · [研究说明](docs/catfall.zh-CN.md) · [推导与反例](catfall/THEORY.md) · [控制器](catfall/policy.py) · [原始数据](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [English](catfall/README.md)
+[交互实验](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=zh) · [研究说明](docs/catfall.zh-CN.md) · [推导与反例](catfall/THEORY.md) · [控制器](catfall/policy.py) · [原始数据](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [English](catfall/README.md) · [自由漂移附录](docs/afloat.zh-CN.md)
 
 [![靠位置辨识身体，用空载支路转向](docs/catfall.png)](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=zh)
 

@@ -1,6 +1,6 @@
 # Catfall · 没有转向电机，机器人怎样带着货物转身？
 
-[回放 248 台机器](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=zh) · [数学推导](../catfall/THEORY.md) · [预先公开的实验方案](../catfall/PROTOCOL.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [English](../catfall/README.md)
+[回放 248 台机器](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=zh) · [数学推导](../catfall/THEORY.md) · [预先公开的实验方案](../catfall/PROTOCOL.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [English](../catfall/README.md) · [自由漂移与共享任务方程](afloat.zh-CN.md)
 
 一个机器人架在可以自由转动的轴承上。它的电机只能推动水平滑轨，底座没有转向电机。它开始运动后，一件静止的货物突然扣到其中一条支路上。它要找出货物接到了哪里，让承重端按目标移动，让其余末端朝相反方向退让，然后转到指定朝向。最后的转向过程中，货物偏离转台上目标位置的距离不得超过 5 毫米。
 

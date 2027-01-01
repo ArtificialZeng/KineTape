@@ -60,7 +60,7 @@ This editorial ranking weighs scientific contribution to first action with an un
 
 The bearing has no motor. A robot senses a moving pickup from positions alone, discovers its load path and turns using other branches. **All 128 regular simulations recovered the capture time, port and tree. 126 completed the task within a 5 mm cargo guard**, versus 104 with nominal cancellation. At 10× noise, 33/64 passed.
 
-[Replay the turns](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en) · [Study](catfall/README.md) · [Derivation](catfall/THEORY.md) · [Controller](catfall/policy.py) · [Records](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [中文](docs/catfall.zh-CN.md)
+[Replay the turns](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en) · [Study](catfall/README.md) · [Derivation](catfall/THEORY.md) · [Controller](catfall/policy.py) · [Records](https://github.com/ArtificialZeng/KineTape/releases/tag/catfall-1) · [中文](docs/catfall.zh-CN.md) · [Free-translation appendix](catfall/AFLOAT.md)
 
 [![Identifying a body from positions and steering with idle branches](docs/catfall.png)](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en)
 
