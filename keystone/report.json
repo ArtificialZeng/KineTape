@@ -1,0 +1,1195 @@
+{
+  "1": {
+    "all": {
+      "beam": {
+        "pass_draws": 92,
+        "pass_bodies": 124,
+        "gains": 0,
+        "losses": 0,
+        "complete": 125,
+        "reasons": {
+          "pass": 124,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 31.04,
+          "final": 0.00020053924974182234,
+          "placement": 7.139230737406162e-05,
+          "turn": 0.0007651569470056296,
+          "peak_drift": 0.00044634114709371145,
+          "stroke_error": 0.001280226203106206,
+          "mass_error": 0.00618569778355238,
+          "fraction_error": 0.0010489662764783803
+        },
+        "cycles": 295
+      },
+      "frozen": {
+        "pass_draws": 92,
+        "pass_bodies": 124,
+        "gains": 0,
+        "losses": 0,
+        "complete": 125,
+        "reasons": {
+          "pass": 124,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 0.00013292425432151817,
+          "placement": 7.721715998322228e-05,
+          "turn": 8.331432977015663e-06,
+          "peak_drift": 0.00044971943542761617,
+          "stroke_error": 0.001280226203106206,
+          "mass_error": 0.00618569778355238,
+          "fraction_error": 0.0010489662764783803
+        },
+        "cycles": 247
+      },
+      "pinv": {
+        "pass_draws": 92,
+        "pass_bodies": 124,
+        "gains": 0,
+        "losses": 0,
+        "complete": 125,
+        "reasons": {
+          "pass": 124,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 31.87,
+          "final": 0.00011811614972269577,
+          "placement": 4.4505671254235235e-05,
+          "turn": 0.0006985474362085631,
+          "peak_drift": 0.0004456913622966008,
+          "stroke_error": 0.0010027665211954776,
+          "mass_error": 0.004905378876225941,
+          "fraction_error": 0.0007443404677806298
+        },
+        "cycles": 313
+      },
+      "neutral": {
+        "pass_draws": 92,
+        "pass_bodies": 124,
+        "gains": 0,
+        "losses": 0,
+        "complete": 125,
+        "reasons": {
+          "pass": 124,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 31.03,
+          "final": 0.00010858367844829087,
+          "placement": 4.299734922522496e-05,
+          "turn": 0.0008027228187789115,
+          "peak_drift": 0.00044417778619827095,
+          "stroke_error": 0.0009869157854228972,
+          "mass_error": 0.004900917910026614,
+          "fraction_error": 0.0007441763868557272
+        },
+        "cycles": 298
+      },
+      "chord": {
+        "pass_draws": 92,
+        "pass_bodies": 124,
+        "gains": 0,
+        "losses": 0,
+        "complete": 125,
+        "reasons": {
+          "pass": 124,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 0.00010103793863572748,
+          "placement": 5.984566786734639e-05,
+          "turn": 8.007072316851271e-06,
+          "peak_drift": 0.0004383286635658285,
+          "stroke_error": 0.0009664887277014892,
+          "mass_error": 0.004909911091515479,
+          "fraction_error": 0.0007272403794440496
+        },
+        "cycles": 247
+      },
+      "bodies": 128,
+      "units": 96,
+      "structure": 128,
+      "capture": 126,
+      "states": {
+        "stable": 128
+      },
+      "scanned": 64,
+      "pulse_count": 1712,
+      "shots": {
+        "slide": 123,
+        "pose": 249
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.13324544792743845,
+        "estimate": 0.09998337283166117,
+        "actual": 0.17651978468170826,
+        "after": 0.10063189173955497,
+        "held": 0.1765668399472093
+      },
+      "closer": 89,
+      "rescued": 0,
+      "harmed": 0,
+      "faster": 47,
+      "slower": 1
+    },
+    "far": {
+      "beam": {
+        "pass_draws": 32,
+        "pass_bodies": 64,
+        "gains": 0,
+        "losses": 0,
+        "complete": 64,
+        "reasons": {
+          "pass": 64
+        },
+        "medians": {
+          "seconds": 31.725,
+          "final": 0.00024864654197854445,
+          "placement": 0.00018014981056491472,
+          "turn": 0.000822188816583469,
+          "peak_drift": 0.0005053033580091919,
+          "stroke_error": 0.0007909144262743636,
+          "mass_error": 0.004895322083989184,
+          "fraction_error": 0.0017101760675469618
+        },
+        "cycles": 135
+      },
+      "frozen": {
+        "pass_draws": 32,
+        "pass_bodies": 64,
+        "gains": 0,
+        "losses": 0,
+        "complete": 64,
+        "reasons": {
+          "pass": 64
+        },
+        "medians": {
+          "seconds": 30.95,
+          "final": 0.0001971179220696053,
+          "placement": 0.0001798942893969857,
+          "turn": 6.483950047236897e-06,
+          "peak_drift": 0.0005134573820529406,
+          "stroke_error": 0.0007909144262743636,
+          "mass_error": 0.004895322083989184,
+          "fraction_error": 0.0017101760675469618
+        },
+        "cycles": 113
+      },
+      "pinv": {
+        "pass_draws": 32,
+        "pass_bodies": 64,
+        "gains": 0,
+        "losses": 0,
+        "complete": 64,
+        "reasons": {
+          "pass": 64
+        },
+        "medians": {
+          "seconds": 31.895000000000003,
+          "final": 0.00020280630246841824,
+          "placement": 0.00017774962400705712,
+          "turn": 0.000980337713326701,
+          "peak_drift": 0.0005084803208767047,
+          "stroke_error": 0.0008226171505530215,
+          "mass_error": 0.004651524435095478,
+          "fraction_error": 0.0017669399138623282
+        },
+        "cycles": 141
+      },
+      "neutral": {
+        "pass_draws": 32,
+        "pass_bodies": 64,
+        "gains": 0,
+        "losses": 0,
+        "complete": 64,
+        "reasons": {
+          "pass": 64
+        },
+        "medians": {
+          "seconds": 31.725,
+          "final": 0.00019739990430556203,
+          "placement": 0.00018051483996198752,
+          "turn": 0.0009371018237918499,
+          "peak_drift": 0.0005062647864555252,
+          "stroke_error": 0.0008225671251427351,
+          "mass_error": 0.004656052654448198,
+          "fraction_error": 0.0017673850619026599
+        },
+        "cycles": 135
+      },
+      "chord": {
+        "pass_draws": 32,
+        "pass_bodies": 64,
+        "gains": 0,
+        "losses": 0,
+        "complete": 64,
+        "reasons": {
+          "pass": 64
+        },
+        "medians": {
+          "seconds": 30.95,
+          "final": 0.000197176168672748,
+          "placement": 0.00018515699829481445,
+          "turn": 5.791800826104865e-06,
+          "peak_drift": 0.0005065023318904666,
+          "stroke_error": 0.0008310787460391045,
+          "mass_error": 0.004496270093571619,
+          "fraction_error": 0.0017790008443204774
+        },
+        "cycles": 113
+      },
+      "bodies": 64,
+      "units": 32,
+      "structure": 64,
+      "capture": 62,
+      "states": {
+        "stable": 64
+      },
+      "scanned": 64,
+      "pulse_count": 1712,
+      "shots": {
+        "slide": 49,
+        "pose": 128
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.19535809616992716,
+        "estimate": 0.19660984608927684,
+        "actual": 0.24617410588698732,
+        "after": 0.19716533065539732,
+        "held": 0.2472781691516725
+      },
+      "closer": 40,
+      "rescued": 0,
+      "harmed": 0,
+      "faster": 21,
+      "slower": 0
+    },
+    "side": {
+      "beam": {
+        "pass_draws": 32,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 32,
+        "reasons": {
+          "pass": 32
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 0.00010748214123178074,
+          "placement": 3.5096344271471456e-05,
+          "turn": 0.0007579860393783083,
+          "peak_drift": 0.00043852565911999377,
+          "stroke_error": 0.0017338144382361034,
+          "mass_error": 0.004294773209769273,
+          "fraction_error": 0.0004908123048009694
+        },
+        "cycles": 73
+      },
+      "frozen": {
+        "pass_draws": 32,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 32,
+        "reasons": {
+          "pass": 32
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 6.46966951277884e-05,
+          "placement": 1.914433414937463e-05,
+          "turn": 1.0647537832975118e-05,
+          "peak_drift": 0.0004413309994831717,
+          "stroke_error": 0.0017338144382361034,
+          "mass_error": 0.004294773209769273,
+          "fraction_error": 0.0004908123048009694
+        },
+        "cycles": 58
+      },
+      "pinv": {
+        "pass_draws": 32,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 32,
+        "reasons": {
+          "pass": 32
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 3.389840393428186e-05,
+          "placement": 1.6736141797668093e-05,
+          "turn": 0.0005044646447337903,
+          "peak_drift": 0.00041858240276419084,
+          "stroke_error": 0.0008113786822393067,
+          "mass_error": 0.0025680832380396423,
+          "fraction_error": 0.00027664691185021184
+        },
+        "cycles": 78
+      },
+      "neutral": {
+        "pass_draws": 32,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 32,
+        "reasons": {
+          "pass": 32
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 3.432066693563785e-05,
+          "placement": 1.4991917048658185e-05,
+          "turn": 0.0008975596235399619,
+          "peak_drift": 0.000418701456632545,
+          "stroke_error": 0.0007993605222824556,
+          "mass_error": 0.0025573480480899913,
+          "fraction_error": 0.0002786356721046074
+        },
+        "cycles": 72
+      },
+      "chord": {
+        "pass_draws": 32,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 32,
+        "reasons": {
+          "pass": 32
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 3.280483559238349e-05,
+          "placement": 1.688148207130527e-05,
+          "turn": 1.0641211357118041e-05,
+          "peak_drift": 0.00040137562754255133,
+          "stroke_error": 0.0009401638790249357,
+          "mass_error": 0.002787092213769854,
+          "fraction_error": 0.00024738761175288615
+        },
+        "cycles": 58
+      },
+      "bodies": 32,
+      "units": 32,
+      "structure": 32,
+      "capture": 32,
+      "states": {
+        "stable": 32
+      },
+      "scanned": 0,
+      "pulse_count": 0,
+      "shots": {
+        "slide": 26,
+        "pose": 64
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.06395094388395733,
+        "estimate": 0.03219345015497448,
+        "actual": 0.11262968058188105,
+        "after": 0.0325891312937051,
+        "held": 0.11266706722549494
+      },
+      "closer": 25,
+      "rescued": 0,
+      "harmed": 0,
+      "faster": 14,
+      "slower": 0
+    },
+    "any": {
+      "beam": {
+        "pass_draws": 28,
+        "pass_bodies": 28,
+        "gains": 0,
+        "losses": 0,
+        "complete": 29,
+        "reasons": {
+          "pass": 28,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 28.0,
+          "final": 0.00014623462735688971,
+          "placement": 3.5515297464917364e-05,
+          "turn": 0.00046879047344011715,
+          "peak_drift": 0.0003204380700236463,
+          "stroke_error": 0.005490633800430824,
+          "mass_error": 0.01812120250444954,
+          "fraction_error": 0.00046096096091105543
+        },
+        "cycles": 87
+      },
+      "frozen": {
+        "pass_draws": 28,
+        "pass_bodies": 28,
+        "gains": 0,
+        "losses": 0,
+        "complete": 29,
+        "reasons": {
+          "pass": 28,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 9.373728008409489e-05,
+          "placement": 2.3831175303820674e-05,
+          "turn": 9.78730469658462e-06,
+          "peak_drift": 0.0002503753105152836,
+          "stroke_error": 0.005490633800430824,
+          "mass_error": 0.01812120250444954,
+          "fraction_error": 0.00046096096091105543
+        },
+        "cycles": 76
+      },
+      "pinv": {
+        "pass_draws": 28,
+        "pass_bodies": 28,
+        "gains": 0,
+        "losses": 0,
+        "complete": 29,
+        "reasons": {
+          "pass": 28,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 34.25,
+          "final": 0.00010118786634097595,
+          "placement": 1.7400709673840133e-05,
+          "turn": 0.00039804520141162314,
+          "peak_drift": 0.00031587587563988847,
+          "stroke_error": 0.0023986986090060326,
+          "mass_error": 0.011869468319658627,
+          "fraction_error": 0.00045949105653311784
+        },
+        "cycles": 94
+      },
+      "neutral": {
+        "pass_draws": 28,
+        "pass_bodies": 28,
+        "gains": 0,
+        "losses": 0,
+        "complete": 29,
+        "reasons": {
+          "pass": 28,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 28.0,
+          "final": 9.951077344844436e-05,
+          "placement": 1.4668752369455835e-05,
+          "turn": 0.00040681384451732305,
+          "peak_drift": 0.000307148626174953,
+          "stroke_error": 0.002510507107622872,
+          "mass_error": 0.011863308198811873,
+          "fraction_error": 0.0004798980358571847
+        },
+        "cycles": 91
+      },
+      "chord": {
+        "pass_draws": 28,
+        "pass_bodies": 28,
+        "gains": 0,
+        "losses": 0,
+        "complete": 29,
+        "reasons": {
+          "pass": 28,
+          "range": 3,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 27.0,
+          "final": 7.787181694733659e-05,
+          "placement": 1.8960263255986395e-05,
+          "turn": 8.96770099992339e-06,
+          "peak_drift": 0.00025568933431808333,
+          "stroke_error": 0.0038035910113810236,
+          "mass_error": 0.011861009653206245,
+          "fraction_error": 0.0004366807342483514
+        },
+        "cycles": 76
+      },
+      "bodies": 32,
+      "units": 32,
+      "structure": 32,
+      "capture": 32,
+      "states": {
+        "stable": 32
+      },
+      "scanned": 0,
+      "pulse_count": 0,
+      "shots": {
+        "pose": 57,
+        "slide": 48
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.09138178547735229,
+        "estimate": 0.0779146645334557,
+        "actual": 0.12054881066821224,
+        "after": 0.0778718169473366,
+        "held": 0.12054021937026768
+      },
+      "closer": 24,
+      "rescued": 0,
+      "harmed": 0,
+      "faster": 12,
+      "slower": 1
+    }
+  },
+  "10": {
+    "all": {
+      "beam": {
+        "pass_draws": 36,
+        "pass_bodies": 52,
+        "gains": 11,
+        "losses": 2,
+        "complete": 75,
+        "reasons": {
+          "pass": 52,
+          "terminal": 16,
+          "placement": 5,
+          "metric": 1,
+          "no scan": 2,
+          "travel": 1,
+          "diagonal": 1,
+          "turn": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 36.25,
+          "final": 0.0006755344962276046,
+          "placement": 0.00028399105222217205,
+          "turn": 0.0009326892722116842,
+          "peak_drift": 0.0009970018581955302,
+          "stroke_error": 0.005505071806575815,
+          "mass_error": 0.03129907924721387,
+          "fraction_error": 0.003950340980886036
+        },
+        "cycles": 237
+      },
+      "frozen": {
+        "pass_draws": 29,
+        "pass_bodies": 46,
+        "gains": 17,
+        "losses": 1,
+        "complete": 75,
+        "reasons": {
+          "pass": 46,
+          "terminal": 20,
+          "placement": 7,
+          "metric": 1,
+          "no scan": 2,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1
+        },
+        "medians": {
+          "seconds": 31.87,
+          "final": 0.0006833187576634209,
+          "placement": 0.00027675947879144536,
+          "turn": 8.966211101923971e-05,
+          "peak_drift": 0.0010503770933861926,
+          "stroke_error": 0.005505071806575815,
+          "mass_error": 0.03129907924721387,
+          "fraction_error": 0.003950340980886036
+        },
+        "cycles": 172
+      },
+      "pinv": {
+        "pass_draws": 46,
+        "pass_bodies": 64,
+        "gains": 2,
+        "losses": 3,
+        "complete": 75,
+        "reasons": {
+          "pass": 64,
+          "placement": 2,
+          "terminal": 5,
+          "metric": 1,
+          "guard": 1,
+          "no scan": 2,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 37.25,
+          "final": 0.00044106100979569027,
+          "placement": 0.00018501803723410372,
+          "turn": 0.0003796418452431394,
+          "peak_drift": 0.0007851517587760226,
+          "stroke_error": 0.005768513439965179,
+          "mass_error": 0.023854478894350106,
+          "fraction_error": 0.002913625536247938
+        },
+        "cycles": 234
+      },
+      "neutral": {
+        "pass_draws": 45,
+        "pass_bodies": 63,
+        "gains": 2,
+        "losses": 2,
+        "complete": 75,
+        "reasons": {
+          "pass": 63,
+          "terminal": 6,
+          "metric": 1,
+          "placement": 2,
+          "guard": 1,
+          "no scan": 2,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 36.25,
+          "final": 0.00044516994891432817,
+          "placement": 0.0001620854211769885,
+          "turn": 0.00047308947061164286,
+          "peak_drift": 0.0007833172816156172,
+          "stroke_error": 0.005760578186836201,
+          "mass_error": 0.023855384951282477,
+          "fraction_error": 0.002611636926284494
+        },
+        "cycles": 227
+      },
+      "chord": {
+        "pass_draws": 45,
+        "pass_bodies": 63,
+        "gains": 0,
+        "losses": 0,
+        "complete": 75,
+        "reasons": {
+          "pass": 63,
+          "terminal": 5,
+          "placement": 4,
+          "metric": 1,
+          "no scan": 2,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 31.87,
+          "final": 0.0004451580288634428,
+          "placement": 0.00022039356270483516,
+          "turn": 8.27802897764296e-05,
+          "peak_drift": 0.0007895877787452133,
+          "stroke_error": 0.004481771783900736,
+          "mass_error": 0.023856269257331864,
+          "fraction_error": 0.0026549128727558213
+        },
+        "cycles": 171
+      },
+      "bodies": 80,
+      "units": 60,
+      "structure": 75,
+      "capture": 57,
+      "states": {
+        "stable": 52,
+        "budget": 26,
+        "early": 2
+      },
+      "scanned": 38,
+      "pulse_count": 967,
+      "shots": {
+        "slide": 97,
+        "pose": 149
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.6122133875902377,
+        "estimate": 0.4467907597207583,
+        "actual": 0.4551976190164763,
+        "after": 0.4450500691996548,
+        "held": 0.4552053796406636
+      },
+      "closer": 36,
+      "rescued": 6,
+      "harmed": 1,
+      "faster": 46,
+      "slower": 1,
+      "primary_p": 0.0224609375
+    },
+    "far": {
+      "beam": {
+        "pass_draws": 13,
+        "pass_bodies": 29,
+        "gains": 2,
+        "losses": 1,
+        "complete": 38,
+        "reasons": {
+          "pass": 29,
+          "placement": 4,
+          "terminal": 5,
+          "no scan": 2
+        },
+        "medians": {
+          "seconds": 34.73,
+          "final": 0.0006227233696712009,
+          "placement": 0.0004350437059233135,
+          "turn": 0.0008313650603347378,
+          "peak_drift": 0.001089939996243336,
+          "stroke_error": 0.0022732143802015638,
+          "mass_error": 0.01596821496805957,
+          "fraction_error": 0.005208794065778954
+        },
+        "cycles": 98
+      },
+      "frozen": {
+        "pass_draws": 11,
+        "pass_bodies": 28,
+        "gains": 4,
+        "losses": 1,
+        "complete": 38,
+        "reasons": {
+          "pass": 28,
+          "placement": 5,
+          "terminal": 5,
+          "no scan": 2
+        },
+        "medians": {
+          "seconds": 32.965,
+          "final": 0.0005866018603126334,
+          "placement": 0.00046555821393242855,
+          "turn": 7.262510213935924e-05,
+          "peak_drift": 0.0010752672133363106,
+          "stroke_error": 0.0022732143802015638,
+          "mass_error": 0.01596821496805957,
+          "fraction_error": 0.005208794065778954
+        },
+        "cycles": 69
+      },
+      "pinv": {
+        "pass_draws": 16,
+        "pass_bodies": 34,
+        "gains": 1,
+        "losses": 3,
+        "complete": 38,
+        "reasons": {
+          "pass": 34,
+          "placement": 1,
+          "no scan": 2,
+          "terminal": 3
+        },
+        "medians": {
+          "seconds": 38.89,
+          "final": 0.00046888979232734284,
+          "placement": 0.0003821244213266884,
+          "turn": 0.0003654740342429186,
+          "peak_drift": 0.0009573643321130392,
+          "stroke_error": 0.0017113515274271005,
+          "mass_error": 0.011099600268470955,
+          "fraction_error": 0.0037599321827515297
+        },
+        "cycles": 98
+      },
+      "neutral": {
+        "pass_draws": 15,
+        "pass_bodies": 33,
+        "gains": 1,
+        "losses": 2,
+        "complete": 38,
+        "reasons": {
+          "pass": 33,
+          "terminal": 4,
+          "no scan": 2,
+          "placement": 1
+        },
+        "medians": {
+          "seconds": 34.85,
+          "final": 0.00047235702035096296,
+          "placement": 0.0003822726865868527,
+          "turn": 0.0003955055778451233,
+          "peak_drift": 0.0009096482496991375,
+          "stroke_error": 0.0017122423951138914,
+          "mass_error": 0.011035815057380272,
+          "fraction_error": 0.003386804555265799
+        },
+        "cycles": 94
+      },
+      "chord": {
+        "pass_draws": 14,
+        "pass_bodies": 32,
+        "gains": 0,
+        "losses": 0,
+        "complete": 38,
+        "reasons": {
+          "pass": 32,
+          "terminal": 3,
+          "placement": 3,
+          "no scan": 2
+        },
+        "medians": {
+          "seconds": 32.965,
+          "final": 0.0005108493635255056,
+          "placement": 0.00045548704792851345,
+          "turn": 7.44316186212235e-05,
+          "peak_drift": 0.0008937443861038814,
+          "stroke_error": 0.001770228038372286,
+          "mass_error": 0.010605464049096375,
+          "fraction_error": 0.0036360885896298822
+        },
+        "cycles": 67
+      },
+      "bodies": 40,
+      "units": 20,
+      "structure": 38,
+      "capture": 30,
+      "states": {
+        "stable": 26,
+        "budget": 14
+      },
+      "scanned": 38,
+      "pulse_count": 967,
+      "shots": {
+        "slide": 29,
+        "pose": 76
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.5878221853780521,
+        "estimate": 0.5118257543209879,
+        "actual": 0.4635366893910843,
+        "after": 0.5098799694843459,
+        "held": 0.4634825574047496
+      },
+      "closer": 16,
+      "rescued": 3,
+      "harmed": 1,
+      "faster": 20,
+      "slower": 0
+    },
+    "side": {
+      "beam": {
+        "pass_draws": 14,
+        "pass_bodies": 14,
+        "gains": 4,
+        "losses": 0,
+        "complete": 20,
+        "reasons": {
+          "pass": 14,
+          "terminal": 5,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 34.25,
+          "final": 0.0003768638558016081,
+          "placement": 0.00010618847306824341,
+          "turn": 0.0009439595618934149,
+          "peak_drift": 0.0009536666483443021,
+          "stroke_error": 0.011804344644794691,
+          "mass_error": 0.04454812654936664,
+          "fraction_error": 0.002445618157555521
+        },
+        "cycles": 55
+      },
+      "frozen": {
+        "pass_draws": 12,
+        "pass_bodies": 12,
+        "gains": 6,
+        "losses": 0,
+        "complete": 20,
+        "reasons": {
+          "pass": 12,
+          "terminal": 7,
+          "placement": 1
+        },
+        "medians": {
+          "seconds": 28.0,
+          "final": 0.0004316378391036077,
+          "placement": 0.0001345863183209562,
+          "turn": 7.609865226410051e-05,
+          "peak_drift": 0.0009620921731752882,
+          "stroke_error": 0.011804344644794691,
+          "mass_error": 0.04454812654936664,
+          "fraction_error": 0.002445618157555521
+        },
+        "cycles": 39
+      },
+      "pinv": {
+        "pass_draws": 17,
+        "pass_bodies": 17,
+        "gains": 1,
+        "losses": 0,
+        "complete": 20,
+        "reasons": {
+          "pass": 17,
+          "guard": 1,
+          "terminal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 36.25,
+          "final": 0.0003780760833853212,
+          "placement": 8.841273905792874e-05,
+          "turn": 0.000429792427029535,
+          "peak_drift": 0.0006608748028547105,
+          "stroke_error": 0.013087658589149138,
+          "mass_error": 0.04200452773966232,
+          "fraction_error": 0.0015047278274472747
+        },
+        "cycles": 52
+      },
+      "neutral": {
+        "pass_draws": 17,
+        "pass_bodies": 17,
+        "gains": 1,
+        "losses": 0,
+        "complete": 20,
+        "reasons": {
+          "pass": 17,
+          "guard": 1,
+          "terminal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 29.5,
+          "final": 0.00031725292410066694,
+          "placement": 7.189253806321891e-05,
+          "turn": 0.0005963322773355761,
+          "peak_drift": 0.0006458658574201272,
+          "stroke_error": 0.01369090859440569,
+          "mass_error": 0.04167146314633534,
+          "fraction_error": 0.0014966435030272646
+        },
+        "cycles": 48
+      },
+      "chord": {
+        "pass_draws": 18,
+        "pass_bodies": 18,
+        "gains": 0,
+        "losses": 0,
+        "complete": 20,
+        "reasons": {
+          "pass": 18,
+          "terminal": 1,
+          "corridor": 1
+        },
+        "medians": {
+          "seconds": 28.0,
+          "final": 0.0003784020127403663,
+          "placement": 0.0001157306471189776,
+          "turn": 8.952519536173376e-05,
+          "peak_drift": 0.0008500152611422404,
+          "stroke_error": 0.013250707110690183,
+          "mass_error": 0.03542413071966577,
+          "fraction_error": 0.0015195911048915267
+        },
+        "cycles": 38
+      },
+      "bodies": 20,
+      "units": 20,
+      "structure": 19,
+      "capture": 19,
+      "states": {
+        "budget": 5,
+        "stable": 15
+      },
+      "scanned": 0,
+      "pulse_count": 0,
+      "shots": {
+        "slide": 17,
+        "pose": 41
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 0.43953044778547923,
+        "estimate": 0.37506603291881313,
+        "actual": 0.49239874702084135,
+        "after": 0.3775898535937521,
+        "held": 0.4924438279254775
+      },
+      "closer": 16,
+      "rescued": 3,
+      "harmed": 0,
+      "faster": 13,
+      "slower": 0
+    },
+    "any": {
+      "beam": {
+        "pass_draws": 9,
+        "pass_bodies": 9,
+        "gains": 5,
+        "losses": 1,
+        "complete": 17,
+        "reasons": {
+          "pass": 9,
+          "terminal": 6,
+          "metric": 1,
+          "placement": 1,
+          "travel": 1,
+          "diagonal": 1,
+          "turn": 1
+        },
+        "medians": {
+          "seconds": 44.5,
+          "final": 0.000937298059329954,
+          "placement": 0.00019106126136613863,
+          "turn": 0.0009573468103094562,
+          "peak_drift": 0.0009919805949301296,
+          "stroke_error": 0.07286080185400935,
+          "mass_error": 0.5320777258971672,
+          "fraction_error": 0.0041483069557432806
+        },
+        "cycles": 84
+      },
+      "frozen": {
+        "pass_draws": 6,
+        "pass_bodies": 6,
+        "gains": 7,
+        "losses": 0,
+        "complete": 17,
+        "reasons": {
+          "terminal": 8,
+          "pass": 6,
+          "metric": 1,
+          "placement": 1,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1
+        },
+        "medians": {
+          "seconds": 37.25,
+          "final": 0.0010366578008223371,
+          "placement": 0.000198915041189924,
+          "turn": 0.0002861919416426717,
+          "peak_drift": 0.0010503770933861926,
+          "stroke_error": 0.07286080185400935,
+          "mass_error": 0.5320777258971672,
+          "fraction_error": 0.0041483069557432806
+        },
+        "cycles": 64
+      },
+      "pinv": {
+        "pass_draws": 13,
+        "pass_bodies": 13,
+        "gains": 0,
+        "losses": 0,
+        "complete": 17,
+        "reasons": {
+          "pass": 13,
+          "terminal": 1,
+          "metric": 1,
+          "placement": 1,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1
+        },
+        "medians": {
+          "seconds": 44.5,
+          "final": 0.000463858683309063,
+          "placement": 0.00011140259108539389,
+          "turn": 0.0004793946828976492,
+          "peak_drift": 0.0006070019761307786,
+          "stroke_error": 0.04108099257527606,
+          "mass_error": 0.13532685101400393,
+          "fraction_error": 0.003532103215590998
+        },
+        "cycles": 84
+      },
+      "neutral": {
+        "pass_draws": 13,
+        "pass_bodies": 13,
+        "gains": 0,
+        "losses": 0,
+        "complete": 17,
+        "reasons": {
+          "pass": 13,
+          "terminal": 1,
+          "metric": 1,
+          "placement": 1,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1
+        },
+        "medians": {
+          "seconds": 44.5,
+          "final": 0.0004438964982147089,
+          "placement": 0.00011014160126941665,
+          "turn": 0.00037892616943313584,
+          "peak_drift": 0.0005156129106525241,
+          "stroke_error": 0.04549144166812705,
+          "mass_error": 0.14250121073135685,
+          "fraction_error": 0.003524337578222292
+        },
+        "cycles": 85
+      },
+      "chord": {
+        "pass_draws": 13,
+        "pass_bodies": 13,
+        "gains": 0,
+        "losses": 0,
+        "complete": 17,
+        "reasons": {
+          "pass": 13,
+          "terminal": 1,
+          "metric": 1,
+          "placement": 1,
+          "travel": 1,
+          "turn": 2,
+          "diagonal": 1
+        },
+        "medians": {
+          "seconds": 37.25,
+          "final": 0.0004353910850515958,
+          "placement": 0.00015814455623193717,
+          "turn": 0.0001460693102155186,
+          "peak_drift": 0.0005113847285075654,
+          "stroke_error": 0.05110516954985836,
+          "mass_error": 0.1437512738372737,
+          "fraction_error": 0.0032120822253876025
+        },
+        "cycles": 66
+      },
+      "bodies": 20,
+      "units": 20,
+      "structure": 18,
+      "capture": 8,
+      "states": {
+        "stable": 11,
+        "budget": 7,
+        "early": 2
+      },
+      "scanned": 0,
+      "pulse_count": 0,
+      "shots": {
+        "pose": 32,
+        "slide": 51
+      },
+      "fallbacks": {},
+      "last_mm": {
+        "prior": 1.0493277696898822,
+        "estimate": 0.43676466127258534,
+        "actual": 0.3986000172792003,
+        "after": 0.4353908997257935,
+        "held": 0.3985973682440628
+      },
+      "closer": 4,
+      "rescued": 0,
+      "harmed": 0,
+      "faster": 13,
+      "slower": 1
+    }
+  }
+}

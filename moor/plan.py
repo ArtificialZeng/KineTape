@@ -90,7 +90,7 @@ def lift(e, y, V, w):
     return None
 
 
-def steer_path(e, q, room, gap, V=None, w=None, mode="lift"):
+def steer_path(e, q, room, gap, V=None, w=None, mode="lift", *, origin=None):
     a, b, power = curve(e, q, room, V, w)
     path = circle(a, np.sign(gap) * b)
     lo, hi = 0.0, 0.90
@@ -102,6 +102,8 @@ def steer_path(e, q, room, gap, V=None, w=None, mode="lift"):
             step = q + y
             phase = predict(e, step)
         else:
+            if origin is not None:
+                y = y + origin
             angles = lift(e, y, V, w)
             if angles is None:
                 hi = r
