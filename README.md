@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Which way will the box turn?
+
+The robot inferred a hidden spatial wrist order during its first transfer. It passed 24/28 spatial cases, compared with 22 using raw inertia rank and 2 by averaging over all permutations. On 35 fresh bodies, using wrist reactions to calibrate the carrier increased strict passes from 27 to 31. Simulation only.
+
+[Compare 70 encounters](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=en) · [Study](wrist/README.md) · [Proof](wrist/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/wrist-1) · [中文](docs/wrist.zh-CN.md)
+
+[![Paired comparison of relative payload orientation](docs/wrist.png)](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=en)
+
 ## Which shaft comes first?
 
 Combine inertial coupling during the reach with holding effort after contact. In a retrospective analysis all 15 multi-drive paths matched, while only 14 of 35 complete shaft forests were uniquely resolved. Try two reversed mechanisms with matching unloaded dynamics.

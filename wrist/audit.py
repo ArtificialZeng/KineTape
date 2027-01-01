@@ -14,11 +14,11 @@ from .score import load
 from .sense import effort, inertia, observe
 
 
-def replay(d, p):
+def replay(d, p, calibration=None):
     if not d["reads"]:
         assert d["failure"]
         return 0, 0
-    body, first = identify(d, p)
+    body, first = identify(d, p) if calibration is None else calibration
     ix, off = d["ports"], d["off"]
     c = inertia(body, p["approach_q"], p["approach_u"], ix, off)
     same(c, d["c"])

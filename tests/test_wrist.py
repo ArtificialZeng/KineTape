@@ -100,3 +100,37 @@ def test_records_and_posthoc_analysis():
                 np.testing.assert_allclose(
                     last["q"], d["branches"]["ordered"]["command"]
                 )
+
+
+def test_angular_derivative_and_pair_ledger():
+    from sweep.weak import windows
+    from wrist.calibration import angular
+    from wrist.paired_score import compare
+
+    rng = np.random.default_rng(250)
+    w = rng.normal(size=(4, 3)) * 0.4
+    grid = np.arange(540)[:, None]
+    q = 0.12 * np.cos(grid * rng.uniform(0.006, 0.025, size=4))
+    direction = rng.normal(size=w.shape)
+    H = windows(len(q) - 2, width=100, stride=30)
+    _, jac = angular(w, q, H)
+    eps = 1.0e-5
+    numeric = (
+        angular(w + eps * direction, q, H)[0] - angular(w - eps * direction, q, H)[0]
+    ) / (2 * eps)
+    np.testing.assert_allclose(
+        jac @ direction.ravel(), numeric, rtol=1.0e-6, atol=1.0e-5
+    )
+    ds = load(ROOT / "paired")
+    assert [d["seed"] for d in ds] == [
+        118000 + 5 * i + j for i in (0, 1, 2, 3, 4, 6, 7) for j in range(5)
+    ]
+    assert compare(ds) == json.loads((ROOT / "paired_scores.json").read_text())
+    for d in ds:
+        for policy in d["policies"].values():
+            if "ordered" in policy["branches"]:
+                last = policy["reads"][-1]
+                assert last["enough"]
+                np.testing.assert_allclose(
+                    last["q"], policy["branches"]["ordered"]["command"]
+                )
