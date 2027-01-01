@@ -46,7 +46,7 @@ def revise(hist, blocks):
     return k, h
 
 
-def discover(n, read, move, log):
+def infer(n, read, move, log):
     # Acceleration ends before the earliest possible capture.
     commands = survey(n)
     x, acc = read(commands[: 4 * HZ])
@@ -66,7 +66,7 @@ def discover(n, read, move, log):
             step["stop"] = str(ex)
             prev = None
             continue
-        event, tip, path, *_ = c
+        event, tip, _path, *_ = c
         step.update(tip=tip, event=event)
         if prev is not None and prev[1] == tip and abs(prev[0] - event) <= 2:
             step["stop"] = "stable"
@@ -76,13 +76,7 @@ def discover(n, read, move, log):
     else:
         raise Wait("unstable")
     parent, site = reroot(e.parent, tip)
-    choice = (
-        "switch"
-        if path.all()
-        else ("burst" if e.alpha is None and not path.any() else "none")
-    )
     log.update(
-        choice=choice,
         site=site,
         event=event,
         parent=parent.tolist(),
@@ -90,6 +84,18 @@ def discover(n, read, move, log):
         decision=t,
     )
     return History(e, c, x, commands[:t], acc, weight)
+
+
+def discover(n, read, move, log):
+    hist = infer(n, read, move, log)
+    e, path = hist.root, hist.contact[2]
+    choice = (
+        "switch"
+        if path.all()
+        else ("burst" if e.alpha is None and not path.any() else "none")
+    )
+    log["choice"] = choice
+    return hist
 
 
 def commit(hist, goal, read, move, detect, log):

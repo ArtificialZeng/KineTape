@@ -32,7 +32,9 @@ def reduce_rows(e, x, u, t, delay):
     return np.stack(matrices)
 
 
-def estimate(e, x, u, acc, contact, weight=1.0, extra=None, drive=True):
+def estimate(
+    e, x, u, acc, contact, weight=1.0, extra=None, drive=True, *, family=False
+):
     t, tip, path, d0, r0, a0, delay, scatter = contact
     n = len(e.w)
     tree = ancestry(e.parent)
@@ -56,7 +58,7 @@ def estimate(e, x, u, acc, contact, weight=1.0, extra=None, drive=True):
     drive_rows = reduce_rows(e, x, u, t, delay) if drive else None
     blind = not path.any() and e.alpha is None
     if blind:
-        if extra is None:
+        if extra is None and not family:
             raise Wait("burst")
         # Use theta, p, gamma = theta * alpha. Only the burst depends on theta.
         a0 = 0.24
@@ -125,6 +127,8 @@ def estimate(e, x, u, acc, contact, weight=1.0, extra=None, drive=True):
         out = [Y @ y * 1500, real(imu @ s) * weight]
         if path.all():
             out.append([alpha - 1.0])
+        if family and blind and extra is None:
+            out.append([par[3 * n] - 0.24])
         if drive:
             h = np.column_stack(
                 (l.real, l.imag, z.real, z.imag, dl.real, dl.imag, dz.real, dz.imag)
@@ -168,4 +172,7 @@ def estimate(e, x, u, acc, contact, weight=1.0, extra=None, drive=True):
         None if path.all() else 1 / theta - 1,
         scatter,
     )
-    return Knowledge(law, body, x[t], x[-1], len(x) / 400)
+    model = Knowledge(law, body, x[t], x[-1], len(x) / 400)
+    if family:
+        return model, w, d, 1 / alpha
+    return model
