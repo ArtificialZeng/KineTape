@@ -1,0 +1,9 @@
+# Follow-up · can slower motion reveal the derivative in noisy data?
+
+After the initial 40 stress trials, freeze this separate study on fresh machines. The first study stays in scores.json. We saw 6 deliveries in 40 under noisy sensors and no model that predicted all 12 poses to tolerance. A small pilot suggested adding a slow posture change to excitation can help. The new experiment tests this on the same effort and encoder noise distribution.
+
+Use seeds 246700 through 246739, balanced over 6 to 10 active axes. Pair two complete first attempts per seed with the same initial state, sensor noise sequence and target. Both arms have identical time limits, the same fast signal, a second sign-inverted half and a Gaussian average of each full regression equation with width 1.75 samples. Free excitation lasts 4200 ticks. Loaded estimates occur after 1770, 2220 and optionally 4320 ticks with the same stop tests and endpoints as before. Only the mixed arm superimposes tapered sinusoids of amplitude 0.014 in pairs of quadrature phases, with frequencies 1/2.1 to 7/2.1 Hz according to drive index. The mechanism is the interaction term between position and acceleration. A slow displacement enlarges that term while adding comparatively little acceleration.
+
+Primary comparison is paired delivery across all 40, including refusals. Also report paired all-12 forecast passes, false commitments, coverage, 12-pose errors, actual duration, median peak probing effort, loaded effort RMS and motor displacement RMS. More displacement may be a real cost. Equal budgets need not imply equal duration or energy. Neither arm is a direct paired comparison to the first stress experiment.
+
+Run `python -m plumb.study /tmp/pair --paired --jobs 4`. Keep its scores as paired.json and all histories, including those for failures.

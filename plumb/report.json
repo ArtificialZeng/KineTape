@@ -1,0 +1,200 @@
+{
+  "standard": {
+    "bodies": 100,
+    "support": 100,
+    "exact_parent": 83,
+    "slide_only_or_exact": 100,
+    "commits": 82,
+    "early": 76,
+    "passed": 82,
+    "false_commits": [],
+    "declines": {
+      "rank": 5,
+      "unstable": 6,
+      "reach": 5,
+      "physics": 2
+    },
+    "forced_on_declines": 8,
+    "forced_on_all": {
+      "gravity": 0,
+      "first": 46,
+      "bend": 74,
+      "proposed": 90
+    },
+    "same_commits": {
+      "gravity": 0,
+      "first": 41,
+      "bend": 67,
+      "proposed": 82
+    },
+    "models": {
+      "projected": {
+        "available": 95,
+        "all_12": 72,
+        "poses_pass": 1043,
+        "median_mm": 0.10905774044284682,
+        "median_deg": 0.14347756139946027,
+        "median_mass_pct": 0.005659690628068148,
+        "median_I_pct": 2.5699548651551263,
+        "correct_types_on_correct_sets": 764,
+        "types_on_correct_sets": 770
+      },
+      "raw": {
+        "available": 95,
+        "all_12": 0,
+        "poses_pass": 64,
+        "median_mm": 3.1498007346346046,
+        "median_deg": 3.470709109391726,
+        "median_mass_pct": 0.005659690628068148,
+        "median_I_pct": 46.22942193961221,
+        "correct_types_on_correct_sets": 449,
+        "types_on_correct_sets": 770
+      },
+      "cold": {
+        "available": 95,
+        "all_12": 68,
+        "poses_pass": 976,
+        "median_mm": 0.11395997922423655,
+        "median_deg": 0.15492103435110474,
+        "median_mass_pct": 0.005659690628068148,
+        "median_I_pct": 2.7498275507185457,
+        "correct_types_on_correct_sets": 744,
+        "types_on_correct_sets": 770
+      }
+    },
+    "delivered_with_all_12": 63,
+    "held_median_mm": 0.01554859358129692,
+    "held_median_deg": 0.011234218461502698,
+    "by_axes_n_commit_deliver_forecast": {
+      "6": [
+        20,
+        10,
+        10,
+        9
+      ],
+      "7": [
+        20,
+        20,
+        20,
+        15
+      ],
+      "8": [
+        20,
+        15,
+        15,
+        17
+      ],
+      "9": [
+        20,
+        17,
+        17,
+        15
+      ],
+      "10": [
+        20,
+        20,
+        20,
+        16
+      ]
+    }
+  },
+  "stress": {
+    "bodies": 40,
+    "support": 40,
+    "exact_parent": 22,
+    "slide_only_or_exact": 25,
+    "commits": 6,
+    "early": 2,
+    "passed": 6,
+    "false_commits": [],
+    "declines": {
+      "reach": 1,
+      "physics": 17,
+      "unstable": 13,
+      "rank": 3
+    },
+    "forced_on_declines": 19,
+    "forced_on_all": {
+      "gravity": 0,
+      "first": 18,
+      "bend": 7,
+      "proposed": 25
+    },
+    "same_commits": {
+      "gravity": 0,
+      "first": 4,
+      "bend": 2,
+      "proposed": 6
+    },
+    "models": {
+      "projected": {
+        "available": 37,
+        "all_12": 0,
+        "poses_pass": 91,
+        "median_mm": 1.0641685458173569,
+        "median_deg": 1.4268489360927576,
+        "median_mass_pct": 0.027237517649525422,
+        "median_I_pct": 24.241972774065417,
+        "correct_types_on_correct_sets": 236,
+        "types_on_correct_sets": 302
+      },
+      "raw": {
+        "available": 37,
+        "all_12": 0,
+        "poses_pass": 0,
+        "median_mm": 28.935455493645165,
+        "median_deg": 23.523197853863145,
+        "median_mass_pct": 0.027237517649525422,
+        "median_I_pct": 203.63533672369408,
+        "correct_types_on_correct_sets": 123,
+        "types_on_correct_sets": 302
+      },
+      "cold": {
+        "available": 37,
+        "all_12": 1,
+        "poses_pass": 131,
+        "median_mm": 0.6300200912313454,
+        "median_deg": 0.9775011894574802,
+        "median_mass_pct": 0.027237517649525422,
+        "median_I_pct": 15.089773182626342,
+        "correct_types_on_correct_sets": 271,
+        "types_on_correct_sets": 302
+      }
+    },
+    "delivered_with_all_12": 0,
+    "held_median_mm": 0.03705241391165547,
+    "held_median_deg": 0.044617522342360265,
+    "by_axes_n_commit_deliver_forecast": {
+      "6": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "7": [
+        8,
+        1,
+        1,
+        0
+      ],
+      "8": [
+        8,
+        2,
+        2,
+        0
+      ],
+      "9": [
+        8,
+        3,
+        3,
+        0
+      ],
+      "10": [
+        8,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

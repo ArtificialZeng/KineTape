@@ -20,8 +20,8 @@ class Proposal:
     reason: str
 
 
-def propose(empty, data, height, controls=False):
-    loaded = fit(data)
+def propose(empty, data, height, controls=False, width=0.0):
+    loaded = fit(data, width=width)
     q0 = data[0, 0]
     p = plan(empty, loaded, height, q0)
     local = Proposal(p, loaded, None, None, (), "rank")
@@ -85,11 +85,30 @@ def smooth(t):
     return t**3 * (10.0 - 15.0 * t + 6.0 * t**2)
 
 
-def encounter(n, height, observe, attach):
+def modulate(probe, amplitude):
+    ticks, n = probe.shape
+    t = np.arange(ticks) / ticks
+    freq = np.arange(n) // 2 + 1
+    phase = np.arange(n) % 2 * np.pi / 2
+    slow = (
+        np.sin(2 * np.pi * t[:, None] * freq + phase)
+        * smooth(8 * np.minimum(t, 1.0 - t))[:, None]
+    )
+    half = probe + amplitude * slow
+    return np.vstack([half, -half])
+
+
+def encounter(n, height, observe, attach, modulation=None):
     """Simultaneous excitation. The early goal-directed bias comes from holding effort."""
     probe = code(n, 2100, 0.003)
+    stages = (760, 1260, 2100)
+    width = 0.0
+    if modulation is not None:
+        probe = modulate(probe, modulation)
+        stages = (1650, 2100, 4200)
+        width = 1.75
     empty_data = observe(probe)
-    empty = fit(empty_data)
+    empty = fit(empty_data, width=width)
     observe(np.zeros((420, n)))
     attach()
     initial = observe(np.zeros((120, n)))
@@ -102,9 +121,9 @@ def encounter(n, height, observe, attach):
     history = []
     before = None
     a = 0
-    for b in (760, 1260, 2100):
+    for b in stages:
         data = np.concatenate([data, observe(ref[a:b])])
-        now = propose(empty, data, height, controls=b > 760)
+        now = propose(empty, data, height, controls=b > stages[0], width=width)
         status, gap = (
             agree(before, now, data[0, 0], height) if before else ("pending", None)
         )

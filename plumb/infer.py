@@ -28,7 +28,7 @@ class Jet:
     rms: np.ndarray
 
 
-def fit(data, dt=0.001):
+def fit(data, dt=0.001, width=0.0):
     q, v, u = data[:-1].transpose(1, 0, 2)
     a = np.diff(data[:, 1], axis=0) / dt
     n = q.shape[1]
@@ -44,6 +44,12 @@ def fit(data, dt=0.001):
             v[:, i] * v[:, j],
         ]
     )
+    if width:
+        from scipy.ndimage import gaussian_filter1d
+
+        # Average the complete equation, preserving products of simultaneous signals.
+        X = gaussian_filter1d(X, width, axis=0)
+        u = gaussian_filter1d(u, width, axis=0)
     scale = np.linalg.norm(X, axis=0)
     Q, R = np.linalg.qr(X / scale, mode="reduced")
     coef = np.linalg.solve(R, Q.T @ u) / scale[:, None]

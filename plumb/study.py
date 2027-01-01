@@ -101,7 +101,8 @@ def run_command(r, drive, start, ref, q, loaded):
 def run(args):
     (seed, m, group), folder = args
     r = Machine(seed, m)
-    noise = group == "stress"
+    noise = group != "standard"
+    modulation = {"fast": 0.0, "mixed": 0.014}.get(group)
     d = Drive(r, seed + 8500, 0.003 if noise else 0.0001)
     sensor = np.random.default_rng(seed + 610000)
 
@@ -120,7 +121,7 @@ def run(args):
         actual_start[:] = d.q
         d.couple()
 
-    empty, data, c, hist = encounter(r.n, r.goal, observe, attach)
+    empty, data, c, hist = encounter(r.n, r.goal, observe, attach, modulation)
     commit = hist[-1]["decision"] == "commit"
     p = c.local
     q0 = data[0, 0]
@@ -176,8 +177,13 @@ def run(args):
         logs["command_" + key] = q
         logs["trajectory_" + key] = samples
     record["passed"] = bool(commit and record["actions"]["proposed"]["success"])
+    stem = str(seed)
+    if modulation is not None:
+        stem = f"{group}-{seed}"
+        record["rms_excursion"] = float(np.sqrt(np.mean(data[:, 0] ** 2)))
+        record["rms_effort"] = float(np.sqrt(np.mean(data[:, 2] ** 2)))
     if folder:
-        np.savez_compressed(Path(folder) / f"{seed}.npz", **logs)
+        np.savez_compressed(Path(folder) / f"{stem}.npz", **logs)
     return record
 
 
@@ -185,10 +191,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--paired", action="store_true")
     args = parser.parse_args()
+    trials = (
+        [(246700 + i, 6 + i % 5, arm) for i in range(40) for arm in ["fast", "mixed"]]
+        if args.paired
+        else TRIALS
+    )
     args.path.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(args.jobs) as pool:
-        it = pool.map(run, [(case, args.path) for case in TRIALS])
+        it = pool.map(run, [(case, args.path) for case in trials])
         with (args.path / "scores.jsonl").open("w") as f:
             for row in it:
                 print(json.dumps(row, allow_nan=False), file=f, flush=True)
