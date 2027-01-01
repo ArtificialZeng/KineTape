@@ -17,7 +17,9 @@ def rot(q):
 
 
 class Rig:
-    def __init__(self, seed, n=6, noise=0.001, flat=False, slide=False):
+    def __init__(
+        self, seed, n=6, noise=0.001, flat=False, slide=False, serial=False, mount=None
+    ):
         self.n = n
         self.sensor = np.random.default_rng(seed + 873943)
         self.bias = self.sensor.normal(0, 0.13, 3)
@@ -57,6 +59,8 @@ class Rig:
         order = rng.permutation(n)
         for k, j in enumerate(order):
             parent = rng.choice([-1, *order[:k]])
+            if serial and k:
+                parent = order[k - 1]
             self.parent[j] = parent
             nodes[j] = E.SubElement(
                 nodes[parent],
@@ -81,6 +85,10 @@ class Rig:
                 servo, "position", joint=f"p{j}", kp="1400", kv="58", timeconst=".031"
             )
         self.holder = int(rng.integers(n))
+        if serial:
+            self.holder = int(order[-1])
+        if mount is not None:
+            self.holder = int(mount)
         self.p = rng.normal(0, 0.17, 3)
         self.theta = rng.uniform(0.15, 0.36)
         payload = mass * self.theta / (1 - self.theta)

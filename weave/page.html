@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Weave · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#192f37;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1310px;margin:auto;padding:24px 40px 50px}header,.line,.filters,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header a{letter-spacing:.08em;text-decoration:none}a{color:inherit;font-weight:650}header span{font-size:13px;margin-left:13px;color:#547061}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd5ce;background:white;border-radius:9px;color:inherit;padding:7px 14px;max-width:100%}button:hover,select:focus{border-color:#057560}h1{font-size:clamp(30px,3.25vw,46px);margin:22px 0 4px;letter-spacing:-.04em;line-height:1.23}p{margin:6px 0;color:#52656b}h2{font-size:21px;line-height:1.26;margin:0}h3{font-size:15px;margin:0}section{border:1px solid #d8dfdc;background:white;border-radius:20px;padding:22px}article{display:grid;grid-template-columns:1.43fr 1fr;gap:16px;margin:18px 0}.plot{background:#102f37;color:#f6fbf7;border:0;min-width:0;padding:24px}.plot p{color:#c1d4d5;font-size:14px}.label{font:550 12px/1.5 ui-monospace,monospace;color:#597070;letter-spacing:.055em}#badge{display:inline-block;border-radius:30px;font-size:13px;font-weight:700;padding:6px 14px;background:#dbefe2;color:#11624c}#badge.fail{color:#8a3817;background:#fee2ce}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.metric div{border-radius:12px;background:#f3f5f1;padding:12px 14px;color:#4f626a;font-size:14px}.metric b{display:block;font-size:clamp(23px,2.25vw,31px);font-weight:650;line-height:1.23;color:#112f37;letter-spacing:-.04em}.metric div:nth-child(2){background:#e1f2e7}.metric div:nth-child(2) b{color:#087157}#physical{font-size:14px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e8e2;padding:8px 0}.row b{text-align:right}svg{width:100%;display:block;overflow:visible;font-family:inherit}#chart{margin:3px 0}#summary{margin-top:12px;font-size:14px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#sheet p{font-size:14px}#cases{margin:20px 0}.buttons{justify-content:flex-start;gap:6px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin-top:16px}#list button{background:#dbefe4;border:2px solid transparent;padding:4px;color:#0b5748;font-size:12px}#list .bad{background:#ffe0ce;color:#902900}#list .chosen{border-color:#102f37}#cases p,footer{font-size:14px}footer{margin-top:18px}#timing{margin-top:6px}.plot .label{color:#afcbca}.plot .line{margin-bottom:6px}
+@media(max-width:860px){main{padding:15px 18px 26px}article,#sheet{grid-template-columns:1fr}section,.plot{padding:17px}.plot{padding-bottom:14px}#sheet{gap:12px}h1{margin-top:18px}.label{font-size:11px}#chart text{font-size:19px}#timing text{font-size:16px}.row{line-height:1.35}.filters select{max-width:100%}header span{margin-left:7px}}
+
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px;align-items:center}.nav button{border-radius:30px}.nav .on{background:#133c42;color:white;border-color:#133c42}article{margin-top:13px}.nav button:disabled{opacity:.48;cursor:default}#tag{margin-left:auto;font-size:14px;font-weight:600;color:#52656b}.plot{background:#112d38}#chart{margin:14px 0 7px}#key{display:flex;gap:17px;flex-wrap:wrap;margin:9px 0;color:white;font-size:14px}#key i{display:inline-block;width:16px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}#network{margin-top:4px}#network text{font-weight:700}#network g{cursor:pointer}#network g:hover circle{stroke:#264e91;stroke-width:3}#cards b{letter-spacing:-.025em;font-size:clamp(20px,2.2vw,30px)}#cards{margin-bottom:5px}#choice button{font-size:13px;padding:5px 10px}#choice .on{border-color:#457e70;background:#e9f3e9;color:#164333}#why{margin-bottom:6px}#status{margin-top:7px;font-size:13px}#cases{margin-top:17px}#right{padding:21px}#site{padding:5px 10px;font-size:13px}#legend{margin-top:6px}.label{letter-spacing:.025em}#network{max-height:147px}#stamp{font-size:13px;margin-left:10px;color:#b3cecc}.plot .line{align-items:baseline}.metric div{padding:9px 13px}#sheet{padding:18px 23px;grid-template-columns:1.4fr 1fr}#sheet #extra{border-left:1px solid #dce6df;padding-left:26px}#extra b{font-size:21px;display:inline-block;margin-right:8px}#chart text{font-family:inherit}#next,#prev{padding:7px 12px}h1{letter-spacing:-.028em}#seed{margin-top:8px}footer a{white-space:nowrap}
+@media(max-width:860px){#tag{display:none}#sheet{grid-template-columns:1fr}#sheet #extra{border:0;border-top:1px solid #dce6df;padding:10px 0 0}#network text{font-size:14px}.nav button{font-size:13px;padding:7px 9px}.plot h2{font-size:18px}#chart text{font-size:19px}#key{gap:9px;font-size:13px}.metric div{font-size:13px;padding:9px}#chart{margin:5px 0 0}#right{padding:17px}}
+
+#tag{margin:0}#case{font-size:13px;margin-left:6px}#chart{touch-action:pan-y;cursor:ew-resize}#chart text{font-size:14px}#chart .small{font-size:12px}.plot{background:linear-gradient(135deg,#092638,#173c45)}input{accent-color:#18aa90;flex:1;min-width:76px}#turn{max-width:156px}.axes{display:flex;align-items:center;gap:10px}#net{margin:12px 0 3px}.plot button{background:#224754;border:1px solid #466067;color:#eff9fe;font-size:12px}#list button.grey{background:#eaedf0;color:#56636c}.plot h2{margin:7px 0}section+section{margin-top:0}.small{font-size:14px}#summary{color:#35585e;font-weight:550}#group{font-size:15px}.mainTag{color:#10765c}.chartFoot{font-size:13px;color:#bbd6db}#list button{padding:6px 4px}#net text{font-size:15px;font-weight:650}#steps{min-width:36px;text-align:right}.plot .label{font-size:13px}#method{color:#5b6971;font-size:14px}#foot{display:flex;gap:17px;flex-wrap:wrap}#key span{white-space:nowrap}#help{font-size:14px}.plot #control{margin-top:12px}.metric div:first-child b{color:#98481e}#lead{max-width:1100px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #4599ea}
+@media(max-width:620px){#chart text{font-size:22px}#chart .small{font-size:18px}#turn{max-width:100px}#key{gap:10px}#key span{font-size:12px}#net text{font-size:17px}.metric div{padding:9px}#group{font-size:13px}.nav{margin-top:13px}#tag{font-size:13px}#cards{font-size:13px}}
+
+#arms{margin-top:12px}#arms button{padding:8px 12px}#arms .on{background:#133c42;color:white}#arms button:disabled{opacity:.45;cursor:default}#body{margin:8px auto 3px;width:96%;overflow:hidden}#body text{font-size:16px;font-weight:650}#chart{margin:5px auto 8px;overflow:hidden}#chart text{font-size:15px}#chart .tick{font-size:13px;fill:#accacc}#cards .plain{background:#f3f5f1}.plot{background:linear-gradient(138deg,#09273a,#123e47)}#look{color:#bfd3ce}#bars{display:grid;gap:10px}.names{display:flex;justify-content:space-between;margin-bottom:4px}#sheet h2{margin-bottom:8px}#method{font-size:13px}#case{width:110px;flex:none;font:14px ui-monospace,monospace;border:1px solid #cbd3d8;padding:7px;border-radius:8px}button:disabled{opacity:.45;cursor:default}#tag{font-weight:600}#head{font-size:20px}#guide{margin-top:9px}#arms{gap:8px}#badge{font-size:13px}#cards b{font-size:26px}#hint{line-height:1.38}#body g{cursor:pointer}#body g:hover circle{stroke:white}#plotTitle{font-size:22px}
+@media(max-width:700px){#chart text,#chart .tick{font-size:20px}#body text{font-size:21px}#cards b{font-size:21px}#head{font-size:17px}#arms button{font-size:13px;padding:7px 10px}}
+</style>
+<main><header><div><a id="home" href="../">KINETAPE</a><span>WEAVE　/　3D</span></div><button id="lang">English</button></header>
+<h1 id="title"></h1><p id="lead"></p>
+<div class="line nav"><div class="buttons"><select id="group" aria-label="试验 / Study"></select><button id="miss"></button><button id="wrong"></button></div><div id="tag"></div></div><div id="arms" class="buttons"></div>
+<article>
+<section class="plot"><div class="label" id="label"></div><h2 id="plotTitle"></h2><svg viewBox="0 0 630 138" id="body" aria-label="Topology / 关节树"></svg>
+<div id="look" class="small"></div><svg id="chart" viewBox="0 0 630 200" aria-label="Target error / 目标误差"></svg><p id="hint"></p></section>
+<section><div class="line"><h2 id="head"></h2><span id="badge"></span></div><div class="metric" id="cards"></div><div id="physical"></div><p class="small" id="guide"></p></section></article>
+<section id="sheet"><div><h2 id="question"></h2><p id="summary"></p><p id="caveat"></p></div><div id="bars"></div></section>
+<section id="cases"><div class="line"><h2 id="casesTitle"></h2><input id="case" type="number" aria-label="编号 / Seed"></div><p id="method"></p><div id="list"></div></section><footer id="foot"></footer></main>
+<script>
+const R=__DATA__,$=id=>document.getElementById(id)
+let zh=new URLSearchParams(location.search).get('lang')!=='en',i=1,g=0,arm='chosen',subset=[]
+const t=(a,b)=>zh?a:b, groups=()=>[t('01　改变抓点','01　Grip intervention'),t('02　陌生关节树','02　Unknown trees'),t('03　六倍噪声','03　6× noise'),t('04　固定货物','04　Fixed load'),t('05　九个关节','05　Nine hinges'),t('06　纯串联','06　Tip on chain')]
+const names=()=>({tip:t('末端','Tip'),one:t('向内一节','One inward'),base:t('最靠近基座','Near base'),chosen:t('自主选择','Selected'),early:t('边辨识边转向','Steer early'),late:t('先辨识再转向','Steer later')})
+const arms=()=>g?['early','late']:['tip','one','base','chosen']
+const tone=['#ffaf74','#9bc8ff','#dbb0fd','#57ecc5'],win=x=>x?.status==='stop'&&x.error<=.001,wrong=x=>x?.status==='stop'&&x.error>.001
+const mm=x=>(x*1000).toFixed(2),pct=x=>(x*100).toFixed(2)+'%',num=x=>x.toFixed(2)
+const line=(x,y,u,v,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/>`
+const dot=(x,y,r,c,b='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`
+const txt=(x,y,s,c='#f4fbf7',anchor='middle',cl='')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}" class="${cl}">${s}</text>`
+function tree(r,x){
+ let par=r.parent,L=Array.from({length:par.length+1},()=>[]),path=g?r.path:x?.path||[],P=new Set(path),end=path.at(-1),xy=[],edges='',nodes=''
+ function depth(j){return j<0?0:1+depth(par[j])}
+ for(let j=-1;j<par.length;j++)L[depth(j)].push(j)
+ L=L.filter(a=>a.length)
+ L.forEach((row,l)=>row.forEach((j,m)=>{
+  let a=34+555*l/(L.length-1),b=74+(m-(row.length-1)/2)*Math.min(39,102/Math.max(1,row.length-1))
+  xy[j]=[a,b]
+  let active=P.has(j),rad=row.length>3?11:16,select=!g&&x&&['tip','one','base'].find(k=>r[k].mount===j)
+  if(j>=0)edges+=line(...xy[par[j]],a,b,active?tone[3]:'#547987',active?6:3)
+  if(end===j)nodes+=dot(a,b,rad+6,'none',tone[0],3)
+  nodes+=`<g ${select?'data-arm="'+select+'"':''}>`+dot(a,b,rad,j===-1?'#eaf4ff':active?tone[3]:'#224656',active?'#8bf7dd':'#8daeba',1.5)+txt(a,b+6,j===-1?'B':j,j===-1||active?'#153345':'#d9e7ee')+'</g>'
+  if(end===j&&!g)nodes+=line(a,18,a,45,tone[0],2)+txt(a,16,'▼',tone[0])
+ }))
+ $('body').innerHTML=edges+nodes
+}
+function chart(r,x){
+ if(!x){$('chart').innerHTML=txt(315,107,t('空载辨识未通过','Empty fit withheld'));return}
+ let nameset=arms().filter(k=>k!==arm&&(g||r[k].record!==x.record)).concat(arm)
+ let curves=nameset.map(k=>[k,[...r[k].curve,1000*r[k].error]])
+ let maxy=Math.max(25,Math.ceil(Math.max(...curves.flatMap(k=>k[1]))/5)*5)
+ let maxx=Math.ceil(Math.max(...arms().map(k=>r[k].time))), X=t=>54+538*t/maxx,Y=e=>164-e*141/maxy
+ let z=''
+ for(let f of [0,.5,1])z+=line(54,Y(maxy*f),593,Y(maxy*f),'#345664')+txt(42,Y(maxy*f)+5,maxy*f,'','end','tick')
+ for(let m=0;m<=maxx;m+=maxx>6?2:1)z+=txt(X(m),189,m+' s','','middle','tick')
+ z+=line(X(.91),20,X(.91),164,'#83a8b4',1.5,'3 4')+txt(X(.91),15,'0.91 s','','middle','tick')
+ for(let [k,v] of curves){
+  if(!g&&k!==arm&&r[k].record===x.record)continue
+  let c=k===arm?tone[3]:'#819eaa',width=k===arm?3.8:1.8,pts=v.map((e,j)=>[X(j===v.length-1?r[k].time:j*.05),Y(e)])
+  z+=`<polyline points="${pts.map(t=>t.join(',')).join(' ')}" stroke="${c}" stroke-width="${width}" stroke-linejoin="round" fill="none"/>`
+  z+=dot(...pts.at(-1),k===arm?5:3,c)
+ }
+ $('chart').innerHTML=z
+}
+function show(idx){
+ i=idx;let r=R[i]
+ if(r.batch!==g){g=r.batch;arm=g?'early':'chosen'}
+ let x=r[arm],h=x?.history[1],ok=x?.prefix,n=names(),all=arms()
+ subset=R.flatMap((d,k)=>d.batch===g?[k]:[])
+ $('tag').textContent=t('样本 ','Seed ')+r.seed
+ $('group').innerHTML=groups().map((name,k)=>`<option value="${k}">${name}</option>`).join('')
+ $('group').value=g
+ $('arms').innerHTML=all.map(a=>`<button class="${a===arm?'on':''}" data-arm="${a}">${n[a]}</button>`).join('')
+ $('label').textContent=t('真实拓扑示意　 ·　 B 为基座','TRUE TOPOLOGY　 ·　 B IS THE BASE')
+ $('plotTitle').textContent=!x?t('未接货','No pickup'):t('橙圈为抓点，绿色为承重路径','Orange grip, green carrying path')
+ $('look').textContent=t('距离目标还有多远　 /　 毫米','Distance to target　 /　 mm')
+ tree(r,x);chart(r,x)
+ $('hint').textContent=t('高亮线为当前方案。灰线为对照，虚线标出首次比较时间。','Highlighted curve for this arm. Grey shows alternatives. The dotted line marks the comparison time.')
+ $('head').textContent=t('0.91 秒时的辨识','Identification at 0.91 s')
+ $('badge').textContent=!x?t('暂缓','Withheld'):ok?t('通过','Pass'):t('未通过','Miss')
+ $('badge').className=ok?'':'fail'
+ $('cards').innerHTML=[[t('载荷占比真值','Actual fraction'),pct(r.theta)],[t('估计值','Fit'),!h?'—':h[4]<1e-9?t('不可辨识','Unresolved'):pct(h[1])]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')
+ let rows=[[t('空载辨识','Empty fit'),r.predicted?r.predicted.every((v,j)=>v===r.parent[j])?t('结构正确','Exact tree'):t('结构有误','Wrong tree'):t('拒绝','Withheld')],[t('接货端口 · 推断 / 实际','Grip · fit / true'),x?h[2].at(-1)+' / '+(g?r.path:x.path).at(-1):'—'],[t('载荷信号强度','Mass signal'),x?(h[4]*1e6).toFixed(1)+' µm':'—'],[t('0.91 秒时距目标','Distance at 0.91 s'),x?mm(x.early_error)+' mm':'—'],[t('最终距目标','Final distance'),x?mm(x.error)+' mm':'—'],[t('送达判定','Outcome'),!x||x.status==='load'?t('暂缓','Withheld'):win(x)?t('送达','Delivered'):wrong(x)?t('误报','False stop'):t('步数用尽','Out of steps')]]
+ $('physical').innerHTML=rows.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')
+ $('guide').textContent=g?t('辨识通过要求路径正确，载荷占比误差不超过 1 个百分点。','Pass requires the right path and fraction error within one percentage point.'):t('通过还需满足信号强度和拟合误差门槛。载荷信号强度指移除其他参数影响后剩余的质量系数大小。','Pass requires the path, mass accuracy and fit checks. Signal measures the remaining mass coefficient after projection.')
+ $('question').textContent=g?t('多少台送到 1 毫米以内并报完成？','How many correctly stopped within 1 mm?'):t('哪个抓点能揭示载荷占比？','Which grip reveals the mass fraction?')
+ $('summary').textContent=g?t('两组共享接货后前 0.60 秒。提前组在确认载荷前就开始向目标转向。','Both arms share 0.60 s after pickup. Early steering starts before commitment.'):t('同一台机器和货物，前 0.91 秒的电机指令完全相同。右图统计辨识通过数。','Same body, same object, identical commands for 0.91 s. Bars count identification passes.')
+ $('caveat').textContent=g?t('六关节机构有 4.356 秒空载联动，九关节为 8.676 秒。','Empty motion lasts 4.356 s for six joints or 8.676 s for nine.'):t('11 台在空载阶段暂缓。其余 53 台的自主选择与固定近基座规则一致。','Eleven withheld before pickup. All 53 choices matched the near-base rule.')
+ $('bars').innerHTML=all.map(a=>{let count=subset.filter(k=>g?win(R[k][a]):R[k][a]?.prefix).length;return `<div><div class="names"><span>${n[a]}</span><b>${count} / ${subset.length}</b></div><div style="height:7px;background:#e5ecea;border-radius:6px"><div style="height:100%;border-radius:6px;background:${a===arm?'#027760':'#8dabad'};width:${100*count/subset.length}%"></div></div></div>`}).join('')
+ $('case').value=r.seed
+ $('list').innerHTML=subset.map((j,k)=>`<button class="${!R[j][arm]?'grey':win(R[j][arm])?'':'bad'} ${j===i?'chosen':''}" data-i="${j}" title="${R[j].seed}">${k+1}</button>`).join('')
+ for(let [key,test] of [['miss',a=>!win(a)],['wrong',wrong]]){
+  let b=subset.indexOf(i),j=subset.slice(b+1).concat(subset.slice(0,b+1)).find(j=>test(R[j][arm]))
+  $(key).disabled=j===undefined;$(key).onclick=()=>show(j)
+ }
+}
+function init(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('title').textContent=t('换个抓点，能测出载荷占比吗？','Can a different grip reveal the load?')
+ $('lead').textContent=t('64 台串联机器人接受同一组对照。0.91 秒时，末端抓取有 0 台通过辨识，向内一节有 23 台，靠近基座有 53 台。','On 64 simulated chains, identification at 0.91 s passed for 0 at the tip, 23 one joint inward and 53 near the base.')
+ $('home').href='../?lang='+t('zh','en');$('lang').textContent=t('English','中文')
+ $('miss').textContent=t('下个未送达','Next miss');$('wrong').textContent=t('下个误报','Next false stop')
+ $('casesTitle').textContent=t('逐台查看送达结果','Browse delivery outcomes')
+ $('method').textContent=t('绿色代表正确送达，橙色代表未送达，灰色代表空载阶段暂缓。选择编号或输入种子。','Green marks success, orange a miss and grey an empty refusal. Select a trial or enter its seed.')
+ $('foot').innerHTML=`<a href="https://github.com/ArtificialZeng/KineTape/blob/main/${t('docs/weave.zh-CN.md','weave/README.md')}">${t('研究说明','Study')}</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/weave/THEORY.md">${t('推导','Theory')}</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/weave-1">${t('原始记录','Records')}</a>`
+ show(i)
+}
+$('group').onchange=e=>show(R.findIndex(r=>r.batch===+e.target.value))
+$('case').onchange=e=>{let j=R.findIndex(r=>r.seed===+e.target.value);show(j<0?i:j)}
+$('lang').onclick=()=>{zh=!zh;init()}
+$('list').onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)}
+for(let id of ['arms','body'])$(id).onclick=e=>{let btn=e.target.closest('[data-arm]');if(btn){arm=btn.dataset.arm;show(i)}}
+init()
+</script></html>
