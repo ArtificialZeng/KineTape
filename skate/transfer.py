@@ -1,6 +1,7 @@
 """A follow-up with a distributed change from a different generator."""
 
 import argparse
+import itertools
 import json
 from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
@@ -42,6 +43,25 @@ class Changing(Testbed):
         raw = join(obs)
         self.log[index:] = [(2, u, *raw)]
         return raw
+
+
+def annotate(row):
+    """Use actual simulator ticks even when a segment ends between samples."""
+    for name in ("cone", "step"):
+        v = row[name]
+        if isinstance(v, str) or "second" not in v:
+            continue
+        start = int(v["second"] - row["ticks"][0])
+        edges = [0, start, *(start + int(j) for j in row["ticks"]), start + 455]
+        end = start + len(v["trace"]) * 455
+        edges.append(end + 100)
+        clock = [
+            j for lo, hi in itertools.pairwise(edges) for j in range(lo + 5, hi + 1, 5)
+        ]
+        assert len(clock) == len(v["distances"])
+        v["sample_ticks"] = clock
+        v["at_stop"] = v["hold"][0]
+    return row
 
 
 def case(args):
@@ -93,7 +113,7 @@ def case(args):
         v.update(net_mm=errors[-1], profile_rms_mm=np.sqrt(np.mean(errors**2)))
     if out:
         np.savez_compressed(out / f"{seed}.npz", **files)
-    return row
+    return annotate(row)
 
 
 if __name__ == "__main__":
