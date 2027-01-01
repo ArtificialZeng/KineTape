@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can a robot deliver before it knows its joint order?
+
+Thirty simulated machines found every load-bearing joint in order. **27 of 30 delivered** within 1 mm and 0.5°. The original solver passed 16 and a simple threshold change already reached 26. In a separate 36-pair study, the robot skipped 13 extra measurements and retained all 18 successful transfers. Explore which commands tolerate several possible bodies.
+
+[Explore the trials](https://artificialzeng.github.io/KineTape/results/order.html?lang=en) · [Study](order/README.md) · [Controller](order/agent.py) · [Raw records](https://github.com/ArtificialZeng/KineTape/releases/tag/order-1) · [中文](docs/order.zh-CN.md)
+
+[![Compatible orders and alternative motion for a single pickup](docs/order.png)](https://artificialzeng.github.io/KineTape/results/order.html?lang=en)
+
 ## When has a turn told us enough?
 
 An unfamiliar robot chose a load-bearing motor and learned its angular gain during one forward turn. Under prescribed motion with bounded current error, 93/100 steady-speed and 37/40 variable-speed machines finished within 0.5°. A separate encoder-only spatial transfer passed 9/20 pairs. Explore every refusal and the corrections that made a delivery worse.

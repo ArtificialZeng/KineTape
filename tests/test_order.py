@@ -127,3 +127,112 @@ def test_task_bound():
         ]
         limit = allowance(W, P, pairs, q, start, dq).sum(axis=0)
         assert np.all(abs(residual(np.array(p)) - init) <= limit + 1e-9)
+
+
+def test_all_paths_and_maximal_sets():
+    from order.robust import choices, completions
+
+    D = np.zeros((6, 6, 6))
+    D[1, 0, 2] = D[0, 1, 2] = 1
+    seq = list(completions(D, list(range(6)), 0.5))
+    assert len(seq) == 480
+    assert all(p.index(2) > min(p.index(1), p.index(0)) for p in seq)
+    assert list(choices(8, [(5, 6), (5, 7)])) == [list(range(6)), [0, 1, 2, 3, 4, 6, 7]]
+
+
+def test_order_independence():
+    from order.robust import destinations, plan, product
+
+    n = 7
+    # Two motors can rotate about different axes.
+    # Their order can matter if both remain active.
+    P = np.zeros((n, 3))
+    P[:3] = np.eye(3)
+    W = np.zeros_like(P)
+    W[3:6] = np.eye(3)
+    W[6, 0] = 1
+    D = np.zeros((n, n, n))
+    for i in range(n - 1):
+        D[i, i, i + 1] = 1.0
+    D[5, 5, 6] = 0.1
+    for i in range(5):
+        D[i, i, 6] = 1.0
+    start, dq = np.zeros((2, n))
+    ids = np.arange(n)
+    z = np.array([0.0, 0.0, 1.0])
+    q = np.zeros(n)
+    q[5:] = 0.3
+    row, y = plan(D, W, P, z, np.zeros(n, bool), start, dq, 0.04, q)
+    assert row["stop"] == "reroute"
+    assert row["best"]["cost"] < 0.01
+    assert y[5] * y[6] == 0
+    t = factors(W, P, y, dq)
+    paths = [ids, np.r_[ids[:5], 6, 5]]
+    a, b = [product(t, p) for p in paths]
+    np.testing.assert_allclose(a[0], b[0])
+    np.testing.assert_allclose(a[1], b[1])
+    target = destinations(W, P, start, dq, 0.04, z, paths)
+    np.testing.assert_allclose(target[0][0], 0.04 * z)
+    row, _ = plan(D * 0, W, P, z, np.zeros(n, bool), start, dq, 0.04, q)
+    assert row["stop"] == "overflow"
+
+
+def test_reach_contraction_keeps_feasible_points():
+    from order.reach import contract, search
+    from order.robust import product
+
+    rng = np.random.default_rng(92077)
+    for n in (6, 7):
+        W, P = rng.normal(size=(2, n, 3))
+        W[2] = 0
+        P *= 0.2
+        v = rng.uniform(-0.45, 0.45, n)
+        p, Q, _ = product(factors(W, P, v, np.zeros_like(v)), range(n))
+        h = rng.uniform(0.1, 1, (100, n)) * np.geomspace(0.5, 1e-6, 100)[:, None]
+        c = v + rng.uniform(-1, 1, (100, n)) * h
+        for _ in range(3):
+            c, h = contract(
+                W,
+                P,
+                p + np.array([0.0009, 0, 0]),
+                Rotation.from_rotvec([0, 0.008, 0]).as_matrix() @ Q,
+                c,
+                h,
+            )
+            assert len(c) == 100
+            assert np.all(abs(v - c) <= h + 1e-12)
+    assert search(np.zeros((6, 3)), np.zeros((6, 3)), np.ones(3), np.eye(3)) == [[1, 0]]
+
+
+def test_records_and_matched_controls():
+    from pathlib import Path
+
+    from order.report import read, report
+    from order.summary import additional
+    from order.view import build
+
+    a, b, c, d = [read(k) for k in ("scores", "archive", "robust", "audit")]
+    assert report(a, b, c, d) == read("report")
+    edges, controls, local = map(read, ("boundary", "controls", "shortcut"))
+    assert additional(a, controls, edges) == read("summary")
+    assert [r["seed"] for r in a] == list(range(480610, 480640))
+    assert [r["seed"] for r in b] == list(range(369700, 369720))
+    for row, z in zip(a, controls, strict=True):
+        for k in ("peel", "threshold", "dp"):
+            src = z[k]["source"]
+            seq = {"old": "tree", "new": "order"}.get(src, src)
+            assert row[seq] == row[k]
+            d = row[src] if src in ("old", "new") else z[src + "_run"]
+            assert d["pass"] == z[k]["pass"]
+    for r in edges:
+        if r["decision"] == "excluded":
+            assert not r["commit"] and r["estimated_boxes"][-1][1] == 0
+        if r["decision"] == "visit":
+            assert r["estimated_boxes"][-1][1] > 0
+        if "forced" in r:
+            f = r["forced"]
+            assert f["ok"] == (f["mm"] <= 1 and f["deg"] <= 0.5)
+            assert r["pass"] == (r["commit"] and f["ok"] and r["pull"] is None)
+    assert len(local) == sum(r["decision"] in ("visit", "excluded") for r in edges)
+    view = Path(__file__).resolve().parents[1] / "results" / "order.html"
+    assert build(a, read("traces"), c, read("report"), edges, local) == view.read_text()

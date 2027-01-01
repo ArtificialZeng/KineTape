@@ -1,0 +1,3904 @@
+[
+  {
+    "seed": 520300,
+    "axes": 6,
+    "height": 0.059850931242710466,
+    "event": 3991,
+    "estimated": 3991,
+    "pull": null,
+    "path": [
+      2,
+      4,
+      7,
+      8,
+      1,
+      5
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      2,
+      4,
+      7,
+      8,
+      1,
+      5
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.11302600893146733,
+        "angle": 0.43761482091228304,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.021376190884514267,
+      "deg": 0.0403231752437741,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520301,
+    "axes": 6,
+    "height": 0.040001351539861216,
+    "event": 4492,
+    "estimated": 4492,
+    "pull": null,
+    "path": [
+      0,
+      5,
+      1,
+      2,
+      3,
+      7
+    ],
+    "order": [
+      0,
+      5,
+      1,
+      2,
+      3,
+      7
+    ],
+    "decision": "excluded",
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "commit": false,
+    "baseline": {
+      "gate": {
+        "position": 1.5800463824574427,
+        "angle": 4.365869134039555,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 7,
+      "updated": {
+        "position": 1.5618782467229022,
+        "angle": 4.328152932968288,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.7450787392793867,
+      "forecast": 0.10176231953497143
+    },
+    "forced": {
+      "mm": 1.495955540327165,
+      "deg": 2.1093790443204044,
+      "ok": false
+    },
+    "baseline_pass": false,
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 1.5008860402113926,
+        "deg": 2.108649105151415,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520302,
+    "axes": 6,
+    "height": 0.047076022303519,
+    "event": 3695,
+    "estimated": 3695,
+    "pull": null,
+    "path": [
+      5,
+      1,
+      7,
+      6,
+      3,
+      0
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      5,
+      1,
+      7,
+      6,
+      3,
+      0
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.22892841791469773,
+        "angle": 0.36968845817190027,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.13183500900796755,
+      "deg": 0.07662673336551536,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520303,
+    "axes": 6,
+    "height": 0.037689513530085955,
+    "event": 3679,
+    "estimated": 3679,
+    "pull": null,
+    "path": [
+      6,
+      7,
+      4,
+      5,
+      2,
+      0
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      6,
+      7,
+      4,
+      5,
+      2,
+      0
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.11681969000602715,
+        "angle": 0.3506758740192093,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.03379841654018616,
+      "deg": 0.0686588716901381,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520304,
+    "axes": 6,
+    "height": 0.03331657933684067,
+    "event": 3274,
+    "estimated": 3274,
+    "pull": null,
+    "path": [
+      7,
+      2,
+      4,
+      0,
+      3,
+      6
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      2,
+      4,
+      0,
+      3,
+      6
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.0995984318206088,
+        "angle": 0.3515518599481446,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.01924088500517418,
+      "deg": 0.08371858127899198,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520305,
+    "axes": 6,
+    "height": 0.07946564726621128,
+    "event": 4444,
+    "estimated": 4444,
+    "pull": null,
+    "path": [
+      7,
+      6,
+      2,
+      8,
+      5,
+      3
+    ],
+    "decision": "visit",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      6,
+      2,
+      8,
+      5,
+      3
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        12
+      ],
+      [
+        24,
+        11
+      ],
+      [
+        22,
+        8
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        16,
+        15
+      ],
+      [
+        30,
+        27
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        108,
+        96
+      ],
+      [
+        192,
+        178
+      ],
+      [
+        356,
+        314
+      ],
+      [
+        628,
+        564
+      ],
+      [
+        1128,
+        1007
+      ],
+      [
+        2014,
+        1842
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 0.8033290570427949,
+        "angle": 1.9141287939101392,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": true,
+      "index": 3,
+      "updated": {
+        "position": 0.5149906489783348,
+        "angle": 0.589409160996948,
+        "physical": true,
+        "pass_gate": true
+      },
+      "surprise": 1.318870383979669,
+      "forecast": 0.016254346387291285
+    },
+    "forced": {
+      "mm": 0.13750773718605025,
+      "deg": 0.24276822116751212,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520306,
+    "axes": 6,
+    "height": 0.04978361674345037,
+    "event": 3318,
+    "estimated": 3318,
+    "pull": null,
+    "path": [
+      1,
+      3,
+      2,
+      9,
+      0,
+      7
+    ],
+    "decision": "visit",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      1,
+      3,
+      2,
+      9,
+      0,
+      7
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        31
+      ],
+      [
+        62,
+        54
+      ],
+      [
+        108,
+        64
+      ],
+      [
+        128,
+        84
+      ],
+      [
+        168,
+        102
+      ],
+      [
+        204,
+        113
+      ],
+      [
+        226,
+        107
+      ],
+      [
+        214,
+        110
+      ],
+      [
+        220,
+        107
+      ],
+      [
+        214,
+        119
+      ],
+      [
+        238,
+        128
+      ],
+      [
+        256,
+        139
+      ],
+      [
+        278,
+        144
+      ],
+      [
+        288,
+        181
+      ],
+      [
+        362,
+        198
+      ],
+      [
+        396,
+        223
+      ],
+      [
+        446,
+        245
+      ],
+      [
+        490,
+        248
+      ],
+      [
+        496,
+        276
+      ],
+      [
+        552,
+        309
+      ],
+      [
+        618,
+        357
+      ],
+      [
+        714,
+        423
+      ],
+      [
+        846,
+        550
+      ],
+      [
+        1100,
+        664
+      ],
+      [
+        1328,
+        843
+      ],
+      [
+        1686,
+        1085
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 0.6046349886235376,
+        "angle": 1.3399160814145192,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": true,
+      "index": 5,
+      "updated": {
+        "position": 0.41552718769025654,
+        "angle": 0.9583214329057356,
+        "physical": true,
+        "pass_gate": true
+      },
+      "surprise": 1.6720008511906568,
+      "forecast": 0.017367278001275015
+    },
+    "forced": {
+      "mm": 0.22553804308633418,
+      "deg": 0.1369538277404864,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520307,
+    "axes": 6,
+    "height": 0.03911767360963245,
+    "event": 2683,
+    "estimated": 2683,
+    "pull": null,
+    "path": [
+      5,
+      3,
+      9,
+      0,
+      6,
+      4
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      5,
+      3,
+      9,
+      0,
+      6,
+      4
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.1983788530070265,
+        "angle": 0.34295784709704796,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.09077907842596515,
+      "deg": 0.2357034170348453,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520308,
+    "axes": 6,
+    "height": 0.0756917473965652,
+    "event": 4732,
+    "estimated": 4732,
+    "pull": null,
+    "path": [
+      6,
+      3,
+      8,
+      2,
+      4,
+      7
+    ],
+    "order": [
+      6,
+      3,
+      8,
+      2,
+      4,
+      7
+    ],
+    "decision": "excluded",
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        58,
+        39
+      ],
+      [
+        78,
+        25
+      ],
+      [
+        50,
+        5
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "commit": false,
+    "baseline": {
+      "gate": {
+        "position": 11.000064246723207,
+        "angle": 6.770610480072728,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 3,
+      "updated": {
+        "position": 10.900175609782162,
+        "angle": 6.78780189620337,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 3.522873848305007,
+      "forecast": 0.07464838569445544
+    },
+    "forced": {
+      "mm": 10.689817896065946,
+      "deg": 3.1294203326472143,
+      "ok": false
+    },
+    "baseline_pass": false,
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        58,
+        40
+      ],
+      [
+        80,
+        23
+      ],
+      [
+        46,
+        5
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 10.687584980618302,
+        "deg": 3.1307925449589034,
+        "ok": false
+      },
+      "count_at_limit": 2,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520309,
+    "axes": 6,
+    "height": 0.07224906718473079,
+    "event": 4822,
+    "estimated": 4822,
+    "pull": null,
+    "path": [
+      3,
+      6,
+      1,
+      7,
+      0,
+      5
+    ],
+    "decision": "unknown",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      3,
+      6,
+      1,
+      7,
+      0,
+      5
+    ],
+    "error": "weak",
+    "pass": false
+  },
+  {
+    "seed": 520310,
+    "axes": 6,
+    "height": 0.0599014333937776,
+    "event": 2560,
+    "estimated": 2560,
+    "pull": null,
+    "path": [
+      0,
+      7,
+      5,
+      4,
+      1,
+      3
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      0,
+      7,
+      5,
+      4,
+      1,
+      3
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.2809203249339593,
+        "angle": 0.7325347813597712,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.12764265680997394,
+      "deg": 0.23405084611073315,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520311,
+    "axes": 6,
+    "height": 0.04804976638469301,
+    "event": 2897,
+    "estimated": 2897,
+    "pull": null,
+    "path": [
+      6,
+      0,
+      3,
+      4,
+      7,
+      5
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      6,
+      0,
+      3,
+      4,
+      7,
+      5
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.16919354462611821,
+        "angle": 0.5830135545586063,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.05889778143724993,
+      "deg": 0.08594858570671163,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520312,
+    "axes": 6,
+    "height": 0.03791577907960362,
+    "event": 4889,
+    "estimated": 4889,
+    "pull": null,
+    "path": [
+      5,
+      0,
+      4,
+      6,
+      3,
+      7
+    ],
+    "order": [
+      5,
+      0,
+      4,
+      6,
+      3,
+      7
+    ],
+    "decision": "excluded",
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        28
+      ],
+      [
+        56,
+        50
+      ],
+      [
+        100,
+        70
+      ],
+      [
+        140,
+        73
+      ],
+      [
+        146,
+        76
+      ],
+      [
+        152,
+        88
+      ],
+      [
+        176,
+        93
+      ],
+      [
+        186,
+        72
+      ],
+      [
+        144,
+        81
+      ],
+      [
+        162,
+        60
+      ],
+      [
+        120,
+        49
+      ],
+      [
+        98,
+        36
+      ],
+      [
+        72,
+        19
+      ],
+      [
+        38,
+        14
+      ],
+      [
+        28,
+        8
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "commit": false,
+    "baseline": {
+      "gate": {
+        "position": 1.2745526379986611,
+        "angle": 3.7818173805623636,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 1,
+      "updated": {
+        "position": 1.1485045795708617,
+        "angle": 3.079445666399365,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.7923296485174376,
+      "forecast": 0.01813067894306256
+    },
+    "forced": {
+      "mm": 1.0103208424960455,
+      "deg": 1.4830702084388796,
+      "ok": false
+    },
+    "baseline_pass": false,
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        28
+      ],
+      [
+        56,
+        47
+      ],
+      [
+        94,
+        66
+      ],
+      [
+        132,
+        66
+      ],
+      [
+        132,
+        71
+      ],
+      [
+        142,
+        72
+      ],
+      [
+        144,
+        74
+      ],
+      [
+        148,
+        69
+      ],
+      [
+        138,
+        56
+      ],
+      [
+        112,
+        44
+      ],
+      [
+        88,
+        20
+      ],
+      [
+        40,
+        7
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 0.9848272248493776,
+        "deg": 1.4772562967011837,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520313,
+    "axes": 6,
+    "height": 0.07837877887644018,
+    "event": 3098,
+    "estimated": 3098,
+    "pull": null,
+    "path": [
+      7,
+      0,
+      5,
+      8,
+      9,
+      2
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      0,
+      5,
+      8,
+      9,
+      2
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.7724857652600148,
+        "angle": 0.3285109718677222,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.017442056203956443,
+      "deg": 0.11668287804621308,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520314,
+    "axes": 6,
+    "height": 0.037256092190852456,
+    "event": 2579,
+    "estimated": 2579,
+    "pull": null,
+    "path": [
+      4,
+      5,
+      3,
+      2,
+      6,
+      1
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      4,
+      5,
+      3,
+      2,
+      6,
+      1
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.288514775691091,
+        "angle": 0.3938810502192815,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.0353440124392021,
+      "deg": 0.047535400248315346,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520315,
+    "axes": 6,
+    "height": 0.07749014230499296,
+    "event": 3698,
+    "estimated": 3698,
+    "pull": null,
+    "path": [
+      8,
+      2,
+      6,
+      0,
+      1,
+      5
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      8,
+      2,
+      6,
+      0,
+      1,
+      5
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.3457135109379096,
+        "angle": 0.6942556027390097,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.22862820868941042,
+      "deg": 0.1002535362077593,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520316,
+    "axes": 6,
+    "height": 0.03658011964366184,
+    "event": 2689,
+    "estimated": 2689,
+    "pull": null,
+    "path": [
+      8,
+      3,
+      2,
+      7,
+      6,
+      0
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      8,
+      3,
+      2,
+      7,
+      6,
+      0
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.09563785422103331,
+        "angle": 0.2992281075582187,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.08224243707164218,
+      "deg": 0.09824393800324062,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520317,
+    "axes": 6,
+    "height": 0.07337678139273274,
+    "event": 3501,
+    "estimated": 3501,
+    "pull": null,
+    "path": [
+      8,
+      7,
+      6,
+      3,
+      1,
+      2
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      8,
+      7,
+      6,
+      3,
+      1,
+      2
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        58,
+        48
+      ],
+      [
+        96,
+        57
+      ],
+      [
+        114,
+        62
+      ],
+      [
+        124,
+        51
+      ],
+      [
+        102,
+        44
+      ],
+      [
+        88,
+        41
+      ],
+      [
+        82,
+        37
+      ],
+      [
+        74,
+        28
+      ],
+      [
+        56,
+        18
+      ],
+      [
+        36,
+        9
+      ],
+      [
+        18,
+        8
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 4.87588838711,
+        "angle": 7.140065365294747,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 7,
+      "updated": {
+        "position": 4.6237367773211,
+        "angle": 6.655769557921859,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.4071360061134048,
+      "forecast": 0.026916681719821943
+    },
+    "forced": {
+      "mm": 4.1841712037366054,
+      "deg": 3.0455001281675025,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        29
+      ],
+      [
+        58,
+        46
+      ],
+      [
+        92,
+        57
+      ],
+      [
+        114,
+        58
+      ],
+      [
+        116,
+        45
+      ],
+      [
+        90,
+        37
+      ],
+      [
+        74,
+        28
+      ],
+      [
+        56,
+        23
+      ],
+      [
+        46,
+        25
+      ],
+      [
+        50,
+        18
+      ],
+      [
+        36,
+        13
+      ],
+      [
+        26,
+        10
+      ],
+      [
+        20,
+        7
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 4.183906626266024,
+        "deg": 3.0390760548599873,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520318,
+    "axes": 6,
+    "height": 0.04113706870242037,
+    "event": 3804,
+    "estimated": 3804,
+    "pull": null,
+    "path": [
+      7,
+      1,
+      2,
+      5,
+      6,
+      3
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      1,
+      2,
+      5,
+      6,
+      3
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.10242670390594491,
+        "angle": 0.2906508758684867,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.03506972004595819,
+      "deg": 0.05212784977321201,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520319,
+    "axes": 6,
+    "height": 0.06691200304779035,
+    "event": 4384,
+    "estimated": 4384,
+    "pull": null,
+    "path": [
+      8,
+      4,
+      2,
+      1,
+      7,
+      0
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      8,
+      4,
+      2,
+      1,
+      7,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        22
+      ],
+      [
+        44,
+        15
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 12.776761517800807,
+        "angle": 8.258446664111085,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 6,
+      "updated": {
+        "position": 13.666005563330156,
+        "angle": 8.16336235121636,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 0.6987150690449517,
+      "forecast": 0.015125798269952377
+    },
+    "forced": {
+      "mm": 12.14790045171722,
+      "deg": 3.2144895766708776,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        20
+      ],
+      [
+        40,
+        13
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 12.285185097559394,
+        "deg": 3.104232962809407,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520320,
+    "axes": 6,
+    "height": 0.0441218317407689,
+    "event": 3562,
+    "estimated": 3562,
+    "pull": null,
+    "path": [
+      2,
+      4,
+      7,
+      3,
+      0,
+      6
+    ],
+    "decision": "unknown",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      2,
+      4,
+      7,
+      3,
+      0,
+      6
+    ],
+    "error": "weak",
+    "pass": false
+  },
+  {
+    "seed": 520321,
+    "axes": 6,
+    "height": 0.06167564651232768,
+    "event": 4948,
+    "estimated": 4948,
+    "pull": null,
+    "path": [
+      7,
+      2,
+      5,
+      0,
+      1,
+      6
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      2,
+      5,
+      0,
+      1,
+      6
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.20538579493601986,
+        "angle": 0.7648575991365887,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.07936284561537336,
+      "deg": 0.21252732447839037,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520322,
+    "axes": 6,
+    "height": 0.07333938458914094,
+    "event": 2570,
+    "estimated": 2570,
+    "pull": null,
+    "path": [
+      8,
+      3,
+      6,
+      5,
+      1,
+      7
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      8,
+      3,
+      6,
+      5,
+      1,
+      7
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        26
+      ],
+      [
+        52,
+        39
+      ],
+      [
+        78,
+        30
+      ],
+      [
+        60,
+        24
+      ],
+      [
+        48,
+        9
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 10.155700169592281,
+        "angle": 14.848006461676349,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 5,
+      "updated": {
+        "position": 9.303641879887053,
+        "angle": 14.111513625234954,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.8444485293084076,
+      "forecast": 0.04233653254068622
+    },
+    "forced": {
+      "mm": 9.29415184041478,
+      "deg": 7.2304950363414076,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        26
+      ],
+      [
+        52,
+        38
+      ],
+      [
+        76,
+        28
+      ],
+      [
+        56,
+        23
+      ],
+      [
+        46,
+        6
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 9.962793174095875,
+        "deg": 7.042399641777311,
+        "ok": false
+      },
+      "count_at_limit": 2,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520323,
+    "axes": 6,
+    "height": 0.06185264459536977,
+    "event": 3812,
+    "estimated": 3812,
+    "pull": null,
+    "path": [
+      2,
+      4,
+      6,
+      1,
+      8,
+      0
+    ],
+    "decision": "unknown",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      2,
+      4,
+      6,
+      1,
+      8,
+      0
+    ],
+    "error": "weak",
+    "pass": false
+  },
+  {
+    "seed": 520324,
+    "axes": 6,
+    "height": 0.050362382484920094,
+    "event": 3772,
+    "estimated": 3772,
+    "pull": null,
+    "path": [
+      5,
+      6,
+      4,
+      7,
+      2,
+      0
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      5,
+      6,
+      4,
+      7,
+      2,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        30
+      ],
+      [
+        60,
+        46
+      ],
+      [
+        92,
+        45
+      ],
+      [
+        90,
+        27
+      ],
+      [
+        54,
+        17
+      ],
+      [
+        34,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 2.2560515790730724,
+        "angle": 8.531296827708253,
+        "physical": false,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 9,
+      "updated": {
+        "position": 2.2937600327520924,
+        "angle": 8.312757972188603,
+        "physical": false,
+        "pass_gate": false
+      },
+      "surprise": 1.1347027554518792,
+      "forecast": 0.012599752855102285
+    },
+    "forced": {
+      "mm": 2.250232085737629,
+      "deg": 4.231256045343524,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        30
+      ],
+      [
+        60,
+        47
+      ],
+      [
+        94,
+        46
+      ],
+      [
+        92,
+        31
+      ],
+      [
+        62,
+        22
+      ],
+      [
+        44,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 1.8799865306918992,
+        "deg": 4.259692237508824,
+        "ok": false
+      },
+      "count_at_limit": 2,
+      "sixth": null,
+      "peak": 0.4999999999999878
+    }
+  },
+  {
+    "seed": 520325,
+    "axes": 6,
+    "height": 0.07607956865817844,
+    "event": 2681,
+    "estimated": 2681,
+    "pull": null,
+    "path": [
+      1,
+      4,
+      8,
+      3,
+      2,
+      0
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      1,
+      4,
+      8,
+      3,
+      2,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        124
+      ],
+      [
+        248,
+        217
+      ],
+      [
+        434,
+        302
+      ],
+      [
+        604,
+        208
+      ],
+      [
+        416,
+        207
+      ],
+      [
+        414,
+        122
+      ],
+      [
+        244,
+        71
+      ],
+      [
+        142,
+        23
+      ],
+      [
+        46,
+        6
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 11.726627032371418,
+        "angle": 13.447715520097645,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 5,
+      "updated": {
+        "position": 11.452254654125943,
+        "angle": 12.660219686059227,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 0.9120734688106954,
+      "forecast": 0.007244773446868471
+    },
+    "forced": {
+      "mm": 11.166793926621294,
+      "deg": 6.138898493001534,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        124
+      ],
+      [
+        248,
+        215
+      ],
+      [
+        430,
+        307
+      ],
+      [
+        614,
+        215
+      ],
+      [
+        430,
+        209
+      ],
+      [
+        418,
+        125
+      ],
+      [
+        250,
+        71
+      ],
+      [
+        142,
+        24
+      ],
+      [
+        48,
+        6
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 11.123074381981663,
+        "deg": 6.153990192516094,
+        "ok": false
+      },
+      "count_at_limit": 2,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520326,
+    "axes": 6,
+    "height": 0.04735670747399332,
+    "event": 2500,
+    "estimated": 2500,
+    "pull": null,
+    "path": [
+      6,
+      0,
+      5,
+      7,
+      2,
+      3
+    ],
+    "decision": "visit",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      6,
+      0,
+      5,
+      7,
+      2,
+      3
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        124,
+        113
+      ],
+      [
+        226,
+        165
+      ],
+      [
+        330,
+        207
+      ],
+      [
+        414,
+        234
+      ],
+      [
+        468,
+        278
+      ],
+      [
+        556,
+        282
+      ],
+      [
+        564,
+        254
+      ],
+      [
+        508,
+        255
+      ],
+      [
+        510,
+        262
+      ],
+      [
+        524,
+        270
+      ],
+      [
+        540,
+        273
+      ],
+      [
+        546,
+        288
+      ],
+      [
+        576,
+        318
+      ],
+      [
+        636,
+        330
+      ],
+      [
+        660,
+        341
+      ],
+      [
+        682,
+        375
+      ],
+      [
+        750,
+        439
+      ],
+      [
+        878,
+        521
+      ],
+      [
+        1042,
+        629
+      ],
+      [
+        1258,
+        780
+      ],
+      [
+        1560,
+        998
+      ],
+      [
+        1996,
+        1238
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 2.134453001694123,
+        "angle": 2.719512247539554,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 2,
+      "updated": {
+        "position": 2.507118961460028,
+        "angle": 2.7113546786426874,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.7477655045134632,
+      "forecast": 0.04724506342248634
+    },
+    "forced": {
+      "mm": 1.8040554854415587,
+      "deg": 0.8715531338700224,
+      "ok": false
+    },
+    "pass": false
+  },
+  {
+    "seed": 520327,
+    "axes": 6,
+    "height": 0.0332382254483303,
+    "event": 3696,
+    "estimated": 3696,
+    "pull": null,
+    "path": [
+      7,
+      5,
+      6,
+      4,
+      3,
+      2
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      7,
+      5,
+      6,
+      4,
+      3,
+      2
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.09559645555577154,
+        "angle": 0.6107885293860401,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.025858605387133627,
+      "deg": 0.12303289818794307,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520328,
+    "axes": 6,
+    "height": 0.07336035764038976,
+    "event": 4552,
+    "estimated": 4552,
+    "pull": null,
+    "path": [
+      4,
+      7,
+      2,
+      3,
+      0,
+      6
+    ],
+    "decision": "unknown",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      4,
+      7,
+      2,
+      3,
+      0,
+      6
+    ],
+    "error": "weak",
+    "pass": false
+  },
+  {
+    "seed": 520329,
+    "axes": 6,
+    "height": 0.03301940506422388,
+    "event": 4028,
+    "estimated": 4028,
+    "pull": null,
+    "path": [
+      7,
+      6,
+      3,
+      4,
+      2,
+      0
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      7,
+      6,
+      3,
+      4,
+      2,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        124,
+        117
+      ],
+      [
+        234,
+        172
+      ],
+      [
+        344,
+        199
+      ],
+      [
+        398,
+        158
+      ],
+      [
+        316,
+        91
+      ],
+      [
+        182,
+        48
+      ],
+      [
+        96,
+        30
+      ],
+      [
+        60,
+        26
+      ],
+      [
+        52,
+        17
+      ],
+      [
+        34,
+        11
+      ],
+      [
+        22,
+        15
+      ],
+      [
+        30,
+        24
+      ],
+      [
+        48,
+        26
+      ],
+      [
+        52,
+        16
+      ],
+      [
+        32,
+        8
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 1.1544308003611032,
+        "angle": 1.9149096540063137,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 1,
+      "updated": {
+        "position": 0.9757322380404327,
+        "angle": 1.548124964376083,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.6030774450330798,
+      "forecast": 0.2293320556394306
+    },
+    "forced": {
+      "mm": 0.7678939240382632,
+      "deg": 0.8461906279886592,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        124,
+        115
+      ],
+      [
+        230,
+        167
+      ],
+      [
+        334,
+        183
+      ],
+      [
+        366,
+        138
+      ],
+      [
+        276,
+        86
+      ],
+      [
+        172,
+        47
+      ],
+      [
+        94,
+        35
+      ],
+      [
+        70,
+        26
+      ],
+      [
+        52,
+        14
+      ],
+      [
+        28,
+        10
+      ],
+      [
+        20,
+        16
+      ],
+      [
+        32,
+        19
+      ],
+      [
+        38,
+        15
+      ],
+      [
+        30,
+        8
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 1.0067536239391175,
+        "deg": 0.7640428377019411,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520330,
+    "axes": 6,
+    "height": 0.05667893092709045,
+    "event": 4783,
+    "estimated": 4783,
+    "pull": null,
+    "path": [
+      0,
+      9,
+      7,
+      2,
+      1,
+      5
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      0,
+      9,
+      7,
+      2,
+      1,
+      5
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        63
+      ],
+      [
+        126,
+        105
+      ],
+      [
+        210,
+        160
+      ],
+      [
+        320,
+        143
+      ],
+      [
+        286,
+        18
+      ],
+      [
+        36,
+        9
+      ],
+      [
+        18,
+        11
+      ],
+      [
+        22,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 14.025253608100687,
+        "angle": 13.921156705993432,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 11,
+      "updated": {
+        "position": 13.844067595260956,
+        "angle": 13.737865046480087,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 2.1577088794665853,
+      "forecast": 0.17465619164849605
+    },
+    "forced": {
+      "mm": 13.625643508005254,
+      "deg": 6.594742130754265,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        124,
+        104
+      ],
+      [
+        208,
+        158
+      ],
+      [
+        316,
+        124
+      ],
+      [
+        248,
+        14
+      ],
+      [
+        28,
+        7
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 13.31321802109732,
+        "deg": 6.712431175746049,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520331,
+    "axes": 6,
+    "height": 0.05411154612140111,
+    "event": 3161,
+    "estimated": 3161,
+    "pull": null,
+    "path": [
+      7,
+      1,
+      5,
+      4,
+      3,
+      0
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      7,
+      1,
+      5,
+      4,
+      3,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        113
+      ],
+      [
+        226,
+        178
+      ],
+      [
+        356,
+        243
+      ],
+      [
+        486,
+        260
+      ],
+      [
+        520,
+        249
+      ],
+      [
+        498,
+        200
+      ],
+      [
+        400,
+        134
+      ],
+      [
+        268,
+        23
+      ],
+      [
+        46,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 3.5836079177766007,
+        "angle": 6.706418788092668,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 2,
+      "updated": {
+        "position": 3.605833492546585,
+        "angle": 6.649109582124879,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.740139868928706,
+      "forecast": 0.12398891592930271
+    },
+    "forced": {
+      "mm": 3.151050795175604,
+      "deg": 3.299450311872858,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        115
+      ],
+      [
+        230,
+        182
+      ],
+      [
+        364,
+        258
+      ],
+      [
+        516,
+        265
+      ],
+      [
+        530,
+        265
+      ],
+      [
+        530,
+        229
+      ],
+      [
+        458,
+        175
+      ],
+      [
+        350,
+        42
+      ],
+      [
+        84,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 3.4191907406787827,
+        "deg": 3.244316088083184,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  },
+  {
+    "seed": 520332,
+    "axes": 6,
+    "height": 0.052850992516396744,
+    "event": 4008,
+    "estimated": 4008,
+    "pull": null,
+    "path": [
+      2,
+      7,
+      3,
+      0,
+      4,
+      6
+    ],
+    "decision": "home",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      2,
+      7,
+      3,
+      0,
+      4,
+      6
+    ],
+    "estimated_boxes": [],
+    "baseline": {
+      "gate": {
+        "position": 0.0958187699344408,
+        "angle": 0.28202582819258853,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true
+    },
+    "forced": {
+      "mm": 0.02726896756966594,
+      "deg": 0.03707829182418764,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520333,
+    "axes": 6,
+    "height": 0.0789014528738998,
+    "event": 4445,
+    "estimated": 4445,
+    "pull": null,
+    "path": [
+      0,
+      6,
+      4,
+      2,
+      1,
+      5
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      0,
+      6,
+      4,
+      2,
+      1,
+      5
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        122
+      ],
+      [
+        244,
+        202
+      ],
+      [
+        404,
+        259
+      ],
+      [
+        518,
+        283
+      ],
+      [
+        566,
+        89
+      ],
+      [
+        178,
+        39
+      ],
+      [
+        78,
+        7
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 6.27660008728334,
+        "angle": 11.592203276128917,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 7,
+      "updated": {
+        "position": 6.023478887860746,
+        "angle": 10.867946450022037,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.6824736147092711,
+      "forecast": 0.0364475871763286
+    },
+    "forced": {
+      "mm": 6.499437319050845,
+      "deg": 5.4069971008472795,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        121
+      ],
+      [
+        242,
+        200
+      ],
+      [
+        400,
+        263
+      ],
+      [
+        526,
+        276
+      ],
+      [
+        552,
+        82
+      ],
+      [
+        164,
+        38
+      ],
+      [
+        76,
+        8
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 6.123351592225848,
+        "deg": 5.483089059702609,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.4999999999999999
+    }
+  },
+  {
+    "seed": 520334,
+    "axes": 6,
+    "height": 0.0701845886654644,
+    "event": 2316,
+    "estimated": 2316,
+    "pull": null,
+    "path": [
+      8,
+      6,
+      3,
+      4,
+      1,
+      0
+    ],
+    "decision": "visit",
+    "commit": true,
+    "baseline_pass": true,
+    "order": [
+      8,
+      6,
+      3,
+      4,
+      1,
+      0
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        123
+      ],
+      [
+        246,
+        239
+      ],
+      [
+        478,
+        410
+      ],
+      [
+        820,
+        590
+      ],
+      [
+        1180,
+        636
+      ],
+      [
+        1272,
+        666
+      ],
+      [
+        1332,
+        675
+      ],
+      [
+        1350,
+        711
+      ],
+      [
+        1422,
+        574
+      ],
+      [
+        1148,
+        468
+      ],
+      [
+        936,
+        363
+      ],
+      [
+        726,
+        323
+      ],
+      [
+        646,
+        326
+      ],
+      [
+        652,
+        300
+      ],
+      [
+        600,
+        287
+      ],
+      [
+        574,
+        262
+      ],
+      [
+        524,
+        233
+      ],
+      [
+        466,
+        234
+      ],
+      [
+        468,
+        298
+      ],
+      [
+        596,
+        389
+      ],
+      [
+        778,
+        537
+      ],
+      [
+        1074,
+        791
+      ],
+      [
+        1582,
+        1148
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 0.7508842990829859,
+        "angle": 1.4390973261589664,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": true,
+      "index": 4,
+      "updated": {
+        "position": 0.617733101684866,
+        "angle": 0.9234244103946935,
+        "physical": true,
+        "pass_gate": true
+      },
+      "surprise": 2.547537311262921,
+      "forecast": 0.059422201064571946
+    },
+    "forced": {
+      "mm": 0.45957856076289033,
+      "deg": 0.41675993800165895,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "seed": 520335,
+    "axes": 6,
+    "height": 0.05081363009318597,
+    "event": 3366,
+    "estimated": 3366,
+    "pull": null,
+    "path": [
+      2,
+      6,
+      0,
+      8,
+      5,
+      3
+    ],
+    "decision": "excluded",
+    "commit": false,
+    "baseline_pass": false,
+    "order": [
+      2,
+      6,
+      0,
+      8,
+      5,
+      3
+    ],
+    "estimated_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        112
+      ],
+      [
+        224,
+        166
+      ],
+      [
+        332,
+        212
+      ],
+      [
+        424,
+        210
+      ],
+      [
+        420,
+        148
+      ],
+      [
+        296,
+        79
+      ],
+      [
+        158,
+        49
+      ],
+      [
+        98,
+        34
+      ],
+      [
+        68,
+        13
+      ],
+      [
+        26,
+        5
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "baseline": {
+      "gate": {
+        "position": 5.716779921874074,
+        "angle": 7.65201082194014,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 5,
+      "updated": {
+        "position": 6.338123445293927,
+        "angle": 7.372382818971736,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 1.5789539894558142,
+      "forecast": 0.03802352334805954
+    },
+    "forced": {
+      "mm": 5.853184097225747,
+      "deg": 3.328762697719954,
+      "ok": false
+    },
+    "pass": false,
+    "oracle_boxes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        62
+      ],
+      [
+        124,
+        108
+      ],
+      [
+        216,
+        147
+      ],
+      [
+        294,
+        183
+      ],
+      [
+        366,
+        185
+      ],
+      [
+        370,
+        128
+      ],
+      [
+        256,
+        60
+      ],
+      [
+        120,
+        39
+      ],
+      [
+        78,
+        21
+      ],
+      [
+        42,
+        10
+      ],
+      [
+        20,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 5.988449517948276,
+        "deg": 3.273290632203522,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": null,
+      "peak": 0.49999999999999994
+    }
+  }
+]

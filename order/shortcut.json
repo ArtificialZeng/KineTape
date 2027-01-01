@@ -1,0 +1,192 @@
+[
+  {
+    "seed": 520301,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 1.5002663038519022,
+    "deg": 2.105107045134469
+  },
+  {
+    "seed": 520305,
+    "decision": "visit",
+    "pass": true,
+    "peak": 0.4544016430331282,
+    "saturated": false,
+    "miss": false,
+    "mm": 5.957382100441661e-05,
+    "deg": 5.677447490960922e-05,
+    "immediate": {
+      "mm": 0.15092505854823413,
+      "deg": 0.7599571628417578,
+      "ok": false
+    }
+  },
+  {
+    "seed": 520306,
+    "decision": "visit",
+    "pass": true,
+    "peak": 0.4999999999999996,
+    "saturated": true,
+    "miss": false,
+    "mm": 0.22901348761894252,
+    "deg": 0.39130839452539357,
+    "immediate": {
+      "mm": 0.18963402523557502,
+      "deg": 0.14029499047693342,
+      "ok": true
+    }
+  },
+  {
+    "seed": 520308,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 10.674591814390801,
+    "deg": 3.0660401841672074
+  },
+  {
+    "seed": 520312,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 1.0141066404465287,
+    "deg": 1.4837054475157367
+  },
+  {
+    "seed": 520317,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.4999999999999998,
+    "saturated": true,
+    "miss": true,
+    "mm": 4.382732599987297,
+    "deg": 3.1614668487048703
+  },
+  {
+    "seed": 520319,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 11.851352538097336,
+    "deg": 3.198163455848148
+  },
+  {
+    "seed": 520322,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 9.30776050423949,
+    "deg": 6.591541081669633
+  },
+  {
+    "seed": 520324,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.4999999999999999,
+    "saturated": true,
+    "miss": true,
+    "mm": 1.9870439478355595,
+    "deg": 3.8939903220498113
+  },
+  {
+    "seed": 520325,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 11.12855053955215,
+    "deg": 6.149198387069071
+  },
+  {
+    "seed": 520326,
+    "decision": "visit",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 1.5641747395376133,
+    "deg": 1.0409120028127796,
+    "immediate": {
+      "mm": 1.5408807340823367,
+      "deg": 0.9344464350225562,
+      "ok": false
+    }
+  },
+  {
+    "seed": 520329,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 0.924331612904706,
+    "deg": 0.7437764064042219
+  },
+  {
+    "seed": 520330,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 13.574670198760906,
+    "deg": 6.7211197453198555
+  },
+  {
+    "seed": 520331,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999883,
+    "saturated": true,
+    "miss": true,
+    "mm": 3.36550217694722,
+    "deg": 3.219803508596363
+  },
+  {
+    "seed": 520333,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 5.734379975461583,
+    "deg": 5.330038650295021
+  },
+  {
+    "seed": 520334,
+    "decision": "visit",
+    "pass": true,
+    "peak": 0.47554209797828556,
+    "saturated": false,
+    "miss": false,
+    "mm": 0.002322442871309556,
+    "deg": 0.0015135141120294151,
+    "immediate": {
+      "mm": 0.5484831692101064,
+      "deg": 0.4361807829926348,
+      "ok": true
+    }
+  },
+  {
+    "seed": 520335,
+    "decision": "excluded",
+    "pass": false,
+    "peak": 0.49999999999999994,
+    "saturated": true,
+    "miss": true,
+    "mm": 4.992263327048694,
+    "deg": 2.868393419216019
+  }
+]

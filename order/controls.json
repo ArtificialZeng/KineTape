@@ -1,0 +1,638 @@
+[
+  {
+    "seed": 480610,
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 3.295513808895711,
+        "deg": 1.271091651744552,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": 0.0007701564905817443,
+      "peak": 0.49999999999999994
+    },
+    "threshold": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "dp": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "peel": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    }
+  },
+  {
+    "seed": 480611,
+    "threshold_run": {
+      "gate": {
+        "position": 0.46804890149467554,
+        "angle": 0.22561876324911143,
+        "physical": true,
+        "pass_gate": true
+      },
+      "stop": "home",
+      "commit": true,
+      "forced": {
+        "mm": 0.8791139362058876,
+        "deg": 0.24196770488703917,
+        "ok": true
+      },
+      "pass": true
+    },
+    "threshold": {
+      "source": "threshold",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "threshold",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480612,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480613,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480614,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480615,
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 0.11493727546083723,
+        "deg": 0.10293975904201641,
+        "ok": true
+      },
+      "count_at_limit": 0,
+      "sixth": 1.989086071913782e-06,
+      "peak": 0.2976347115914364
+    },
+    "threshold": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "dp": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "peel": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    }
+  },
+  {
+    "seed": 480616,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480617,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480618,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480619,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480620,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480621,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp_run": {
+      "gate": {
+        "position": 1.4094699875453227,
+        "angle": 1.329026764737533,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 11,
+      "updated": {
+        "position": 1.3439974618971249,
+        "angle": 1.6015730176873682,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 3.983862058982956,
+      "forecast": 0.14517679221603105,
+      "forced": {
+        "mm": 1.1445619683044477,
+        "deg": 0.766456943555072,
+        "ok": false
+      },
+      "pass": false
+    },
+    "dp": {
+      "source": "dp",
+      "pass": false,
+      "commit": false
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480622,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480623,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480624,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480625,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480626,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480627,
+    "threshold": {
+      "source": "old",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "old",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480628,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480629,
+    "threshold_run": {
+      "gate": {
+        "position": 3.7195990270885857,
+        "angle": 4.671908205474103,
+        "physical": true,
+        "pass_gate": false
+      },
+      "stop": "measure",
+      "commit": false,
+      "index": 3,
+      "updated": {
+        "position": 4.640031870230519,
+        "angle": 4.476789525440439,
+        "physical": true,
+        "pass_gate": false
+      },
+      "surprise": 3.2529282035803053,
+      "forecast": 0.2618575206731791,
+      "forced": {
+        "mm": 4.094392926287091,
+        "deg": 1.7140088832808293,
+        "ok": false
+      },
+      "pass": false
+    },
+    "threshold": {
+      "source": "threshold",
+      "pass": false,
+      "commit": false
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480630,
+    "diagnosis": {
+      "exact_geometry_ik": {
+        "mm": 3.2136340964127736,
+        "deg": 1.9460243120818637,
+        "ok": false
+      },
+      "count_at_limit": 1,
+      "sixth": 1.885480569150915e-05,
+      "peak": 0.49999999999999994
+    },
+    "threshold": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "dp": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    },
+    "peel": {
+      "source": "new",
+      "pass": false,
+      "commit": false
+    }
+  },
+  {
+    "seed": 480631,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480632,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480633,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480634,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480635,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480636,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480637,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480638,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  },
+  {
+    "seed": 480639,
+    "threshold": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "dp": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    },
+    "peel": {
+      "source": "new",
+      "pass": true,
+      "commit": true
+    }
+  }
+]

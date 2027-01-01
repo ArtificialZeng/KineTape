@@ -7,28 +7,18 @@ from pathlib import Path
 
 import numpy as np
 
-from keel.design import verdict
 from plumb.policy import smooth
 from tare.blind import HiddenServo
-from tare.goal import target
 from tare.policy import execute
 from tare.proprio import detect
 from tare.score import assess
 from tare.sense import wave
 
+from .agent import classify
 from .diagnose import perfect
 from .limits import oracle
 from .policy import build, decide, decode, observe
-from .reach import search
 from .study import FIT_ERRORS
-
-
-def classify(p):
-    if verdict(p, p.estimate, p.q)["pass_gate"]:
-        return "home", []
-    f = p.estimate.f
-    counts = search(f.W, f.P, *target(f, *p.goal), cap=1024)
-    return ("visit" if counts[-1][1] else "excluded"), counts
 
 
 def trial(job):

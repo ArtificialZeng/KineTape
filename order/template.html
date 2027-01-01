@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>KineTape · Order</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b171d;color:#edf6f3;font:16px/1.55 system-ui,sans-serif;--g:#a6f1bf;--b:#91cbf6;--a:#ffbc76;--sub:#9ab1bb;--line:#2a4049;--card:#11232b}
+main{max-width:1300px;margin:auto;padding:0 3.4% 50px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid var(--line)}
+a{color:var(--g);text-decoration:none}a:hover{text-decoration:underline}b.logo{letter-spacing:-1px;font-size:22px}i{color:var(--g);font-style:normal}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #3f5862;background:#152c37;border-radius:7px;padding:6px 12px}button:hover,button[aria-pressed=true]{color:#0a1d26;background:var(--g)}nav{font-size:14px;gap:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.45vw,48px);letter-spacing:-.045em;line-height:1.22;margin:0 0 8px}h2{font-size:20px;letter-spacing:-.03em}
+p,small{color:#adc1ca}small{font-size:13px}strong{font-weight:640}.mono,.tag,td,th,.num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}.tag{font-size:12px;letter-spacing:.11em;color:var(--g);font-weight:650}.lead{padding:25px 0 20px}
+.panel{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:20px;min-width:0}
+#focus{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:stretch}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px ui-monospace,Menlo,monospace;fill:#c0d2da}svg .label{font-size:12px;letter-spacing:.02em}#chains{margin:15px 0 0}#route{margin-top:9px;background:radial-gradient(ellipse at 48% 50%,#193744,#0b1c25);border-radius:12px;overflow:hidden}
+.legend{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;margin:7px 0}.orange{color:var(--a)}.blue{color:var(--b)}.green{color:var(--g)}#motion{display:grid;grid-template-columns:auto 1fr 66px;gap:10px;align-items:center}input{width:100%;accent-color:var(--g);margin:0}#time{text-align:right;color:var(--sub);font-size:13px}
+#facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}.num{font-size:23px;line-height:1.3;font-weight:600;margin:4px 0}#facts>div{border-top:1px solid var(--line);padding-top:8px}.explain{margin-top:12px;font-size:14px}
+#compare{margin:18px 0 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#compare>div{border-left:2px solid #3a5b65;padding:4px 14px}.large{font-size:30px;line-height:1.3;font-weight:600;letter-spacing:-.04em}
+section{margin-top:24px}#menu{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;font-size:14px}#menu span{margin-left:auto}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}tr{border-bottom:1px solid var(--line)}td,th{padding:9px 10px;text-align:right}th{font-weight:450;color:var(--sub)}th:first-child,td:first-child{text-align:left}tr.on{background:#1c3743}td button{padding:4px 10px}section p{margin:10px 0 16px;font-size:15px}#model{margin:6px 0 9px}footer{margin-top:30px;font-size:14px;line-height:1.9}footer a{margin-right:15px}
+@media(max-width:850px){#focus{grid-template-columns:1fr}#compare{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}#menu span{margin-left:0}header{padding:14px 0}#facts .num{font-size:19px}svg .label{font-size:14px}.lead{padding:18px 0}nav{gap:8px;font-size:13px}.large{font-size:26px}#compare>div{padding:2px 8px}#menu{gap:5px}#menu button{padding:7px 9px}#case{max-width:132px}p{font-size:14px}}
+</style>
+<main>
+<header><b class="logo"><i>╱</i> KineTape <small> &nbsp; / &nbsp; ORDER</small></b><nav><a href="https://github.com/ArtificialZeng/KineTape/tree/main/order" id="study"></a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/order-1" id="data"></a><button id="lang"></button></nav></header>
+<div class="lead"><h1 id="heading"></h1><p id="sub"></p></div>
+<div id="menu"><button id="prev" aria-label="Previous">←</button><select aria-label="Case" id="case"></select><button id="next" aria-label="Next">→</button><button id="change"></button><button id="decline"></button><span class="tag" id="meta"></span></div>
+<div id="focus">
+<div class="panel">
+<div class="row"><h2 id="hyp"></h2><b class="tag">01 / MODEL</b></div>
+<div id="model"></div>
+<svg id="chains" role="img" viewBox="0 0 584 142"></svg>
+<div class="row"><h2 id="motor"></h2><small id="units"></small></div>
+<svg id="moves" role="img" viewBox="0 0 584 146"></svg>
+<div id="facts"></div>
+<p id="lesson" class="explain"></p>
+</div>
+<div class="panel">
+<div class="row"><h2 id="path"></h2><b class="tag">02 / MUJOCO</b></div>
+<div class="legend" id="legend"></div>
+<svg id="route" role="img" viewBox="0 0 452 295"></svg>
+<div id="motion"><button id="play" aria-label="Play">▶</button><input id="tick" type="range" min="0" max="75" value="75" aria-label="Trajectory sample"><div id="time" class="mono"></div></div>
+<div id="real"></div><p id="caption" class="explain"></p>
+</div></div>
+<section id="all">
+<div class="panel" style="margin-bottom:25px">
+<div class="row"><h2 id="when"></h2><b class="tag">03 / REACH</b></div>
+<p id="detail"></p>
+<div id="dots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:6px"></div>
+<div id="key" class="legend"></div>
+<div class="row" style="margin-top:18px"><b id="selected"></b><small id="request"></small></div>
+<p id="why"></p>
+<svg id="curve" role="img" style="max-width:730px;margin:auto" viewBox="0 0 700 144"></svg>
+<small id="stated"></small>
+</div>
+<h2 id="summary"></h2><div id="compare"></div><p id="context"></p>
+<div class="scroll"><table><thead id="th"></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+const [cases,metrics,edges,shortcut]=__DATA__;
+let edge=5;
+let en=(new URLSearchParams(location.search).get("lang")||navigator.language).slice(0,2)!=="zh";
+let index=cases.findIndex(c=>c[0].seed===Number(location.hash.slice(1)));
+if(index<0)index=Math.max(0,cases.findIndex(c=>c[0].seed===480614));
+const $=id=>document.getElementById(id), L=(zh,eng)=>en?eng:zh;
+const set=(id,txt)=>$(id).textContent=txt, html=(id,txt)=>$(id).innerHTML=txt;
+const g='#a6f1bf',a='#ffbc76',b='#91cbf6',sub='#94aebc',ink='#102832';
+const line=(x,y,X,Y,c,w=1)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" fill="none" stroke-width="'+w+'"/>';
+const circle=(x,y,r,c,s=c,w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const label=(x,y,v,c='',cls='',anchor='middle')=>'<text x="'+x+'" y="'+y+'" style="fill:'+c+'" text-anchor="'+anchor+'" class="'+cls+'">'+v+'</text>';
+const n=x=>x==null?'—':x.toFixed(3);
+let timer,frame=75;
+function model(r,t,s){
+const paths=t.paths||[],o=r.order||[],bad=new Set((s.pairs||[]).flat().map(i=>o[i]));
+set("hyp",L("可行的关节顺序","Compatible joint orders"));
+set("model",paths.length?L("从基座到货物，橙色关节的先后仍有歧义。","Base to cargo. Orange ports can exchange order.")+(paths.length>3?L(" 仅展示前三种。"," First three shown."):""):L("缺少模型或候选数超限。","Fit unavailable or too many candidates."));
+let pic="",w=500/Math.max(1,o.length-1),X=j=>47+j*w,Y=k=>28+45*k;
+paths.slice(0,3).forEach((p,k)=>{
+pic+=line(26,Y(k),567,Y(k),'#456474',2)+label(9,Y(k)+5,String.fromCharCode(65+k),sub);
+p.forEach((v,j)=>{
+if(k&&bad.has(v))pic+=line(X(paths[k-1].indexOf(v)),Y(k-1)+12,X(j),Y(k)-12,a,2);
+pic+=circle(X(j),Y(k),15,bad.has(v)?a:ink,bad.has(v)?a:'#4c8190',1.5)+label(X(j),Y(k)+5,v,bad.has(v)?ink:'#d6f0fb');
+})});
+html("chains",pic);
+set("motor",L("各电机的终点指令","Motor destinations"));set("units",L("电机坐标 · 端口编号","Motor coordinates · port ID"));
+const q=t.q||[],z=s.stop==="reroute"?o.map(j=>s.q[j]):[],peak=Math.max(.001,...[...q,...z].map(Math.abs));
+let bars=line(20,76,565,76,'#477080');
+q.forEach((v,j)=>{
+let x=X(j),h=49*v/peak;
+bars+=line(x-6,76,x-6,76-h,b,9)+label(x,145,o[j],bad.has(o[j])?a:sub);
+if(z.length)bars+=z[j]===0?circle(x+6,76,5,ink,g,2):line(x+6,76,x+6,76-49*z[j]/peak,g,9)
+});
+html("moves",bars);
+const best=s.stop==="direct"?s.base:s.best;
+function card(name,m,c){return '<div><small>'+name+'</small><div class="num '+c+'">'+(m?n(m.mm)+' <small>mm</small>':'—')+'</div><small>'+(m?n(m.deg)+'°':'')+'</small></div>'}
+html("facts",card(L("原指令 · 最坏预测","Initial · worst prediction"),s.base,'blue')+card(s.stop==="direct"?L('沿用原指令','Unchanged'):L("改动后 · 最坏预测","Revised · worst prediction"),best,s.stop==="refuse"?"orange":"green"));
+let muted=z.length?o.filter((v,i)=>z[i]===0).join(" / "):"";
+set("lesson",s.stop==="reroute"?L("把 "+muted+" 号电机的终点设为零。各个候选顺序现在给出相同终点，接货目标还需逐一核对。","Set the destination of "+muted+" to zero. All retained orders give the same endpoint. Pickup targets are still checked individually."):s.stop==="direct"?L("所有候选顺序对原指令的预测均在容差内，沿用原指令。","All candidates predict a pass. Keep the first command."):L("压力测试放弃执行。可能缺少可靠几何、可用电机不足，或预测误差过大。","Stress test declined. The fit, available motion or model agreement was insufficient."));
+}
+function route(){
+const [r,t,s]=cases[index],pts=t.primary,extra=t.second;
+$('tick').disabled=$('play').disabled=!pts;
+set("time",(frame===75?1499:20*frame)+" ms");$('tick').value=frame;
+if(!pts){html("route",label(226,144,L("无交付轨迹","No trajectory"),sub));return}
+const project=([x,y,z])=>[x*.82-y*.57,-z*.94+.34*(x*.57+y*.82)];
+const all=pts.concat(extra||[],[t.target,[0,0,0]]).map(project);
+const range=i=>[Math.min(...all.map(p=>p[i])),Math.max(...all.map(p=>p[i]))];
+let [l,h]=range(0),[u,d]=range(1),scale=Math.min(344/Math.max(h-l,1),213/Math.max(d-u,1));
+const point=p=>{let [x,y]=project(p);return [223+(x-(l+h)/2)*scale,145+(y-(u+d)/2)*scale]};
+let svg="";
+for(let k=-20;k<22;k++)svg+=line(k*31,0,k*31+440,295,'#24414e')+line(k*31,0,k*31-440,295,'#24414e');
+function track(v,c){
+let at=v.map(point);
+svg+='<polyline points="'+at.join(" ")+'" fill="none" stroke="'+c+'" stroke-opacity=".32" stroke-width="2" stroke-dasharray="3 5"/>';
+svg+='<polyline points="'+at.slice(0,frame+1).join(" ")+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>';
+at.forEach(([x,y],j)=>{if(j%10===0&&j<=frame)svg+=circle(x,y,3.1,ink,c,1.6)});
+svg+=circle(...at[frame],6,c,ink,2)
+}
+let [x,y]=point(t.target);svg+=circle(x,y,16,'none',a,1.8)+line(x-22,y,x+22,y,a)+line(x,y-22,x,y+22,a);
+track(pts,b);if(extra)track(extra,g);
+let [i,j]=point(pts[0]);
+svg+=label(x+(x>340?-27:27),y+5,L('目标','Goal'),a,'',x>340?'end':'start');
+svg+=label(i+(i>340?-14:14),j+22,L('起点','Start'),b,'',i>340?'end':'start');
+let step=[.05,.1,.2,.5,1,2,5,10,20,50,100].filter(v=>v*scale<=65).pop()||.05;
+svg+=line(20,276,20+step*scale,276,sub,2)+label(20,265,step+" mm",sub,"label","start");
+html("route",svg)
+}
+const result=d=>d.pass?L("达标","Pass"):d.commit?L("超差","Miss"):L("放弃","Decline");
+const state=s=>({direct:L('沿用','Keep'),reroute:L('重排动作','Replan'),refuse:L('放弃','Decline'),overflow:L('超限','Cap'),unavailable:L('无模型','No fit')})[s.stop];
+function boundary(){
+set("when",L("还要再动一次吗？","Is another movement worth it?"));
+set("detail",L("另测 36 台六轴承重机器。额外测量从 17 次减到 4 次，交付仍为 18/36。点击编号查看判断。","A separate 36-pair six-axis study. Extra visits fell from 17 to 4 with 18/36 deliveries in both policies. Choose a case."));
+const category={home:[g,L("直接执行","Direct")],excluded:[a,L("模型排除","Excluded")],visit:[b,L("再测一次","Visit")],unknown:[sub,L("信息不足","No fit")]};
+html("dots",edges.map((v,j)=>'<button style="padding:7px 3px;border-color:'+category[v.decision][0]+';color:'+(j===edge?ink:category[v.decision][0])+';background:'+(j===edge?category[v.decision][0]:ink)+'" aria-pressed="'+(j===edge)+'" data-j="'+j+'">'+String(v.seed).slice(-3)+'</button>').join(""));
+html("key",Object.values(category).map(([c,v])=>'<span style="color:'+c+'">● '+v+'</span>').join(""));
+const r=edges[edge],m=shortcut.find(t=>t.seed===r.seed),tex=v=>n(v.mm)+" mm / "+n(v.deg)+"°";
+set("selected","#"+r.seed+" · "+category[r.decision][1]);
+set("request",L("抬升分量 ","Lift component ")+n(r.height*1000)+" mm");
+let words="";
+if(r.decision==="visit")words=L("搜索未能排除目标。立即执行会得到 ","Search inconclusive. Immediate execution gave ")+tex(m.immediate)+L("，补测后的动作得到 ",". After the visit, ")+tex(r.forced)+L("。",".");
+if(r.decision==="excluded")words=L("所有候选区间都被排除。评分时若继续补测并强制执行，误差为 ","No boxes remain. Continuing the visit and forcing delivery for scoring gave ")+tex(r.forced);
+if(r.decision==="home")words=L("初次估计已通过判断，直接交付。","The initial gate passed. Direct delivery gave ")+tex(r.forced);
+if(r.decision==="unknown")words=L("惯量变化的第六个方向太弱，无法可靠建立几何模型。","The sixth direction in the inertia change was too weak for the geometry fit.");
+set("why",words+" · "+result(r));
+const series=r.estimated_boxes||[],oracle=r.oracle_boxes||[];
+$("curve").style.display=series.length?"block":"none";
+let chart="",peak=Math.max(1,...[...series,...oracle].map(p=>p[1])),l=Math.max(1,series.length,oracle.length);
+for(let i=0;i<=3;i++)chart+=line(68,105-i*30,657,105-i*30,"#314956");
+chart+=label(52,110,0,sub,"","end")+label(52,20,peak,sub,"","end");
+for(const [data,color] of [[oracle,a],[series,b]]){
+let pts=data.map((p,i)=>[68+i*589/(l-1||1),105-p[1]*90/peak]);
+chart+='<polyline fill="none" points="'+pts.join(" ")+'" stroke="'+color+'" stroke-width="2.4"/>';
+pts.forEach(p=>chart+=circle(...p,3,ink,color,1.6));
+}
+html("curve",chart+label(362,135,L("细分轮次 →","Subdivision round →"),sub));
+set("stated",series.length?L("纵轴为每轮剩余的区域数。蓝线用机器人估计的几何，橙线用仿真真值复核已排除的案例。两者共用数值算法。","Surviving boxes after each round. Blue uses the fit. Orange checks exclusions with simulator geometry. Both use the same numerical method."):"");
+}
+$("dots").onclick=e=>{if(e.target.dataset.j!=null){edge=+e.target.dataset.j;boundary()}};
+function render(){
+boundary();
+document.documentElement.lang=en?"en":"zh";
+const [r,t,s]=cases[index];
+set('lang',L("English","中文"));set('study',L("方法","Study"));set('data',L("数据","Data"));
+set('heading',L("关节顺序还没弄清，货能送到吗？","Can a robot deliver before it knows its joint order?"));
+set('sub',L("同一次接货，比较两种动作。蓝色为主实验，绿色为压力测试中另选的动作。所有记录来自仿真。","One pickup, two decisions. Blue shows the primary simulation. Green shows a new command in the uncertainty stress test."));
+set("change",L("看改动","Replans"));set("decline",L("看放弃","Declines"));
+set("meta",r.ports+L(" 个端口 · "," PORTS · ")+(s.orders||0)+L(" 个候选顺序"," ORDERS"));
+$('case').selectedIndex=index;model(r,t,s);route();
+set("path",L("货物中心轨迹","Cargo center"));
+html("legend",'<span class="blue">━ '+L('主实验','Primary')+'</span><span class="green">━ '+L('另选轨迹','Alternative')+'</span><span class="orange">⊕ '+L('目标','Goal')+'</span>');
+const physical=(text,m,c)=>'<div class="row" style="margin-top:8px"><small>'+text+'</small><b class="mono '+c+'">'+(m?n(m.mm)+' mm · '+n(m.deg)+'°':'—')+'</b></div>';
+html("real",physical(L("主实验","Primary")+" · "+result(r.new),r.new.forced,"blue")+physical(L("压力测试","Stress")+" · "+state(s)+(s.result&&!s.pass?' ×':''),s.result,s.result&&!s.pass?'orange':'green'));
+set("caption",L("斜投影显示最后 1.5 秒，每 20 毫秒采样并保留末帧。数值取最后 200 毫秒的最大误差。放弃后显示的主实验轨迹只用于评分。","Oblique view of the final 1.5 s, sampled every 20 ms plus the last frame. Errors are maxima over the last 200 ms. Declined primary paths are scoring forks."));
+set("summary",L("逐台核对","Explore every pair"));
+const N=metrics.n;
+html("compare",[[metrics.order.tree,L("原算法顺序正确","Old order correct")],[metrics.order.order,L("新算法顺序正确","New order correct")],[metrics.transfer.old.pass,L("原算法交付达标","Old transfer pass")],[metrics.transfer.new.pass,L("新算法交付达标","New transfer pass")]].map(([v,k])=>'<div><div class="large">'+v+'<small> / '+N+'</small></div><small>'+k+'</small></div>').join(""));
+set("context",L("主实验只改承重关节排序。另加的压力测试人为放宽顺序限制，固定估计的几何，检查所有保留的顺序。目标是全程守住末段 1 毫米、0.5°，并让等重下拉对照不误报。","The primary test changes only the carrier order solver. The secondary test deliberately admits alternative orders at fixed fitted geometry. A pass requires the full hold within 1 mm and 0.5° plus silence on an equally heavy pull."));
+html("th","<tr>"+L(["编号","承重轴","原顺序","新顺序","原交付","新交付","候选","压力测试","交付误差 mm","角度 °"],["Case","Axes","Old order","New order","Old","New","Orders","Stress","Stress mm","Stress °"]).map(x=>'<th>'+x+'</th>').join("")+"</tr>");
+const exact=(r,k)=>String(r[k])===String(r.path)?'✓':'×';
+html("rows",cases.map(([r,t,s],i)=>'<tr class="'+(i===index?'on':'')+'"><td><button data-i="'+i+'">'+r.seed+'</button></td>'+[r.axes,exact(r,'tree'),exact(r,'order'),result(r.old),result(r.new),s.orders||'—',state(s),n(s.result?.mm),n(s.result?.deg)].map(v=>'<td>'+v+'</td>').join("")+"</tr>").join(""));
+html("foot",'<a href="https://github.com/ArtificialZeng/KineTape/blob/main/order/THEORY.md">'+L("顺序与动作的证明","Order and motion proof")+'</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/order/PROTOCOL.md">'+L("预先冻结的方案","Frozen primary protocol")+'</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/order/ROBUST.md">'+L("附加实验","Secondary study")+'</a>');
+}
+function pause(){clearInterval(timer);timer=null;set('play','▶')}
+function select(i){pause();index=(i+cases.length)%cases.length;frame=75;location.hash=cases[index][0].seed;render()}
+function jump(fn){for(let j=1;j<=cases.length;j++){let i=(index+j)%cases.length;if(fn(cases[i][2])){select(i);return}}}
+html("case",cases.map(([r])=>'<option># '+r.seed+'</option>').join(''));
+$('next').onclick=()=>select(index+1);$('prev').onclick=()=>select(index-1);$('case').onchange=e=>select(e.target.selectedIndex);
+$('change').onclick=()=>jump(s=>s.stop==="reroute");$('decline').onclick=()=>jump(s=>s.stop==="refuse");
+$('rows').onclick=e=>{if(e.target.dataset.i!=null){select(+e.target.dataset.i);$('menu').scrollIntoView()}};
+$('tick').oninput=e=>{pause();frame=+e.target.value;route()};
+$('play').onclick=()=>{if(timer){pause();return}if(frame>=75)frame=0;set("play","Ⅱ");timer=setInterval(()=>{frame++;route();if(frame>=75)pause()},45)};
+$('lang').onclick=()=>{en=!en;render()};render();
+</script>
+</html>

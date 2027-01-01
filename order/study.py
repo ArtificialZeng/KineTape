@@ -25,7 +25,7 @@ def controls(A, B):
     mask = (B.mass - A.mass).diagonal() > 0.00012
     ids = np.flatnonzero(mask)
     D = np.stack([A.derivative, B.derivative])
-    orders = dict(dp=list(map(int, sequence(tuple(ids), (), D, mask))))
+    orders = {"dp": list(map(int, sequence(tuple(ids), (), D, mask)))}
     for name, t in [("tree", 1.0e-5), ("threshold", 1.0e-4)]:
         try:
             parent = infer(A, B, mask, threshold=t)[0]
@@ -71,19 +71,19 @@ def trial(job):
     a, u, t, _ = detect(r.n, s.read)
     twin = HiddenServo(seed, axes, "pull")
     aa, uu, tt, _ = detect(r.n, twin.read)
-    row = dict(
-        seed=seed,
-        axes=axes,
-        ports=r.n,
-        height=r.goal,
-        event=s.time,
-        estimated=t,
-        alarm=len(a) if t is not None else None,
-        pull=tt,
-        path=r.path.tolist(),
-        ratios=ratios(r),
-    )
-    raw = dict(a=a, u=u, pull=aa, pull_ref=uu)
+    row = {
+        "seed": seed,
+        "axes": axes,
+        "ports": r.n,
+        "height": r.goal,
+        "event": s.time,
+        "estimated": t,
+        "alarm": len(a) if t is not None else None,
+        "pull": tt,
+        "path": r.path.tolist(),
+        "ratios": ratios(r),
+    }
+    raw = {"a": a, "u": u, "pull": aa, "pull_ref": uu}
     if t is not None and t >= 1770:
         bridge_ref = (1.0 - smooth(np.arange(90) / 89))[:, None] * a[-1, 0]
         v = wave(r.n)[:1770]
@@ -121,7 +121,7 @@ def trial(job):
         except FIT_ERRORS as e:
             row["error"] = str(e)
     for label in ("new", "old"):
-        d = row.setdefault(label, dict(commit=False, stop="error"))
+        d = row.setdefault(label, {"commit": False, "stop": "error"})
         d["pass"] = bool(d["commit"] and d["forced"]["ok"] and tt is None)
     np.savez(path / f"{seed}.npz", **raw)
     dest = path / f"{seed}.json"

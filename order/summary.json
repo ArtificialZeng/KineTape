@@ -1,0 +1,75 @@
+{
+  "controls": {
+    "threshold": {
+      "pass": 26,
+      "commit": 26,
+      "new_forks": 2,
+      "vs_order": {
+        "gain": 1,
+        "loss": 0,
+        "two_sided_p": 1.0
+      }
+    },
+    "dp": {
+      "pass": 26,
+      "commit": 26,
+      "new_forks": 1,
+      "vs_order": {
+        "gain": 1,
+        "loss": 0,
+        "two_sided_p": 1.0
+      }
+    },
+    "peel": {
+      "pass": 27,
+      "commit": 27,
+      "new_forks": 0,
+      "vs_order": {
+        "gain": 0,
+        "loss": 0,
+        "two_sided_p": 1.0
+      }
+    }
+  },
+  "boundary": {
+    "n": 36,
+    "detected": 36,
+    "exact_time": 36,
+    "pull_alarms": 0,
+    "order": 36,
+    "decisions": {
+      "home": 15,
+      "excluded": 13,
+      "visit": 4,
+      "unknown": 4
+    },
+    "visits_without_search": 17,
+    "visits_with_search": 4,
+    "baseline_pass": 18,
+    "lost": 0,
+    "pass": 18,
+    "after_visit_pass": 3,
+    "wrong": [],
+    "errors": [
+      [
+        520309,
+        "weak"
+      ],
+      [
+        520320,
+        "weak"
+      ],
+      [
+        520323,
+        "weak"
+      ],
+      [
+        520328,
+        "weak"
+      ]
+    ],
+    "oracle_excluded": 13,
+    "oracle_unresolved": [],
+    "counterexamples": []
+  }
+}

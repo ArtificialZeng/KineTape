@@ -8,6 +8,7 @@ from tare.coeff import fit
 from tare.goal import command
 from tare.proprio import gains, prepare, proxy
 from tare.recover import fit_pose
+
 from .peel import bounds, peel
 
 
@@ -41,12 +42,12 @@ def decode(A, B):
                 break
             result[j - 1 : j + 1] = [b, a]
             j -= 1
-    return result, dict(
-        peel=o.tolist(),
-        bounds=bounds(record),
-        slides=ids[slides[ids]].tolist(),
-        weights={str(j): float(weights[j]) for j in ids if valid[j]},
-    )
+    return result, {
+        "peel": o.tolist(),
+        "bounds": bounds(record),
+        "slides": ids[slides[ids]].tolist(),
+        "weights": {str(j): float(weights[j]) for j in ids if valid[j]},
+    }
 
 
 def build(A, B, k, o, goal):
@@ -79,7 +80,7 @@ def decide(p, read, raw):
         return p.q, None, row
     choices, risk = proposal(p)
     best = int(np.argmin(risk))
-    q, h, end, ref, log, pt, expected, surprise = visit(p, choices[best], read)
+    q, _h, end, ref, log, pt, expected, surprise = visit(p, choices[best], read)
     raw.update(
         intermediate_ref=ref,
         intermediate_obs=log,
