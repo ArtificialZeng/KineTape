@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KineTape · When do I know enough?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#172e34;font:15px/1.52 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1210px;padding:22px 25px;margin:auto}
+nav,.row,.title,.bar,.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#006f63;text-decoration:none}
+nav{font:600 13px ui-monospace,monospace;letter-spacing:1px}nav small{font-size:12px;color:#718684}
+h1{margin:15px 0 4px;font-size:clamp(28px,4.1vw,49px);letter-spacing:-1.6px;line-height:1.22}p{margin:0;color:#50686b}button,select{font:inherit;background:#fffef8;padding:7px 12px;border:1px solid #ccd7cf;border-radius:7px;cursor:pointer;color:#173b3e}button:hover,button.on{background:#154949;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eaa84a}
+.toolbar{margin:18px 0 13px;display:flex;align-items:center;flex-wrap:wrap;gap:7px}.toolbar label{margin-left:auto}.toolbar button,select{font-size:14px}.toolbar label,.muted{color:#55726d;font-size:13px}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid #d8e0d8;border-radius:15px;overflow:hidden}.plot{background:linear-gradient(120deg,#0b2936,#103c43);color:white}.card:nth-child(2) .plot{background:linear-gradient(120deg,#11273a,#173848)}
+.title{padding:16px 19px 0}.title strong{font-size:22px;letter-spacing:-.3px}.title span{font-size:13px;color:#c5dcdc}.big{padding:3px 19px 0;font-size:14px;color:#c5dcdc}
+.big b{color:#87ead3;font:600 27px ui-monospace,monospace}.card:nth-child(2) .big b{color:#ffca85}svg{display:block;width:100%;height:auto}.legend{padding:6px 15px 12px;color:#c5dcdc;font-size:12px;min-height:35px}.metrics{padding:14px 18px 15px}.bar{font-size:13px;flex-wrap:nowrap}.bar strong{font-size:13px;font-variant-numeric:tabular-nums}.track{height:10px;border-radius:3px;background:#edf1ed;position:relative;width:100%;margin:7px 0 13px}.track i,.track b{display:block;position:absolute;top:0;bottom:0;left:0;border-radius:3px}.track i{background:#a6dcd1}.track b{background:#0d8974;min-width:1px}.track em{display:block;position:absolute;width:2px;height:16px;top:-3px;background:#173f43}.status{font-size:14px;font-weight:600;color:#067360}.status.bad{color:#b34528}.row code{font-size:13px}.control,.data{border:1px solid #d1dcd4;background:#fffefa;border-radius:13px;padding:14px 18px;margin-top:13px}.slider{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.slider label{font-weight:600}.slider input{accent-color:#0c7f6d;flex:1;min-width:100px}.slider button{padding:4px 10px;font-size:13px}.slider output{font:600 14px ui-monospace,monospace}.control p{margin:7px 0 0;font-size:13px}.data .row strong{font-size:17px}.data .row span{font-size:13px;color:#567069}
+#cells{display:grid;gap:4px;grid-template-columns:repeat(36,minmax(0,1fr));margin:12px 0}#cells button{border:0;padding:0;display:flex;flex-direction:column;gap:2px;background:none}
+#cells button.sel{outline:2px solid #112d32;outline-offset:1px}#cells button i{height:9px;width:100%;display:block;border-radius:1px}.k{display:inline-block;margin:0 5px 0 12px;vertical-align:middle;width:10px;height:10px;border-radius:2px}.plain{background:#169884}.read{background:#ecae62}.decline{background:#aebcbd}.foot{justify-content:flex-start;gap:20px;padding-top:12px;font-size:13px}
+@media(max-width:840px){.twocol{grid-template-columns:1fr}.toolbar label{margin-left:0}.toolbar select{max-width:100%}#cells{grid-template-columns:repeat(18,minmax(0,1fr))}.big b{font-size:22px}.bar strong{font-size:12px}.legend{font-size:11px}}
+@media(max-width:480px){main{padding:13px 10px}nav small{display:none}h1{letter-spacing:-.6px}.title{padding:12px 12px 0}.title strong{font-size:18px}.big{padding:4px 12px 0}.title span,.big{font-size:12px}.metrics,.data,.control{padding:12px}.bar{font-size:12px}.toolbar button{padding:6px 8px}.slider{gap:8px}.toolbar label{display:none}.k{margin-left:4px}#cells{gap:3px}.row code{font-size:12px}}
+</style></head>
+<body><main><nav><a href="https://github.com/ArtificialZeng/KineTape">KineTape <small>　 /　 FIRST CONTACT 17</small></a><button id="lang"></button></nav>
+<h1 id="title"></h1><p id="lead"></p>
+<div class="toolbar"><select id="group"></select><select id="trial"></select><button id="a">#132021</button><button id="b">#132072</button><label id="label"></label><button id="truth"></button></div>
+<div id="cards" class="twocol"></div>
+<section class="control"><div class="slider"><label for="scale" id="tol"></label><input type="range" id="scale" min="10" max="150" step="1" value="100"><output id="out"></output><button id="reset"></button></div><p id="desc"></p></section>
+<section class="data"><div class="row"><strong id="count"></strong><span id="colors"></span></div><div id="cells"></div><p id="detail" class="muted"></p></section>
+<div class="foot" id="foot"></div></main>
+<script>
+const data=PAIRS_HERE,$=s=>document.getElementById(s),sizes=[0,72,84,132],green='#79e4ce',amber='#ffc781';
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),idx=21,g=0,show=false;
+const t=(z,e)=>zh?z:e,f=(n,k=2)=>n.toFixed(k),match=(a,b)=>a.join()==b.join(),pathText=a=>a.map(v=>'P'+v).join(' → ');
+function diagram(r,s,k){
+ const valid=s.orders||[],ports=[...r.truth].sort((a,b)=>a-b),n=ports.length,X=j=>80+429*j/(n-1),Y=p=>42+159*ports.indexOf(p)/(n-1),c=k?amber:green;
+ let svg='<svg role="img" viewBox="0 0 572 226" aria-label="'+t('候选顺序','Candidate orders')+'">';
+ function label(x,y,text,color='#a3bbbf',size=12){svg+='<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+color+'" font-family="ui-monospace,monospace" font-weight="500" font-size="'+size+'">'+text+'</text>'}
+ for(let i=0;i<n;i++){label(X(i),19,'0'+(i+1));label(33,Y(ports[i])+4,'P'+ports[i],'#e4ede4',13);svg+='<path d="M56 '+Y(ports[i])+'H538" stroke="#bed3cf" opacity=".11" stroke-dasharray="3 4"/>'}
+ function draw(order,stroke,op,w){
+  let d='M'+X(0)+' '+Y(order[0]);for(let j=1;j<n;j++){let h=(X(j-1)+X(j))/2;d+=' C'+h+' '+Y(order[j-1])+' '+h+' '+Y(order[j])+' '+X(j)+' '+Y(order[j])}
+  svg+='<path fill="none" stroke="'+stroke+'" stroke-opacity="'+op+'" stroke-width="'+w+'" d="'+d+'"><title>'+pathText(order)+'</title></path>'
+ }
+ if(valid.length<r.orders.length)for(let o of r.orders)draw(o,'#9abac7',Math.min(.23,1/Math.sqrt(r.orders.length))*.48,1.15);
+ for(let o of valid)draw(o,c,valid.length===1?1:Math.min(.8,1.1/Math.sqrt(valid.length)),valid.length===1?3.6:1.65);
+ if(show)draw(r.truth,'#fffdf2',1,2.6);
+ for(let j=0;j<n;j++)for(let p of ports){
+  let selected=valid.some(a=>a[j]===p),hint=show&&r.truth[j]===p;
+  svg+='<circle cx="'+X(j)+'" cy="'+Y(p)+'" r="'+(hint||selected?5:2.7)+'" stroke="'+(hint?'white':selected?c:'#53717b')+'" stroke-width="2" fill="'+(hint?'white':selected&&valid.length===1?c:'#14313c')+'"/>'
+ }
+ return svg+'</svg>'
+}
+function meter(k,r,b,scale){
+ let a=k?1000:1000,limit=(k?.015:.003)*scale,range=1.55*(k?.015:.003);
+ let unit=k?' mrad':' mm',p=x=>Math.min(100,x/range*100);
+ return '<div class="bar"><span>'+t(k?'姿态':'位置',k?'Angle':'Position')+'</span><strong>'+f(r*a,3)+' / '+f(b*a,3)+' / '+f(limit*a,2)+unit+'</strong></div><div class="track"><i style="width:'+p(b)+'%;background:'+(b>limit?'#f3c8a4':'#a6dcd1')+'"></i><b style="width:'+p(r)+'%"></b><em style="left:'+p(limit)+'%"></em></div>'
+}
+function card(r,s,i){
+ let ok=!!s.orders,hue=i?amber:green,scale=+$('scale').value/100,can=ok&&s.cover[0]<=.003*scale&&s.cover[1]<=.015*scale;
+ let mode=!ok?t('拒绝执行','Declined'):s.moves?t('测量 '+s.moves+' 次后执行',s.moves+' brake reading'+(s.moves>1?'s':'')+' then act'):t('直接执行','Act directly');
+ let lead='<div class="card"><div class="plot"><div class="title"><strong>'+t(i?'远目标':'近目标',i?'Far goal':'Near goal')+'　'+f(s.initial[0]*1000,1)+' mm</strong><span>'+s.n+t(' 个承重读数',' loaded samples')+'</span></div><div class="big"><b>'+r.orders.length+' → '+(ok?s.orders.length:'?')+'</b>　'+t('种顺序','orders')+' · '+mode+'</div>'+diagram(r,s,i);
+ let legend=show?t('白线为仿真真值　','Truth in white　')+pathText(r.truth):t('从左到右是装配顺序，每行对应一个电机端口。','Left to right in assembly order. Each row is one motor.');
+ let state=!ok?t('没有可核验的指令','No verified proposal'):can?t('误差上界在容差内','Within both budgets'):t('上界超出所选容差','Bound exceeds selection');
+ let body=ok?meter(0,s.actual[0],s.cover[0],scale)+meter(1,s.actual[1],s.cover[1],scale):'<p>'+t('信息不足，保留拒绝记录。灰色连线仅展示真实工作轴的候选排列。','Insufficient evidence. Gray paths show possible permutations of the actual working drives.')+'</p><br><code>'+s.why+'</code><br><br>';
+ return lead+'<div class="legend">'+legend+'</div></div><div class="metrics">'+body+'<div class="row"><strong class="status '+(can?'':'bad')+'">'+state+'</strong><code>'+(s.progress!=null?t('首步缩短 ','Progress ')+f(100*s.progress,1)+'%':t('额外辨序动作 0','0 extra order moves'))+'</code></div></div></div>'
+}
+function cards(){
+ let r=data[idx];$('cards').innerHTML=r.tasks.map((s,k)=>card(r,s,k)).join('');
+ $('out').textContent=$('scale').value+'%';$('trial').value=idx;
+ document.querySelectorAll('#cells button').forEach(el=>el.classList.toggle('sel',+el.dataset.id===idx));
+}
+function choose(i){idx=i;g=i>=84?2:i>=72?1:0;render()}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en';$('lang').textContent=t('English','中文');
+ $('title').textContent=t('换一个目标，还需要多学一步吗？','Same readings. A different stopping point.');
+ $('lead').textContent=t('同一台陌生机器人，从完全相同的观测出发。近目标可以保留多种顺序，远目标可能需要在搬运中继续测量。','The same unfamiliar body starts with identical measurements. A nearby goal can tolerate many orders. A farther one may require another measurement.');
+ $('group').innerHTML=[t('已知误差界 · 72 台','Known cap · 72'),t('宽松误差界 · 12 台','Loose cap · 12'),t('接货校准 · 48 台','Calibrated · 48')].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');$('group').value=g;
+ let rows=data.slice(sizes[g],sizes[g+1]);$('trial').innerHTML=rows.map((r,i)=>'<option value="'+(sizes[g]+i)+'">#'+r.id+'</option>').join('');
+ $('truth').textContent=show?t('隐藏真值','Hide truth'):t('查看真值','Reveal truth');$('truth').className=show?'on':'';
+ $('label').textContent=t('彩线为保留的候选顺序','Color marks retained orders');
+ $('tol').textContent=t('调整验收容差','Change tolerance');$('reset').textContent=t('复位','Reset');
+ $('desc').textContent=t('数值依次为实际误差、误差上界、所选容差。拖动只重新判断现有指令，原始实验以 3 毫米和 15 毫弧度验收。','Values show actual error, upper bound and selected tolerance. This only reassesses the recorded command. Original limits are 3 mm and 15 mrad.');
+ $('count').textContent=t('每列一台机器，上近下远','One body per column · near above far');
+ $('colors').innerHTML=['plain','read','decline'].map((c,i)=>'<i class="k '+c+'"></i>'+[t('直接执行','Direct'),t('测量后执行','Measured'),t('拒绝','Declined')][i]).join('');
+ $('cells').innerHTML=rows.map((r,i)=>'<button aria-label="'+r.id+'" data-id="'+(i+sizes[g])+'" title="'+r.id+'">'+r.tasks.map(s=>'<i class="'+(!s.orders?'decline':s.moves?'read':'plain')+'"></i>').join('')+'</button>').join('');
+ document.querySelectorAll('#cells button').forEach(b=>b.onclick=()=>{idx=+b.dataset.id;cards()});
+ $('detail').textContent=[t('144 个目标全部送达并通过误差检查。点估计对照也全部送达。71 台在近目标保留多种顺序，在远目标增加一次测量。','All 144 goals passed. Point estimation also delivered all 144. For 71 bodies the near goal retained multiple orders and the far goal took a reading.'),t('真实噪声幅度只有标称上限的一半。24 个目标拒绝了 22 个。点估计对照完成 24 个。','Noise used half the declared cap. The bounded controller declined 22 of 24, while point estimates delivered all 24.'),t('接货时静止 0.5 秒，估计噪声上限。96 个目标通过。依赖各通道独立、均匀、幅度相同且稳定的噪声。','A 0.5 s pickup pause estimated the noise cap. All 96 goals passed under independent uniform errors of common, stable amplitude.')][g];
+ $('foot').innerHTML='<a href="https://github.com/ArtificialZeng/KineTape/'+t('blob/main/docs/warrant.zh-CN.md','tree/main/warrant')+'">'+t('研究说明','Study')+' ↗</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/warrant/THEORY.md">'+t('数学推导','Derivation')+' ↗</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/warrant-1">'+t('测量与核验程序','Data and checker')+' ↗</a><span class="muted">'+t('刚体仿真 · 条件性误差界','Rigid-body simulation · conditional bounds')+'</span>';cards()
+}
+$('group').onchange=()=>choose(sizes[+$('group').value]);$('trial').onchange=()=>choose(+$('trial').value);$('a').onclick=()=>choose(21);$('b').onclick=()=>choose(72);$('scale').oninput=cards;$('reset').onclick=()=>{$('scale').value=100;cards()};$('lang').onclick=()=>{zh=!zh;render()};$('truth').onclick=()=>{show=!show;render()};render()
+</script></body></html>

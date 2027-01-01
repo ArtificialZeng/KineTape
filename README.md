@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Same body, different stopping point
+
+With the same initial readings, 71 of 72 simulated robots could certify a near goal with several joint orders still possible and took one measurement during the move for the far goal. Inspect 132 paired machines, the cost of overconservative error bounds and a case in which extra information is provably needed.
+
+[Change the tolerance](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=en) · [Study](warrant/README.md) · [Proof](warrant/THEORY.md) · [Data and checker](https://github.com/ArtificialZeng/KineTape/releases/tag/warrant-1) · [中文](docs/warrant.zh-CN.md)
+
+[![Joint orders retained for two goals](docs/warrant.png)](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=en)
+
 ## One move reveals the order of an unfamiliar body
 
 Two simulated machines have identical locked readings and disjoint goal commands. One shared first move lets each deliver. In a separate frozen study, the robot recognized 662 sliding, rotating and helical joints across 120 bodies and delivered on all 120. Directly fitting every order to the goal delivered on 108. See the noise failures and two follow-ups.
