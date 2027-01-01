@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KineTape · First move / 第一次动作</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#162c32;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1190px;margin:auto;padding:22px 24px}
+nav,.line,.name,.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{font:600 13px ui-monospace,monospace;letter-spacing:1px}a{color:#006b60;text-decoration:none}nav span{color:#858879}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.7px;line-height:1.2;margin:22px 0 7px}p{margin:4px 0 12px;color:#4e6467}button,select{font:inherit;color:inherit;background:#fffefa;border:1px solid #d0d5ca;border-radius:7px;padding:7px 13px;cursor:pointer}button.active,button:hover{background:#17393e;color:white}button:focus-visible,select:focus-visible{outline:3px solid #eba456}.toggle{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin:15px 0}.toggle button{font-size:14px;font-weight:600}.toggle span{margin-left:auto;color:#54706d;font-size:13px}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{border-radius:15px;overflow:hidden;background:#102f37;color:white;position:relative}.name{padding:16px 20px 0;color:#f3f4e9;position:absolute;width:100%;z-index:1;pointer-events:none}.name strong{font:600 16px ui-monospace,monospace}.name b{font-size:12px;color:#91c9c4;letter-spacing:.9px}.scene{width:100%;display:block;cursor:grab;touch-action:pan-y}.scene:active{cursor:grabbing}.read{padding:12px 18px 15px;border-top:1px solid #315158;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:7px}.read small{color:#a4c3c4;font-size:13px}.read strong{color:#ffcb7e;font:600 18px ui-monospace,monospace}
+#note{margin:13px 0 14px;font-size:15px;min-height:23px}.meter,.ledger{background:#fffeFA;border:1px solid #d9ddd4;border-radius:13px;padding:15px 20px}
+.meter h2,.ledger h2{font-size:18px;margin:0}.bar{display:grid;grid-template-columns:35px auto 188px;gap:16px;align-items:center;margin-top:8px;font-size:13px}.bar code{text-align:right}.rail{height:14px;border-radius:4px;background:repeating-linear-gradient(90deg,#e9ebe5 0,#e9ebe5 calc(10% - 1px),#ced7d1 calc(10% - 1px),#ced7d1 10%)}.rail div{height:100%;border-radius:4px}.legend{padding-top:11px;color:#5c706d;font-size:13px}.ledger{margin-top:15px}.ledger .line{flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(60,1fr);gap:3px;margin:12px 0}#grid button{border:none;aspect-ratio:1;padding:0;border-radius:2px}#grid .picked{outline:2px solid #152c34;outline-offset:1px}.green{background:#128172}.amber{background:#d99533}.red{background:#be574f}.gray{background:#bac5c5}.key{font-size:12px;color:#5c706d}.key i{display:inline-block;width:9px;height:9px;margin:0 6px 0 12px;border-radius:2px}.key i:first-child{margin-left:0}.info{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1fr;gap:10px}label{font-size:12px;color:#587072;display:block}.info b{display:block;font-size:15px}.info div{background:#f5f6f0;padding:10px;border-radius:8px}.mono{font-family:ui-monospace,monospace}#detail{margin:10px 0 0;font-size:13px}footer{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0 0;font-size:13px}#test{font-size:13px}select{max-width:100%}
+@media(max-width:800px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}.read{flex-direction:column;align-items:flex-start}.toggle span{margin-left:0;width:100%}#grid{grid-template-columns:repeat(30,1fr)}}
+@media(max-width:620px){main{padding:14px 12px}.deck{grid-template-columns:1fr}.name{padding:9px 13px}.name strong{font-size:13px}.name b{font-size:11px}.read{flex-direction:row;padding:9px 11px;align-items:center}.read strong{font-size:14px}.read small{font-size:11px}.toggle button{font-size:12px;padding:7px 8px}.bar{grid-template-columns:16px auto 138px;gap:7px}.meter,.ledger{padding:12px}.meter h2{font-size:16px}.bar code{font-size:11px}.ledger .line{display:block}.ledger select{margin-top:7px}.info b{font-size:13px}.info{gap:6px}.info div{padding:6px}#grid{grid-template-columns:repeat(20,1fr)}nav span{display:none}h1{letter-spacing:-.5px}.key i{margin-left:4px}}
+</style></head>
+<body><main>
+<nav><a href="https://github.com/ArtificialZeng/KineTape">KineTape <span> / FIRST CONTACT 16</span></a><button id="lang"></button></nav>
+<h1 id="title"></h1><p id="lede"></p><div class="toggle" id="buttons"></div>
+<div class="deck" id="deck"></div><div id="note"></div>
+<section class="meter"><div class="line"><h2 id="heading"></h2><code>±0.015 rad</code></div><div id="bars"></div><div id="desc" class="legend"></div></section>
+<section class="ledger"><div class="line"><h2 id="trials"></h2><select id="group"></select><select id="trial"></select></div><div id="grid"></div><div id="key" class="key"></div><div id="info" class="info" style="margin-top:12px"></div><p id="detail"></p></section>
+<footer id="foot"></footer></main><script>
+const pair=PAIR_DATA,rows=ROW_DATA,$=s=>document.getElementById(s),pi=Math.PI;
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),phase=1,az=.51,index=75,group=0;
+const t=(a,b)=>zh?a:b,fmt=(n,p=3)=>n.toFixed(p),add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,x)=>a.map(v=>v*x),sub=(a,b)=>add(a,mul(b,-1));
+const axes=[[1,0,0],[0,1,0],[0,0,1]],col=['#54d6c1','#f7aa62','#98a8ff','#a9c4c9'];
+function rot(v,k,a){let u=[...v],b=(k+1)%3,c=(k+2)%3;u[b]=v[b]*Math.cos(a)-v[c]*Math.sin(a);u[c]=v[b]*Math.sin(a)+v[c]*Math.cos(a);return u}
+function scene(i){
+ let twin=pair.twins[i],o=twin.truth.slice(1),q=phase===0?[0,0,0,0]:phase===1?twin.q:pair.twins[phase===2?i:1-i].cmd;
+ const pins=[[0,0,.11],[0,0,-.11],[0,0,0]],P=(x,n=3)=>{for(let j=n-1;j>=0;j--){let k=o[j];x=add(pins[k],rot(sub(x,pins[k]),k,q[k]))}return add(x,mul(pair.slider,q[3]))};
+ let c=$('c'+i).getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,560,310);
+ let bg=c.createRadialGradient(281,155,5,280,172,330);bg.addColorStop(0,'#224c51');bg.addColorStop(1,'#0c252e');c.fillStyle=bg;c.fillRect(0,0,560,310)
+ function project(x){let [a,b,d]=rot(x,2,az);return [230+a*675,169+(b*.40-d*.9165)*675,b*.9165+d*.40]}
+ function line(a,b,color,w=1,dash=[]){c.beginPath();c.moveTo(...a.slice(0,2));c.lineTo(...b.slice(0,2));c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function label(p,s,color,align='center',size=13){c.font='600 '+size+'px ui-monospace,monospace';c.fillStyle=color;c.textAlign=align;c.fillText(s,p[0],p[1])}
+ function rod(a,b,w,color){let da=b[0]-a[0],db=b[1]-a[1],n=Math.hypot(da,db)||1,dx=w*db/(2*n),dy=-w*da/(2*n),g=c.createLinearGradient(a[0]-dx,a[1]-dy,a[0]+dx,a[1]+dy);g.addColorStop(0,'#112c34');g.addColorStop(.32,color);g.addColorStop(.6,color);g.addColorStop(1,'#315058');line(a,b,'#0c2029',w+2);line(a,b,g,w)}
+ for(let k=-8;k<=8;k++){for(let j=0;j<2;j++){let a=[.045*k,-.42,-.16],b=[.045*k,.42,-.16];line(project(rot(a,2,j*pi/2)),project(rot(b,2,j*pi/2)),'#ffffff14',.8)}}
+ let base=[-.158,0,-.143],A=project(add(base,mul(pair.slider,-.052))),B=project(add(base,mul(pair.slider,.052))),prev=project(P(base,0));
+ rod(A,B,15,'#829ea7');line(A,B,'#dbecee',1,[5,4]);line(prev,[prev[0]-19,prev[1]+13],'#a9c4c9');label([prev[0]-24,prev[1]+18],'P3','#c8dddd','right');
+ let pts=o.map((v,j)=>project(P(pins[v],j))),tip=project(P([.14,-.11,.12]));
+ for(let j=0;j<3;j++){let x=pts[j];let bend=[prev[0]-36,prev[1]];if(j===0){rod(prev,bend,11,'#9aadab');rod(bend,[bend[0],x[1]],11,'#9aadab');rod([bend[0],x[1]],x,11,'#9aadab')}else{let z=j===1?35:-43;rod(prev,[prev[0]+z,prev[1]],10,'#b9c9c5');rod([prev[0]+z,prev[1]],[x[0]+z,x[1]],10,'#b9c9c5');rod([x[0]+z,x[1]],x,10,'#b9c9c5')}prev=x}
+ rod(prev,tip,8,'#c1d1cd');
+ for(let j=0;j<3;j++){let k=o[j],p=pts[j],end=d=>project(P(add(pins[k],mul(axes[k],d)),j));line(end(-.112),end(.112),col[k],1.2,[4,4]);rod(end(-.043),end(.043),21,col[k]);rod(end(-.022),end(.022),28,col[k]);let edge=end(-.098),lab=[edge[0]-21,edge[1]+4];if(!k){label(lab,'X0',col[k],'right',14);line([edge[0]-15,edge[1]],edge,col[k])}else{let x=p[0]+78,y=p[1]+(k===1?22:3);line([p[0]+15,p[1]+6],[x-6,y],col[k]);label([x,y+4],'XYZ'[k]+k,col[k],'left',14)}}
+ function box(goal){let ps=[];for(let j=0;j<8;j++){let u=[.054,.042,.038].map((a,k)=>(j>>k&1?1:-1)*a);ps.push(project(goal?add(pair.goal[0],pair.goal[1].map(a=>a.reduce((z,v,h)=>z+u[h]*v,0))):P(add([.14,-.11,.12],u))))}
+ if(goal){for(let j=0;j<8;j++)for(let k of [1,2,4])if(!(j&k))line(ps[j],ps[j|k],'#ebf5cd99',1,[4,3]);return}
+ let faces=[[0,1,3,2],[4,5,7,6],[0,4,6,2],[1,5,7,3],[0,1,5,4],[2,3,7,6]].map((f,id)=>({f,id,z:f.reduce((a,j)=>a+ps[j][2],0)})).sort((a,b)=>a.z-b.z);
+ for(let {f,id} of faces){c.beginPath();f.forEach((j,k)=>c[k?'lineTo':'moveTo'](ps[j][0],ps[j][1]));c.closePath();c.fillStyle=['#ae7847','#fff1c0','#c9894e','#f7c77b','#e6a65b','#d19c56'][id];c.fill();c.lineWidth=1;c.strokeStyle='#714b30';c.stroke();let a=mul(add(ps[f[0]],ps[f[1]]),.5),b=mul(add(ps[f[2]],ps[f[3]]),.5);line(a,b,'#fff9d783',8)}}
+ box(false);box(true);let p=project(pair.goal[0]);line([p[0]+27,p[1]-24],[470,62],'#d3e7ce');label([476,64],t('目标','GOAL'),'#e0eccf','left',12);
+ label([536,288],t('关节轴示意','AXIS SCHEMATIC'),'#91b4b7','right',11)
+}
+function render(){
+ $('lang').textContent=t('English','中文');document.documentElement.lang=zh?'zh-CN':'en';
+ $('title').textContent=t('第一步，读懂自己的身体','Two bodies. One revealing move.');
+ $('lede').textContent=t('两台机器人接到同一目标。零位的 722 次测量无法区分它们。沿目标迈出同一步，承重力矩就暴露了关节顺序。','The same goal and 722 locked readings leave two orders possible. One shared move toward the goal separates them.');
+ $('buttons').innerHTML=[t('① 零位','① Locked'),t('② 同一步','② First move'),t('③ 各自送达','③ Deliver'),t('④ 交换指令','④ Swap commands')].map((s,i)=>'<button data-step="'+i+'" class="'+(phase===i?'active':'')+'">'+s+'</button>').join('')+'<span>'+t('拖动旋转视角 · 虚线为目标姿态','Drag to orbit · dashed goal pose')+'</span>';
+ $('buttons').querySelectorAll('button').forEach(b=>b.onclick=()=>{phase=+b.dataset.step;render()});
+ $('deck').innerHTML=pair.twins.map((v,i)=>{let err=phase===2?v.hold:pair.twins[1-i].cross;
+ let [lab,value]=[[t('零位读数最大差','Max locked discrepancy'),'4.3 × 10⁻¹⁴'],[t('Y 轴电机读数','Y motor reading'),fmt(v.u[1],4)+' N·m'],[t('实际保持误差','Dynamic hold'),fmt(err[0],2)+' mm / '+fmt(err[1]*180/pi,3)+'°'],[t('交换后的几何误差','Swapped pose'),fmt(err[0],2)+' mm / '+fmt(err[1]*180/pi,2)+'°']][phase];
+ return '<div class="panel"><div class="name"><strong>'+'AB'[i]+'　 P → '+(i?'Y → X':'X → Y')+' → Z</strong><b>'+t('仿真 · 真实轴序','SIM · TRUE ORDER')+'</b></div><canvas class="scene" id="c'+i+'" width="1120" height="620"></canvas><div class="read"><small>'+lab+'</small><strong>'+value+'</strong></div></div>'}).join('');
+ [0,1].forEach(i=>{scene(i);let c=$('c'+i),p;c.onpointerdown=e=>{p=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){az+=(e.clientX-p)/130;p=e.clientX;scene(0);scene(1)}}});
+ $('note').textContent=[t('这里显示的是隐藏结构。两台机器在空载和承重时的零位测量都相同，控制器只能看到同一份读数。','The drawings reveal the hidden structure. Both controllers receive exactly the same locked data, before and after loading.'),t('同一条起步指令，Y 轴力矩相差 0.311 N·m。控制器用这次读数，从 24 种排列中分别选对了两台机器的轴序。','The Y efforts differ by 0.311 N·m. The controller selected the correct order from 24 alternatives in each machine.'),t('两台都通过了 200 毫秒保持测试。图中显示指令位姿，数字是动力学仿真中的最大误差。','Both passed a 200 ms hold. The drawing shows commanded poses. The numbers are peak dynamic errors.'),t('将 A 的指令放到 B，反之亦然。两台都偏离目标约 2 厘米。这里比较理想关节坐标下的几何位置。','Swap the two terminal commands. Both miss by about 2 cm under ideal joint tracking.')][phase];
+ $('heading').textContent=t('要送准，末轴角度必须落在两个不同区间','The last joint needs two disjoint angle ranges');
+ $('bars').innerHTML=pair.intervals.map(([a,b],i)=>'<div class="bar"><b>'+'AB'[i]+'</b><div class="rail"><div style="background:'+['#13867d','#db8134'][i]+';margin-left:'+(a-.25)*500+'%;width:'+(b-a)*500+'%"></div></div><code>'+fmt(Math.floor(a*1e4)/1e4,4)+' – '+fmt(Math.ceil(b*1e4)/1e4,4)+' rad</code></div>').join('');
+ $('desc').textContent=t('姿态容差给出的必要范围，刻度为 0.25 至 0.45 弧度。两段没有交集，任何固定末轴角度至少会错一台。','Necessary ranges at the specified orientation tolerance. Scale 0.25–0.45 rad. No single terminal angle works for both.');
+ setupLedger();
+ $('foot').innerHTML='<a href="https://github.com/ArtificialZeng/KineTape/'+t('blob/main/docs/screw.zh-CN.md','tree/main/screw')+'">'+t('实验说明','Study')+' ↗</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/screw/THEORY.md">'+t('推导与反例','Proofs')+' ↗</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/screw-1">'+t('下载测量记录','Download data')+' ↗</a>'}
+
+const bounds=[0,120,132,172,252,292,372];
+function setupLedger(){
+ $('trials').textContent=t('逐例核对 · 372 次首次接触','Inspect all 372 encounters');
+ $('group').innerHTML=[t('主测','Primary'),t('纯平移','No rotation'),t('原版 · 10× 噪声','Original · 10×'),t('自适应 · 10×','Adaptive · 10×'),t('自适应 · 30×','Adaptive · 30×'),t('限制误启 · 30×','Veto · 30×')].map((a,i)=>'<option value="'+i+'">'+a+'　'+rows.slice(bounds[i],bounds[i+1]).filter(x=>x.strict).length+'/'+(bounds[i+1]-bounds[i])+'</option>').join('');
+ $('group').value=group;$('group').onchange=()=>{group=+$('group').value;index=bounds[group];setupLedger()};
+ let vs=rows.slice(bounds[group],bounds[group+1]);$('trial').innerHTML=vs.map((r,i)=>'<option value="'+(i+bounds[group])+'">#'+r.seed+'</option>').join('');
+ $('trial').onchange=()=>{index=+$('trial').value;select()};
+ let colors=['green','amber','red','gray'];$('key').innerHTML=[t('严格通过','Strict pass'),t('仅送达','Delivery only'),t('执行失败','Failed hold'),t('拒绝','Declined')].map((a,i)=>'<i class="'+colors[i]+'"></i>'+a).join('');
+ $('grid').innerHTML=vs.map((r,i)=>'<button class="'+colors[r.strict?0:r.delivery?1:r.reason==='go'?2:3]+'" data-i="'+(i+bounds[group])+'" aria-label="'+r.seed+'" title="'+r.seed+'"></button>').join('');
+ $('grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{index=+b.dataset.i;select()});select()}
+function select(){
+ let r=rows[index];$('trial').value=index;$('grid').querySelectorAll('button').forEach(b=>b.classList.toggle('picked',+b.dataset.i===index));
+ let s=v=>v?.length?v.map(i=>'·PRH'[i]).join(' '):'—',p=v=>v?v.join('→'):'—',h=v=>v?fmt(v[0],2)+' mm · '+fmt(v[1]*180/pi,2)+'°':'—';
+ $('info').innerHTML=[[t('关节类型 · 实际 / 推断','Type · true / inferred'),s(r.kind)+'<br>'+s(r.types)],[t('承重路径 · 实际 / 推断','Path · true / inferred'),p(r.true_order)+'<br>'+p(r.order)],[t('承重读数 · 首步进度','Load samples · progress'),r.reads+' / 361<br>'+(r.progress==null?'—':fmt(r.progress*100,1)+'%')],[t('保持误差 · 位置和姿态','Hold · position and rotation'),h(r.hold)+'<br>'+(r.strict?t('严格通过','Strict pass'):r.delivery?t('仅送达','Delivery only'):r.reason==='go'?t('执行失败','Failed hold'):t('拒绝','Declined'))]].map(([a,b])=>'<div><label>'+a+'</label><b>'+b+'</b></div>').join('');
+ $('detail').textContent=(r.direct_error?t('穷举目标直接执行的误差为 ','Direct goal fit gave ')+h(r.direct_error)+t('。 ','. '):r.parked!=null?t('闲置关节最大偏移 ','Maximum idle excursion ')+fmt(r.parked,5)+' · ':'')+t('P 滑动，R 转动，H 螺旋。相邻滑动轴可互换。仿真中底座轨迹已知，载荷刚性连接。','P slides, R turns, H screws. Adjacent slides commute. Simulation with prescribed base and rigid load.')}
+$('lang').onclick=()=>{zh=!zh;render()};render();
+</script></body></html>
