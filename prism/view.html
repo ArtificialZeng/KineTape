@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Prism · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+
+.board{grid-template-columns:52% 1fr}.dark{background:radial-gradient(ellipse at 60% 40%,#173d4c,#101e32 75%)}#tree{margin:9px 0}.dark .legend{color:#cfdfec}.status{font-size:14px}.light{display:flex;flex-direction:column;justify-content:space-between}.light .line{gap:4px}#tag{padding:6px 11px;font-size:13px}.line h2{font-size:18px}#chart{margin:10px 0}#cases{margin-top:20px}#jumps{display:flex;flex-wrap:wrap;gap:7px}.row{padding:9px 12px;font-size:14px}select{font:inherit;max-width:100%;background:#fff;border:1px solid #b5caca;border-radius:7px;padding:8px;color:inherit}#note{min-height:0;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf;text-align:right}table{width:100%;font-size:14px;border-collapse:collapse}#context{margin:8px 0 16px}#status{font-weight:bold}#group{flex:1}#port{font-size:14px;margin-top:9px}#stats{margin-top:20px}button[aria-pressed=true]{background:#dfeee4}.rail{overflow:auto}#stats p{line-height:1.3}#stat{white-space:nowrap}.fine{color:#c4d7e3;font-size:13px}#legend{gap:8px}#legend span{white-space:nowrap}#caption{min-height:40px;line-height:1.45;font-size:14px;margin-top:10px}#tag.warn{background:#f5e7df;color:#9d3b2c}
+@media(max-width:850px){.board{grid-template-columns:1fr}#group{flex:none;max-width:100%}#tree{max-height:340px}.light .line{gap:8px}}@media(max-width:480px){.panel{padding:12px}main{padding:13px}.legend{font-size:12px}#stats{gap:8px}.line h2{font-size:16px}.row{font-size:13px}header strong{font-size:10px}#tag{font-size:12px}#stat{white-space:normal}#caption{font-size:13px}}
+
+.board{grid-template-columns:49% 1fr}#dial{margin:2px auto 0;max-height:320px}.dark{background:radial-gradient(ellipse at 30% 54%,#163f4c 10%,#0c2034 72%)}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}#metrics div{padding:8px 12px;border-radius:10px;background:#edf5f3}#metrics div:last-child{background:#fff3ec}#metrics small{display:block;font-weight:bold}#keys{gap:13px}#note{line-height:1.45;min-height:38px;margin-top:4px}#stats{margin-top:14px}.bar{margin:12px 0}.bar button{min-width:78px}#stamp{font-size:14px;font-weight:650;min-width:75px;text-align:right}#cursor{width:50%}select{font-size:15px}#chart{margin:2px auto}#chart:focus,#dial:focus{outline:2px solid #0e9c86}#stage{font-size:13px;color:#c3dce6}#cases{padding:4px 0}#details{display:flex;gap:13px;flex-wrap:wrap;align-items:center}#details strong{font-size:14px;color:#0d6372}#details a{font-size:14px}#group{max-width:330px}th,td{white-space:nowrap}#stats big{display:inline-block}h2#titleL{font-size:17px}
+@media(max-width:850px){.board{grid-template-columns:1fr}.dark{padding:12px}.dark .line{gap:6px}#stats big{display:block}.bar label{display:none}#stamp{min-width:48px}#metrics big{font-size:21px}#stats{margin-top:9px}#stats big{margin:0;font-size:21px}#metrics small{font-size:11px}#tag{font-size:11px}#titleL{font-size:15px}#note{font-size:12px}.bar{flex-wrap:wrap}#group{max-width:100%}}
+#vs{font:inherit;font-size:14px;border:1px solid #99b2b0;border-radius:7px;padding:5px 8px;background:white}#note{display:block;min-height:0}#jumps{display:flex;gap:6px;flex-wrap:wrap}#jumps button{font-size:13px;padding:5px 9px}#legend{color:#d5e3e9}#chart{margin-top:10px}#caption{font-size:14px}#params{width:100%}#tag{font-size:13px}#details{margin:10px 0}#stats p{display:inline-block}#metrics big{font-size:23px}svg{font-family:inherit}#legend{gap:15px;margin-top:3px}#note{color:#d2dfe6;margin:7px 0 0}#tag{padding:5px 11px}#stats p{display:block}#titleL{font-size:16px}.bar #time{max-width:260px}#chart{margin-top:2px}.dark button{font-size:13px}#caption{min-height:58px}#note{min-height:39px}#chart{max-height:248px}#legend span{font-size:13px}#metrics .coral{color:#a34429}#vs{font-weight:650}#legend{gap:12px}#dial{max-height:337px}@media(max-width:440px){#titleL{font-size:14px}.dark button{font-size:11px}.bar button{min-width:49px}#metrics big{font-size:18px}#caption{font-size:13px}#tag{font-size:11px}} #dial{max-height:326px}#chart{max-height:230px}#caption{min-height:56px}#legend{gap:20px}#metrics span{font-size:13px}#jumps{padding-top:5px}#vs{max-width:100%}#note{min-height:35px}#tag{white-space:nowrap}td:first-child{text-align:left}#stage{font-size:13px} @media(max-width:430px){#tag{font-size:12px}#metrics{gap:5px}#metrics div{padding:6px}#metrics span{font-size:11px}#intro{font-size:14px}} #grid{grid-template-columns:repeat(auto-fill,minmax(87px,1fr))}#stage{color:#bbd1dc}#metrics{display:grid;grid-template-columns:repeat(3,1fr)}#metrics div{padding:8px}#cursor{accent-color:#008474}#dial{margin:10px 0}#caption{font-size:14px} .rail{overflow:auto} #legend{color:#f0f7ff}#vs{font-size:14px}#jumps button{font-size:13px}#note{min-height:40px}@media(max-width:850px){.board{grid-template-columns:1fr} #metrics div{padding:4px} #metrics span{font-size:11px}#stage{font-size:11px}#chart{max-height:none}} #metrics div{display:flex;flex-direction:column;gap:3px;align-items:center}#metrics div:nth-child(2){background:#e1f3ed}#metrics div:last-child{background:#fff1df}#metrics span{color:#455968}#details{display:block}#grid{grid-template-columns:repeat(auto-fill,minmax(85px,1fr))}#legend{justify-content:center}#caption{min-height:67px}#note{min-height:43px}#dial{max-height:345px}#stats p{line-height:1.45}#stage{font-weight:600}#tag{font-size:13px} .light #vs {font-size:14px} .bar{flex-wrap:nowrap}#intro{max-width:1100px}#metrics big{font-size:23px}#params{font-size:13px}#metrics .coral{color:#b44b1d}@media(max-width:460px){#metrics big{font-size:17px}#metrics span{font-size:11px}#metrics{gap:6px}.bar{padding:9px}#intro{font-size:13px}#tag{font-size:11px}} #legend{justify-content:space-between}#caption{min-height:50px}#note{margin-top:10px}#stage{font-size:14px}#tag{font-weight:650}#stats big{white-space:nowrap}#checks{margin:22px 0 5px}#tests{max-width:910px;margin:auto}#tests:empty{display:none}#stats{margin-bottom:22px}#vs{font-weight:680} #chart{margin:10px auto} .dark{background:linear-gradient(125deg,#0e273f,#113e47)} .dark #dial{margin:5px 0 9px} #caption{margin:9px 0 0}</style><main>
+<header><a id="home" href="../index.html">KINETAPE <strong>PRISM　/　V1</strong></a><button id="language"></button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="board">
+<section class="panel dark"><div class="line"><h2 id="titleL"></h2><span id="stage"></span></div>
+<svg id="dial" role="img" viewBox="0 0 530 313"></svg>
+<div id="legend" class="legend"></div><small id="note"></small>
+</section>
+<section class="panel light"><div class="line"><select id="vs" aria-label="Comparison"></select><span id="tag"></span></div>
+<svg id="chart" role="img" viewBox="0 0 520 230"></svg>
+<div id="metrics"></div><p id="caption"></p></section></div>
+<div class="bar"><button id="play"></button><label for="cursor" id="time"></label><input id="cursor" aria-label="Time" type="range" min="0" step="0.1"><output id="stamp"></output></div>
+<div id="stats"></div>
+<section id="cases"><div class="line"><h2 id="picker"></h2><select id="group" aria-label="Group"></select><div><button id="prev" aria-label="Previous">←</button> <select id="case" aria-label="Seed"></select> <button id="next" aria-label="Next">→</button></div></div>
+<div id="jumps"></div><div id="details"></div><p id="context"></p>
+<div class="rail"><table id="params"></table></div>
+<h2 id="checks"></h2><svg viewBox="0 0 680 214" id="tests" role="img"></svg><p id="audit"></p><details open><summary id="how"></summary><p id="limit"></p><p id="links"></p></details></section></main>
+<script>
+const R=/*DATA*/,T=/*TAPES*/, $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s
+const teal='#008578',coral='#ca502d',sun='#ffcb77',mint='#69efcd',silver='#c0d9e1',ink='#12273c',degree=x=>(x*180/Math.PI).toFixed(1)+'°'
+const tr=(a,b)=>zh?a:b,format=(x,n=3)=>Number(x).toFixed(n),pct=(x,n=3)=>format(x*100,n)+'%',point=x=>x.map(t=>format(t)).join(', ')
+const line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const label=(x,y,s,c='#536777',size=14,a='middle',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,r,c,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`
+
+
+
+
+let zh=new URLSearchParams(location.search).get("lang")!=="en", mode="main",i=0,timer=null
+const colors=['#058a7c','#2761af','#b86510','#b63865'], inks=['#6be0c8','#9fcbff','#ffd088','#ffabca']
+const options=a=>a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')
+const name=r=>r.layout==='tree'?tr('独立树','Tree'):tr((r.layout==='near'?'同端':'对端')+' · '+(r.kind==='light'?'轻':'重'),(r.layout==='near'?'Same':'Far')+' · '+r.kind)
+const pass=s=>s.success?tr('通过','Pass'):({corridor:'越界',guard:'转向偏移',terminal:'终点误差',turn:'转角误差',placement:'放置误差',metric:'拟合失败',range:'行程不足',diagonal:'辨识失败'}[s.reason]&&zh?({corridor:'越界',guard:'转向偏移',terminal:'终点误差',turn:'转角误差',placement:'放置误差',metric:'拟合失败',range:'行程不足',diagonal:'辨识失败'}[s.reason]):s.reason)
+const mm=n=>n==null?'—':format(1000*n,3)
+const draw=()=>{
+ const g=R[i],total=+$("cursor").max,t=+$("cursor").value
+ put("stamp",t.toFixed(1)+' s')
+ let d=label(12,27,tr("机构 · 载荷","Body · load"),silver,14,"start")+label(206,27,tr("不开启时的误差界","No-tag bound"),silver,14)+label(390,27,tr("辅助回传","Tag reply"),silver,14)+label(515,27,"bit",silver,14,"end")
+ let chart='',X=t=>48+t/total*454, Y=y=>198-158*Math.log1p(y*3)/Math.log1p(42*3)
+ const ticks=[0,1,5,20]
+ for(const y of ticks)chart+=line(48,Y(y),503,Y(y),y===1?'#be6337':'#d1dfe1',1,y===1?'5 4':'')+label(37,Y(y)+4,y,y===1?'#af5017':undefined,14,'end')
+ chart+=label(4,15,tr('距目标 / mm','Miss / mm'),ink,14,'start',700)+label(502,15,tr('从接货起 / 秒','Seconds since pickup'),ink,14,'end',600)
+ for(let k=0;k<=4;k++)chart+=label(X(total*k/4),219,(total*k/4).toFixed(1))
+ g.forEach((r,j)=>{
+  const s=r[mode],y=g.length===1?153:68+68*j,col=inks[j],bit=s.bits
+  d+=line(10,y-26,518,y-26,'#507182',.7)+dot(20,y,6,col)+label(34,y+6,name(r),col,17,'start',680)
+  d+=label(206,y+6,s.risk==null?'—':mm(s.risk)+' mm',s.risk>.0005?sun:mint,17,'middle',650)
+  if(bit){
+   const code=(s.code??0).toString(2).padStart(bit,'0'),ready=t>=(s.commit-r.event_ref)/400
+   for(let k=0;k<bit;k++){
+    const x=390+(k-(bit-1)/2)*35,lit=code[k]==='1'&&ready
+    d+=`<rect x="${x-14}" y="${y-18}" width="28" height="36" rx="6" fill="${lit?col:'#1d4252'}" stroke="${col}"/>`+label(x,y+6,ready?code[k]:'·',lit?ink:col,20,'middle',700)
+   }
+  }else d+=label(390,y+6,bit===0?tr('跳过','Skip'):tr('中止','Refused'),bit===0?mint:sun,17)
+  d+=label(510,y+7,bit??'—','white',22,'end',700)
+  const v=T[i][j][mode]
+  if(!v)return
+  let pts='',end=Math.min(v.length-1,Math.round(t*10))
+  const duration=s.seconds-(r.event_ref+1)/400
+  for(let l=0;l<=end;l++)pts+=X(Math.min(duration,l/10)).toFixed(1)+','+Y(v[l]/1000).toFixed(1)+' '
+  chart+=`<polyline points="${pts}" fill="none" stroke="${colors[j]}" stroke-width="1.75" opacity=".9" stroke-linejoin="round"/>`+dot(X(Math.min(duration,end/10)),Y(v[end]/1000),4.6,colors[j],"white",1)
+ })
+ if(!T[i].some(r=>r[mode]))chart=label(260,120,tr("本组在动作前中止","All attempts stopped before delivery"),coral,18)
+ else if(t<total)chart+=line(X(t),35,X(t),198,ink,.8,'2 3')
+ put('dial',d)
+ put('chart',chart)
+}
+function stop(){clearInterval(timer);timer=null;put("play",tr("回放","Play"))}
+const groupName=g=>g.length===4?tr("四机组","Quartet"):tr("树形","Tree")
+const list=()=>R.map((_,j)=>j).filter(j=>!$('group').value||String(R[j].length)+'-'+R[j][0].noise===$('group').value)
+function grid(){
+ put("case",options(list().map(j=>[j,R[j][0].seed+' · '+groupName(R[j])])))
+ put("details",'<div id="grid">'+list().map(j=>`<button class="seed ${R[j].every(r=>r[mode].success)?'':R[j].every(r=>r[mode].bits==null)?'skip':'loss'}" data-j="${j}">${R[j][0].seed} ${R[j].length===1?'T':''}</button>`).join('')+'</div>')
+}
+function select(j,write=true){
+ i=j
+ if(!list().includes(i))$('group').value=''
+ grid()
+ $('case').value=j
+ document.querySelectorAll('.seed').forEach(b=>b.classList.toggle('sel',+b.dataset.j===i))
+ const g=R[i],r=g[0],m=g.map(v=>v[mode])
+ if(write)history.replaceState(null,'',location.pathname+'?lang='+(zh?'zh':'en')+'#'+r.seed)
+ put('titleL','#'+r.seed+'　'+groupName(g))
+ put('stage',r.noise===1?tr('常规噪声','Regular noise'):tr('强噪声','Stress noise'))
+ put('vs',options([['main',tr('搬运 20 毫米','Move 20 mm')],['short',tr('搬运 2 毫米','Move 2 mm')]]))
+ $('vs').value=mode
+ $('time').textContent=tr('接货后','Elapsed')
+ const el=$('cursor')
+ el.step='any';el.max=Math.max(1,...g.map(v=>(v[mode].seconds||0)-(v.event_ref+1)/400))
+ el.value=el.max
+ stop();draw()
+ const failed=m.some(s=>!s.success),active=m.filter(s=>s.queries)
+ const finals=m.filter(s=>s.final!=null).map(s=>s.final)
+ put('tag',tr('全程通过 ','Full passes ')+m.filter(s=>s.success).length+' / '+g.length)
+ $('tag').className=failed?'warn':''
+ put('legend',g.map((v,k)=>`<span style="color:${inks[k]}">● ${name(v)}</span>`).join(''))
+ put('note',tr('根据任务分配 0.5 毫米误差预算。每台机器仅可开启一次辅助传感器，回传一个整数。','Allow 0.5 mm for uncertainty in scale. Each machine may request one integer from an auxiliary sensor.'))
+ put('metrics',[[tr('开启台数','Tags used'),active.length+' / '+g.length],[tr('总回传量','Total reply'),active.reduce((n,s)=>n+s.bits,0)+' bit'],[tr('最差终点','Worst end'),finals.length?mm(Math.max(...finals))+' mm':'—']].map(([a,b])=>`<div><span>${a}</span><big>${b}</big></div>`).join(''))
+ put('caption',tr('虚线为 1 毫米终点门槛。曲线用对数刻度，数值为全程统计。通过还要求转角、途中范围和转向时的漂移都达标。','Dashed line at 1 mm. Log scale. Totals cover the full run. Passes also require correct angles, corridor and pivot stability.'))
+ put('context',tr('每台机器沿用同一段接货记录，分别执行两个目标。橙色组至少一台失败，灰色组全部中止。误差为最终 250 毫秒内最大值。','Two task continuations share a single pickup. Orange groups have a failure, gray groups all refused. End errors are maxima over the last 250 ms.'))
+ const cells=(a,tag='td')=>'<tr>'+a.map(v=>`<${tag}>${v}</${tag}>`).join('')+'</tr>'
+ put('params',cells(tr(['机器','目标','真实载荷比','估计载荷比','开销 bit','终点 mm','耗时 s','结果'],['Body','Goal','True fraction','Estimate','Bits','End mm','Time s','Result']),'th')+g.flatMap(v=>['main','short'].map(t=>{
+ const s=v[t],h=s.shots?.at(-1)?.h??s.h
+ return cells([name(v),(t==='main'?20:2)+' mm',pct(v.theta,2),h==null?'—':pct(1/(1+h),2),s.bits??'—',mm(s.final),s.seconds?.toFixed(1)??'—',`<strong class="${s.success?'teal':'coral'}">${pass(s)}</strong>`])
+ })).join(''))
+ audit(g)
+}
+function audit(g){
+ const v=g.filter(x=>x.active?.errors&&x.passive?.errors)
+ put("checks",tr('换一个安装位置，读数还能用吗？','What if the sensor is on a different link?'))
+ put("audit",v.length?tr('20 毫米任务的独立诊断。每个点代表一个安装位置。绿点是专门设计的动作，橙点是同样时长的小幅运动。两者都用动作前的身体模型，统计解码单独造成的距离误差。','20 mm diagnostic, one dot per mounting link. Teal shows the designed motion and orange the equally long quiet survey. Both use the pre-motion fit. Only the displacement error due to decoding is scored here.'):tr('本组没有开启辅助测量。','No tag measurements in this group.'))
+ let z=''
+ if(v.length){
+ const max=Math.max(2,...v.flatMap(r=>[...r.active.errors,...r.passive.errors]).map(x=>1000*x))
+ const X=x=>134+508*x/max
+ z=line(X(1),19,X(1),205,ink,.8,'3 4')+label(X(1),14,'1 mm',ink)+label(646,14,format(max,1)+' mm',ink,'end')
+ v.forEach((r,j)=>{
+ const y=46+j*44
+ z+=label(10,y+4,name(r),ink,15,'start',600)
+ for(const [k,c,dy] of [['active',teal,-7],['passive',coral,7]]){
+ z+=line(134,y+dy,642,y+dy,'#c7d7d7')
+ for(const t of r[k].errors)z+=dot(X(t*1000),y+dy,4.7,c,'white',.8)
+ }
+ })
+ }
+ put('tests',z)
+}
+function paint(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='../index.html?lang='+(zh?'zh':'en')
+ put('language',tr('English','中文'))
+ put('title',tr('搬得近一点，还需要测量吗？','How many bits does a shorter trip save?'))
+ put('intro',tr('同一台仿真机器人，两种搬运距离。切换目标，观察控制器决定哪些机器需要补测，以及该让传感器回传几位。','Same simulated body, two targets. Switch the distance to see when the controller skips its extra sensor and how many bits it requests.'))
+ put('picker',tr('按组查看','Choose a draw'))
+ put('group',options([['',tr('全部 104 组','All 104 groups')],['4-1',tr('常规四机组','Regular quartets')],['4-10',tr('强噪声四机组','Stress quartets')],['1-1',tr('常规树形','Regular trees')],['1-10',tr('强噪声树形','Stress trees')]]))
+ put('stats',[
+ ['64 / 64',tr('同端接货，目标 2 毫米。常规噪声下全部跳过补测且全程通过。','Same end at 2 mm. Every regular run skipped the tag and passed.')],
+ ['28 / 32',tr('目标 20 毫米，常规噪声下四台全部通过的组数。强噪声为 14/20。','Regular quartets completing 20 mm with all four machines. Stress reached 14/20.')],
+ ['128 vs 84',tr('常规噪声下 128 台中，所有可用安装位置的解码误差均在 1 毫米内的台数。主动动作与小幅动作对比。','Of 128 regular machines, how many decoded within 1 mm at every site? Designed motion vs quiet survey.')]
+ ].map(([n,t])=>`<div><big>${n}</big><p>${t}</p></div>`).join(''))
+ put('jumps',[[2241000,tr('第一组','First draw')],[2241011,tr('越界','Corridor failure')],[2243010,tr('拒绝执行','Refusal')],[2243017,tr('终点超差','End failure')],[2241500,tr('独立树','Single tree')]].map(([h,t])=>`<button data-id="${h}">${t}</button>`).join(''))
+ put('how',tr('传感器成本与边界','Sensor costs and scope'))
+ put('limit',tr('位数只统计辅助传感器的返回码。该装置必须在另一节连杆上，单次采集 2,798 帧双轴加速度，需 7 秒动作，还要接收完整滤波权重和阈值。初始加速度、朝向和编码器仍然可用。这里的误差界只讨论尺度不确定性。仅限平面滑轨树仿真。每秒显示 10 帧，评分用每秒 400 帧。','Bit counts cover the return code only. The device must sit on a different link. A query takes 7 s, 2,798 two-axis samples and a full downlink of weights and thresholds. Initial acceleration, heading and encoders are separate. The bound concerns scale alone. Simulated planar slide trees only. Display at 10 Hz, scoring at 400 Hz.'))
+ put('links',`<a href="https://github.com/ArtificialZeng/KineTape/blob/main/${zh?'docs/prism.zh-CN.md':'prism/README.md'}">${tr('研究说明','Study')}</a>　·　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/prism-1">${tr('全部记录','Records')}</a>`)
+}
+$('language').onclick=()=>{zh=!zh;paint();select(i)}
+$('case').onchange=e=>select(+e.target.value)
+$('vs').onchange=e=>{mode=e.target.value;select(i)}
+$('group').onchange=()=>{grid();select(list()[0])}
+$('details').onclick=e=>{if(e.target.dataset.j)select(+e.target.dataset.j)}
+$('jumps').onclick=e=>{if(e.target.dataset.id)select(R.findIndex(g=>g[0].seed===+e.target.dataset.id))}
+function shift(d){const a=list();select(a[(a.indexOf(i)+d+a.length)%a.length])}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1)
+$('cursor').oninput=()=>{stop();draw()}
+$('play').onclick=()=>{
+ const el=$('cursor')
+
+ if(timer)return stop()
+ if(el.value===el.max)el.value=0
+ put('play',tr('暂停','Pause'))
+ timer=setInterval(()=>{el.value=+el.value+.25;draw();if(+el.value>=+el.max)stop()},40)
+}
+paint()
+select(Math.max(0,R.findIndex(g=>g[0].seed===+location.hash.slice(1))),false)
+</script></html>
