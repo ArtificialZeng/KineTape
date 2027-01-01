@@ -1,0 +1,269 @@
+{
+  "paired": {
+    "draws": 48,
+    "bodies": 96,
+    "decisions": {
+      "go": 48
+    },
+    "exact_event_on_go": 48,
+    "exact_event_last_prefix": 48,
+    "stop_seconds": {
+      "9": 16,
+      "8": 23,
+      "7": 8,
+      "10": 1
+    },
+    "max_b_error": 0.0009497016442260065,
+    "placed": 48,
+    "pair_gap": {
+      "command": {
+        "unequal": 0,
+        "below": 48,
+        "maximum": 1.299127472265127e-12
+      },
+      "observed": {
+        "unequal": 0,
+        "below": 48,
+        "maximum": 3.296918293926865e-12
+      },
+      "true": {
+        "unequal": 0,
+        "below": 48,
+        "maximum": 3.296918293926865e-12
+      }
+    },
+    "lift": {
+      "complete": 47,
+      "terminal": 48,
+      "within_guard": 47,
+      "median_peak": 0.0033190012568317462,
+      "max_peak": 0.013094255565665631,
+      "reads_first_member": 57,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "blend": {
+      "complete": 0,
+      "terminal": 48,
+      "within_guard": 0,
+      "median_peak": 0.027517974487111612,
+      "max_peak": 0.08041464799450697,
+      "reads_first_member": 110,
+      "lift_only": 47,
+      "other_only": 0
+    },
+    "servo": {
+      "complete": 46,
+      "terminal": 48,
+      "within_guard": 46,
+      "median_peak": 0.0036792263325748516,
+      "max_peak": 0.012564912571333992,
+      "reads_first_member": 200100,
+      "lift_only": 1,
+      "other_only": 0
+    },
+    "lag": {
+      "complete": 35,
+      "terminal": 48,
+      "within_guard": 35,
+      "median_peak": 0.005747466946822709,
+      "max_peak": 0.020689492424931937,
+      "reads_first_member": 56,
+      "lift_only": 12,
+      "other_only": 0
+    }
+  },
+  "trees": {
+    "draws": 48,
+    "bodies": 48,
+    "decisions": {
+      "go": 44,
+      "range": 4
+    },
+    "exact_event_on_go": 44,
+    "exact_event_last_prefix": 48,
+    "stop_seconds": {
+      "8": 17,
+      "9": 17,
+      "10": 4,
+      "7": 6
+    },
+    "max_b_error": 0.002312305817344763,
+    "placed": 44,
+    "lift": {
+      "complete": 43,
+      "terminal": 43,
+      "within_guard": 44,
+      "median_peak": 0.002202527769124633,
+      "max_peak": 0.005115317736837171,
+      "reads_first_member": 107,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "blend": {
+      "complete": 2,
+      "terminal": 43,
+      "within_guard": 3,
+      "median_peak": 0.025369610788294774,
+      "max_peak": 0.09530386332236514,
+      "reads_first_member": 153,
+      "lift_only": 41,
+      "other_only": 0
+    },
+    "servo": {
+      "complete": 43,
+      "terminal": 43,
+      "within_guard": 44,
+      "median_peak": 0.0025841877544690224,
+      "max_peak": 0.007026007371052073,
+      "reads_first_member": 316100,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "lag": {
+      "complete": 43,
+      "terminal": 43,
+      "within_guard": 44,
+      "median_peak": 0.003584622778797596,
+      "max_peak": 0.009934306627114161,
+      "reads_first_member": 112,
+      "lift_only": 0,
+      "other_only": 0
+    }
+  },
+  "paired_10x": {
+    "draws": 32,
+    "bodies": 64,
+    "decisions": {
+      "go": 24,
+      "impulse": 4,
+      "precision": 4
+    },
+    "exact_event_on_go": 24,
+    "exact_event_last_prefix": 29,
+    "stop_seconds": {
+      "9": 9,
+      "8": 5,
+      "10": 9,
+      "12": 1
+    },
+    "max_b_error": 0.005022126000481196,
+    "placed": 24,
+    "pair_gap": {
+      "command": {
+        "unequal": 0,
+        "below": 32,
+        "maximum": 8.779921234491894e-13
+      },
+      "observed": {
+        "unequal": 0,
+        "below": 32,
+        "maximum": 2.1436186159462522e-12
+      },
+      "true": {
+        "unequal": 0,
+        "below": 32,
+        "maximum": 2.1436186159462522e-12
+      }
+    },
+    "lift": {
+      "complete": 23,
+      "terminal": 24,
+      "within_guard": 23,
+      "median_peak": 0.004282876800470678,
+      "max_peak": 0.010452374694092508,
+      "reads_first_member": 32,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "blend": {
+      "complete": 0,
+      "terminal": 24,
+      "within_guard": 0,
+      "median_peak": 0.036867342216873586,
+      "max_peak": 0.0756903255078535,
+      "reads_first_member": 60,
+      "lift_only": 23,
+      "other_only": 0
+    },
+    "servo": {
+      "complete": 23,
+      "terminal": 24,
+      "within_guard": 23,
+      "median_peak": 0.004576018580460826,
+      "max_peak": 0.012813204753957582,
+      "reads_first_member": 104400,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "lag": {
+      "complete": 21,
+      "terminal": 24,
+      "within_guard": 21,
+      "median_peak": 0.0065248764412578035,
+      "max_peak": 0.020069084726360844,
+      "reads_first_member": 27,
+      "lift_only": 2,
+      "other_only": 0
+    }
+  },
+  "trees_10x": {
+    "draws": 32,
+    "bodies": 32,
+    "decisions": {
+      "impulse": 16,
+      "precision": 12,
+      "go": 4
+    },
+    "exact_event_on_go": 4,
+    "exact_event_last_prefix": 23,
+    "stop_seconds": {
+      "11": 1,
+      "9": 1,
+      "10": 1,
+      "12": 1
+    },
+    "max_b_error": 0.0038678588276594345,
+    "placed": 4,
+    "lift": {
+      "complete": 4,
+      "terminal": 4,
+      "within_guard": 4,
+      "median_peak": 0.0035270094422234317,
+      "max_peak": 0.00449213569734036,
+      "reads_first_member": 10,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "blend": {
+      "complete": 0,
+      "terminal": 4,
+      "within_guard": 0,
+      "median_peak": 0.026077990552915185,
+      "max_peak": 0.03178541357396139,
+      "reads_first_member": 14,
+      "lift_only": 4,
+      "other_only": 0
+    },
+    "servo": {
+      "complete": 4,
+      "terminal": 4,
+      "within_guard": 4,
+      "median_peak": 0.0034957658373512054,
+      "max_peak": 0.004344122402992215,
+      "reads_first_member": 29000,
+      "lift_only": 0,
+      "other_only": 0
+    },
+    "lag": {
+      "complete": 4,
+      "terminal": 4,
+      "within_guard": 4,
+      "median_peak": 0.0037987803403620552,
+      "max_peak": 0.009279404495822116,
+      "reads_first_member": 10,
+      "lift_only": 0,
+      "other_only": 0
+    }
+  }
+}
