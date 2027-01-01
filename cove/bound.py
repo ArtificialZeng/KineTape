@@ -29,3 +29,25 @@ def aligned_action(goal, lower, upper, radius, offset, reading, eta):
     if b < a - 1e-12:
         raise ValueError("inconsistent measurement")
     return 2 * goal / (a + b)
+
+
+def fixed_pose(distance, lower, upper, radius, projection, transverse, eta):
+    """Sharp error for an increasing range curve with arbitrary endpoint control."""
+    from math import hypot, sqrt
+
+    if not (0 < lower <= upper and projection <= lower and radius > 0 and eta >= 0):
+        raise ValueError("need an increasing range curve")
+    d = lower - projection
+    step = 2 * eta / radius
+    last = projection + sqrt(d * d + step * (2 * hypot(d, transverse) + step))
+    gap = max(0, min(upper, last) - lower)
+    return distance * gap / (2 * lower + gap)
+
+
+def allowance_needed(distance, tolerance, lower, upper, line_radius, eta):
+    """Least waypoint allowance in the freely aligned relaxation."""
+    if tolerance <= 0:
+        raise ValueError("need positive tolerance")
+    if minimax(distance, lower, upper, line_radius, eta) <= tolerance:
+        return 0.0
+    return upper * (eta * (distance - tolerance) / (lower * tolerance) - line_radius)
