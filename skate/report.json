@@ -1,0 +1,982 @@
+{
+  "tip": {
+    "adaptive": {
+      "n": 96,
+      "hit": 89,
+      "interval": [
+        0.855520292774301,
+        0.9701821576782179
+      ],
+      "guides": 96,
+      "stops": 92,
+      "false": 3,
+      "lost_during_hold": 0,
+      "budget": 2,
+      "tree": 96,
+      "accepted": 94,
+      "correct": 92,
+      "seen": 94,
+      "detected": 93,
+      "joint": 89,
+      "before": {
+        "n": 94,
+        "median": 11.776097699855267
+      },
+      "after": {
+        "n": 94,
+        "median": 0.4705078958147491
+      },
+      "medians": {
+        "mm": {
+          "n": 94,
+          "median": 0.3481040444587332
+        },
+        "abs_error": {
+          "n": 94,
+          "median": 0.0009344434643460686
+        },
+        "k_error": {
+          "n": 94,
+          "median": 0.0037861437789761254
+        },
+        "gamma_error": {
+          "n": 94,
+          "median": 0.0013827623399017552
+        },
+        "onset_error": {
+          "n": 94,
+          "median": 0.028576591740147705
+        },
+        "first_mm": {
+          "n": 94,
+          "median": 0.08164236996178036
+        },
+        "change_mm": {
+          "n": 94,
+          "median": 0.06892143088166544
+        },
+        "lag_error": {
+          "n": 94,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 96,
+          "median": 0.12314982589266611
+        },
+        "pivot_mm": {
+          "n": 96,
+          "median": 14.906646412813972
+        },
+        "line_mm": {
+          "n": 96,
+          "median": 0.6158335559735706
+        },
+        "ticks": {
+          "n": 96,
+          "median": 6490.0
+        }
+      }
+    },
+    "pivot": {
+      "n": 96,
+      "hit": 25,
+      "interval": [
+        0.17615088995899908,
+        0.35998586913625086
+      ],
+      "guides": 0,
+      "stops": 89,
+      "false": 64,
+      "lost_during_hold": 0,
+      "budget": 4,
+      "tree": 96,
+      "accepted": 93,
+      "correct": 93,
+      "seen": 0,
+      "detected": 0,
+      "joint": 0,
+      "before": {
+        "n": 0,
+        "median": null
+      },
+      "after": {
+        "n": 0,
+        "median": null
+      },
+      "medians": {
+        "mm": {
+          "n": 93,
+          "median": 1.9070088887928034
+        },
+        "abs_error": {
+          "n": 93,
+          "median": 0.0004775551579300208
+        },
+        "k_error": {
+          "n": 0,
+          "median": null
+        },
+        "gamma_error": {
+          "n": 0,
+          "median": null
+        },
+        "onset_error": {
+          "n": 0,
+          "median": null
+        },
+        "first_mm": {
+          "n": 0,
+          "median": null
+        },
+        "change_mm": {
+          "n": 0,
+          "median": null
+        },
+        "lag_error": {
+          "n": 0,
+          "median": null
+        },
+        "normal_deg": {
+          "n": 0,
+          "median": null
+        },
+        "pivot_mm": {
+          "n": 0,
+          "median": null
+        },
+        "line_mm": {
+          "n": 0,
+          "median": null
+        },
+        "ticks": {
+          "n": 96,
+          "median": 7160.0
+        }
+      }
+    },
+    "frozen": {
+      "n": 96,
+      "hit": 0,
+      "interval": [
+        0.0,
+        0.03769692162358756
+      ],
+      "guides": 96,
+      "stops": 92,
+      "false": 92,
+      "lost_during_hold": 0,
+      "budget": 2,
+      "tree": 96,
+      "accepted": 94,
+      "correct": 92,
+      "seen": 0,
+      "detected": 0,
+      "joint": 0,
+      "before": {
+        "n": 94,
+        "median": 11.776097699855267
+      },
+      "after": {
+        "n": 94,
+        "median": 11.776097699855267
+      },
+      "medians": {
+        "mm": {
+          "n": 94,
+          "median": 6.514294279912479
+        },
+        "abs_error": {
+          "n": 94,
+          "median": 0.0009344434643460686
+        },
+        "k_error": {
+          "n": 94,
+          "median": 0.0037861437789761254
+        },
+        "gamma_error": {
+          "n": 94,
+          "median": 0.0013827623399017552
+        },
+        "onset_error": {
+          "n": 94,
+          "median": 0.028576591740147705
+        },
+        "first_mm": {
+          "n": 94,
+          "median": 0.08164236996178036
+        },
+        "change_mm": {
+          "n": 0,
+          "median": null
+        },
+        "lag_error": {
+          "n": 0,
+          "median": null
+        },
+        "normal_deg": {
+          "n": 96,
+          "median": 0.12314982589266611
+        },
+        "pivot_mm": {
+          "n": 96,
+          "median": 14.906646412813972
+        },
+        "line_mm": {
+          "n": 96,
+          "median": 0.6158335559735706
+        },
+        "ticks": {
+          "n": 96,
+          "median": 6035.0
+        }
+      }
+    },
+    "paired": {
+      "pivot": {
+        "adaptive_only": 65,
+        "alternative_only": 1,
+        "p": 1.81603863891322e-18
+      },
+      "frozen": {
+        "adaptive_only": 89,
+        "alternative_only": 0,
+        "p": 3.2311742677852644e-27
+      }
+    }
+  },
+  "steady": {
+    "adaptive": {
+      "n": 40,
+      "hit": 35,
+      "interval": [
+        0.7319670826382796,
+        0.9581403738613833
+      ],
+      "guides": 39,
+      "stops": 38,
+      "false": 3,
+      "lost_during_hold": 0,
+      "budget": 1,
+      "tree": 39,
+      "accepted": 39,
+      "correct": 38,
+      "seen": 0,
+      "detected": 0,
+      "joint": 0,
+      "before": {
+        "n": 39,
+        "median": 0.49198801818142607
+      },
+      "after": {
+        "n": 39,
+        "median": 0.49198801818142607
+      },
+      "medians": {
+        "mm": {
+          "n": 39,
+          "median": 0.30249421176741825
+        },
+        "abs_error": {
+          "n": 39,
+          "median": 0.0008802133686610647
+        },
+        "k_error": {
+          "n": 39,
+          "median": 0.004530110499293527
+        },
+        "gamma_error": {
+          "n": 39,
+          "median": 0.0013567746595271046
+        },
+        "onset_error": {
+          "n": 39,
+          "median": 0.02995805131845941
+        },
+        "first_mm": {
+          "n": 39,
+          "median": 0.07585694395559499
+        },
+        "change_mm": {
+          "n": 0,
+          "median": null
+        },
+        "lag_error": {
+          "n": 0,
+          "median": null
+        },
+        "normal_deg": {
+          "n": 39,
+          "median": 0.11428592381399223
+        },
+        "pivot_mm": {
+          "n": 39,
+          "median": 11.035001382517871
+        },
+        "line_mm": {
+          "n": 39,
+          "median": 0.6990408313528251
+        },
+        "ticks": {
+          "n": 40,
+          "median": 6035.0
+        }
+      }
+    },
+    "pivot": {
+      "n": 40,
+      "hit": 24,
+      "interval": [
+        0.4332670521932967,
+        0.7513500134122563
+      ],
+      "guides": 0,
+      "stops": 40,
+      "false": 16,
+      "lost_during_hold": 0,
+      "budget": 0,
+      "tree": 40,
+      "accepted": 40,
+      "correct": 39,
+      "seen": 0,
+      "detected": 0,
+      "joint": 0,
+      "before": {
+        "n": 0,
+        "median": null
+      },
+      "after": {
+        "n": 0,
+        "median": null
+      },
+      "medians": {
+        "mm": {
+          "n": 40,
+          "median": 0.9390607512100673
+        },
+        "abs_error": {
+          "n": 40,
+          "median": 0.0004479872887196701
+        },
+        "k_error": {
+          "n": 0,
+          "median": null
+        },
+        "gamma_error": {
+          "n": 0,
+          "median": null
+        },
+        "onset_error": {
+          "n": 0,
+          "median": null
+        },
+        "first_mm": {
+          "n": 0,
+          "median": null
+        },
+        "change_mm": {
+          "n": 0,
+          "median": null
+        },
+        "lag_error": {
+          "n": 0,
+          "median": null
+        },
+        "normal_deg": {
+          "n": 0,
+          "median": null
+        },
+        "pivot_mm": {
+          "n": 0,
+          "median": null
+        },
+        "line_mm": {
+          "n": 0,
+          "median": null
+        },
+        "ticks": {
+          "n": 40,
+          "median": 6932.5
+        }
+      }
+    },
+    "frozen": {
+      "n": 40,
+      "hit": 35,
+      "interval": [
+        0.7319670826382796,
+        0.9581403738613833
+      ],
+      "guides": 39,
+      "stops": 38,
+      "false": 3,
+      "lost_during_hold": 0,
+      "budget": 1,
+      "tree": 39,
+      "accepted": 39,
+      "correct": 38,
+      "seen": 0,
+      "detected": 0,
+      "joint": 0,
+      "before": {
+        "n": 39,
+        "median": 0.49198801818142607
+      },
+      "after": {
+        "n": 39,
+        "median": 0.49198801818142607
+      },
+      "medians": {
+        "mm": {
+          "n": 39,
+          "median": 0.30249421176741825
+        },
+        "abs_error": {
+          "n": 39,
+          "median": 0.0008802133686610647
+        },
+        "k_error": {
+          "n": 39,
+          "median": 0.004530110499293527
+        },
+        "gamma_error": {
+          "n": 39,
+          "median": 0.0013567746595271046
+        },
+        "onset_error": {
+          "n": 39,
+          "median": 0.02995805131845941
+        },
+        "first_mm": {
+          "n": 39,
+          "median": 0.07585694395559499
+        },
+        "change_mm": {
+          "n": 0,
+          "median": null
+        },
+        "lag_error": {
+          "n": 0,
+          "median": null
+        },
+        "normal_deg": {
+          "n": 39,
+          "median": 0.11428592381399223
+        },
+        "pivot_mm": {
+          "n": 39,
+          "median": 11.035001382517871
+        },
+        "line_mm": {
+          "n": 39,
+          "median": 0.6990408313528251
+        },
+        "ticks": {
+          "n": 40,
+          "median": 6035.0
+        }
+      }
+    },
+    "paired": {
+      "pivot": {
+        "adaptive_only": 13,
+        "alternative_only": 2,
+        "p": 0.00738525390625
+      },
+      "frozen": {
+        "adaptive_only": 0,
+        "alternative_only": 0,
+        "p": 1.0
+      }
+    }
+  },
+  "fork": {
+    "adaptive": {
+      "n": 80,
+      "hit": 52,
+      "interval": [
+        0.5352031145206643,
+        0.7533280635274648
+      ],
+      "guides": 39,
+      "stops": 59,
+      "false": 7,
+      "lost_during_hold": 0,
+      "budget": 3,
+      "tree": 70,
+      "accepted": 62,
+      "correct": 58,
+      "seen": 62,
+      "detected": 61,
+      "joint": 51,
+      "before": {
+        "n": 62,
+        "median": 12.820404144271333
+      },
+      "after": {
+        "n": 62,
+        "median": 0.47889832885195543
+      },
+      "medians": {
+        "mm": {
+          "n": 62,
+          "median": 0.3998044420443371
+        },
+        "abs_error": {
+          "n": 62,
+          "median": 0.0011325729261128792
+        },
+        "k_error": {
+          "n": 62,
+          "median": 0.004740326223598823
+        },
+        "gamma_error": {
+          "n": 62,
+          "median": 0.002222417426266332
+        },
+        "onset_error": {
+          "n": 62,
+          "median": 0.03258509355058692
+        },
+        "first_mm": {
+          "n": 62,
+          "median": 0.0827205358466486
+        },
+        "change_mm": {
+          "n": 62,
+          "median": 0.07395005368404461
+        },
+        "lag_error": {
+          "n": 62,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 39,
+          "median": 0.24499479867009574
+        },
+        "pivot_mm": {
+          "n": 39,
+          "median": 41.38751734756509
+        },
+        "line_mm": {
+          "n": 78,
+          "median": 2.0240115753647165
+        },
+        "ticks": {
+          "n": 80,
+          "median": 5530.0
+        }
+      }
+    },
+    "always": {
+      "n": 80,
+      "hit": 54,
+      "interval": [
+        0.5610629543955515,
+        0.7755404148225467
+      ],
+      "guides": 78,
+      "stops": 60,
+      "false": 6,
+      "lost_during_hold": 0,
+      "budget": 2,
+      "tree": 70,
+      "accepted": 62,
+      "correct": 58,
+      "seen": 62,
+      "detected": 61,
+      "joint": 53,
+      "before": {
+        "n": 62,
+        "median": 12.819750800126606
+      },
+      "after": {
+        "n": 62,
+        "median": 0.47408749417767815
+      },
+      "medians": {
+        "mm": {
+          "n": 62,
+          "median": 0.40164795012093246
+        },
+        "abs_error": {
+          "n": 62,
+          "median": 0.0015128220632076583
+        },
+        "k_error": {
+          "n": 62,
+          "median": 0.0044471070690715875
+        },
+        "gamma_error": {
+          "n": 62,
+          "median": 0.0020197088833374677
+        },
+        "onset_error": {
+          "n": 62,
+          "median": 0.03470288070080585
+        },
+        "first_mm": {
+          "n": 62,
+          "median": 0.08367548582401935
+        },
+        "change_mm": {
+          "n": 62,
+          "median": 0.08083118001609632
+        },
+        "lag_error": {
+          "n": 62,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 78,
+          "median": 0.21289843233306166
+        },
+        "pivot_mm": {
+          "n": 78,
+          "median": 41.278668800790825
+        },
+        "line_mm": {
+          "n": 78,
+          "median": 2.1008191842362907
+        },
+        "ticks": {
+          "n": 80,
+          "median": 6490.0
+        }
+      }
+    },
+    "never": {
+      "n": 80,
+      "hit": 33,
+      "interval": [
+        0.30352459293759404,
+        0.5281516595747956
+      ],
+      "guides": 0,
+      "stops": 48,
+      "false": 15,
+      "lost_during_hold": 0,
+      "budget": 5,
+      "tree": 70,
+      "accepted": 53,
+      "correct": 38,
+      "seen": 53,
+      "detected": 47,
+      "joint": 33,
+      "before": {
+        "n": 53,
+        "median": 12.989394659487491
+      },
+      "after": {
+        "n": 53,
+        "median": 0.4769498921462441
+      },
+      "medians": {
+        "mm": {
+          "n": 53,
+          "median": 0.45657501273262246
+        },
+        "abs_error": {
+          "n": 53,
+          "median": 0.0017151771328752785
+        },
+        "k_error": {
+          "n": 53,
+          "median": 0.004499727266386255
+        },
+        "gamma_error": {
+          "n": 53,
+          "median": 0.0022810981756391513
+        },
+        "onset_error": {
+          "n": 53,
+          "median": 0.027010771906788023
+        },
+        "first_mm": {
+          "n": 53,
+          "median": 0.11147959083129685
+        },
+        "change_mm": {
+          "n": 53,
+          "median": 0.08567057030499725
+        },
+        "lag_error": {
+          "n": 53,
+          "median": 0
+        },
+        "normal_deg": {
+          "n": 0,
+          "median": null
+        },
+        "pivot_mm": {
+          "n": 0,
+          "median": null
+        },
+        "line_mm": {
+          "n": 78,
+          "median": 5.382795128206334
+        },
+        "ticks": {
+          "n": 80,
+          "median": 5075.0
+        }
+      }
+    },
+    "paired": {
+      "always": {
+        "adaptive_only": 1,
+        "alternative_only": 3,
+        "p": 0.625
+      },
+      "never": {
+        "adaptive_only": 19,
+        "alternative_only": 0,
+        "p": 3.814697265625e-06
+      }
+    }
+  },
+  "random": {
+    "adaptive": {
+      "n": 40,
+      "hit": 28,
+      "interval": [
+        0.5346837147458766,
+        0.8343727956067644
+      ],
+      "guides": 0,
+      "stops": 28,
+      "false": 0,
+      "lost_during_hold": 0,
+      "budget": 10,
+      "tree": 38,
+      "accepted": 38,
+      "correct": 38,
+      "seen": 38,
+      "detected": 38,
+      "joint": 28,
+      "before": {
+        "n": 38,
+        "median": 11.715454069141021
+      },
+      "after": {
+        "n": 38,
+        "median": 0.4010423115421887
+      },
+      "medians": {
+        "mm": {
+          "n": 38,
+          "median": 0.5017141529942188
+        },
+        "abs_error": {
+          "n": 38,
+          "median": 0.0012615855470853865
+        },
+        "k_error": {
+          "n": 38,
+          "median": 0.004588050249769882
+        },
+        "gamma_error": {
+          "n": 38,
+          "median": 0.00275243259915825
+        },
+        "onset_error": {
+          "n": 38,
+          "median": 0.022661917010427857
+        },
+        "first_mm": {
+          "n": 38,
+          "median": 0.09057797986505121
+        },
+        "change_mm": {
+          "n": 38,
+          "median": 0.06835573845320533
+        },
+        "lag_error": {
+          "n": 38,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 0,
+          "median": null
+        },
+        "pivot_mm": {
+          "n": 0,
+          "median": null
+        },
+        "line_mm": {
+          "n": 38,
+          "median": 0.882673649308884
+        },
+        "ticks": {
+          "n": 40,
+          "median": 5985.0
+        }
+      }
+    },
+    "always": {
+      "n": 40,
+      "hit": 27,
+      "interval": [
+        0.5087051245215517,
+        0.8142710332366502
+      ],
+      "guides": 38,
+      "stops": 28,
+      "false": 1,
+      "lost_during_hold": 0,
+      "budget": 10,
+      "tree": 38,
+      "accepted": 38,
+      "correct": 38,
+      "seen": 38,
+      "detected": 38,
+      "joint": 27,
+      "before": {
+        "n": 38,
+        "median": 11.71230331728831
+      },
+      "after": {
+        "n": 38,
+        "median": 0.4009248202264726
+      },
+      "medians": {
+        "mm": {
+          "n": 38,
+          "median": 0.5457616506696338
+        },
+        "abs_error": {
+          "n": 38,
+          "median": 0.001455131150008615
+        },
+        "k_error": {
+          "n": 38,
+          "median": 0.0058225143383597855
+        },
+        "gamma_error": {
+          "n": 38,
+          "median": 0.0027661503089813633
+        },
+        "onset_error": {
+          "n": 38,
+          "median": 0.02513520681121406
+        },
+        "first_mm": {
+          "n": 38,
+          "median": 0.11043135580397226
+        },
+        "change_mm": {
+          "n": 38,
+          "median": 0.07679487752114204
+        },
+        "lag_error": {
+          "n": 38,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 38,
+          "median": 0.3510611263148086
+        },
+        "pivot_mm": {
+          "n": 38,
+          "median": 127.74480506872318
+        },
+        "line_mm": {
+          "n": 38,
+          "median": 1.2835905914671581
+        },
+        "ticks": {
+          "n": 40,
+          "median": 6945.0
+        }
+      }
+    },
+    "never": {
+      "n": 40,
+      "hit": 28,
+      "interval": [
+        0.5346837147458766,
+        0.8343727956067644
+      ],
+      "guides": 0,
+      "stops": 28,
+      "false": 0,
+      "lost_during_hold": 0,
+      "budget": 10,
+      "tree": 38,
+      "accepted": 38,
+      "correct": 38,
+      "seen": 38,
+      "detected": 38,
+      "joint": 28,
+      "before": {
+        "n": 38,
+        "median": 11.715454069141021
+      },
+      "after": {
+        "n": 38,
+        "median": 0.4010423115421887
+      },
+      "medians": {
+        "mm": {
+          "n": 38,
+          "median": 0.5017141529942188
+        },
+        "abs_error": {
+          "n": 38,
+          "median": 0.0012615855470853865
+        },
+        "k_error": {
+          "n": 38,
+          "median": 0.004588050249769882
+        },
+        "gamma_error": {
+          "n": 38,
+          "median": 0.00275243259915825
+        },
+        "onset_error": {
+          "n": 38,
+          "median": 0.022661917010427857
+        },
+        "first_mm": {
+          "n": 38,
+          "median": 0.09057797986505121
+        },
+        "change_mm": {
+          "n": 38,
+          "median": 0.06835573845320533
+        },
+        "lag_error": {
+          "n": 38,
+          "median": 0.0
+        },
+        "normal_deg": {
+          "n": 0,
+          "median": null
+        },
+        "pivot_mm": {
+          "n": 0,
+          "median": null
+        },
+        "line_mm": {
+          "n": 38,
+          "median": 0.882673649308884
+        },
+        "ticks": {
+          "n": 40,
+          "median": 5985.0
+        }
+      }
+    },
+    "paired": {
+      "always": {
+        "adaptive_only": 1,
+        "alternative_only": 0,
+        "p": 1.0
+      },
+      "never": {
+        "adaptive_only": 0,
+        "alternative_only": 0,
+        "p": 1.0
+      }
+    }
+  }
+}
