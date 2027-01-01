@@ -11,9 +11,9 @@ from spindle.policy import Wait, ancestry
 from .identify import real, sensor_rows
 
 
-def joint(e, law, body, x, a, t):
+def joint(e, law, body, x, a, t, *, angular=integrals):
     pre, post = x[: t + 1], x[t:]
-    Y0, Y1 = integrals(pre)[:, 1:], integrals(post)[:, 1:]
+    Y0, Y1 = angular(pre)[:, 1:], angular(post)[:, 1:]
     S0, S1 = sensor_rows(pre, a[: t - 1]), sensor_rows(post, a[t:])
 
     # Project out common home moments, constant offset and accelerometer bias.
