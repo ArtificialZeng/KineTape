@@ -27,7 +27,7 @@ def assess(r, m):
     }
 
 
-def run(args):
+def run(args, screen=None):
     seed, noise, out = args
     r = Rig(seed, noise)
     t, u = motion(), motion(True)
@@ -53,6 +53,8 @@ def run(args):
     raw = {"empty": y, "loaded": z}
     if old is not None:
         m, sigma, costs = adapt(X0, y, b, X[: len(z)], z)
+        if screen is not None:
+            row["guard"] = screen(m, X0, y, X[: len(z)], z)
         scaled = (old.singular > 1.0e-5 * sigma * np.sqrt(3) / 0.0001).sum(axis=1)
         stats = assess(r, m)
         plan = motion_plan(m, r.goal)
