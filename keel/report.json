@@ -1,0 +1,235 @@
+{
+  "transfer": {
+    "total": 20,
+    "available": 20,
+    "passed": 9,
+    "misses": [],
+    "incorrect_times": [],
+    "pull_alarms": [],
+    "support": 20,
+    "exact_tree": 8,
+    "exact_order": 10,
+    "early": 9,
+    "visits": 11,
+    "after_visit_passed": 0,
+    "false_commits": [],
+    "declined": [
+      369700,
+      369701,
+      369704,
+      369705,
+      369707,
+      369709,
+      369711,
+      369714,
+      369717,
+      369718,
+      369719
+    ],
+    "declined_would_pass": [],
+    "missing": [],
+    "same_choice": 1,
+    "initial": {
+      "forced_ok": 9,
+      "median_mm": 0.403608074503762,
+      "median_deg": 0.7049159167239192,
+      "median_normalized": 1.4098318334478384
+    },
+    "home": {
+      "forced_ok": 11,
+      "median_mm": 0.4724558552711336,
+      "median_deg": 0.34811808048131254,
+      "median_normalized": 0.8886338442836949
+    },
+    "chosen": {
+      "forced_ok": 9,
+      "median_mm": 0.4383384691009343,
+      "median_deg": 0.7614319292975028,
+      "median_normalized": 1.5228638585950056,
+      "accepted": 9,
+      "false_commits": 0,
+      "progress": 0.47062598655959703,
+      "positive": 20,
+      "vs_tangent": {
+        "median_first": 0.10728771582928599,
+        "median_second": 0.10360221363012204,
+        "lower": 9,
+        "higher": 11,
+        "ties": 0,
+        "sign_test": 0.8238029479980469
+      },
+      "vs_tangent_true": {
+        "median_first": 0.10913691261121242,
+        "median_second": 0.10451020453194763,
+        "lower": 9,
+        "higher": 11,
+        "ties": 0,
+        "sign_test": 0.8238029479980469
+      },
+      "reference_noise": 0.0031485108196846055
+    },
+    "fixed": {
+      "forced_ok": 9,
+      "median_mm": 0.8278987394789901,
+      "median_deg": 0.9659540311629131,
+      "median_normalized": 1.9319080623258262,
+      "accepted": 9,
+      "false_commits": 0,
+      "progress": 0.3585875027845135,
+      "positive": 20,
+      "vs_tangent": {
+        "median_first": 0.15224166495289415,
+        "median_second": 0.11522796468573457,
+        "lower": 10,
+        "higher": 10,
+        "ties": 0,
+        "sign_test": 1.0
+      },
+      "vs_tangent_true": {
+        "median_first": 0.15267132373431358,
+        "median_second": 0.11657298480788539,
+        "lower": 10,
+        "higher": 10,
+        "ties": 0,
+        "sign_test": 1.0
+      },
+      "reference_noise": 0.003282980526914032
+    },
+    "chosen_vs_fixed": {
+      "median_first": 1.5228638585950056,
+      "median_second": 1.9319080623258262,
+      "lower": 11,
+      "higher": 8,
+      "ties": 1,
+      "sign_test": 0.6476058959960938
+    },
+    "chosen_only": [],
+    "fixed_only": []
+  },
+  "turn": [
+    {
+      "eps": 1e-05,
+      "count": 100,
+      "decisions": {
+        "commit": 93,
+        "uncertain": 7
+      },
+      "successful": 93,
+      "false_commits": 0,
+      "bound_violations": 0,
+      "support_errors": 0,
+      "rate_excluded": 0,
+      "slides": 7,
+      "nominal": 0,
+      "max_error": 0.3813553582188164,
+      "median_error": 0.044720075378112366,
+      "samples_min_med_max": [
+        4,
+        6,
+        14
+      ],
+      "samples_all": 7.0,
+      "progress_at_decision": 0.3241558961009364,
+      "committed_by_kind": {
+        "2": 61,
+        "3": 32
+      }
+    },
+    {
+      "eps": 0.0001,
+      "count": 100,
+      "decisions": {
+        "commit": 87,
+        "uncertain": 13
+      },
+      "successful": 87,
+      "false_commits": 0,
+      "bound_violations": 0,
+      "support_errors": 0,
+      "rate_excluded": 0,
+      "slides": 7,
+      "nominal": 0,
+      "max_error": 0.2365269122623691,
+      "median_error": 0.05954987618067355,
+      "samples_min_med_max": [
+        6,
+        10,
+        19
+      ],
+      "samples_all": 10.0,
+      "progress_at_decision": 0.516243701287594,
+      "committed_by_kind": {
+        "2": 57,
+        "3": 30
+      }
+    },
+    {
+      "eps": 0.001,
+      "count": 100,
+      "decisions": {
+        "commit": 47,
+        "uncertain": 53
+      },
+      "successful": 47,
+      "false_commits": 0,
+      "bound_violations": 0,
+      "support_errors": 0,
+      "rate_excluded": 0,
+      "slides": 7,
+      "nominal": 0,
+      "max_error": 0.2667160165564159,
+      "median_error": 0.08652088323990773,
+      "samples_min_med_max": [
+        9,
+        13,
+        19
+      ],
+      "samples_all": 13.0,
+      "progress_at_decision": 0.8213105960833991,
+      "committed_by_kind": {
+        "2": 34,
+        "3": 13
+      }
+    }
+  ],
+  "uneven": {
+    "total": 40,
+    "slides": 3,
+    "wrong_support": 0,
+    "adjusted": {
+      "decisions": {
+        "commit": 37,
+        "uncertain": 3
+      },
+      "successful": 37,
+      "bound_violations": 0,
+      "false_commits": 0,
+      "excluded": 0,
+      "max_error": 0.19906154669866383,
+      "median_error": 0.03936856779372071,
+      "samples_min_med_max": [
+        6,
+        11,
+        14
+      ],
+      "median_samples": 11.0
+    },
+    "constant": {
+      "decisions": {
+        "inconsistent": 40
+      },
+      "successful": 0,
+      "bound_violations": 0,
+      "false_commits": 0,
+      "excluded": 40,
+      "max_error": null,
+      "median_error": null,
+      "samples_min_med_max": [
+        null,
+        null,
+        null
+      ],
+      "median_samples": 4.0
+    }
+  }
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>KEEL · KineTape</title>
+<style>
+:root{--navy:#102b40;--green:#007865;--mint:#42ddba;--grey:#496273;--rust:#ae4e23}
+*{box-sizing:border-box}
+body{background:#f0f2ee;color:var(--navy);margin:0;font:15px/1.55 system-ui,-apple-system,sans-serif}
+main{width:min(1100px,93%);margin:auto}
+nav,header,.bar,.tabs,.stats,.control,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,.row{justify-content:space-between}
+nav{border-bottom:1px solid #cdd4ce;padding:17px 0;font:600 13px ui-monospace,monospace}
+h1,h2,p{margin:0}h1{letter-spacing:-.04em;font-size:clamp(27px,3.9vw,47px);line-height:1.2;margin-bottom:8px}
+header{padding:25px 0 20px}
+h2{font-size:20px;letter-spacing:-.02em}
+strong{font-size:17px}p,.note{color:var(--grey)}.note{font-size:13px}
+button,a,select{font:600 14px system-ui;text-decoration:none;cursor:pointer;color:var(--navy)}
+button,select{padding:9px 14px;border-radius:8px;border:1px solid #c3cfc8;background:white}
+button:hover,select:hover{border-color:var(--green)}
+button.on,#play{background:var(--navy);color:white;border-color:var(--navy)}
+a{color:var(--green)}.metric{font:600 16px ui-monospace,monospace}
+.tag{font:600 12px ui-monospace,monospace;letter-spacing:.11em;color:var(--green);margin-bottom:7px}
+.bar{margin-bottom:15px}.spacer{flex:1}
+.card{border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 1px 4px #0c2d4012}
+.lab{display:grid;grid-template-columns:47% 53%}
+.dark{background:linear-gradient(145deg,#102e44,#0b2132);color:white;padding:22px 25px}
+.light{padding:22px 25px}
+svg{width:100%;display:block;overflow:visible;font:13px system-ui;line-height:1.2}
+.dark .tag{color:var(--mint)}
+.status{border-radius:6px;background:#dff4ec;color:var(--green);font-weight:650;padding:4px 9px}
+.warn{color:var(--rust);background:#ffefe0}
+.dark p{color:#bfcede}
+.stats{margin:3px 0 15px;display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:12px;gap:12px}
+.stats>div{background:white;border:1px solid #dfe5df;border-radius:12px;padding:12px 18px}
+.stats label{display:block;color:var(--grey);font-size:13px}
+.stats b{font:600 clamp(20px,2.25vw,29px) ui-monospace,monospace;letter-spacing:-.045em}
+.control{padding:15px 23px;border-top:1px solid #dce2df}
+input[type=range]{flex:1;min-width:72px;accent-color:var(--green);cursor:ew-resize}
+#list{margin-top:19px;padding:22px 25px}
+#grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;margin:16px 0}
+#grid button{padding:6px 0;font:600 12px ui-monospace,monospace;border:1px solid transparent}
+.pass{background:#dcf4ed;color:var(--green)}
+.fail{background:#ffe3d9;color:#953615}
+.skip{background:#ecf0f2;color:#48606c}
+#grid button.sel{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+#grid button:hover{border-color:var(--green)}
+footer{margin:24px 0 40px}
+@media(max-width:820px){.lab{grid-template-columns:1fr}.stats{gap:5px}.stats>div{padding:10px 7px}.stats label{font-size:11px}.stats b{font-size:18px}.light,.dark,#list{padding:17px 16px}#grid{grid-template-columns:repeat(10,minmax(0,1fr))}button,select{font-size:13px;padding:9px}.spacer{flex:0}.control{padding:13px}.tabs{gap:5px}.metric{font-size:13px}.tag{font-size:11px}header{gap:16px}}
+</style>
+<main>
+<nav><div>KINETAPE &nbsp; / &nbsp; KEEL &nbsp; <span style="color:#007865">•</span> &nbsp; 20</div><div class="tabs"><a href="https://github.com/ArtificialZeng/KineTape/tree/main/keel" id="paper"></a> <button id="lang"></button></div></nav>
+<header><div><h1 id="headline"></h1><p id="deck"></p></div><div class="tabs"><button id="turn"></button><button id="var"></button><button id="carry"></button></div></header>
+<div class="bar"><button id="prev" aria-label="Previous">←</button><span class="metric" id="seed"></span><button id="next" aria-label="Next">→</button><div class="spacer"></div><div class="tabs" id="settings"></div></div>
+<div class="stats" id="summary"></div>
+<div class="card">
+<div class="lab">
+<div class="dark"><div class="tag" id="l1"></div><div class="row"><h2 id="lt"></h2><span id="state" class="status"></span></div><svg id="dial" viewBox="0 0 450 290"></svg><p id="lc"></p></div>
+<div class="light"><div class="tag" id="r1"></div><div class="row"><h2 id="rt"></h2><span id="rv" class="metric"></span></div><svg id="plot" viewBox="0 0 475 278"></svg><p id="rc"></p></div>
+</div>
+<div class="control"><button id="play"></button><input id="clock" aria-label="Playback" min="0" type="range"><span id="time" class="metric"></span></div>
+</div>
+<section class="card" id="list"><div class="row"><h2 id="all"></h2><div id="legend" class="tabs"></div></div><div id="grid"></div><p id="detail" class="note"></p></section>
+<footer class="row"><span id="scope" class="note"></span><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/keel-1" id="raw"></a></footer>
+</main>
+<script>
+const [steady,moves,uneven]=@@DATA@@
+const $=x=>document.getElementById(x),put=(k,v)=>$(k).textContent=v,html=(k,v)=>$(k).innerHTML=v
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh")
+let turns=steady, variable=false, mode=0, at=1, level=0, arm=0, step=0, timer=null
+const tr=(c,e)=>zh?c:e, fmt=(x,n=2)=>Number(x).toFixed(n), deg=180/Math.PI, data=()=>mode?moves:turns
+const colors=['#007865','#ae4e23','#ffbe77','#42ddba','#6c889c']
+function line(x,y,X,Y,c='#d9e1e6',w=1,d=0){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,c,r=4){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function txt(x,y,s,c='#4f6b7b',a='middle',size=13,b=500){return '<text x="'+x+'" y="'+y+'" style="font-size:'+size+'px;font-weight:'+b+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'}
+function path(points,c,w=2){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" points="'+points.map(p=>p.join(',')).join(' ')+'"/>'}
+function pol(a,r){let t=(a-156)/deg;return [224+Math.cos(t)*r,182+Math.sin(t)*r]}
+function arc(from,to,r,c,w){return path(Array.from({length:81},(_,i)=>pol(from+(to-from)*i/80,r)),c,w)}
+function state(s,w){put('state',s);$('state').className='status'+(w?' warn':'')}
+function metric(a){html('summary',a.map(([k,v])=>'<div><label>'+k+'</label><b>'+v+'</b></div>').join(''))}
+function scene(){
+ let r=turns[at],a=r.cases[level],n=a.track.length,end=step===n, j=Math.min(step,n-1),pt=a.track[j]||[0,0,0,1.2],ok=a.reason==='commit'
+ let angle=end?(a.angle_deg||0):pt[0]*a.rate*deg,t=r.goal_deg
+ put('l1',tr('01   ·   物体转角   /   评分真值','01   ·   ACTUAL ANGLE   /   SCORING ONLY'))
+ put('lt',tr('目标 ','Target ')+fmt(t,1)+'°')
+ state(!end?tr('测量中','Measuring'):ok?tr('已执行','Committed'):tr('已放弃','Declined'),end&&!ok)
+ let s=arc(0,132,136,'#28485c',18)+arc(0,angle,136,colors[3],14)
+ for(let i=0;i<135;i+=5){s+=line(...pol(i,149),...pol(i, i%30?153:158),'#7596a9');if(i%30===0){let p=pol(i,174);s+=txt(p[0],p[1]+4,i+'°','#bcd3e2')}}
+ for(let i=0;i<=j;i++)s+=dot(...pol(a.track[i][0]*a.rate*deg,136),'#103247',3)
+ s+=line(...pol(t,113),...pol(t,157),colors[2],4)+dot(...pol(angle,136),'white',5)
+ s+=txt(224,154,fmt(angle,2)+'°','white','middle',40,650)+txt(224,178,tr('实际转角','Actual angle'),'#b9cddd')
+ s+=line(15,210,435,210,'#335166')
+ s+=txt(18,235,tr('承重端口','Selected port'),'#c1d3df','start')+txt(18,264,'P'+a.port,'white','start',20,620)
+ s+=txt(220,235,tr('角增益真值','True rate'),'#c1d3df')+txt(220,264,fmt(a.rate,4),'white','middle',20,620)
+ s+=txt(432,235,tr('距离目标','Distance to goal'),'#c1d3df','end')+txt(432,264,fmt(Math.abs(angle-t),3)+'°',colors[2],'end',20,620)
+ html('dial',s)
+ put('lc',tr('绿弧显示转动进度，圆点是测量时刻。橙线是目标。控制器看不到真实转角。','Dots mark readings. The amber tick marks the target. The controller has no access to the actual angle.'))
+ put('r1',tr('02   ·   读数如何改变判断','02   ·   EVIDENCE DURING THE TURN'))
+ put('rt',tr('角增益的可能范围','Possible angular gain'))
+ put('rv',fmt(pt[2],4)+' – '+fmt(pt[3],4))
+ let X=i=>48+402*i/Math.max(1,n-1),Y=u=>150-100*u, g=''
+ for(let v of [0,.4,.8,1.2])g+=line(38,Y(v),461,Y(v))+txt(27,Y(v)+4,fmt(v,1),'#617688','end')
+ g+=line(38,Y(a.rate),461,Y(a.rate),'#b75727',1.5,4)
+ let vals=a.track.map(x=>x[1]),v0=Math.min(...vals),v1=Math.max(...vals), span=Math.max(1.e-4,v1-v0),V=x=>244-47*(x-(v1+v0)/2)/span
+ let dots=[]
+ for(let i=0;i<n;i++){
+ let [x,v,l,u]=a.track[i],c=i>j?'#dce3e5':colors[0]
+ if(i<=j){
+ g+=line(X(i),Y(l),X(i),Y(u),'#76c9b0',Math.min(19,185/n))+line(X(i)-6,Y(u),X(i)+6,Y(u),c,2)+line(X(i)-6,Y(l),X(i)+6,Y(l),c,2)
+ dots.push([X(i),V(v)])
+ }
+ g+=txt(X(i),169,i+1,i<=j?'#284660':'#adbcc6','middle',n>21?9:n>18?10:12)
+ }
+ g+=txt(40,15,tr('弧度 / 电机单位','rad / motor unit'),'#577084','start')+txt(458,15,tr('虚线为真值','Dashed line is truth'),colors[1],'end')
+ g+=txt(40,203,tr('电机电流代理值','Motor current proxy'),'#577084','start')+txt(459,203,fmt(pt[1],5),colors[0],'end')
+ if(dots.length)g+=path(dots,colors[0],2)+dots.map(d=>dot(...d,colors[0],3)).join('')
+ html('plot',g)
+ let b=pt[2]+pt[3]>0?t*(pt[3]-pt[2])/(pt[2]+pt[3]):t
+ put('rc',tr('按目前范围选择同一条指令，最坏角误差为 '+fmt(b,3)+'°。允许误差为 0.5°。','Worst angular error for one common command is '+fmt(b,3)+'°. The tolerance is 0.5°.'))
+ put('time',end?tr('终点','End'):tr('读数 ','Sample ')+(step+1)+' / '+n)
+}
+
+function branch(){
+ const r=moves[at]
+ if(!arm) return r.stop==='home'?'home':'chosen'
+ return ['','chosen','fixed','initial'][arm]
+}
+function trace(){
+ const r=moves[at],b=branch()
+ if(!r.outcome)return []
+ return r.audit[b].trajectory||r.audit[b]
+}
+function transport(){
+ let r=moves[at],b=branch(),z=trace()
+ put('l1',tr('01   ·   实际轨迹   /   沿水平目标方向投影','01   ·   PATH / PROJECTED TOWARD TARGET'))
+ put('lt',tr('高度与水平位移','Lift versus travel'))
+ put('r1',tr('02   ·   保持阶段   /   最差误差','02   ·   HOLD   /   WORST ERROR'))
+ if(!z.length){state(tr('不可用','Unavailable'),true); for(let id of ['dial','plot','lc','rc','rt','rv','time'])put(id,'');return}
+ const current=z[step],G=r.audit.target,w=Math.hypot(G[0],G[1]),axis=g=>(g[0]*G[0]+g[1]*G[1])/(w||1)
+ const points=z.map(v=>[axis(v.slice(1,4)),v[3]]), xx=[0,w,...points.map(p=>p[0])], yy=[0,G[2],...points.map(p=>p[1])]
+ const lo=Math.min(...xx),hi=Math.max(...xx),bt=Math.min(...yy),top=Math.max(...yy)
+ const scale=Math.min(345/(hi-lo||1),215/(top-bt||1)),X=x=>226+(x-(hi+lo)/2)*scale,Y=y=>142-(y-(top+bt)/2)*scale
+ let g=''
+ for(let i=0;i<=4;i++){let v=bt+(top-bt)*i/4;g+=line(48,Y(v),429,Y(v),'#28445a')+txt(39,Y(v)+4,fmt(v,1),'#bcd0e0','end')}
+ let pts=points.map(p=>[X(p[0]),Y(p[1])])
+ g+=path(pts,'#536d7d',2)+path(pts.slice(0,step+1),colors[3],3)+dot(X(0),Y(0),'white',4)
+ g+=line(X(w)-10,Y(G[2]),X(w)+10,Y(G[2]),colors[2],3)+line(X(w),Y(G[2])-10,X(w),Y(G[2])+10,colors[2],3)+dot(...pts[step],colors[3],5)
+ g+=txt(40,20,tr('上升 / mm','Rise / mm'),'#c8d6e1','start')+txt(230,282,tr('水平位移 / mm','Horizontal / mm'),'#c8d6e1')
+ g+=txt(48,278,fmt(lo,1),'#c8d6e1','start')+txt(429,278,fmt(hi,1),'#c8d6e1','end')
+ html('dial',g)
+ let real=!arm&&r.commit
+ state(real?(r.passed?tr('交付达标','Delivered'):tr('执行超差','Missed')):tr('反事实试算','Counterfactual'),!real||!r.passed)
+ put('lc',tr('橙色十字为目标。时间轴从接货后第一轮测量结束时开始，显示仿真器记录的位姿投影。','The cross marks the goal. The path starts after the first loaded sweep. Positions come from the simulator.'))
+ let out=r[b].result||r[b],now=r.audit[b],isProbe=!!now.trajectory
+ put('rt',fmt(out.mm,3)+' mm  ·  '+fmt(out.deg,3)+'°')
+ put('rv',out.ok?tr('容差内','Within limits'):tr('超差','Outside'))
+ let y=''
+ if(isProbe){
+ put('r1',tr('02   ·   耦合预测与交付误差','02   ·   COUPLING AND HOLD ERRORS'))
+ let series=[now.tangent,now.estimate,now.measured],mx=Math.max(.000001,...series.flat().map(Math.abs)),xp=i=>24+i*425/(series[0].length-1),yp=v=>145-87*v/mx
+ y+=line(18,145,460,145)
+ for(let i=0;i<3;i++){
+ let c=[colors[1],colors[0],'#112f4b'][i]
+ let a=series[i].map((v,i)=>[xp(i),yp(v)])
+ y+=i===2?a.map(p=>dot(...p,c,3.2)).join(''):path(a,c,2)
+ y+=txt(76+155*i,39,[tr('线性预测','Linear'),tr('新姿势预测','Finite pose'),tr('实测','Measured')][i],c)
+ }
+ y+=txt(238,262,tr('按矩阵上三角排列 · 相对惯量','Upper triangle · relative inertia'))
+ put('rc',tr('耦合预测误差 '+fmt(100*r[b].forecast,1)+'%，线性预测误差 '+fmt(100*r[b].tangent,1)+'%。均以实测变化量为基准。','Coupling error against measured change is '+fmt(100*r[b].forecast,1)+'% for the finite forecast and '+fmt(100*r[b].tangent,1)+'% for the linear one.'))
+ }else{
+ let a=z.map(p=>Math.max(p[4],p[5]*2)), mx=Math.max(2,...a),xp=i=>28+i*422/(z.length-1),yp=v=>239-191*Math.log10(1+v)/Math.log10(mx+1)
+ y+=line(28,yp(1),450,yp(1),colors[1],2,5)+txt(450,yp(1)-6,tr('容差','Tolerance'),colors[1],'end')+path(a.map((v,i)=>[xp(i),yp(v)]),colors[0],2)+dot(xp(step),yp(a[step]),colors[0])
+ y+=txt(30,25,tr('误差 / 容差 · log(1+x)','Error / tolerance · log(1+x)'),'#567384','start')+txt(228,264,tr('交付时间','Time in transfer'))
+ put('rc',tr('曲线取位置和角度两种误差中相对容差较大的一项。最后 200 毫秒每个采样点都要合格。','The curve shows the larger error relative to its tolerance. Every sample of the last 200 ms must pass.'))
+ }
+ html('plot',y)
+ put('time',current[0]+' ms')
+}
+function stop(){clearInterval(timer);timer=null;put('play',tr('▶ 回放','▶ Replay'))}
+function draw(){if(mode)transport();else scene();$('clock').value=step}
+function render(){
+ stop()
+ const r=data()[at],a=mode?r:r.cases[level]
+ document.documentElement.lang=zh?'zh':'en'
+ put('headline',mode?tr('搬到一半，预测还准吗？','Can the body predict its next move?'):tr('转到哪里，就知道够了？','When has the turn told us enough?'))
+ put('deck',mode?tr('只读编码器和自身指令。比较两种中间动作与直接交付。','Encoder signals and commands. Compare two waypoints and direct delivery.'):tr('一次连续转动，边承重、边测量，自己决定何时停止读取电流。','One continuous turn. The controller decides when it can finish without another reading.'))
+ put('paper',tr('推导与源码','Study & code'));put('lang',zh?'EN':'中文')
+ put('var',tr('变速转动','Variable speed'));put('turn',tr('匀速转动','Steady turn'));put('carry',tr('空间搬运','Transfer'))
+ $('turn').className=mode||variable?'':'on';$('var').className=variable&&!mode?'on':'';$('carry').className=mode?'on':''
+ put('seed','#'+r.seed)
+ let opts=!mode&&variable?[tr('变速 · 误差上限 10⁻⁵','Variable speed · bound 10⁻⁵')]:mode?[tr('自主决策','Policy'),tr('自选中途点','Chosen'),tr('固定对照','Fixed'),tr('初始模型','Initial')]:[tr('误差上限 ','Bound ')+'10⁻⁵','10⁻⁴','10⁻³']
+ html('settings',opts.map((name,i)=>'<button class="'+(i===(mode?arm:level)?'on':'')+'" data-index="'+i+'">'+name+'</button>').join(''))
+ if(mode)metric([[tr('完整通过','Complete pairs'),moves.filter(r=>r.passed).length+' / '+moves.length],[tr('自主决定','Policy action'),a.commit?tr('执行','Move'):tr('放弃','Decline')],[tr('回溯接货时刻','Timed pickup'),r.estimated===r.event?tr('正确','Exact'):tr('错误','Miss')]])
+ else{
+ let c=turns.map(t=>t.cases[level])
+ metric([[tr('整组达标','Completed'),c.filter(t=>t.success).length+' / '+c.length],[tr('错误放行','False commits'),c.filter(t=>!t.success&&t.reason==='commit').length],[tr('本例测量次数','Readings here'),a.track.length]])
+ }
+ const end=mode?Math.max(0,trace().length-1):a.track.length
+ $('clock').max=end;step=end;draw()
+ put('all',tr('全部实验','All trials'))
+ html('legend',['pass','skip','fail'].map((c,i)=>'<span class="'+c+'" style="padding:3px 9px;border-radius:6px;font-size:13px">'+[tr('达标','Pass'),tr('放弃','Decline'),tr('执行超差','Miss')][i]+'</span>').join(''))
+ html('grid',data().map((row,i)=>{
+ let item=mode?row:row.cases[level],c=(mode?item.passed:item.success)?'pass':(mode?item.commit:item.reason==='commit')?'fail':'skip'
+ return '<button class="'+c+(i===at?' sel':'')+'" data-index="'+i+'" title="'+row.seed+'">'+('0'+String(row.seed%100)).slice(-2)+'</button>'
+ }).join(''))
+ put('detail',mode?tr('颜色按自主决策计。放弃时显示试算轨迹。端点按 1 毫米、0.5° 计分，真实位置只供评分。','Colors follow the policy. Declines show forced continuations. Hold limits are 1 mm and 0.5°. Truth is used in scoring only.'):tr('切换误差上限可以比较同一身体的三次独立尝试。其他关节锁定。只要求转角大小，旋转方向与位置不计分。','Switch the bound to compare three attempts on the same body. Other drives are locked. Only angular magnitude is scored.'))
+ if(variable&&!mode)put('detail',tr('速度和加速度已知，其他关节锁定。每组六个读数给出一项约束，多组读数共同缩小范围。','Speed and acceleration are given. Other joints are locked. Each group of six readings gives one constraint.'))
+ put('raw',tr('下载实验记录 ↗','Download records ↗'))
+ put('scope',mode?tr('仿真 · 误差范围为经验估计','Simulation · empirical uncertainty estimates'):tr('仿真 · 精确规定速度 · 传感器误差有界','Simulation · prescribed speed · bounded errors'))
+}
+$('turn').onclick=()=>{variable=false;turns=steady;level=0;mode=0;at=1;render()}
+$('var').onclick=()=>{variable=true;turns=uneven;level=0;mode=0;at=0;render()}
+$('carry').onclick=()=>{mode=1;at=0;render()}
+$('lang').onclick=()=>{zh=!zh;render()}
+$('prev').onclick=()=>{at=(at+data().length-1)%data().length;render()}
+$('next').onclick=()=>{at=(at+1)%data().length;render()}
+$('settings').onclick=e=>{if(e.target.dataset.index!=null){if(mode)arm=+e.target.dataset.index;else level=+e.target.dataset.index;render()}}
+$('grid').onclick=e=>{if(e.target.dataset.index!=null){at=+e.target.dataset.index;render()}}
+$('clock').oninput=e=>{stop();step=+e.target.value;draw()}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ if(!+$('clock').max)return
+ if(step>=+$('clock').max)step=0
+ put('play',tr('Ⅱ 暂停','Ⅱ Pause'));draw()
+ timer=setInterval(()=>{step++;draw();if(step>=+$('clock').max)stop()},mode?42:470)
+}
+render()
+</script>
+</html>
