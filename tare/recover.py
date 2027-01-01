@@ -37,6 +37,11 @@ def fit_pose(g, d, K, order, tracking=None):
     if len(e) < 6 or e[-6] < 4.0e-6:
         raise ValueError("weak")
     X = V[:, -6:] * np.sqrt(e[-6:])
+    return fit_factor(X, e, d, K, order, tracking)
+
+
+def fit_factor(X, e, d, K, order, tracking):
+    """Fit from a supplied six-column kinetic factor, which can have a null column."""
     i, k = np.triu_indices(len(X), 1)
     a, b = np.triu_indices(len(X))
     I = np.eye(3)
