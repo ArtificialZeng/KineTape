@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chorus · KineTape</title>
+<style>
+*{box-sizing:border-box}body{background:#090f1b;color:#eff5ff;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mint:#75fadd;--fog:#a1b4cc;--line:#29384d;--hot:#ffad81;--blue:#889aff}
+main{max-width:1320px;margin:auto;padding:0 4% 55px}
+nav,header,.row,.rail,.key,.pick,.stats,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid var(--line)}nav a{color:white;font-weight:650;letter-spacing:.01em}nav span{margin-left:22px;color:var(--fog)}a{text-decoration:none;color:var(--mint)}button,select{cursor:pointer;border:1px solid #374560;padding:9px 15px;border-radius:8px;background:#141e30;color:white;font:inherit;font-size:14px;max-width:100%}
+button:hover,select:hover,button:focus-visible{border-color:var(--mint)}button[aria-pressed=true]{background:#183b40;border-color:#4dcab4;color:var(--mint)}button:disabled{cursor:default}
+header{padding:28px 0 24px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.6vw,65px);letter-spacing:-.045em;line-height:1.14;font-weight:650}h1 span{color:var(--mint)}
+h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.025em}p{color:var(--fog);margin-top:9px}small,.label,nav span,.key,.ticks{font:12px/1.5 ui-monospace,monospace;color:var(--fog)}.label{font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+#hero{max-width:815px}#goal{font:500 45px/1 ui-monospace,monospace;text-align:right;color:var(--mint)}#goal small{display:block;letter-spacing:.1em;margin-top:8px}
+.panel{border:1px solid var(--line);background:#0e1727;border-radius:18px;overflow:hidden}
+.controls{display:grid;grid-template-columns:1fr 344px;align-items:stretch}.plot,aside,.block{padding:24px;min-width:0}
+aside{border-left:1px solid var(--line);background:linear-gradient(145deg,#142238,#101825)}aside h2{font-size:21px}
+canvas{width:100%;display:block;height:307px;touch-action:pan-y}input{width:100%;margin:5px 0;accent-color:var(--mint)}.graph{margin:12px 0 0}.key{justify-content:flex-start;gap:17px}.key i{width:16px;height:3px;border-radius:2px;background:var(--blue);display:inline-block;margin-right:7px;vertical-align:middle}.key i.hl{background:var(--mint)}
+.ticks{display:flex;justify-content:space-between}#motor{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+#motor button{padding:10px 2px 8px;font:15px ui-monospace,monospace;color:var(--hot)}
+#motor button[aria-pressed=true]{color:var(--mint)}#motor b{display:block;font-size:12px;letter-spacing:.03em;margin-top:5px}
+#motor svg{vertical-align:middle;margin:0 4px 1px 0}aside p,.block p{font-size:14px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:8px}.half button{padding:7px}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}#reading{font:22px/1.4 ui-monospace,monospace;color:var(--mint)}
+#reading em{font-size:14px;padding-right:14px;color:var(--fog);font-style:normal}
+.stats{border-top:1px solid var(--line);padding:20px 25px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats>div{padding:0 15px;border-left:1px solid var(--line)}.stats>div:first-child{padding:0;border:0}
+.stats b{display:block;font:500 clamp(22px,2.4vw,34px)/1.3 ui-monospace,monospace;letter-spacing:-.05em;padding-top:2px}
+.mint{color:var(--mint)}.hot{color:var(--hot)}
+.rail{margin-top:14px}.rail p{font-size:14px;max-width:970px}#study{margin-top:50px}.pick{justify-content:flex-start;margin:18px 0}.pick select{min-width:185px}
+#map{display:grid;grid-template-columns:repeat(48,1fr);gap:4px;margin:18px 0}
+#map button{border-radius:3px;padding:0;aspect-ratio:1;height:auto;border:none;background:#508b86}
+#map button.miss{background:#b77863}#map button[aria-pressed=true],#map button:hover{outline:2px solid white;outline-offset:1px}
+#bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:20px 0}
+#bars>div{min-width:0;font:14px ui-monospace,monospace}#bars b{font-weight:500;display:block;margin:7px 0}meter{display:block;width:100%;height:12px;accent-color:var(--mint)}
+footer{margin-top:27px;border-top:1px solid var(--line);padding-top:21px;font-size:14px}
+@media(max-width:975px){.controls{grid-template-columns:1fr 284px}.plot,aside,.block{padding:17px}#goal{display:none}#map{grid-template-columns:repeat(24,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(odd){padding:0;border:0}}
+@media(max-width:745px){.controls{display:flex;flex-direction:column}aside{border:0;border-top:1px solid var(--line)}.plot,aside,.block{padding:15px}canvas{height:218px}#motor{grid-template-columns:repeat(6,1fr);gap:5px}#motor svg{display:none}#motor button{font-size:13px}#motor b{font-size:10px}.stats{padding:15px 12px;gap:12px 4px}.stats>div{padding-left:10px;padding-right:0}small{font-size:11px}.stats b{font-size:20px}nav span{margin-left:8px;font-size:10px}#bars{grid-template-columns:repeat(4,1fr);gap:9px}header{padding:23px 0}p{font-size:14px}.pick{gap:9px}.key{font-size:11px}.rail{gap:5px}#map{grid-template-columns:repeat(16,1fr)}#study{margin-top:32px}#reading{font-size:18px}.row{gap:6px}}
+</style>
+<main>
+<nav><div><a id="home">◈　KineTape</a><span>CHORUS　/　01</span></div><button id="lang"></button></nav>
+<header><div id="hero"><div class="label" id="label"></div><h1 id="title"></h1><p id="subtitle"></p></div><div id="goal">37°<small>SO(3)　·　[1 2 3]</small></div></header>
+<div class="panel">
+<div class="controls">
+<div class="plot">
+<div class="row"><strong id="plotTitle"></strong><output id="reading"></output></div>
+<div class="graph"><canvas id="chart"></canvas><input type="range" id="step" min="0" step="1" aria-label="Time">
+<div class="ticks"><span>0 s</span><span id="mid"></span><span id="end"></span></div></div>
+<div class="rail key"><span><i class="hl"></i><span id="current"></span></span><span><i></i><span id="others"></span></span></div>
+</div>
+<aside>
+<div class="label" id="switch"></div>
+<div class="half"><button id="many">57　/　±1%</button><button id="few">7　/　±2%</button></div>
+<hr>
+<h2 id="mothead"></h2><p id="hint"></p>
+<div id="motor"></div>
+<div class="half"><button id="reset"></button><button id="next"></button></div>
+<hr><p id="foot"></p>
+</aside>
+</div>
+<div class="stats">
+<div><small id="s0"></small><b class="mint" id="bound"></b></div>
+<div><small id="s1"></small><b id="real"></b></div>
+<div><small id="s2"></small><b id="worst"></b></div>
+<div><small id="s3"></small><b>0.25°</b></div>
+</div></div>
+<div class="rail" id="notes"><p id="caveat"></p><a id="proof" href="https://github.com/ArtificialZeng/KineTape/blob/main/chorus/BOUND.md"></a></div>
+<section id="study">
+<div class="label" id="survey"></div>
+<div class="row"><h2 id="title2"></h2><select id="set"></select></div>
+<p id="caption"></p>
+<div id="map"></div>
+<div class="panel block">
+<div class="pick"><select id="select"></select><select id="method"></select><button id="failure"></button></div>
+<div class="row"><strong id="status"></strong><span id="earlier"></span></div>
+<div id="bars"></div><p id="criteria"></p></div>
+</section>
+<footer><a id="research"></a><a id="code" href="https://github.com/ArtificialZeng/KineTape/tree/main/chorus"></a><a id="data" href="https://github.com/ArtificialZeng/KineTape/releases/tag/chorus-1"></a></footer>
+</main>
+<script>
+'use strict';
+const DATA=__DATA__;
+const $=s=>document.getElementById(s),tr=(a,b)=>zh?a:b, set=(id,a,b)=>$(id).textContent=tr(a,b),deg=(d,n=2)=>d.toFixed(n)+'°';
+let zh=new URLSearchParams(location.search).get('lang')==='zh', mode='57', live='012345', study='fresh',sample=0,arm='blind';
+function button(id,pressed){$(id).setAttribute('aria-pressed',pressed)}
+function draw(){
+ const rows=DATA[mode],r=rows.find(r=>r.live===live),c=$('chart'),d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ if(w<50)return;
+ c.width=Math.round(w*d);c.height=Math.round(h*d);
+ const a=c.getContext('2d');a.scale(d,d);
+ const n=r.trace.length-1,t=+$('step').value,X=i=>38+(w-50)*i/n,Y=x=>13+(h-29)*(1-x/18000);
+ a.font='11px ui-monospace, monospace';a.textBaseline='middle';
+ for(let v=0;v<=180;v+=30){let y=Y(v*100);a.strokeStyle='#263349';a.beginPath();a.moveTo(38,y);a.lineTo(w-12,y);a.stroke();a.fillStyle='#90a6c2';a.fillText(v+'°',0,y)}
+ function line(z,highlight){
+  a.strokeStyle=highlight?'#75fadd':mode==='57'?'#819aff39':'#819aff88';a.lineWidth=highlight?1.65:1;
+  a.beginPath();z.trace.forEach((val,i)=>a.lineTo(X(i),Y(val)));a.stroke()
+ }
+ rows.forEach(z=>{if(z!==r)line(z,false)});line(r,true);
+ a.strokeStyle='#cfdef17a';a.setLineDash([3,4]);a.beginPath();a.moveTo(X(t),9);a.lineTo(X(t),h-11);a.stroke();
+ a.fillStyle='#75fadd';a.shadowColor='#54ffcf';a.shadowBlur=10;a.beginPath();a.arc(X(t),Y(r.trace[t]),4.5,0,2*Math.PI);a.fill();
+ $('reading').innerHTML='<em>'+t*2+' s</em>'+deg(t===n?r.corner:r.trace[t]/100,t===n?5:2);
+}
+function motors(){
+ const rows=DATA[mode],r=rows.find(r=>r.live===live),min=mode==='57'?2:5;
+ $('motor').replaceChildren();button('many',mode==='57');button('few',mode==='7');
+ for(let i=0;i<6;i++){
+  const active=live.includes(i),b=document.createElement('button');
+  b.setAttribute('aria-pressed',active);b.disabled=active&&live.length===min;
+  b.innerHTML='<svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="3"/><path d="M9 6V2M9 16v-4M2 9h4M12 9h4"/></svg>'+i+'<b>'+(active?tr('工作','ON'):tr('断开','OFF'))+'</b>';
+  b.onclick=()=>{live=active?live.replace(i,''):[...live,String(i)].sort().join('');motors();$('motor').children[i].focus()};
+  $('motor').appendChild(b)
+ }
+ set('hint','点击切换，至少保留 '+min+' 个电机。','Toggle motors. Keep at least '+min+' active.');
+ set('current','已选组合　'+live,'Selected　'+live);set('others','其余 '+(mode-1)+' 条轨迹',(mode-1)+' other trajectories');
+ set('foot','每条轨迹都从静止开始。'+mode+' 种组合共用同一段 '+(r.trace.length-1)+' 对力矩脉冲，途中无反馈。','From rest, all '+mode+' configurations receive the same '+(r.trace.length-1)+' torque doublets without feedback.');
+ $('bound').textContent=deg(Math.ceil(r.bound*1e5)/1e5,5);
+ $('real').textContent=deg(r.corner,5);
+ $('worst').textContent=deg(Math.ceil(Math.max(...rows.map(r=>r.bound))*1e5)/1e5,5);
+ draw()
+}
+function switchMode(m){
+ mode=m;live='012345';let n=DATA[m][0].trace.length-1;
+ $('step').max=n;$('step').value=n;$('mid').textContent=n+' s';$('end').textContent=n*2+' s';motors()
+}
+function options(id,arr,val){
+ $(id).replaceChildren(...arr.map(([v,s])=>new Option(s,v)));$(id).value=val
+}
+function scores(){
+ let rows=DATA[study],fresh=study==='fresh',r=rows[sample];
+ let count=rows.filter(z=>z.ok).length;
+ set('title2','陌生身体　'+count+' / 96 台全部通过','Unfamiliar bodies　'+count+' / 96 passed');
+ set('caption','每台机器用前三个任务辨识身体。第四个任务中，每台各用一套指令应对七种情况。下图每格一台，绿色为共同规划通过，橙色为失败。','Each body learns from the first three targets. It then uses one plan of its own for all seven conditions. Each tile shows a body under joint planning. Green passed, orange missed.');
+ $('map').replaceChildren(...rows.map((z,i)=>{
+  let b=document.createElement('button');b.className=z.ok?'':'miss';b.title=z.seed+' '+(z.ok?tr('通过','pass'):tr('失败','miss'));b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===sample);
+  b.onclick=()=>{sample=i;scores()};return b
+ }));
+ options('select',rows.map((z,i)=>[i,z.seed+'　'+(z.tree?tr('分支','Tree'):tr('串联','Serial'))]),sample);
+ options('method',[['blind',tr('共同规划','Joint planning')],['nominal',tr('按正常身体规划','Healthy plan')],['reverse',tr('反向经过各路点','Reversed order')]].slice(0,fresh?3:1),arm);
+ let errors=r.scores[arm],pass=r.survey<=2&&Math.max(...errors)<=.25;
+ $('status').className=pass?'mint':'hot';
+ set('status',pass?'四个任务全部通过':'未能通过全部任务',pass?'All four targets passed':'Incomplete route');
+ set('earlier','前三次最大误差　'+deg(r.survey,4),'Survey maximum　'+deg(r.survey,4));
+ $('bars').innerHTML=errors.map((v,i)=>'<div><small>'+(i?tr('保持 ','Stale ')+(i-1):tr('正常','Healthy'))+'</small><b class="'+(v>.25?'hot':'mint')+'">'+deg(v,3)+'</b><meter min="0" max="0.25" value="'+Math.min(v,.25)+'"></meter></div>').join('');
+ set('criteria','柱长在 0.25° 截止。数字为末段 200 ms 最大姿态误差。前三次要求各自 ≤2°。此处电机保持旧参考值，仍有动力。'+(fresh?'新样本转向 4.8 秒，另要求关节回到初始角度的 0.001 rad 以内。':'历史样本转向 1.2 秒，不要求关节复位。'),'Bars clip at 0.25°. Values give peak error over the last 200 ms. Each survey target requires ≤2°. A stale drive holds its old reference under power. '+(fresh?'Fresh 4.8 s turns also require joint return within 0.001 rad.':'Historical 1.2 s turns allow open paths.'))
+}
+function language(){
+ const lang=zh?'zh':'en';document.documentElement.lang=lang;$('home').href='https://artificialzeng.github.io/KineTape/?lang='+lang;
+ set('lang','English','中文');set('label','01　/　理想飞轮模型　·　固定故障','01　/　Balanced rotors　·　Fixed torque loss');
+ $('title').innerHTML=tr('一段指令，<span>57 条路径</span>','One sequence. <span>57 paths.</span>');
+ set('subtitle','六个电机中任意两个或更多可用，怎样让机身转动 37°，再让所有飞轮回到原位？','How can a body turn 37° and reset its rotors with any two or more of six motors working?');
+ set('plotTitle','离目标还有多远','Angular distance to goal');set('switch','选择指令　/　组合数与增益范围','Tape　/　Cases and gain range');
+ set('mothead','哪些电机还能工作？','Which motors work?');set('reset','全部工作','All on');set('next','下一组合','Next case');
+ set('s0','该组合的误差上界','Selected upper bound');set('s1','该组合的仿真末端误差','Simulated final error');set('s2','全组最大上界','Largest bound');set('s3','允许误差','Tolerance');
+ set('caveat','曲线取自 MuJoCo，每 2 秒采样一次。偶数端口取增益上限，奇数端口取下限。上界覆盖每个工作电机的整个恒定增益范围，仅适用于已知理想模型。','MuJoCo samples every 2 s with even ports at high gain and odd ports at low gain. Bounds cover all constant gains in range for the ideal known mechanism only.');
+ set('proof','查看误差证明 ↗','Read the proof ↗');
+ set('survey','02　/　独立实验　·　位置伺服器','02　/　Separate study　·　Position servos');
+ options('set',[['fresh',tr('新样本　4.8 秒','Fresh　4.8 s')],['matched',tr('历史样本　1.2 秒','Historical　1.2 s')]],study);
+ set('failure','查看失败例','Show a miss');
+ set('research','研究说明 ↗','Study ↗');$('research').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+(zh?'docs/chorus.zh-CN.md':'chorus/README.md');
+ set('code','源码与协议 ↗','Source and protocol ↗');set('data','下载原始记录 ↗','Download records ↗');
+ scores();motors()
+}
+$('lang').onclick=()=>{zh=!zh;language()};
+$('reset').onclick=()=>{live='012345';motors()};
+$('many').onclick=()=>switchMode('57');$('few').onclick=()=>switchMode('7');
+$('next').onclick=()=>{live=DATA[mode][(DATA[mode].findIndex(z=>z.live===live)+1)%mode].live;motors()};
+$('step').oninput=draw;
+$('chart').onpointerdown=e=>{let r=$('chart').getBoundingClientRect();$('step').value=Math.round((e.clientX-r.left-38)/(r.width-50)*$('step').max);draw()};
+$('set').onchange=e=>{study=e.target.value;sample=0;arm='blind';scores()};
+$('select').onchange=e=>{sample=+e.target.value;scores()};$('method').onchange=e=>{arm=e.target.value;scores()};
+$('failure').onclick=()=>{let rows=DATA[study];sample=rows.findIndex((r,i)=>!r.ok&&i>sample);if(sample<0)sample=rows.findIndex(r=>!r.ok);arm='blind';scores()};
+window.addEventListener('resize',draw);switchMode('57');language()
+</script></html>
