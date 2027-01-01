@@ -1,0 +1,7 @@
+# Follow-up · Vetoing commands on unloaded branches
+
+In the 30× study, two accepted episodes reached the cargo pose while moving an idle joint about 0.6. Freeze and push this rule before evaluating 131000–131079, 80 fresh 30× trials. Keep the adaptive estimator, existing stops and all strict criteria. The controller now knows only an additional sensor specification for the veto, a uniform absolute maximum error of 0.003. No distribution or independence is needed for the veto.
+
+For a locked drive, write $T=XX_0^+$ for empty-to-loaded prediction, $d=z-Ty$. For any off-path drive, exactly $d=e_1-Te_0$ in the model. Therefore $d^\top d \le 0.003(\lVert d\rVert_1+\lVert d^\top T\rVert_1)$. Check the strict reverse with a numerical margin of $10^{-8}$ before enabling any nonzero target. A drive has to pass both this test and the existing activity threshold. This argument holds for any data-dependent contrast vector, so checking multiple prefixes does not invalidate it. It assumes exact base kinematics, invariant offsets, neutral locks, full empty design rank and a single rigid contact. The bound concerns commands. Passive deflection, omitted weak active drives, wrong types and unsafe motions of real working drives remain possible.
+
+Measure active-set matches and false positives/negatives with and without the veto on the very same readings. Execute only the vetoed variant. Report strict passes, order, dynamic completion and maximum idle displacement during admitted holds. No claims about the delivery rate of the unexecuted variant.

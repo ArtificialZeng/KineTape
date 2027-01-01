@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 第一次搬运，识别自己的关节
+
+两台机器零位读数相同，目标相同，正确指令却互不相容。向目标迈出同一步，它们各自认出了关节顺序。另在 120 台陌生仿真身体上，系统认对 662 个滑动、转动和螺旋关节，送达 120 台。穷举目标直接执行的方案送达 108 台。页面也收录了高噪声失败与两轮改进。
+
+[交换指令，查看 372 次仿真](https://artificialzeng.github.io/KineTape/results/screw.html?lang=zh) · [研究说明](docs/screw.zh-CN.md) · [数学证明](screw/THEORY.md) · [测量记录](https://github.com/ArtificialZeng/KineTape/releases/tag/screw-1) · [English](screw/README.md)
+
+[![零位观测相同，第一次承重运动揭示不同的关节顺序](docs/screw.png)](https://artificialzeng.github.io/KineTape/results/screw.html?lang=zh)
+
 ## 同一组转轴，先后顺序有多重要？
 
 从伸手和接货时的电机反应推断手腕的空间转轴顺序，边搬边控制箱子的三维姿态。28 具空间手腕中，按推断顺序控制通过 24 例，按惯性强弱排序通过 22 例。另测 35 具仿真身体，借手腕反应校准机械臂，严格通过数从 27 提高到 31。
