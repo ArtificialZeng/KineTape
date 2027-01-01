@@ -1,0 +1,1568 @@
+{
+  "combined": {
+    "bodies": 96,
+    "survey": 94,
+    "survey_deg": [
+      0.03885169300239488,
+      0.8598288785194786,
+      3.690250847214286
+    ],
+    "invalid": {},
+    "models": 96,
+    "correct_tree": 96,
+    "identical": 96,
+    "rank": {
+      "48": 96
+    },
+    "scale": [
+      1.003131240564659,
+      1.658237591554586,
+      2.2228339891216873
+    ],
+    "metric": [
+      0.0009636340180791637,
+      0.002417141485254089,
+      0.007167361128569011
+    ],
+    "primary": {
+      "adaptive": {
+        "branches": 672,
+        "plans": 672,
+        "fourth": 660,
+        "route": 648,
+        "every_route": 87,
+        "correct": 671,
+        "all_correct": 95,
+        "moved": 672,
+        "confident": 659,
+        "false_accept": 0,
+        "missed_success": 1,
+        "peak": [
+          0.0019749169355570153,
+          0.010863800288720755,
+          0.15824967647679125
+        ],
+        "held": [
+          0.004290299503570915,
+          0.013249974950482668,
+          5.92009908558528
+        ],
+        "advances": 640,
+        "progress": [
+          0.6857163446210068,
+          1.095959216720877,
+          2.0404182292848763
+        ],
+        "calls": [
+          33.0,
+          65.0,
+          115.0
+        ],
+        "predicted": {
+          "normal": 96,
+          "stale": 575,
+          "off": 1
+        }
+      },
+      "wait": {
+        "branches": 672,
+        "plans": 672,
+        "fourth": 213,
+        "route": 210,
+        "every_route": 0,
+        "correct": 96,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "shared": {
+        "branches": 672,
+        "plans": 672,
+        "fourth": 26,
+        "route": 26,
+        "every_route": 0
+      },
+      "ignore": {
+        "branches": 672,
+        "plans": 672,
+        "fourth": 207,
+        "route": 204,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 672,
+        "plans": 672,
+        "fourth": 660,
+        "route": 648,
+        "every_route": 87,
+        "correct": 671,
+        "all_correct": 95,
+        "moved": 672
+      }
+    },
+    "ci": [
+      0.8294814556587637,
+      0.9562296167372898
+    ],
+    "paired": {
+      "wait": {
+        "wins": 87,
+        "losses": 0,
+        "p": 1.2924697071141057e-26
+      },
+      "shared": {
+        "wins": 87,
+        "losses": 0,
+        "p": 1.2924697071141057e-26
+      },
+      "ignore": {
+        "wins": 87,
+        "losses": 0,
+        "p": 1.2924697071141057e-26
+      },
+      "move": {
+        "wins": 0,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "all": {
+      "adaptive": {
+        "branches": 960,
+        "plans": 960,
+        "fourth": 929,
+        "route": 915,
+        "every_route": 79,
+        "correct": 959,
+        "all_correct": 95,
+        "moved": 742,
+        "confident": 921,
+        "false_accept": 0,
+        "missed_success": 8,
+        "peak": [
+          0.002411612312087416,
+          0.014396131959519262,
+          0.15824967647679125
+        ],
+        "held": [
+          0.005454702930649019,
+          0.021864422550625342,
+          7.649836276394893
+        ],
+        "advances": 707,
+        "progress": [
+          0.6975607196517537,
+          1.095959216720877,
+          2.0404182292848763
+        ],
+        "calls": [
+          33.0,
+          97.0,
+          115.0
+        ],
+        "predicted": {
+          "normal": 96,
+          "stale": 671,
+          "off": 193
+        }
+      },
+      "wait": {
+        "branches": 960,
+        "plans": 960,
+        "fourth": 452,
+        "route": 448,
+        "every_route": 0,
+        "correct": 334,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "ignore": {
+        "branches": 960,
+        "plans": 960,
+        "fourth": 268,
+        "route": 265,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 960,
+        "plans": 960,
+        "fourth": 927,
+        "route": 913,
+        "every_route": 79,
+        "correct": 959,
+        "all_correct": 95,
+        "moved": 960
+      }
+    },
+    "by_case": {
+      "healthy": {
+        "adaptive": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 96,
+          "route": 94,
+          "every_route": 94,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 96,
+          "confident": 96,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.0015673690345514922,
+            0.008551488066578357,
+            0.017337372473616157
+          ],
+          "held": [
+            0.0033224568385640417,
+            0.009022018765215693,
+            0.02139253034354715
+          ],
+          "advances": 96,
+          "progress": [
+            0.8434624888721982,
+            1.0991431828176494,
+            1.5226407904358408
+          ],
+          "calls": [
+            39.0,
+            58.0,
+            115.0
+          ],
+          "predicted": {
+            "normal": 96
+          }
+        },
+        "wait": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 96,
+          "route": 94,
+          "every_route": 94,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 96,
+          "route": 94,
+          "every_route": 94
+        },
+        "move": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 96,
+          "route": 94,
+          "every_route": 94,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 96
+        }
+      },
+      "late_hold": {
+        "adaptive": {
+          "branches": 576,
+          "plans": 576,
+          "fourth": 564,
+          "route": 554,
+          "every_route": 87,
+          "correct": 575,
+          "all_correct": 95,
+          "moved": 576,
+          "confident": 563,
+          "false_accept": 0,
+          "missed_success": 1,
+          "peak": [
+            0.0020651406502367386,
+            0.011230541446526288,
+            0.15824967647679125
+          ],
+          "held": [
+            0.004514397336132917,
+            0.013658942895914437,
+            5.92009908558528
+          ],
+          "advances": 544,
+          "progress": [
+            0.6458034579051266,
+            1.0950763804758563,
+            2.0404182292848763
+          ],
+          "calls": [
+            33.0,
+            65.0,
+            113.0
+          ],
+          "predicted": {
+            "stale": 575,
+            "off": 1
+          }
+        },
+        "wait": {
+          "branches": 576,
+          "plans": 576,
+          "fourth": 117,
+          "route": 116,
+          "every_route": 0,
+          "correct": 0,
+          "all_correct": 0,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 576,
+          "plans": 576,
+          "fourth": 111,
+          "route": 110,
+          "every_route": 0
+        },
+        "move": {
+          "branches": 576,
+          "plans": 576,
+          "fourth": 564,
+          "route": 554,
+          "every_route": 87,
+          "correct": 575,
+          "all_correct": 95,
+          "moved": 576
+        }
+      },
+      "early_off": {
+        "adaptive": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 85,
+          "route": 85,
+          "every_route": 85,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 0,
+          "confident": 79,
+          "false_accept": 0,
+          "missed_success": 6,
+          "peak": [
+            0.009240152180681678,
+            0.029615745905293575,
+            0.11588354201444963
+          ],
+          "held": [
+            0.01799392802267421,
+            0.28318080446916905,
+            7.649836276394893
+          ],
+          "advances": 0,
+          "progress": null,
+          "calls": [
+            81.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "off": 96
+          }
+        },
+        "wait": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 85,
+          "route": 85,
+          "every_route": 85,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 21,
+          "route": 21,
+          "every_route": 21
+        },
+        "move": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 85,
+          "route": 85,
+          "every_route": 85,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 96
+        }
+      },
+      "early_hold": {
+        "adaptive": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 93,
+          "route": 92,
+          "every_route": 92,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 2,
+          "confident": 93,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.0019493176239827655,
+            0.012424021765562097,
+            0.020501277352221237
+          ],
+          "held": [
+            0.005403312798900691,
+            0.02081258475289026,
+            4.434310017386324
+          ],
+          "advances": 2,
+          "progress": [
+            0.6478387569659416,
+            0.9630493425776392,
+            1.0418519889805635
+          ],
+          "calls": [
+            33.0,
+            89.0,
+            113.0
+          ],
+          "predicted": {
+            "stale": 96
+          }
+        },
+        "wait": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 93,
+          "route": 92,
+          "every_route": 92,
+          "correct": 95,
+          "all_correct": 95,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 19,
+          "route": 19,
+          "every_route": 19
+        },
+        "move": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 92,
+          "route": 91,
+          "every_route": 91,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 96
+        }
+      },
+      "late_off": {
+        "adaptive": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 91,
+          "route": 90,
+          "every_route": 90,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 68,
+          "confident": 90,
+          "false_accept": 0,
+          "missed_success": 1,
+          "peak": [
+            0.006893227056886317,
+            0.022468794130265847,
+            0.06418127102566266
+          ],
+          "held": [
+            0.010034467983192852,
+            0.03904918478244912,
+            7.281398887526591
+          ],
+          "advances": 65,
+          "progress": [
+            0.803852261444032,
+            1.1020525798409446,
+            1.3926290688828953
+          ],
+          "calls": [
+            33.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "off": 96
+          }
+        },
+        "wait": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 61,
+          "route": 61,
+          "every_route": 61,
+          "correct": 47,
+          "all_correct": 47,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 21,
+          "route": 21,
+          "every_route": 21
+        },
+        "move": {
+          "branches": 96,
+          "plans": 96,
+          "fourth": 90,
+          "route": 89,
+          "every_route": 89,
+          "correct": 96,
+          "all_correct": 96,
+          "moved": 96
+        }
+      }
+    }
+  },
+  "serial": {
+    "bodies": 48,
+    "survey": 48,
+    "survey_deg": [
+      0.019394604564456595,
+      0.15103510558149486,
+      0.4227053142897077
+    ],
+    "invalid": {},
+    "models": 48,
+    "correct_tree": 48,
+    "identical": 48,
+    "rank": {
+      "48": 48
+    },
+    "scale": [
+      1.4451617080026606,
+      1.768196353573549,
+      2.2228339891216873
+    ],
+    "metric": [
+      0.0007625225373419088,
+      0.0025535963067076484,
+      0.007167361128569011
+    ],
+    "primary": {
+      "adaptive": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 336,
+        "route": 336,
+        "every_route": 48,
+        "correct": 335,
+        "all_correct": 47,
+        "moved": 336,
+        "confident": 336,
+        "false_accept": 0,
+        "missed_success": 0,
+        "peak": [
+          0.0016797881196481,
+          0.004055149562719399,
+          0.15824967647679125
+        ],
+        "held": [
+          0.0030186709734183886,
+          0.007900642096167847,
+          0.15888817583982998
+        ],
+        "advances": 312,
+        "progress": [
+          0.7800464145759358,
+          1.2483733352829278,
+          2.0404182292848763
+        ],
+        "calls": [
+          33.0,
+          49.0,
+          113.0
+        ],
+        "predicted": {
+          "normal": 48,
+          "stale": 287,
+          "off": 1
+        }
+      },
+      "wait": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 111,
+        "route": 111,
+        "every_route": 0,
+        "correct": 48,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "shared": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 16,
+        "route": 16,
+        "every_route": 0
+      },
+      "ignore": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 108,
+        "route": 108,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 336,
+        "route": 336,
+        "every_route": 48,
+        "correct": 335,
+        "all_correct": 47,
+        "moved": 336
+      }
+    },
+    "ci": [
+      0.9260272146527198,
+      1.0
+    ],
+    "paired": {
+      "wait": {
+        "wins": 48,
+        "losses": 0,
+        "p": 7.105427357601002e-15
+      },
+      "shared": {
+        "wins": 48,
+        "losses": 0,
+        "p": 7.105427357601002e-15
+      },
+      "ignore": {
+        "wins": 48,
+        "losses": 0,
+        "p": 7.105427357601002e-15
+      },
+      "move": {
+        "wins": 0,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "all": {
+      "adaptive": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 478,
+        "route": 478,
+        "every_route": 47,
+        "correct": 479,
+        "all_correct": 47,
+        "moved": 380,
+        "confident": 478,
+        "false_accept": 0,
+        "missed_success": 0,
+        "peak": [
+          0.0018839421045437675,
+          0.012629130089049258,
+          0.15824967647679125
+        ],
+        "held": [
+          0.0035439379214485898,
+          0.014538247128181591,
+          5.098484041745414
+        ],
+        "advances": 353,
+        "progress": [
+          0.7943166602368767,
+          1.2351288308661414,
+          2.0404182292848763
+        ],
+        "calls": [
+          33.0,
+          65.0,
+          113.0
+        ],
+        "predicted": {
+          "normal": 48,
+          "stale": 335,
+          "off": 97
+        }
+      },
+      "wait": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 233,
+        "route": 233,
+        "every_route": 0,
+        "correct": 160,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "ignore": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 152,
+        "route": 152,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 478,
+        "route": 478,
+        "every_route": 47,
+        "correct": 479,
+        "all_correct": 47,
+        "moved": 480
+      }
+    },
+    "by_case": {
+      "healthy": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48,
+          "confident": 48,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.0013243439941938375,
+            0.002555053491810428,
+            0.015573183166163915
+          ],
+          "held": [
+            0.002677270518946493,
+            0.00480551871591167,
+            0.015673863691843277
+          ],
+          "advances": 48,
+          "progress": [
+            0.9262330691055369,
+            1.210312839753484,
+            1.4122135016559163
+          ],
+          "calls": [
+            39.0,
+            39.0,
+            58.0
+          ],
+          "predicted": {
+            "normal": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "late_hold": {
+        "adaptive": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 288,
+          "route": 288,
+          "every_route": 48,
+          "correct": 287,
+          "all_correct": 47,
+          "moved": 288,
+          "confident": 288,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.001722377346888973,
+            0.004126374610495258,
+            0.15824967647679125
+          ],
+          "held": [
+            0.0030998653857094785,
+            0.007963818698686627,
+            0.15888817583982998
+          ],
+          "advances": 264,
+          "progress": [
+            0.7331054187958288,
+            1.2677392995739813,
+            2.0404182292848763
+          ],
+          "calls": [
+            33.0,
+            49.0,
+            113.0
+          ],
+          "predicted": {
+            "stale": 287,
+            "off": 1
+          }
+        },
+        "wait": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 63,
+          "route": 63,
+          "every_route": 0,
+          "correct": 0,
+          "all_correct": 0,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 60,
+          "route": 60,
+          "every_route": 0
+        },
+        "move": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 288,
+          "route": 288,
+          "every_route": 48,
+          "correct": 287,
+          "all_correct": 47,
+          "moved": 288
+        }
+      },
+      "early_off": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 47,
+          "route": 47,
+          "every_route": 47,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0,
+          "confident": 47,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.011146513957609332,
+            0.030054475834601534,
+            0.07004204837341137
+          ],
+          "held": [
+            0.015887828106284117,
+            0.032746306194723615,
+            0.7114475391112121
+          ],
+          "advances": 0,
+          "progress": null,
+          "calls": [
+            65.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "off": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 47,
+          "route": 47,
+          "every_route": 47,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 15,
+          "route": 15,
+          "every_route": 15
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 47,
+          "route": 47,
+          "every_route": 47,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "early_hold": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 2,
+          "confident": 48,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.001840163361537623,
+            0.005196498015644152,
+            0.02024934093214605
+          ],
+          "held": [
+            0.003715086756644335,
+            0.010265752777855455,
+            0.02449542095016318
+          ],
+          "advances": 2,
+          "progress": [
+            0.6478387569659416,
+            0.9630493425776392,
+            1.0418519889805635
+          ],
+          "calls": [
+            33.0,
+            49.0,
+            65.0
+          ],
+          "predicted": {
+            "stale": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 47,
+          "all_correct": 47,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 14,
+          "route": 14,
+          "every_route": 14
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 48,
+          "every_route": 48,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "late_off": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 47,
+          "route": 47,
+          "every_route": 47,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 42,
+          "confident": 47,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.006945949218562252,
+            0.020320928068472358,
+            0.042844285205144994
+          ],
+          "held": [
+            0.008338043407391933,
+            0.025736861742637732,
+            5.098484041745414
+          ],
+          "advances": 39,
+          "progress": [
+            0.8784397390064178,
+            1.2075142447870044,
+            1.3926290688828953
+          ],
+          "calls": [
+            33.0,
+            74.60000000000014,
+            113.0
+          ],
+          "predicted": {
+            "off": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 27,
+          "route": 27,
+          "every_route": 27,
+          "correct": 17,
+          "all_correct": 17,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 15,
+          "route": 15,
+          "every_route": 15
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 47,
+          "route": 47,
+          "every_route": 47,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      }
+    }
+  },
+  "tree": {
+    "bodies": 48,
+    "survey": 46,
+    "survey_deg": [
+      0.071622708083908,
+      1.307271271021487,
+      3.690250847214286
+    ],
+    "invalid": {},
+    "models": 48,
+    "correct_tree": 48,
+    "identical": 48,
+    "rank": {
+      "48": 48
+    },
+    "scale": [
+      0.9974892901339933,
+      1.002962312588034,
+      1.0089588396130722
+    ],
+    "metric": [
+      0.001030775641852819,
+      0.0020411733941416237,
+      0.002740240014412884
+    ],
+    "primary": {
+      "adaptive": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 324,
+        "route": 312,
+        "every_route": 39,
+        "correct": 336,
+        "all_correct": 48,
+        "moved": 336,
+        "confident": 323,
+        "false_accept": 0,
+        "missed_success": 1,
+        "peak": [
+          0.0035406456295026126,
+          0.012928996732764238,
+          0.03329533947250275
+        ],
+        "held": [
+          0.006650971213694444,
+          0.01565619865417285,
+          5.92009908558528
+        ],
+        "advances": 328,
+        "progress": [
+          0.6260606737338184,
+          0.9700725928036638,
+          1.7392875902419984
+        ],
+        "calls": [
+          39.0,
+          81.0,
+          115.0
+        ],
+        "predicted": {
+          "normal": 48,
+          "stale": 288
+        }
+      },
+      "wait": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 102,
+        "route": 99,
+        "every_route": 0,
+        "correct": 48,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "shared": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 10,
+        "route": 10,
+        "every_route": 0
+      },
+      "ignore": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 99,
+        "route": 96,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 336,
+        "plans": 336,
+        "fourth": 324,
+        "route": 312,
+        "every_route": 39,
+        "correct": 336,
+        "all_correct": 48,
+        "moved": 336
+      }
+    },
+    "ci": [
+      0.6737069760432866,
+      0.9105016181506271
+    ],
+    "paired": {
+      "wait": {
+        "wins": 39,
+        "losses": 0,
+        "p": 3.637978807091713e-12
+      },
+      "shared": {
+        "wins": 39,
+        "losses": 0,
+        "p": 3.637978807091713e-12
+      },
+      "ignore": {
+        "wins": 39,
+        "losses": 0,
+        "p": 3.637978807091713e-12
+      },
+      "move": {
+        "wins": 0,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "all": {
+      "adaptive": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 451,
+        "route": 437,
+        "every_route": 32,
+        "correct": 480,
+        "all_correct": 48,
+        "moved": 362,
+        "confident": 443,
+        "false_accept": 0,
+        "missed_success": 8,
+        "peak": [
+          0.004518750129858223,
+          0.01492864996401386,
+          0.11588354201444963
+        ],
+        "held": [
+          0.007909867435416426,
+          0.03912780336747096,
+          7.649836276394893
+        ],
+        "advances": 354,
+        "progress": [
+          0.6303038470719042,
+          0.9712326807976618,
+          1.7392875902419984
+        ],
+        "calls": [
+          49.0,
+          113.0,
+          115.0
+        ],
+        "predicted": {
+          "normal": 48,
+          "stale": 336,
+          "off": 96
+        }
+      },
+      "wait": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 219,
+        "route": 215,
+        "every_route": 0,
+        "correct": 174,
+        "all_correct": 0,
+        "moved": 0
+      },
+      "ignore": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 116,
+        "route": 113,
+        "every_route": 0
+      },
+      "move": {
+        "branches": 480,
+        "plans": 480,
+        "fourth": 449,
+        "route": 435,
+        "every_route": 32,
+        "correct": 480,
+        "all_correct": 48,
+        "moved": 480
+      }
+    },
+    "by_case": {
+      "healthy": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 46,
+          "every_route": 46,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48,
+          "confident": 48,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.001978429849294452,
+            0.009414443058485069,
+            0.017337372473616157
+          ],
+          "held": [
+            0.005390972635002771,
+            0.01022674529678681,
+            0.02139253034354715
+          ],
+          "advances": 48,
+          "progress": [
+            0.7337987869875171,
+            1.0007954439976883,
+            1.5226407904358408
+          ],
+          "calls": [
+            39.0,
+            77.0,
+            115.0
+          ],
+          "predicted": {
+            "normal": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 46,
+          "every_route": 46,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 46,
+          "every_route": 46
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 48,
+          "route": 46,
+          "every_route": 46,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "late_hold": {
+        "adaptive": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 276,
+          "route": 266,
+          "every_route": 39,
+          "correct": 288,
+          "all_correct": 48,
+          "moved": 288,
+          "confident": 275,
+          "false_accept": 0,
+          "missed_success": 1,
+          "peak": [
+            0.00385376967398476,
+            0.01310057106633596,
+            0.03329533947250275
+          ],
+          "held": [
+            0.006899926008846119,
+            0.016739855726806033,
+            5.92009908558528
+          ],
+          "advances": 280,
+          "progress": [
+            0.6083044044489176,
+            0.9674571322248902,
+            1.7392875902419984
+          ],
+          "calls": [
+            41.0,
+            97.0,
+            113.0
+          ],
+          "predicted": {
+            "stale": 288
+          }
+        },
+        "wait": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 54,
+          "route": 53,
+          "every_route": 0,
+          "correct": 0,
+          "all_correct": 0,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 51,
+          "route": 50,
+          "every_route": 0
+        },
+        "move": {
+          "branches": 288,
+          "plans": 288,
+          "fourth": 276,
+          "route": 266,
+          "every_route": 39,
+          "correct": 288,
+          "all_correct": 48,
+          "moved": 288
+        }
+      },
+      "early_off": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 38,
+          "route": 38,
+          "every_route": 38,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0,
+          "confident": 32,
+          "false_accept": 0,
+          "missed_success": 6,
+          "peak": [
+            0.006986447279450573,
+            0.02795675850430838,
+            0.11588354201444963
+          ],
+          "held": [
+            0.026144684040452816,
+            0.8358648865083322,
+            7.649836276394893
+          ],
+          "advances": 0,
+          "progress": null,
+          "calls": [
+            113.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "off": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 38,
+          "route": 38,
+          "every_route": 38,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 6,
+          "route": 6,
+          "every_route": 6
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 38,
+          "route": 38,
+          "every_route": 38,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "early_hold": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 45,
+          "route": 44,
+          "every_route": 44,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0,
+          "confident": 45,
+          "false_accept": 0,
+          "missed_success": 0,
+          "peak": [
+            0.005112933245967373,
+            0.015470507734646971,
+            0.020501277352221237
+          ],
+          "held": [
+            0.008739347477703215,
+            0.031472959024755644,
+            4.434310017386324
+          ],
+          "advances": 0,
+          "progress": null,
+          "calls": [
+            49.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "stale": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 45,
+          "route": 44,
+          "every_route": 44,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 5,
+          "route": 5,
+          "every_route": 5
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 44,
+          "route": 43,
+          "every_route": 43,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      },
+      "late_off": {
+        "adaptive": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 44,
+          "route": 43,
+          "every_route": 43,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 26,
+          "confident": 43,
+          "false_accept": 0,
+          "missed_success": 1,
+          "peak": [
+            0.006893227056886317,
+            0.024295888851852274,
+            0.06418127102566266
+          ],
+          "held": [
+            0.010817046072818857,
+            0.10218257881587445,
+            7.281398887526591
+          ],
+          "advances": 26,
+          "progress": [
+            0.714796247048165,
+            0.9744073465596419,
+            1.1998981540490297
+          ],
+          "calls": [
+            49.0,
+            113.0,
+            113.0
+          ],
+          "predicted": {
+            "off": 48
+          }
+        },
+        "wait": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 34,
+          "route": 34,
+          "every_route": 34,
+          "correct": 30,
+          "all_correct": 30,
+          "moved": 0
+        },
+        "ignore": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 6,
+          "route": 6,
+          "every_route": 6
+        },
+        "move": {
+          "branches": 48,
+          "plans": 48,
+          "fourth": 43,
+          "route": 42,
+          "every_route": 42,
+          "correct": 48,
+          "all_correct": 48,
+          "moved": 48
+        }
+      }
+    }
+  }
+}
