@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 只读电机，能推断自己的身体吗？
+
+一台仿真机器接上未知重物，靠电机读数推断关节和三维运动规律。常规组 100 台中，82 台决定执行并举升达标，72 台能预测对全部 12 个未见姿态。加噪组仅 6/40 台执行达标。查看六轴精确实例和增加慢动作的配对实验。
+
+[拖动电机查看预测](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh) · [研究说明](docs/plumb.zh-CN.md) · [推导](plumb/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/plumb-1) · [English](plumb/README.md)
+
+[![调节辨识出的运动模型并对比隐藏的真值](docs/plumb.png)](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh)
+
 ## 换一个目标，还需要多学一步吗？
 
 同一台陌生机器人，同样的起始读数。主测 72 台中有 71 台在近目标下保留多种关节顺序直接完成任务，在远目标下多做一次承重测量。查看 132 台身体的成对实验、过度保守的失败案例，以及何时必须获取新信息的数学证明。
