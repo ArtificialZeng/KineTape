@@ -120,10 +120,14 @@ def carry(
         )
         begin = len(z) - leg
         when, amount, rms = inspect(err, a, begin, spring, theta)
+        proposals = [(when, amount)]
+        if callable(update):
+            proposals = update(err, a, begin, spring, theta)
+            amount = sum(x for _, x in proposals)
         applied = update and abs(amount) > 0.0017
         if applied:
             shift += amount
-            events.append((when, amount))
+            events.extend(proposals)
             err, a, z = forecast(
                 model, info["geo"], all_obs, bias, body, spring, initial, events
             )
