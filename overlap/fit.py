@@ -94,7 +94,16 @@ class Result:
 
 
 def fit(
-    hist, f, grasp, release, blocks=(), initial=None, sealed=False, *, same_point=False
+    hist,
+    f,
+    grasp,
+    release,
+    blocks=(),
+    initial=None,
+    sealed=False,
+    *,
+    same_point=False,
+    preload=False,
 ):
     """All time indices refer to the last sample before a mode change."""
     x = np.vstack([hist.obs, *blocks])
@@ -111,6 +120,10 @@ def fit(
     if joint:
         ranges.append((grasp, release))
     ranges.append((max(release, grasp), len(x) - 1))
+    if preload:
+        # A nonempty interval of possible arrival ticks. Exclude its interior.
+        ranges[1] = t, preload[0]
+        ranges[2] = preload[1], release
     Z = [
         np.linalg.qr(integral(x[start : end + 1])[:, 1:], mode="r")
         for start, end in ranges
@@ -193,6 +206,12 @@ def fit(
             )
             h.extend([l.real, l.imag, A.real, A.imag])
         y.append(np.einsum("ijk,ik->ij", D, np.column_stack(h)).ravel() * 3)
+        if preload:
+            # One intact helper mounted at the same point as the target.
+            A, C, B = par[5 * n + 1 :].reshape(3, 4)
+            y.extend(
+                [(A[1:3] - B[1:3]) * 1e5, (A[1:] + np.r_[0, 0, B[3]] - C[1:]) * 1e5]
+            )
         if same_point:
             diff = modes[1][4] - modes[2][4]
             y.append(np.array([diff.real, diff.imag]) * 1.0e5)
