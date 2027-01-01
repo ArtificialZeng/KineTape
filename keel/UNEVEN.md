@@ -1,0 +1,9 @@
+# Third protocol · Can the stopping rule survive acceleration?
+
+The [one-stroke experiment](STROKE.md) has completed. Before collecting a separate group of 40 bodies, freeze a six-sample extension. Use seeds 405000–405039 with 6–10 carrying drives and the same task, gravity, angle tolerance, unknown current gains and sensor offsets. Choose one bearing port from the two static readings. Allow a single continuous positive turn with exact position tracking and locked other drives. At each sampled motor position $s$, command speed $v(s)=1+0.2\sin(17s+p)+0.09\cos(9s+t)$ with independent random phases. Use acceleration $v(s)v'(s)$. The two kinematic derivatives are available exactly. The current proxy has the same uniform noise bound of 0.00001. Compute the required actuator effort by MuJoCo inverse dynamics including armature, acceleration and viscous drag.
+
+Use all sets of six equally spaced readings ending at the latest sample. Each set supplies a necessary test for an angular rate, eliminating two unknown dynamic coefficients. Discard a rate cell only if a polynomial residual exceeds the maximum noise allowance plus a variation bound over the entire cell. Intersect interval hulls. Use 15 grid steps to the initial latest safe reading, at most 32 samples, and the same terminal minimax rule. Compare with the four-sample controller under a violated uniform-speed assumption on the same machine, with its own grid and stopping rule. It does not use the two derivatives. The comparison is a stress diagnostic with different sampling schedules.
+
+Give all 40 outcomes, selected support, sliding ports, incorrect commitments, rate exclusions, stops, decision sample counts and angular errors. Include every case. The braking distance is a prescribed budget with no acceleration or actuator effort cap. This experiment does not test free servo tracking or uncertain kinematic derivatives.
+
+Run `python -m keel.uneven`.

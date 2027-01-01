@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When has a turn told us enough?
+
+An unfamiliar robot chose a load-bearing motor and learned its angular gain during one forward turn. Under prescribed motion with bounded current error, 93/100 steady-speed and 37/40 variable-speed machines finished within 0.5°. A separate encoder-only spatial transfer passed 9/20 pairs. Explore every refusal and the corrections that made a delivery worse.
+
+[Scrub the readings](https://artificialzeng.github.io/KineTape/results/keel.html?lang=en) · [Study](keel/README.md) · [Angular bound](keel/ANGLE.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/keel-1) · [中文](docs/keel.zh-CN.md)
+
+[![One turn shrinks the range of possible motor gains](docs/keel.png)](https://artificialzeng.github.io/KineTape/results/keel.html?lang=en)
+
 ## Can a robot tell a pickup from an equally heavy pull?
 
 Every static posture feels identical. Motion reveals the extra inertia. With unknown drive gains and only their commands, motor positions and velocities, 48 of 60 simulated robots delivered within 1 mm and 0.5°. All 60 pull trials stayed quiet. See the three mistaken commitments and nine declines alongside the successes.

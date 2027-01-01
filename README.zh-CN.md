@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 转到哪里，就知道够了？
+
+陌生机器自行选一个承重电机，在一次向前转动中推断每走一个单位会转多少度。规定运动、读数误差有界时，匀速组 93/100、变速组 37/40 在 0.5° 内完成。另一个只读编码器的三维搬运实验通过 9/20 对。逐次查看停止判断、放弃记录和补测后变差的动作。
+
+[拖动读数回放](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh) · [研究说明](docs/keel.zh-CN.md) · [角度推导](keel/ANGLE.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/keel-1) · [English](keel/README.md)
+
+[![角度读数与可行电机增益范围](docs/keel.png)](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh)
+
 ## 一样沉，机器人怎么知道自己接到了货？
 
 接上重物和受到等重拉力，静止时的受力完全一样。运动能揭示惯性差异。隐藏电机增益、只给自身指令和位置速度读数后，60 台仿真机器中，48 台把物体送到 1 毫米、0.5° 以内，3 台执行超差，9 台放弃。60 次只有拉力的对照都没有误报。
