@@ -124,7 +124,7 @@ def separate(r, seed):
     return old
 
 
-def run(args):
+def run(args, calibration=None):
     seed, noise, rate, dest = args
     cap = 0.003
     r = Rig(seed, noise)
@@ -153,6 +153,11 @@ def run(args):
         },
     }
     store = {"X0": X0, "y": y}
+    if calibration is not None:
+        still = np.stack([r.measure(np.eye(3), *np.zeros((5, 3))) for _ in range(400)])
+        cap = calibration(still)
+        store["stationary"] = still
+        row.update(cap=cap)
     pending = list(tasks)
     prior = theta = None
     X = z = None
