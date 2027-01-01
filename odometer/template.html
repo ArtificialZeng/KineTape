@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Odometer · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3ed;color:#162d3b;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1152px,93%);padding-bottom:36px}header,nav,.row,.spread,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{border-bottom:1px solid #c3cfcf;padding:14px 0}header b{font-size:20px;letter-spacing:-.7px}
+header i{color:#11877e;font-style:normal}nav{gap:17px;font-size:14px}a{color:#146b75;text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;font-size:14px;cursor:pointer;padding:7px 13px;border:1px solid #becdce;background:#fcfdfa;color:#243d49;border-radius:8px}
+button:hover,button.on{background:#1b4351;color:white}button:focus-visible{outline:2px solid #bf601d}h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4.1vw,50px);letter-spacing:-.045em;line-height:1.15;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.035em;margin-bottom:8px}p{color:#506777;max-width:90ch;margin:6px 0 13px}
+.dim,small{color:#5b7080}small{font-size:13px}.mono{font:13px ui-monospace,monospace}.duo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin:16px 0}
+.box{min-width:0;padding:20px 22px;background:#fff;border-radius:16px;border:1px solid #d4dcdc}.chart{background:#102d3a;color:#e6eff1;border-color:#122e38}
+.chart small,.chart .dim{color:#b3c8d2}.chart svg{display:block;width:100%;margin:7px 0;overflow:visible}
+.slow{color:#1879bf}.fast{color:#ad530e}.chart .slow{color:#70c5ff}.chart .fast{color:#ffb661}.ok{color:#007966}.bad{color:#b93837}
+.bar{flex-wrap:nowrap;gap:12px}.bar input{accent-color:#ffcf77;min-width:0;flex:1}.bar button{padding:4px 9px;background:#1c4051;color:#d9ebef;border-color:#4d6b7a}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:650}.num{font-size:31px;line-height:1.1;font-weight:650;letter-spacing:-.04em}
+.twos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.twos .num{display:block;margin-bottom:5px}.twos>div{padding:12px 14px;background:#f2f6f8;border-radius:10px}
+#stats p{font-size:14px;margin:6px 0 11px}.rule{border-top:1px solid #d7e1df;padding-top:14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:8px 3px;border-bottom:1px solid #dbe5e3}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#647987;font-weight:500}
+.banner{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}.banner div{padding:13px 0;border-top:2px solid #678490;display:flex;gap:14px;align-items:center}
+#cases{padding-top:13px}.line{display:grid;gap:4px;grid-template-columns:repeat(24,1fr);margin-bottom:14px}.line button{padding:0;background:#dbefea;color:#105957;border-color:#c5dfd7;border-radius:5px;height:31px;font-size:12px}
+.line .err{background:#f5dbd5;color:#a62e2c;border-color:#ecc9ba}.line .skip{background:#dde2e4;color:#647079;border-color:#cbd7da}.line .sel,.line button:hover{outline:2px solid #223840;outline-offset:1px}
+#detail{margin-top:10px}.numbers{font:600 20px ui-monospace,monospace}
+@media(max-width:850px){.duo{grid-template-columns:1fr}.box{padding:14px}.line{grid-template-columns:repeat(12,1fr)}.banner{gap:9px}.banner div{display:block}.banner b{display:block;margin-bottom:4px}.num{font-size:25px}nav,.row,.spread{gap:8px}button,select{padding:7px 9px;font-size:13px}.bar{gap:7px}header b{font-size:17px}h2{font-size:20px}.tag{font-size:11px}small{font-size:12px}.line button{font-size:10px}.mono{font-size:12px}td,th{padding:6px 1px;font-size:12px}.twos>div{padding:10px}}
+</style></head>
+<body><main>
+<header><b>KineTape　<i>Odometer</i></b><nav><a id="study"></a><a id="raw" href="https://github.com/ArtificialZeng/KineTape/releases/tag/odometer-1"></a><button id="language"></button></nav></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="spread"><div class="row"><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Pair"></select><button id="next" aria-label="Next">→</button></div><div class="row" id="jumps"></div></div>
+<div class="duo">
+<div class="box chart"><div class="spread"><b id="axis"></b><small id="key"></small></div>
+<svg id="plot" role="img" viewBox="0 0 630 332"></svg>
+<div class="bar"><span id="slide" class="mono"></span><input id="cursor" type="range" min="-5000" max="5000" step="1" aria-label="Shared motor endpoint"><button id="reset"></button></div>
+<div id="probe"></div></div>
+<div id="stats" class="box"></div></div>
+<div class="banner" id="banner"></div>
+<div id="cases"></div><div class="duo"><div class="box" id="table"></div><div class="box" id="detail"></div></div><div id="limits" class="rule"></div></main>
+<script>
+const D=/*RECORDS*/,R=D.scores,$=s=>document.getElementById(s),keys=["slow","fast"],fmt=(x,n=3)=>x.toFixed(n);
+let i=R.findIndex(x=>x.seed===Number(location.hash.slice(1))),zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh");
+if(i<0)i=R.findIndex(x=>x.seed===1208342);
+const t=(c,e)=>zh?c:e,group=r=>r.family==="three"?t("三转轴","Three spins"):t("多结构","Varied"),name=k=>k==="slow"?t("减速型","Slower"):t("增速型","Faster");
+function map(x,law){
+ let y=x;
+ for(const [a,w,b] of law){
+  let h=(Math.abs(x)-a)/w,z=Math.max(0,Math.min(1,h));
+  y+=Math.sign(x)*b*w*(z**3*(1-z/2)+Math.max(0,h-1));
+ }
+ return y
+}
+function polar(x,[v,p,a,b]){return Math.acos(Math.min(1,Math.max(-1,p+a*Math.cos(v*x)+b*Math.sin(v*x))))}
+const data=(a,b,style="")=>'<div><b class="num '+style+'">'+a+'</b><small>'+b+'</small></div>';
+function graph(){
+ let r=R[i],s=D.traces[i],sign=Math.sign(r.nominal),x0=Number($("cursor").value)/10000,xx=x0*sign;
+ let extent=Math.max(.10,Math.abs(r.nominal)*1.25,...keys.map(k=>Math.abs(r[k].end)*1.15));
+ let height=Math.max(.09,Math.abs(r.nominal)*1.38),X=x=>54+x*547/extent,Y=y=>283-y*245/height;
+ const label=(x,y,v,c="#b3c9d2",a="middle",size=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+size+'">'+v+'</text>';
+ const path=(vals,c,w,d="")=>'<polyline points="'+vals.map(([x,y])=>X(x)+","+Y(y)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+ const dot=(x,y,c,rad)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+rad+'" stroke="#102d3a" stroke-width="1.2" fill="'+c+'"/>';
+ let v='<defs><clipPath id="clip"><rect x="52" y="36" width="554" height="249"/></clipPath></defs>';
+ v+=label(54,20,t("关节行程","Joint travel"),"#c2d4db","start",15)+label(603,325,t("电机行程","Motor travel"),"#c2d4db","end",15);
+ for(let j=0;j<=4;j++){
+  let y=j*height/4,x=j*extent/4;
+  v+=path([[0,y],[extent,y]],"#335360",1)+path([[x,0],[x,height]],"#335360",1)+label(45,Y(y)+4,fmt(y,2),"#a6bdc6","end")+label(X(x),303,fmt(x,2));
+ }
+ v+='<g clip-path="url(#clip)"><rect x="54" y="38" width="'+(X(.045)-54)+'" height="245" fill="#ffffff" opacity=".07"/>';
+ const goal=Math.abs(r.nominal);
+ v+=path([[0,0],[extent,extent]],"#91aab4",1.5,"4 5")+path([[0,goal],[extent,goal]],"#bbd7da",1.5,"5 5");
+ v+=path([[xx,0],[xx,height]],"#fcf2c8",1.8,"3 4");
+ let errs=[];
+ for(let k of keys){
+  let h=s[k],clr=k==="slow"?"#70c5ff":"#ffb661",x=Math.abs(r[k].end);
+  v+=path(Array.from({length:161},(_,j)=>[j*extent/160,map(j*extent/160,h.curves)]),clr,3.4);
+  for(let z of h.trace.filter((z,j)=>z[1]>.045&&j%3===0))v+=dot(z[1],z[3],clr,3.8);
+  v+=path([[x,0],[x,map(x,h.curves)]],clr,1.7,"5 4")+dot(x,map(x,h.curves),clr,7.5);
+  let y=map(x0,h.curves);
+  v+=dot(xx,y*sign,"#fff4cc",5.3);
+  errs.push(s.polar?fmt(Math.abs(polar(y,s.polar)-polar(r.target,s.polar))*180/Math.PI,2)+"°":fmt(y,4))
+ }
+ v+='</g>'+label(594,Y(goal)-12,t("计划行程","Planned"),"#dde9ec","end",14)+label(61,58,t("相同","Same"),"#c0d2db","start",13);
+ $("plot").innerHTML=v;$("slide").textContent=t("共用 ","Shared ")+fmt(x0,4);
+ $("probe").innerHTML='<small>'+(s.polar?t("该终点的角误差下界","Angular error floors here"):t("各自的有效坐标","Effective coordinates"))+'　<span class="slow">'+errs[0]+'</span>　<span class="fast">'+errs[1]+'</span>'+(xx<0||xx>extent?t("　游标超出图幅","　Cursor outside plot"):"")+'</small>';
+}
+function select(index){
+ i=(index+R.length)%R.length;
+ let r=R[i],s=D.traces[i],main=r.family==="three";
+ $("pick").value=i;
+ for(const x of document.querySelectorAll("[data-i]"))x.classList.toggle(x.closest(".line")?"sel":"on",Number(x.dataset.i)===i);
+ $("axis").textContent=t("电机 ","Motor ")+r.port+t(" · 行程绝对值"," · Absolute travel");
+ $("key").innerHTML='<span class="slow">● '+name("slow")+'</span>　<span class="fast">● '+name("fast")+'</span>';
+ $("cursor").value=Math.round(r.nominal*10000);graph();
+ let tab='<table><tr><th>'+t("最差保持误差","Worst hold")+'</th><th>'+t("位置","Position")+'</th><th>'+t("角度","Angle")+'</th><th>'+t("结果","Result")+'</th></tr>';
+ for(let k of keys){
+  let a=r[k].active;tab+='<tr><td class="'+k+'">'+name(k)+'</td><td>'+fmt(a.mm)+' mm</td><td>'+fmt(a.deg)+'°</td><td class="'+(a.pass?"ok":"bad")+'">'+(a.pass?t("通过","Pass"):a.sent?t("超差","Miss"):t("拒绝","Decline"))+'</td></tr>'
+ }
+ $("stats").innerHTML='<div class="spread"><span class="tag">#'+r.seed+'</span><small>'+group(r)+'</small></div><h2>'+t("同一个目标，两条电机指令","One target, two commands")+'</h2><div class="twos">'+keys.map(k=>data(fmt(r[k].end,4),name(k)+t("电机终点"," endpoint"),k)).join("")+'</div>'+tab+'</table><div class="rule"><b>'+(main?t("任何共用终点至少一台偏离 ","One twin misses by at least ")+fmt(r.tube_lower)+'°':t("本组没有三转轴误差下界","Outside the three-spin bound"))+'</b></div><p>'+(main?t("允许跟踪偏差后，仍超过 0.5° 容差。拖动滑块检验一个共同的电机终点。","This exceeds the 0.5° limit even with tracking slack. Drag the slider to try a shared endpoint."):t("传动比变化后又部分回转。拖动滑块比较实际关节坐标。","The ratio bends back. Try a shared motor endpoint to compare effective coordinates."))+'</p><small>'+t("拒绝时列出评分器强制执行的误差。","Declines show forced outcomes in the scorer.")+'</small>';
+ $("detail").innerHTML='<h2>'+t("为什么停止测量？","Why stop measuring?")+'</h2><p>'+t("从已测行程出发，估计未知传动可能引入的剩余误差。折算为任务容差的比例，降至 0.15 就停止这一轴的测量。","The estimated worst remaining ambiguity is scaled by the pose tolerance. Measurement on this drive ends when it reaches 0.15 or less.")+'</p>'+keys.map(k=>{
+ let a=s[k].trace,f=a[0],e=a[a.length-1];return '<div class="spread rule"><b class="'+k+'">'+name(k)+'</b><span class="numbers">'+fmt(f[5]*f[6],2)+' → '+fmt(e[5]*e[6],3)+'</span><span>'+e[0]+' ms</span></div>'}).join("")+'<p><small>'+t("曲线取自评分器的真实传动。点为途中估计，圆点终值来自最终拟定指令。图示单位沿用归一化电机坐标。","Curves show true transmissions. Small dots are online estimates. Large dots mark proposed endpoints. Axes use normalized drive units.")+'</small></p>';
+ try{history.replaceState(null,"","?lang="+(zh?"zh":"en")+"#"+r.seed)}catch{}
+}
+function render(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("title").textContent=t("相同的初始读数，为什么要走不同的距离？","Identical readings. Why move different distances?");
+ $("intro").textContent=t("两台机器人接到同一件货。它们在小行程内完全相同，继续走才暴露传动差异。只靠电机位置与速度，能改对动作吗？","Two robots share a pickup history and goal. Their drives respond differently farther into the move. Can motor readings tell them how far to go?");
+ $("pick").innerHTML=R.map((r,j)=>'<option value="'+j+'">#'+r.seed+' · '+group(r)+'</option>').join("");
+ $("jumps").innerHTML=[[1208342,t("成功","Success")],[1208743,t("超差","Miss")],[1208314,t("拒绝","Decline")],[1254201,t("可交换","Swap passes")]].map(([id,name])=>'<button data-i="'+R.findIndex(r=>r.seed===id)+'">'+name+'</button>').join("");
+ $("raw").textContent=t("数据","Records");$("study").textContent=t("研究说明","Study");$("language").textContent=t("English","中文");$("study").href="https://github.com/ArtificialZeng/KineTape/blob/main/"+t("docs/odometer.zh-CN.md","odometer/README.md");$("reset").textContent=t("原终点","Reset");
+ $("banner").innerHTML=data("41/48",t("三转轴组双机达标","Three spins · both pass"),"ok")+data("0/48",t("同样测量，保留原终点","Same motion, frozen endpoint"))+data("22/24",t("多结构组双机达标","Varied · both pass"),"ok");
+ $("cases").innerHTML='<div class="spread"><h2>'+t("全部 72 对仿真机器","All 72 simulation pairs")+'</h2><small>'+t("绿为双机通过，红为超差，灰为拒绝","Green passed both · Red missed · Grey declined")+'</small></div>'+["three","varied"].map(f=>'<p>'+group(R.find(r=>r.family===f))+'</p><div class="line">'+R.map((r,j)=>r.family===f?'<button title="#'+r.seed+'" class="'+(keys.every(k=>r[k].active.pass)?"":keys.some(k=>!r[k].active.sent)?"skip":"err")+'" data-i="'+j+'">'+(j+1)+'</button>':"").join("")+'</div>').join("");
+ const methods={active:t("沿途改写动作","Cross-inertia"),direct:t("直接执行","Direct"),threshold:t("风险上限 1.25","Risk limit 1.25"),frozen:t("测量后保留原终点","Frozen endpoint"),swapped:t("交换终点","Swapped endpoints"),diagonal:t("只用自身惯量","Diagonal only"),quiet:t("去掉激励","No excitation")};
+ $("table").innerHTML='<h2>'+t("两台都成功才得分","A pair needs two passes")+'</h2><table><tr><th>'+t("方法","Policy")+'</th><th>'+t("三转轴","Three spins")+'</th><th>'+t("多结构","Varied")+'</th></tr>'+Object.entries(methods).map(([k,v])=>'<tr><td>'+v+'</td><td>'+D.report.three[k].both+' / 48</td><td>'+D.report.varied[k].both+' / 24</td></tr>').join("")+'</table>';
+ $("limits").innerHTML='<b>'+t("证据边界","Scope")+'</b><p>'+t("预设固定基座、独立伺服、空载起步、中心段为线性传动、末轴传动恒定。初始辨识和小幅激励需要时间。误差下界限于三转轴组共用电机终点。途中单点误差曾超过假定值。没有真机验证。","Fixed bases, diagonal servos, an empty start, linear core and linear last drive. Initial identification and injected motion take time. The bound concerns shared endpoints in the three-spin group. Some local ratio errors exceeded the assumption. No hardware test.")+'</p>';
+ select(i)
+}
+$("cursor").oninput=graph;$("reset").onclick=()=>select(i);$("prev").onclick=()=>select(i-1);$("next").onclick=()=>select(i+1);$("pick").onchange=e=>select(+e.target.value);
+document.addEventListener("click",e=>{if(e.target.hasAttribute("data-i"))select(+e.target.dataset.i)});
+$("language").onclick=()=>{zh=!zh;render()};render();
+</script></body></html>

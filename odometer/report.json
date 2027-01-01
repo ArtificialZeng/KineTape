@@ -1,0 +1,284 @@
+{
+  "three": {
+    "pairs": 48,
+    "events": 48,
+    "pull_alarms": 0,
+    "max_prefix": 0.02502799503411077,
+    "orders": 48,
+    "errors": {},
+    "certificate": 48,
+    "both_certified": 41,
+    "median_distance_mm": 47.92412254028984,
+    "failures": [
+      1208314,
+      1208743,
+      1208830,
+      1209328,
+      1209653,
+      1209796,
+      1209852
+    ],
+    "ticks_median": 2247.0,
+    "ticks_max": 6116,
+    "quiet_ticks_median": 2871.0,
+    "strokes": 286,
+    "knots": 5372,
+    "outside_eps": 774,
+    "outside_budget": 0,
+    "max_sample_error": 0.03494465422320103,
+    "median_stroke_error": 3.846571078397476e-05,
+    "max_stroke_error": 0.0008721976416559973,
+    "max_final_tail": 0.1499540659803794,
+    "median_changed_end_gap": 0.11176736265524617,
+    "lower": {
+      "min": 0.7341774654340544,
+      "median": 1.731877804416167,
+      "max": 3.1055407336129437
+    },
+    "tube_lower": {
+      "min": 0.7016298233653393,
+      "median": 1.7018631652566696,
+      "max": 3.068617232880127
+    },
+    "unresolved": [],
+    "active": {
+      "both": 41,
+      "individual": 82,
+      "sent": 86,
+      "physical": 86,
+      "wrong": 4,
+      "missing": 0,
+      "mm": 0.08142479514156387,
+      "deg": 0.11450268056467948,
+      "tube": 3.611067345456187e-07
+    },
+    "frozen": {
+      "both": 0,
+      "individual": 0,
+      "sent": 96,
+      "physical": 0,
+      "wrong": 96,
+      "missing": 0,
+      "mm": 9.170361704193972,
+      "deg": 2.449302829326517,
+      "tube": 3.5504318996772144e-07,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    },
+    "swapped": {
+      "both": 0,
+      "individual": 0,
+      "sent": 96,
+      "physical": 0,
+      "wrong": 96,
+      "missing": 0,
+      "mm": 15.51978214627346,
+      "deg": 4.877641530155083,
+      "tube": 3.561297749251485e-07,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    },
+    "direct": {
+      "both": 0,
+      "individual": 0,
+      "sent": 96,
+      "physical": 0,
+      "wrong": 96,
+      "missing": 0,
+      "mm": 9.170338550858958,
+      "deg": 2.4492997590806813,
+      "tube": 3.621385717585135e-07,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    },
+    "diagonal": {
+      "both": 0,
+      "individual": 9,
+      "sent": 96,
+      "physical": 9,
+      "wrong": 87,
+      "missing": 0,
+      "mm": 2.219110317019379,
+      "deg": 0.7534127674684439,
+      "tube": 3.6032364177270015e-07,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    },
+    "quiet": {
+      "both": 0,
+      "individual": 1,
+      "sent": 86,
+      "physical": 1,
+      "wrong": 85,
+      "missing": 2,
+      "mm": 12.656870341597795,
+      "deg": 3.510402752327731,
+      "tube": 3.4076595509593965e-07,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    },
+    "threshold": {
+      "both": 0,
+      "individual": 0,
+      "active_vs": {
+        "win": 41,
+        "loss": 0,
+        "tie": 7,
+        "p": 9.094947017729282e-13
+      }
+    }
+  },
+  "varied": {
+    "pairs": 24,
+    "events": 24,
+    "pull_alarms": 0,
+    "max_prefix": 0.02335555715404897,
+    "orders": 23,
+    "errors": {},
+    "certificate": 0,
+    "both_certified": 0,
+    "median_distance_mm": 54.71027600949701,
+    "failures": [
+      1254200,
+      1254203
+    ],
+    "ticks_median": 2535.0,
+    "ticks_max": 4849,
+    "quiet_ticks_median": 3308.0,
+    "strokes": 170,
+    "knots": 2779,
+    "outside_eps": 170,
+    "outside_budget": 0,
+    "max_sample_error": 0.011070933423225293,
+    "median_stroke_error": 2.89820631231702e-05,
+    "max_stroke_error": 0.0004102512144485426,
+    "max_final_tail": 0.14938706915104252,
+    "median_changed_end_gap": 0.050951508920584504,
+    "active": {
+      "both": 22,
+      "individual": 44,
+      "sent": 46,
+      "physical": 44,
+      "wrong": 2,
+      "missing": 0,
+      "mm": 0.09825625043462477,
+      "deg": 0.08212950147096387,
+      "tube": 5.532422364395995e-07
+    },
+    "frozen": {
+      "both": 1,
+      "individual": 2,
+      "sent": 48,
+      "physical": 2,
+      "wrong": 46,
+      "missing": 0,
+      "mm": 4.600698413538328,
+      "deg": 1.161691772551429,
+      "tube": 5.897296064105023e-07,
+      "active_vs": {
+        "win": 21,
+        "loss": 0,
+        "tie": 3,
+        "p": 9.5367431640625e-07
+      }
+    },
+    "swapped": {
+      "both": 2,
+      "individual": 4,
+      "sent": 48,
+      "physical": 4,
+      "wrong": 44,
+      "missing": 0,
+      "mm": 9.27698020132221,
+      "deg": 2.2091122945865083,
+      "tube": 5.629157732167656e-07,
+      "active_vs": {
+        "win": 20,
+        "loss": 0,
+        "tie": 4,
+        "p": 1.9073486328125e-06
+      }
+    },
+    "direct": {
+      "both": 1,
+      "individual": 2,
+      "sent": 48,
+      "physical": 2,
+      "wrong": 46,
+      "missing": 0,
+      "mm": 4.600697254743741,
+      "deg": 1.1616927584372334,
+      "tube": 5.385980148733122e-07,
+      "active_vs": {
+        "win": 21,
+        "loss": 0,
+        "tie": 3,
+        "p": 9.5367431640625e-07
+      }
+    },
+    "diagonal": {
+      "both": 8,
+      "individual": 19,
+      "sent": 48,
+      "physical": 19,
+      "wrong": 29,
+      "missing": 0,
+      "mm": 1.3496197832628607,
+      "deg": 0.34577773028200787,
+      "tube": 5.702350403258283e-07,
+      "active_vs": {
+        "win": 14,
+        "loss": 0,
+        "tie": 10,
+        "p": 0.0001220703125
+      }
+    },
+    "quiet": {
+      "both": 0,
+      "individual": 0,
+      "sent": 44,
+      "physical": 0,
+      "wrong": 44,
+      "missing": 2,
+      "mm": 24.693386624788708,
+      "deg": 7.929893351325665,
+      "tube": 4.6049590657348816e-07,
+      "active_vs": {
+        "win": 22,
+        "loss": 0,
+        "tie": 2,
+        "p": 4.76837158203125e-07
+      }
+    },
+    "threshold": {
+      "both": 1,
+      "individual": 2,
+      "active_vs": {
+        "win": 21,
+        "loss": 0,
+        "tie": 3,
+        "p": 9.5367431640625e-07
+      }
+    }
+  }
+}

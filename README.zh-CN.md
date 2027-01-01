@@ -1,56 +1,68 @@
-# KineTape · 让机器人在行动前比较多种未来
+# KineTape · 在行动中认识自己的身体
 
-[English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
+[English](README.md) · [38 项交互实验](https://artificialzeng.github.io/KineTape/?lang=zh) · [最新研究数据](https://github.com/ArtificialZeng/KineTape/releases/tag/odometer-1) · [安装与仿真引擎](#engine)
 
-## 机器人何时能相信自己的身体模型？
+这里按对陌生身体首次行动的科学贡献、可检验的理论结论、对照实验和证据适用范围综合排序。排名反映项目内部判断，任务难度与传感器条件不同，成功率不能直接横比。除标出真机记录的离线分析外，证据来自仿真或数学推导。
 
-第一次接货，机器人自己推断承重关节和物理参数，生成动作。**奇异组 33/36、普通组 34/36** 在 1 毫米和 0.5° 内完成仿真交付。逐台查看 9 次补测和 1 次误判。事后只调整决策阈值，也能复现全部接受和拒绝决定。
+<details>
+<summary>展开完整排名与研究目录</summary>
 
-[逐台回放](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh) · [研究说明](docs/unfold.zh-CN.md) · [控制器](unfold/contest.py) · [公式推导](unfold/THEORY.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/unfold-1) · [English](unfold/README.md)
+| 排名 | 项目 | 核心贡献 |
+|---:|---|---|
+| 01 | [Odometer](#r01) | 边搬运边校准非线性传动 |
+| 02 | [Screw](#r02) | 从负载反应恢复空间关节 |
+| 03 | [Warrant](#r03) | 任务决定还需要多少信息 |
+| 04 | [Tare](#r04) | 用电机读数区分接货与拉力 |
+| 05 | [Unfold](#r05) | 在运动方向缺失时恢复身体模型 |
+| 06 | [Turn](#r06) | 在惯量尚未辨明时完成任意转向 |
+| 07 | [Prefix](#r07) | 真机搬运记录中的早期质量估计 |
+| 08 | [Transfer](#r08) | 借正常交接辨识支撑结构 |
+| 09 | [Horizon](#r09) | 局部预测相同，整体风险不同 |
+| 10 | [KineTape](#r10) | 多机器人反事实仿真与精确调度 |
+| 11 | [Budget](#r11) | 在行程约束下证明补测必要性 |
+| 12 | [Plumb](#r12) | 从电机惯性恢复三维运动 |
+| 13 | [Relay](#r13) | 弹簧网格的稳定辨识与损伤定位 |
+| 14 | [Ripple](#r14) | 用力矩驱动发现可并行工作的关节 |
+| 15 | [Glide](#r15) | 运动中锁定后续开环指令 |
+| 16 | [Ask](#r16) | 主动选择下一次测量 |
+| 17 | [Tray](#r17) | 视觉不可用时追踪滑移 |
+| 18 | [Order](#r18) | 辨认承重路径的关节顺序 |
+| 19 | [Carried](#r19) | 持续承重时测量支撑刚度 |
+| 20 | [Transport](#r20) | 为不同载荷规划共同轨迹 |
+| 21 | [Keel](#r21) | 用一次转动估计传动比 |
+| 22 | [Bitlab](#r22) | 抗错误的二元决策 |
+| 23 | [Orbit](#r23) | 同一身体不同目标的停止时机 |
+| 24 | [Lift](#r24) | 从点云到陌生机械臂首次搬运 |
+| 25 | [Stranger](#r25) | 乱序标记下的关节树恢复 |
+| 26 | [Nameless](#r26) | 用三帧不完整观测重建身体 |
+| 27 | [Bough](#r27) | 由分支位置安排多任务动作 |
+| 28 | [Fulcrum](#r28) | 选择能区分传动的倾斜方向 |
+| 29 | [Compass](#r29) | 负载滑移后的改道时机 |
+| 30 | [Swivel](#r30) | 接货后识别隐藏传动关系 |
+| 31 | [Wrist](#r31) | 推断手腕转轴的先后顺序 |
+| 32 | [Choice](#r32) | 交接后重选承重点 |
+| 33 | [Moment](#r33) | 重力改变后的保持力预测 |
+| 34 | [Probe](#r34) | 聚合观测下的车队限速定位 |
+| 35 | [Snapshot](#r35) | 单次测距的分布式制动决策 |
+| 36 | [Arbor](#r36) | 从记录中识别同轴结构 |
+| 37 | [Fingertip](#r37) | 单点运动恢复关节顺序 |
+| 38 | [Reach](#r38) | 缩短首次辨识的运动路程 |
 
-[![机器人在一次搬运中决定补测还是执行](docs/unfold.png)](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh)
+</details>
 
-## 关节顺序还没弄清，货能送到吗？
+<a id="r01"></a>
 
-30 台陌生仿真机器都找对了承重顺序，**27 台在 1 毫米、0.5° 内完成交付**。旧方法完成 16 台，只提高连边阈值就能完成 26 台。另测 36 台更难的机器，省去 13 次补测，保住了原有的 18 次成功交付。逐台查看机器人如何应对几种都说得通的身体结构。
+## 01 · Odometer · 初始读数完全一样，为什么必须走不同的距离？
 
-[逐台回放](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh) · [研究说明](docs/order.zh-CN.md) · [控制器](order/agent.py) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/order-1) · [English](order/README.md)
+两台仿真机器接货时的读数和目标完全一样。48 对三转轴机器中，每一对都能排除所有共用电机终点。**沿途估计传动比并修正动作，41/48 对双机达标**。走同样的路却保留原终点，0/48 对达标。换用 6 至 8 根承重轴和另一类传动曲线，22/24 对达标。共用终点下界仅适用于第一组。
 
-[![同一次接货中的多种顺序和替代动作](docs/order.png)](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh)
+[拖动共用终点](https://artificialzeng.github.io/KineTape/results/odometer.html?lang=zh) · [研究说明](docs/odometer.zh-CN.md) · [数学推导](odometer/THEORY.md) · [代码](odometer/policy.py) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/odometer-1) · [English](odometer/README.md)
 
-## 转到哪里，就知道够了？
+[![同一目标需要不同的电机终点](docs/odometer.png)](https://artificialzeng.github.io/KineTape/results/odometer.html?lang=zh)
 
-陌生机器自行选一个承重电机，在一次向前转动中推断每走一个单位会转多少度。规定运动、读数误差有界时，匀速组 93/100、变速组 37/40 在 0.5° 内完成。另一个只读编码器的三维搬运实验通过 9/20 对。逐次查看停止判断、放弃记录和补测后变差的动作。
+<a id="r02"></a>
 
-[拖动读数回放](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh) · [研究说明](docs/keel.zh-CN.md) · [角度推导](keel/ANGLE.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/keel-1) · [English](keel/README.md)
-
-[![角度读数与可行电机增益范围](docs/keel.png)](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh)
-
-## 一样沉，机器人怎么知道自己接到了货？
-
-接上重物和受到等重拉力，静止时的受力完全一样。运动能揭示惯性差异。隐藏电机增益、只给自身指令和位置速度读数后，60 台仿真机器中，48 台把物体送到 1 毫米、0.5° 以内，3 台执行超差，9 台放弃。60 次只有拉力的对照都没有误报。
-
-[逐对回放 160 对实验](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh) · [研究说明](docs/tare.zh-CN.md) · [推导](tare/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/tare-1) · [English](tare/README.md)
-
-[![对比有货和只有拉力时的运动记录，回放交付动作](docs/tare.png)](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh)
-
-## 只读电机，能推断自己的身体吗？
-
-一台仿真机器接上未知重物，靠电机读数推断关节和三维运动规律。常规组 100 台中，82 台决定执行并举升达标，72 台能预测对全部 12 个未见姿态。加噪组仅 6/40 台执行达标。查看六轴精确实例和增加慢动作的配对实验。
-
-[拖动电机查看预测](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh) · [研究说明](docs/plumb.zh-CN.md) · [推导](plumb/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/plumb-1) · [English](plumb/README.md)
-
-[![调节辨识出的运动模型并对比隐藏的真值](docs/plumb.png)](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh)
-
-## 换一个目标，还需要多学一步吗？
-
-同一台陌生机器人，同样的起始读数。主测 72 台中有 71 台在近目标下保留多种关节顺序直接完成任务，在远目标下多做一次承重测量。查看 132 台身体的成对实验、过度保守的失败案例，以及何时必须获取新信息的数学证明。
-
-[拖动容差检查指令](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=zh) · [研究说明](docs/warrant.zh-CN.md) · [推导](warrant/THEORY.md) · [测量与复核](https://github.com/ArtificialZeng/KineTape/releases/tag/warrant-1) · [English](warrant/README.md)
-
-[![同一台机器人，近目标保留 120 种顺序，远目标只保留一种](docs/warrant.png)](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=zh)
-
-## 第一次搬运，识别自己的关节
+## 02 · Screw · 第一次搬运，识别自己的关节
 
 两台机器零位读数相同，目标相同，正确指令却互不相容。向目标迈出同一步，它们各自认出了关节顺序。另在 120 台陌生仿真身体上，系统认对 662 个滑动、转动和螺旋关节，送达 120 台。穷举目标直接执行的方案送达 108 台。页面也收录了高噪声失败与两轮改进。
 
@@ -58,111 +70,39 @@
 
 [![零位观测相同，第一次承重运动揭示不同的关节顺序](docs/screw.png)](https://artificialzeng.github.io/KineTape/results/screw.html?lang=zh)
 
-## 同一组转轴，先后顺序有多重要？
+<a id="r03"></a>
 
-从伸手和接货时的电机反应推断手腕的空间转轴顺序，边搬边控制箱子的三维姿态。28 具空间手腕中，按推断顺序控制通过 24 例，按惯性强弱排序通过 22 例。另测 35 具仿真身体，借手腕反应校准机械臂，严格通过数从 27 提高到 31。
+## 03 · Warrant · 换一个目标，还需要多学一步吗？
 
-[对比 70 次首次接触](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=zh) · [研究说明](docs/wrist.zh-CN.md) · [数学推导](wrist/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/wrist-1) · [English](wrist/README.md)
+同一台陌生机器人，同样的起始读数。主测 72 台中有 71 台在近目标下保留多种关节顺序直接完成任务，在远目标下多做一次承重测量。查看 132 台身体的成对实验、过度保守的失败案例，以及何时必须获取新信息的数学证明。
 
-[![同一目标下，轴序判断如何改变箱子的三维姿态](docs/wrist.png)](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=zh)
+[拖动容差检查指令](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=zh) · [研究说明](docs/warrant.zh-CN.md) · [推导](warrant/THEORY.md) · [测量与复核](https://github.com/ArtificialZeng/KineTape/releases/tag/warrant-1) · [English](warrant/README.md)
 
-## 知道哪些轴带动箱子，还能排出先后吗？
+[![同一台机器人，近目标保留 120 种顺序，远目标只保留一种](docs/warrant.png)](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=zh)
 
-用伸手时的惯性反应加上接货后的承重力矩，回看已有记录。15 条多轴传动路径顺序全部匹配。35 例中有 14 例能唯一确定整个同轴传动结构。切换候选结构，查看两具空载时无法区分的身体。
+<a id="r04"></a>
 
-[切换候选结构](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh) · [研究说明](docs/arbor.zh-CN.md) · [数学证明](arbor/THEORY.md) · [English](arbor/README.md)
+## 04 · Tare · 一样沉，机器人怎么知道自己接到了货？
 
-[![空载和接货后，传动轴的候选结构如何改变](docs/arbor.png)](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh)
+接上重物和受到等重拉力，静止时的受力完全一样。运动能揭示惯性差异。隐藏电机增益、只给自身指令和位置速度读数后，60 台仿真机器中，48 台把物体送到 1 毫米、0.5° 以内，3 台执行超差，9 台放弃。60 次只有拉力的对照都没有误报。
 
-## 转动之前，先让重力找出传动轴
+[逐对回放 160 对实验](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh) · [研究说明](docs/tare.zh-CN.md) · [推导](tare/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/tare-1) · [English](tare/README.md)
 
-机器人把手中的箱子稍稍倾斜，同时辨认多根轴的作用。35 具仿真身体中，按载荷选方向通过 34 例，包含全部 15 例多轴传动。方向固定通过 29 例。选好方向后首次就执行，35 次搬运全部达标，其中一次认错关节顺序。
+[![对比有货和只有拉力时的运动记录，回放交付动作](docs/tare.png)](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh)
 
-[改变任务转角](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh) · [研究说明](docs/fulcrum.zh-CN.md) · [数学推导](fulcrum/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/fulcrum-1) · [English](fulcrum/README.md)
+<a id="r05"></a>
 
-[![用重力同时识别五根传动轴](docs/fulcrum.png)](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh)
+## 05 · Unfold · 机器人何时能相信自己的身体模型？
 
-## 接到箱子后，才知道哪根轴在工作
+第一次接货，机器人自己推断承重关节和物理参数，生成动作。**奇异组 33/36、普通组 34/36** 在 1 毫米和 0.5° 内完成仿真交付。逐台查看 9 次补测和 1 次误判。事后只调整决策阈值，也能复现全部接受和拒绝决定。
 
-六个仿真世界空载时的 9,482 步读数完全相同。接货后，机器人借手中的箱子认出六种不同的传动关系。另测 35 具身体，三种方法各完成 30 次。切换策略比较动作量与测量次数。
+[逐台回放](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh) · [研究说明](docs/unfold.zh-CN.md) · [控制器](unfold/contest.py) · [公式推导](unfold/THEORY.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/unfold-1) · [English](unfold/README.md)
 
-[切换世界](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh) · [研究说明](docs/swivel.zh-CN.md) · [数学推导](swivel/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/swivel-1) · [English](swivel/README.md)
+[![机器人在一次搬运中决定补测还是执行](docs/unfold.png)](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh)
 
-[![载荷转角和各根候选轴的预测区间](docs/swivel.png)](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh)
+<a id="r06"></a>
 
-## 第一次伸手，能认出自己的身体吗？
-
-从第一步开始只用力矩驱动。机器人跟踪托盘上的一个点，结合电机读数判断哪些关节能同时工作。35 具仿真身体中有 31 具完成双任务，按耦合强弱分工完成 21 具，随机分工完成 9 具。回放里有一例认错了树却成功，另一例认对了树却拒绝执行。
-
-[交互回放](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh) · [研究说明](docs/ripple.zh-CN.md) · [判断信息是否足够](ripple/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/ripple-1) · [English](ripple/README.md)
-
-[![力矩驱动与并行任务](docs/ripple.png)](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh)
-
-## 搬箱子时，哪些关节还能做别的事？
-
-一个托盘点和电机读数让机器人识别了 35/35 条任务路径和 34/35 棵完整连接树。根据分支接入位置安排同步运动，双任务成功 32 次，按耦合强弱安排成功 20 次，随机安排成功 12 次。初始辨识采用理想位置驱动，均为仿真。
-
-[交互回放](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh) · [中文说明](docs/bough.zh-CN.md) · [数学推导](bough/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/bough-1)
-
-[![隐藏分支与动作分配](docs/bough.png)](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh)
-
-## 看不见箱子，什么时候能改道？
-
-关掉视觉后，机器人根据第一次伸手时学到的关节响应，判断箱子可能滑到了哪里。侧推与电机偏差同时出现时，自选时机完成 35/42，固定时刻剔除一路完成 34/42，上一轮方法完成 13/42。另附独立的五方向测量下界。
-
-[交互回放](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh) · [中文说明](docs/compass.zh-CN.md) · [数学推导](compass/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/compass-1)
-
-[![根据负重读数判断改道时机](docs/compass.png)](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh)
-
-## 一边伸手，一边认识自己的身体
-
-去掉预先指定的 2.2 秒探索动作。新控制器在全部 28 个仿真场景恢复了电机顺序，辨识阶段托盘中心路程中位数从 4.22 米降至 0.83 米。新策略完成 20 次，固定探索完成 24 次。查看拒答、误判和横向移动的几何下界。
-
-[回放与路径计算器](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh) · [中文说明](docs/reach.zh-CN.md) · [数学推导](reach/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/reach-1)
-
-[![一边伸手，一边认识自己的身体](docs/reach.png)](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh)
-
-## 只看一个点，能认出自己的手臂吗？
-
-一个托盘中心点加关节读数，21 次仿真初次接触都排对了电机顺序。主动策略放行 17 次，全部完成，拒答 4 次。等时对照成功 19 次。另给出单点辨识的四阶边界和反例。
-
-[旋转视角回放](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh) · [中文说明](docs/fingertip.zh-CN.md) · [理论与反例](fingertip/THEORY.md) · [数据包](https://github.com/ArtificialZeng/KineTape/releases/tag/fingertip-1)
-
-[![一个点和推断的机械臂](docs/fingertip.png)](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh)
-
-## 拿起物体的途中，何时知道它有多重？
-
-使用两条标定记录，在 32 条去重的 Franka 真机记录中，进度 55% 时质量平均绝对误差为 26.25 克。查看一次错误的提前判断，以及它后来怎样答对了另一个问题。离线回放，未下发控制指令。
-
-[回放真机记录](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh) · [研究说明](docs/prefix.zh-CN.md) · [推导](prefix/METHOD.md) · [数据审计](prefix/sensitivity.json)
-
-[![300 克抓举中的提前误判](docs/prefix.png)](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh)
-
-## 看不见的滑移
-
-陌生机械臂用带噪关节读数搬运托盘上的自由箱体。21 个场景各测三种受扰情况。持续检查通过 62/63，追加的最后时刻补偿通过 63/63。可以逐帧查看物体实际轨迹和唯一一次漏判。
-
-[回放 63 条记录](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh) · [中文说明](docs/tray.zh-CN.md) · [三页研究稿](tray/blind-transport.pdf) · [数学推导](tray/METHOD.md) · [完整对照](tray/watch_data/with_last.json)
-
-[![看不见的滑移](docs/tray.png)](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh)
-
-## 同一个目标，什么时候必须再测一次
-
-静止承重后测过两个独立方向，目标恰好是绕未知轴转 30°。若要求所有相容物体共用一条精确轨迹，连续自由旋转的最短累计转角约为 143.875°。允许转 150° 就可以出发，限制为 90° 则必须补测。
-
-[改变行程上限](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh) · [中文说明](docs/budget.zh-CN.md) · [推导](budget/THEORY.md) · [19 页研究稿](budget/knowledge-and-motion.pdf) · [复现](budget/README.md)
-
-[![同一个目标，什么时候必须再测一次](docs/budget.png)](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh)
-
-## 陌生机械臂的第一次搬运
-
-从三组打乱的点云辨认身体，去接载，再决定是否需要多测一次。七种改造机械臂在最新 28 组仿真中，全部把两件不同的载荷送到指定位姿。关闭新增位姿检查也通过 28 组。前两批有四次超差和三次拒绝。
-
-[切换 28 组任务](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh) · [中文说明](docs/lift.zh-CN.md) · [16 页研究稿](lift/first-lift.pdf) · [实验方案](lift/protocol.md) · [全部数据](lift/data)
-
-[![陌生机械臂的第一次搬运](docs/lift.png)](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh)
-
-## 少知道一个惯量参数，仍能转向任意方向
+## 06 · Turn · 少知道一个惯量参数，仍能转向任意方向
 
 在六维驱动的自由刚体仿真里，静止承重后再测两次起步响应，就能为读数相同的物体规划共同轨迹。36 组转向任务中，最短转向在两件物体上同时通过 2 组，分段转向通过 36 组。代价是转动路程更长。
 
@@ -170,25 +110,89 @@
 
 [![少知道一个惯量参数，仍能转向任意方向](docs/turn.png)](https://artificialzeng.github.io/KineTape/results/turn.html?lang=zh)
 
-## 同样的读数，两件不同的载荷
+<a id="r07"></a>
 
-一条陌生机械臂，先认识自己的身体，再搬起未知物体。静止承重和起步读数相同的两件物体，能否用同一组指令搬稳？只限制终点姿态与约束全路径都搬好了最初的 28 对物体。全路径方案的事前放行数由 21 提高到 28，两个难例还能构造出让旧指令超差的物体。
+## 07 · Prefix · 拿起物体的途中，何时知道它有多重？
 
-[切换动作](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh) · [中文说明](docs/transport.zh-CN.md) · [数学推导](transport/THEORY.md) · [11 页研究稿](transport/unknown-loads.pdf) · [复现](transport/README.md)
+使用两条标定记录，在 32 条去重的 Franka 真机记录中，进度 55% 时质量平均绝对误差为 26.25 克。查看一次错误的提前判断，以及它后来怎样答对了另一个问题。离线回放，未下发控制指令。
 
-[![同样的读数，两件不同的载荷](docs/transport.png)](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh)
+[回放真机记录](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh) · [研究说明](docs/prefix.zh-CN.md) · [推导](prefix/METHOD.md) · [数据审计](prefix/sensitivity.json)
 
-## 同一具陌生身体，三个不同的出手时间
+[![300 克抓举中的提前误判](docs/prefix.png)](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=zh)
 
-给机器人同一段探测记录，只改变要移动的点。16 具固定基座仿真身体全部给出了相同的结果，三个独立支路分别在第 5、8、10 次高层观测后出手。可以逐次查看它还缺什么信息，为什么选择等待。
+<a id="r08"></a>
 
-[切换目标](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh) · [研究说明](docs/orbit.zh-CN.md) · [次数证明](orbit/COUNT.md) · [八页研究稿](orbit/first-contact.pdf) · [代码与数据](orbit/README.md)
+## 08 · Transfer · 只完成一次正常交接，机器能从中学到什么？
 
-[![同一具陌生身体，三个不同的出手时间](docs/orbit.png)](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh)
+同样三种运动曲线、同样的指令行程，不额外停下来标定。相邻同步、随机分配、相邻错开三组都完成了第一次交接，但随后四个支点抬升刚板，全程达标数依次为 **0/48、28/48、48/48**。另一批 48 台模拟平台只保证下一步所需的信息，仍全部达标，较完整辨识少做 2.81% 的总正机械功。
 
-[五页研究稿](handoff/ten-measurements.pdf) · [怎样判断已经了解自己的身体？](docs/handoff.zh-CN.md) · 48 次配对仿真中，加入任务敏感度让执行后失败从 2 降到 0。完整通过仍为 27 次，拒绝从 19 增至 21 次。
+[双画面互动实验](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh) · [中文解读](docs/transfer.zh-CN.md) · [六页英文稿](transfer/one-transfer.pdf) · [数学证明](transfer/STUDY.md) · [实验源码和数据](transfer/README.md)
 
-## 还在运动，就断开反馈
+[![相同行程下的两种交接](docs/transfer.png)](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh)
+
+<a id="r09"></a>
+
+## 09 · Horizon · 局部预测完全相同，整队接触风险可以相差多少？
+
+64 辆车在一条车道上行驶。两个世界中，每个连续八车窗口的联合制动延迟分布都相同。整队发生首次接触的概率却分别为 **1/9 与 9/9**。研究给出达到上限的构造、两次最大流求风险区间的方法，以及干预名额受限时的最坏决策损失。
+
+[互动实验](results/local-risk.html) · [中文解读](docs/local-risk.zh-CN.md) · [英文研究稿 PDF](horizon/local-risk.pdf) · [十路分工与源码](horizon/README.md)
+
+[![两个局部预测一致的世界](docs/local-risk.png)](results/local-risk.html)
+
+<a id="r10"></a>
+
+## 10 · KineTape · 多机器人反事实仿真与精确调度
+
+局部轨迹可以由多种不同指令组合复用。在一个固定的 64 车场景中，4,016 字节的结果表支持重新派单。动力学、初始状态、动作菜单和时限需要保持不变。
+
+[重新派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Rust 与 WebAssembly](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [计算约定](docs/contract.md) · [安装与证据](#engine)
+
+[![修改车队目标](docs/dispatch.png)](results/dispatch.html)
+
+<a id="r11"></a>
+
+## 11 · Budget · 同一个目标，什么时候必须再测一次
+
+静止承重后测过两个独立方向，目标恰好是绕未知轴转 30°。若要求所有相容物体共用一条精确轨迹，连续自由旋转的最短累计转角约为 143.875°。允许转 150° 就可以出发，限制为 90° 则必须补测。
+
+[改变行程上限](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh) · [中文说明](docs/budget.zh-CN.md) · [推导](budget/THEORY.md) · [19 页研究稿](budget/knowledge-and-motion.pdf) · [复现](budget/README.md)
+
+[![同一个目标，什么时候必须再测一次](docs/budget.png)](https://artificialzeng.github.io/KineTape/results/budget.html?lang=zh)
+
+<a id="r12"></a>
+
+## 12 · Plumb · 只读电机，能推断自己的身体吗？
+
+一台仿真机器接上未知重物，靠电机读数推断关节和三维运动规律。常规组 100 台中，82 台决定执行并举升达标，72 台能预测对全部 12 个未见姿态。加噪组仅 6/40 台执行达标。查看六轴精确实例和增加慢动作的配对实验。
+
+[拖动电机查看预测](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh) · [研究说明](docs/plumb.zh-CN.md) · [推导](plumb/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/plumb-1) · [English](plumb/README.md)
+
+[![调节辨识出的运动模型并对比隐藏的真值](docs/plumb.png)](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=zh)
+
+<a id="r13"></a>
+
+## 13 · Relay · 四次探测学会托举，两次探测找回平衡
+
+在二维近邻弹簧网格上，三次整面探测足以无噪声识别，四次才能让最坏误差放大倍数不随尺寸增长。另有 24 台仿真平台发生接地漂移和连接松动。在松动连接互不共用端点的条件下，两次空载探测找到了全部 544 条松动连接。三次交接的综合达标数从 0/24 提高到 24/24。
+
+[离线互动回放](https://artificialzeng.github.io/KineTape/results/relay.html) · [中文解读](docs/relay.zh-CN.md) · [英文研究稿 PDF](relay/relay.pdf) · [数学证明](relay/PROOF.md) · [实验源码与数据](relay/README.md)
+
+[![受损后重新标定](docs/relay.png)](https://artificialzeng.github.io/KineTape/results/relay.html)
+
+<a id="r14"></a>
+
+## 14 · Ripple · 第一次伸手，能认出自己的身体吗？
+
+从第一步开始只用力矩驱动。机器人跟踪托盘上的一个点，结合电机读数判断哪些关节能同时工作。35 具仿真身体中有 31 具完成双任务，按耦合强弱分工完成 21 具，随机分工完成 9 具。回放里有一例认错了树却成功，另一例认对了树却拒绝执行。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh) · [研究说明](docs/ripple.zh-CN.md) · [判断信息是否足够](ripple/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/ripple-1) · [English](ripple/README.md)
+
+[![力矩驱动与并行任务](docs/ripple.png)](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=zh)
+
+<a id="r15"></a>
+
+## 15 · Glide · 还在运动，就断开反馈
 
 机器人第一次接触陌生身体，运动中一次锁定最后 950 毫秒的全部指令。主组仿真 48 次通过，速度扰动组 6 次通过、10 次拒绝。另给出所述理想模型下确定完整逆动力学的十次测量上界与下界。
 
@@ -198,31 +202,9 @@
 
 [![还在运动，就断开反馈](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=zh)
 
-## 三帧都看不全，机器人怎样找出自己的身体？
+<a id="r16"></a>
 
-每段连杆在任意两帧间只有两个共同点，三帧合起来就有全部 15 条点间距离。8 种改造的 MuJoCo Menagerie 机构共 32 个场景，精确读数下全部通过。加噪后 17 次完整通过，12 次拒绝，3 次受力误差超标。评分器静态放置后测试开环保持。
-
-[交互回放](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh) · [中文实验说明](docs/nameless.zh-CN.md) · [几何推导](nameless/THEORY.md) · [复现](nameless/README.md)
-
-[![三帧点云恢复连杆](docs/nameless.png)](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh)
-
-## 换个重力方向，还能托住吗？
-
-把传感标记移离质心，先让机器提交保持力公式，再切换到使标称力误差最大的重力方向。24 台模拟装置全都能完成竖直任务。只在竖直方向测量时，4 台能证明自己适应所有方向。允许仿真切换测量方向时，固定轮换和自主选择都用 77 次测量完成了全部任务。
-
-[互动改变重力](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh) · [中文研究说明](docs/gravity.zh-CN.md) · [三姿态推导与反例](moment/THEORY.md) · [源码和数据](moment/README.md)
-
-[![重力切换后的预测力与真值](docs/gravity.png)](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh)
-
-## 第一次使用这副身体
-
-给出目标坐标，打乱端口和标记编号。36 个模拟身体都在运动中两次取样后辨认出关节树和电机映射，只有 12 个已经能确定保持力。其余机器继续测量，最终全部通过关掉位置反馈后的 0.4 秒保持测试。另在位姿噪声放大十倍的停稳实验中，12 台里有 8 台拒绝执行。当前模型依赖精确编码器与质心位姿跟踪。
-
-[三维回放](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh) · [中文研究说明](docs/stranger.zh-CN.md) · [推导与反例](stranger/THEORY.md) · [源码和数据](stranger/README.md)
-
-[![从十个乱序电机端口推断身体结构](docs/stranger.png)](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh)
-
-## 测完第一根弹簧，下一根测哪里？
+## 16 · Ask · 测完第一根弹簧，下一根测哪里？
 
 在一类有八个位置的承重平台上，机器根据读数改变下一步运动，最坏测 **2** 项就能选好支点，任何固定顺序最坏都要测 **9** 项。撤掉标定过的备用方案，有时选好了还要测第 **3** 项才能算出前馈力。另在 48 个随机网格仿真中，主动改序比同样允许早停的固定顺序少测 13.50%，两组都完成全部抬升。
 
@@ -230,23 +212,29 @@
 
 [![读取公共支点，动态选择下一根弹簧](docs/ask.png)](https://artificialzeng.github.io/KineTape/results/ask.html?lang=zh)
 
-## 交接后才公布可用位置，机器能自己选支点吗？
+<a id="r17"></a>
 
-32 对模拟平台中，31 对根据不同刚度变化选了不同的三角形。每个支点只读两个短窗口，在 64 次抬升里 63 次选到筛选范围内的静态最优方案，旧模型选中 2 次。相同闭环控制下两组全部完成抬升。保持期平均最大推力下降 14.70%，交接后整个动作的峰值均值下降 0.66%。
+## 17 · Tray · 看不见的滑移
 
-[中英文互动对照](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh) · [三批实验与局限](docs/choice.zh-CN.md) · [理论和反例](choice/THEORY.md) · [实验源码与数据](choice/README.md)
+陌生机械臂用带噪关节读数搬运托盘上的自由箱体。21 个场景各测三种受扰情况。持续检查通过 62/63，追加的最后时刻补偿通过 63/63。可以逐帧查看物体实际轨迹和唯一一次漏判。
 
-[![对比同一组平台的选点差异](docs/choice.png)](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh)
+[回放 63 条记录](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh) · [中文说明](docs/tray.zh-CN.md) · [三页研究稿](tray/blind-transport.pdf) · [数学推导](tray/METHOD.md) · [完整对照](tray/watch_data/with_last.json)
 
-## 只完成一次正常交接，机器能从中学到什么？
+[![看不见的滑移](docs/tray.png)](https://artificialzeng.github.io/KineTape/results/tray.html?lang=zh)
 
-同样三种运动曲线、同样的指令行程，不额外停下来标定。相邻同步、随机分配、相邻错开三组都完成了第一次交接，但随后四个支点抬升刚板，全程达标数依次为 **0/48、28/48、48/48**。另一批 48 台模拟平台只保证下一步所需的信息，仍全部达标，较完整辨识少做 2.81% 的总正机械功。
+<a id="r18"></a>
 
-[双画面互动实验](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh) · [中文解读](docs/transfer.zh-CN.md) · [六页英文稿](transfer/one-transfer.pdf) · [数学证明](transfer/STUDY.md) · [实验源码和数据](transfer/README.md)
+## 18 · Order · 关节顺序还没弄清，货能送到吗？
 
-[![相同行程下的两种交接](docs/transfer.png)](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=zh)
+30 台陌生仿真机器都找对了承重顺序，**27 台在 1 毫米、0.5° 内完成交付**。旧方法完成 16 台，只提高连边阈值就能完成 26 台。另测 36 台更难的机器，省去 13 次补测，保住了原有的 18 次成功交付。逐台查看机器人如何应对几种都说得通的身体结构。
 
-## 托着刚板，能否同时辨认自己的身体？
+[逐台回放](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh) · [研究说明](docs/order.zh-CN.md) · [控制器](order/agent.py) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/order-1) · [English](order/README.md)
+
+[![同一次接货中的多种顺序和替代动作](docs/order.png)](https://artificialzeng.github.io/KineTape/results/order.html?lang=zh)
+
+<a id="r19"></a>
+
+## 19 · Carried · 托着刚板，能否同时辨认自己的身体？
 
 让每个支点轮流承重，丢弃承重时的力读数。理想静态模型中，四次整面测量、三个高度即可稳定恢复整个近邻弹簧网格。带载仿真采用带正负位移的版本，48 台渐变平台全部达标。瞬间突变暴露了短暂失托，促成了两批新的停驻姿态实验。
 
@@ -254,29 +242,29 @@
 
 [![带载辨识与突变实验](docs/carried.png)](https://artificialzeng.github.io/KineTape/results/carried.html?lang=zh)
 
-## 四次探测学会托举，两次探测找回平衡
+<a id="r20"></a>
 
-在二维近邻弹簧网格上，三次整面探测足以无噪声识别，四次才能让最坏误差放大倍数不随尺寸增长。另有 24 台仿真平台发生接地漂移和连接松动。在松动连接互不共用端点的条件下，两次空载探测找到了全部 544 条松动连接。三次交接的综合达标数从 0/24 提高到 24/24。
+## 20 · Transport · 同样的读数，两件不同的载荷
 
-[离线互动回放](https://artificialzeng.github.io/KineTape/results/relay.html) · [中文解读](docs/relay.zh-CN.md) · [英文研究稿 PDF](relay/relay.pdf) · [数学证明](relay/PROOF.md) · [实验源码与数据](relay/README.md)
+一条陌生机械臂，先认识自己的身体，再搬起未知物体。静止承重和起步读数相同的两件物体，能否用同一组指令搬稳？只限制终点姿态与约束全路径都搬好了最初的 28 对物体。全路径方案的事前放行数由 21 提高到 28，两个难例还能构造出让旧指令超差的物体。
 
-[![受损后重新标定](docs/relay.png)](https://artificialzeng.github.io/KineTape/results/relay.html)
+[切换动作](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh) · [中文说明](docs/transport.zh-CN.md) · [数学推导](transport/THEORY.md) · [11 页研究稿](transport/unknown-loads.pdf) · [复现](transport/README.md)
 
-## 局部预测完全相同，整队接触风险可以相差多少？
+[![同样的读数，两件不同的载荷](docs/transport.png)](https://artificialzeng.github.io/KineTape/results/transport.html?lang=zh)
 
-64 辆车在一条车道上行驶。两个世界中，每个连续八车窗口的联合制动延迟分布都相同。整队发生首次接触的概率却分别为 **1/9 与 9/9**。研究给出达到上限的构造、两次最大流求风险区间的方法，以及干预名额受限时的最坏决策损失。
+<a id="r21"></a>
 
-[互动实验](results/local-risk.html) · [中文解读](docs/local-risk.zh-CN.md) · [英文研究稿 PDF](horizon/local-risk.pdf) · [十路分工与源码](horizon/README.md)
+## 21 · Keel · 转到哪里，就知道够了？
 
-[![两个局部预测一致的世界](docs/local-risk.png)](results/local-risk.html)
+陌生机器自行选一个承重电机，在一次向前转动中推断每走一个单位会转多少度。规定运动、读数误差有界时，匀速组 93/100、变速组 37/40 在 0.5° 内完成。另一个只读编码器的三维搬运实验通过 9/20 对。逐次查看停止判断、放弃记录和补测后变差的动作。
 
-## 后车测一次距离，能找出哪几辆车要留距吗？
+[拖动读数回放](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh) · [研究说明](docs/keel.zh-CN.md) · [角度推导](keel/ANGLE.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/keel-1) · [English](keel/README.md)
 
-[![多车急停实验](docs/one-snapshot.png)](results/one-snapshot.html)
+[![角度读数与可行电机增益范围](docs/keel.png)](https://artificialzeng.github.io/KineTape/results/keel.html?lang=zh)
 
-预热后第 1.28 秒，后车读取一次车距，结合自己的快慢指令，独立决定是否额外留距。保留连续跟车反馈，无需训练。在标称参数下，共求解 2,048 种车道输入，规则恰好选中每组限速车后第一台正常车。车道互相独立时，组合覆盖 2⁶⁴ 种限速排列。另测 2,340 个新单车限速或正常场景，选车全对，仍有一次后方接触。
+<a id="r22"></a>
 
-## 16 个是非问题，能否做对一次制动干预？
+## 22 · Bitlab · 16 个是非问题，能否做对一次制动干预？
 
 64 台车中至多一台被持续限速。只允许调度器给一台后车增加跟车距离。限定在预先给定的二元测量族和仿真条件内，即使任意三个回答传错，自适应提问最坏恰好需要 **16 次**。固定提问用完 24 个时段仍不够。
 
@@ -286,7 +274,121 @@
 
 ![二元提问与制动干预](docs/one-bit.png)
 
-## 研究预览 · 64 台车，谁被限速了？
+<a id="r23"></a>
+
+## 23 · Orbit · 同一具陌生身体，三个不同的出手时间
+
+给机器人同一段探测记录，只改变要移动的点。16 具固定基座仿真身体全部给出了相同的结果，三个独立支路分别在第 5、8、10 次高层观测后出手。可以逐次查看它还缺什么信息，为什么选择等待。
+
+[切换目标](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh) · [研究说明](docs/orbit.zh-CN.md) · [次数证明](orbit/COUNT.md) · [八页研究稿](orbit/first-contact.pdf) · [代码与数据](orbit/README.md)
+
+[![同一具陌生身体，三个不同的出手时间](docs/orbit.png)](https://artificialzeng.github.io/KineTape/results/orbit.html?lang=zh)
+
+[五页研究稿](handoff/ten-measurements.pdf) · [怎样判断已经了解自己的身体？](docs/handoff.zh-CN.md) · 48 次配对仿真中，加入任务敏感度让执行后失败从 2 降到 0。完整通过仍为 27 次，拒绝从 19 增至 21 次。
+
+<a id="r24"></a>
+
+## 24 · Lift · 陌生机械臂的第一次搬运
+
+从三组打乱的点云辨认身体，去接载，再决定是否需要多测一次。七种改造机械臂在最新 28 组仿真中，全部把两件不同的载荷送到指定位姿。关闭新增位姿检查也通过 28 组。前两批有四次超差和三次拒绝。
+
+[切换 28 组任务](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh) · [中文说明](docs/lift.zh-CN.md) · [16 页研究稿](lift/first-lift.pdf) · [实验方案](lift/protocol.md) · [全部数据](lift/data)
+
+[![陌生机械臂的第一次搬运](docs/lift.png)](https://artificialzeng.github.io/KineTape/results/lift.html?lang=zh)
+
+<a id="r25"></a>
+
+## 25 · Stranger · 第一次使用这副身体
+
+给出目标坐标，打乱端口和标记编号。36 个模拟身体都在运动中两次取样后辨认出关节树和电机映射，只有 12 个已经能确定保持力。其余机器继续测量，最终全部通过关掉位置反馈后的 0.4 秒保持测试。另在位姿噪声放大十倍的停稳实验中，12 台里有 8 台拒绝执行。当前模型依赖精确编码器与质心位姿跟踪。
+
+[三维回放](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh) · [中文研究说明](docs/stranger.zh-CN.md) · [推导与反例](stranger/THEORY.md) · [源码和数据](stranger/README.md)
+
+[![从十个乱序电机端口推断身体结构](docs/stranger.png)](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=zh)
+
+<a id="r26"></a>
+
+## 26 · Nameless · 三帧都看不全，机器人怎样找出自己的身体？
+
+每段连杆在任意两帧间只有两个共同点，三帧合起来就有全部 15 条点间距离。8 种改造的 MuJoCo Menagerie 机构共 32 个场景，精确读数下全部通过。加噪后 17 次完整通过，12 次拒绝，3 次受力误差超标。评分器静态放置后测试开环保持。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh) · [中文实验说明](docs/nameless.zh-CN.md) · [几何推导](nameless/THEORY.md) · [复现](nameless/README.md)
+
+[![三帧点云恢复连杆](docs/nameless.png)](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=zh)
+
+<a id="r27"></a>
+
+## 27 · Bough · 搬箱子时，哪些关节还能做别的事？
+
+一个托盘点和电机读数让机器人识别了 35/35 条任务路径和 34/35 棵完整连接树。根据分支接入位置安排同步运动，双任务成功 32 次，按耦合强弱安排成功 20 次，随机安排成功 12 次。初始辨识采用理想位置驱动，均为仿真。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh) · [中文说明](docs/bough.zh-CN.md) · [数学推导](bough/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/bough-1)
+
+[![隐藏分支与动作分配](docs/bough.png)](https://artificialzeng.github.io/KineTape/results/bough.html?lang=zh)
+
+<a id="r28"></a>
+
+## 28 · Fulcrum · 转动之前，先让重力找出传动轴
+
+机器人把手中的箱子稍稍倾斜，同时辨认多根轴的作用。35 具仿真身体中，按载荷选方向通过 34 例，包含全部 15 例多轴传动。方向固定通过 29 例。选好方向后首次就执行，35 次搬运全部达标，其中一次认错关节顺序。
+
+[改变任务转角](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh) · [研究说明](docs/fulcrum.zh-CN.md) · [数学推导](fulcrum/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/fulcrum-1) · [English](fulcrum/README.md)
+
+[![用重力同时识别五根传动轴](docs/fulcrum.png)](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=zh)
+
+<a id="r29"></a>
+
+## 29 · Compass · 看不见箱子，什么时候能改道？
+
+关掉视觉后，机器人根据第一次伸手时学到的关节响应，判断箱子可能滑到了哪里。侧推与电机偏差同时出现时，自选时机完成 35/42，固定时刻剔除一路完成 34/42，上一轮方法完成 13/42。另附独立的五方向测量下界。
+
+[交互回放](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh) · [中文说明](docs/compass.zh-CN.md) · [数学推导](compass/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/compass-1)
+
+[![根据负重读数判断改道时机](docs/compass.png)](https://artificialzeng.github.io/KineTape/results/compass.html?lang=zh)
+
+<a id="r30"></a>
+
+## 30 · Swivel · 接到箱子后，才知道哪根轴在工作
+
+六个仿真世界空载时的 9,482 步读数完全相同。接货后，机器人借手中的箱子认出六种不同的传动关系。另测 35 具身体，三种方法各完成 30 次。切换策略比较动作量与测量次数。
+
+[切换世界](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh) · [研究说明](docs/swivel.zh-CN.md) · [数学推导](swivel/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/swivel-1) · [English](swivel/README.md)
+
+[![载荷转角和各根候选轴的预测区间](docs/swivel.png)](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=zh)
+
+<a id="r31"></a>
+
+## 31 · Wrist · 同一组转轴，先后顺序有多重要？
+
+从伸手和接货时的电机反应推断手腕的空间转轴顺序，边搬边控制箱子的三维姿态。28 具空间手腕中，按推断顺序控制通过 24 例，按惯性强弱排序通过 22 例。另测 35 具仿真身体，借手腕反应校准机械臂，严格通过数从 27 提高到 31。
+
+[对比 70 次首次接触](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=zh) · [研究说明](docs/wrist.zh-CN.md) · [数学推导](wrist/THEORY.md) · [测量包](https://github.com/ArtificialZeng/KineTape/releases/tag/wrist-1) · [English](wrist/README.md)
+
+[![同一目标下，轴序判断如何改变箱子的三维姿态](docs/wrist.png)](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=zh)
+
+<a id="r32"></a>
+
+## 32 · Choice · 交接后才公布可用位置，机器能自己选支点吗？
+
+32 对模拟平台中，31 对根据不同刚度变化选了不同的三角形。每个支点只读两个短窗口，在 64 次抬升里 63 次选到筛选范围内的静态最优方案，旧模型选中 2 次。相同闭环控制下两组全部完成抬升。保持期平均最大推力下降 14.70%，交接后整个动作的峰值均值下降 0.66%。
+
+[中英文互动对照](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh) · [三批实验与局限](docs/choice.zh-CN.md) · [理论和反例](choice/THEORY.md) · [实验源码与数据](choice/README.md)
+
+[![对比同一组平台的选点差异](docs/choice.png)](https://artificialzeng.github.io/KineTape/results/choice.html?lang=zh)
+
+<a id="r33"></a>
+
+## 33 · Moment · 换个重力方向，还能托住吗？
+
+把传感标记移离质心，先让机器提交保持力公式，再切换到使标称力误差最大的重力方向。24 台模拟装置全都能完成竖直任务。只在竖直方向测量时，4 台能证明自己适应所有方向。允许仿真切换测量方向时，固定轮换和自主选择都用 77 次测量完成了全部任务。
+
+[互动改变重力](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh) · [中文研究说明](docs/gravity.zh-CN.md) · [三姿态推导与反例](moment/THEORY.md) · [源码和数据](moment/README.md)
+
+[![重力切换后的预测力与真值](docs/gravity.png)](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=zh)
+
+<a id="r34"></a>
+
+## 34 · Probe · 研究预览 · 64 台车，谁被限速了？
 
 ![单车限速诊断实验](docs/probe-zh.png)
 
@@ -294,7 +396,47 @@
 
 [下载后打开离线实验](results/probe.html) · [研究报告](docs/probes.zh-CN.md) · [核验程序](benchmarks/check_probes.py) · [Blender 复现](visuals/README.md)
 
-## 早期实验
+<a id="r35"></a>
+
+## 35 · Snapshot · 后车测一次距离，能找出哪几辆车要留距吗？
+
+[![多车急停实验](docs/one-snapshot.png)](results/one-snapshot.html)
+
+预热后第 1.28 秒，后车读取一次车距，结合自己的快慢指令，独立决定是否额外留距。保留连续跟车反馈，无需训练。在标称参数下，共求解 2,048 种车道输入，规则恰好选中每组限速车后第一台正常车。车道互相独立时，组合覆盖 2⁶⁴ 种限速排列。另测 2,340 个新单车限速或正常场景，选车全对，仍有一次后方接触。
+
+<a id="r36"></a>
+
+## 36 · Arbor · 知道哪些轴带动箱子，还能排出先后吗？
+
+用伸手时的惯性反应加上接货后的承重力矩，回看已有记录。15 条多轴传动路径顺序全部匹配。35 例中有 14 例能唯一确定整个同轴传动结构。切换候选结构，查看两具空载时无法区分的身体。
+
+[切换候选结构](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh) · [研究说明](docs/arbor.zh-CN.md) · [数学证明](arbor/THEORY.md) · [English](arbor/README.md)
+
+[![空载和接货后，传动轴的候选结构如何改变](docs/arbor.png)](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=zh)
+
+<a id="r37"></a>
+
+## 37 · Fingertip · 只看一个点，能认出自己的手臂吗？
+
+一个托盘中心点加关节读数，21 次仿真初次接触都排对了电机顺序。主动策略放行 17 次，全部完成，拒答 4 次。等时对照成功 19 次。另给出单点辨识的四阶边界和反例。
+
+[旋转视角回放](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh) · [中文说明](docs/fingertip.zh-CN.md) · [理论与反例](fingertip/THEORY.md) · [数据包](https://github.com/ArtificialZeng/KineTape/releases/tag/fingertip-1)
+
+[![一个点和推断的机械臂](docs/fingertip.png)](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=zh)
+
+<a id="r38"></a>
+
+## 38 · Reach · 一边伸手，一边认识自己的身体
+
+去掉预先指定的 2.2 秒探索动作。新控制器在全部 28 个仿真场景恢复了电机顺序，辨识阶段托盘中心路程中位数从 4.22 米降至 0.83 米。新策略完成 20 次，固定探索完成 24 次。查看拒答、误判和横向移动的几何下界。
+
+[回放与路径计算器](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh) · [中文说明](docs/reach.zh-CN.md) · [数学推导](reach/THEORY.md) · [观测包](https://github.com/ArtificialZeng/KineTape/releases/tag/reach-1)
+
+[![一边伸手，一边认识自己的身体](docs/reach.png)](https://artificialzeng.github.io/KineTape/results/reach.html?lang=zh)
+
+<a id="engine"></a>
+
+## 仿真引擎与复现
 
 [在线体验](https://artificialzeng.github.io/KineTape/) · [下载 v0.1.0](https://github.com/ArtificialZeng/KineTape/releases/tag/v0.1.0)
 
