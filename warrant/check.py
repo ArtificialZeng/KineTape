@@ -9,6 +9,7 @@ import numpy as np
 from screw.order import family
 
 from .action import LIMIT, TRACK, cost, retain
+from .calibrate import halfwidth
 from .identify import bound
 from .slabs import expand
 
@@ -63,7 +64,7 @@ def verify(body, goal, up, action, cap, hold):
     return cover
 
 
-def check(folder):
+def check(folder, include="all"):
     pair = json.loads((ROOT / "twins.json").read_text())
     with np.load(folder / "twins.npz") as data:
         body = replay(data, pair["samples"][1], pair["cap"], "")
@@ -73,8 +74,24 @@ def check(folder):
                     body, t["target"], t["up"], v, pair["cap"], data[f"hold_{i}_{j}"]
                 )
     totals = [0, 0]
-    for row in json.loads((ROOT / "scores.json").read_text()):
+    samples = []
+    if include in ("all", "primary"):
+        samples.extend(json.loads((ROOT / "scores.json").read_text()))
+    if include in ("all", "calibrated"):
+        samples.extend(json.loads((ROOT / "calibrated.json").read_text()))
+    for row in samples:
         with np.load(folder / f"{row['seed']}.npz") as data:
+            if "wide" in row:
+                require(
+                    data["stationary"].shape == (400, data["y"].shape[1]),
+                    "calibration shape",
+                )
+                require(
+                    abs(row["cap"] - halfwidth(data["stationary"])) < 1.0e-12,
+                    "calibration",
+                )
+            else:
+                require(row["cap"] == 0.003, "cap")
             cache = {}
             for name, t in row["tasks"].items():
                 for suffix, obs in [("", t["final"]), ("_early", t["early"])]:
@@ -107,4 +124,8 @@ def check(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("measurements", type=Path)
-    check(parser.parse_args().measurements)
+    parser.add_argument(
+        "--include", choices=["all", "primary", "calibrated"], default="all"
+    )
+    args = parser.parse_args()
+    check(args.measurements, args.include)

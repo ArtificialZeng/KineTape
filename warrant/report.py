@@ -72,7 +72,20 @@ def group(rows):
 def report():
     data = json.loads((ROOT / "scores.json").read_text())
     assert [r["seed"] for r in data] == list(range(132000, 132084))
-    return {"full_cap": group(data[:72]), "loose_cap": group(data[72:])}
+    follow = json.loads((ROOT / "calibrated.json").read_text())
+    assert [r["seed"] for r in follow] == list(range(133000, 133048))
+    paired = group(follow)
+    paired["underestimates"] = [r["seed"] for r in follow if r["cap"] < r["noise"]]
+    paired["ratio_min_median_max"] = np.percentile(
+        [r["cap"] / r["noise"] for r in follow], [0, 50, 100]
+    ).tolist()
+    for name in ["near", "far"]:
+        paired[name]["wide"] = dict(Counter(r["wide"][name] for r in follow))
+    return {
+        "full_cap": group(data[:72]),
+        "loose_cap": group(data[72:]),
+        "calibrated": paired,
+    }
 
 
 if __name__ == "__main__":

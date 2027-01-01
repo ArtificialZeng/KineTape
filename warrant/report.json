@@ -314,5 +314,176 @@
    "0": 12
   },
   "direct_near_probe_far": 0
+ },
+ "calibrated": {
+  "bodies": 48,
+  "near": {
+   "stages": {
+    "1": 48
+   },
+   "median_samples": 961.0,
+   "decisions": {
+    "certified": 48
+   },
+   "verified_delivery": 48,
+   "strict": 1,
+   "direct": 48,
+   "multi_direct": 47,
+   "remaining": {
+    "6": 10,
+    "54": 3,
+    "24": 15,
+    "96": 5,
+    "18": 5,
+    "120": 3,
+    "4": 5,
+    "8": 1,
+    "1": 1
+   },
+   "read_counts": {
+    "0": 48
+   },
+   "point_delivery": 48,
+   "point_accepted": 48,
+   "early": 48,
+   "lost_true_order": [],
+   "overruns": [],
+   "failures": [],
+   "actual_min_median_max": [
+    [
+     1.375316689203538e-06,
+     0.0
+    ],
+    [
+     0.00022260496825850094,
+     0.0005876273190974187
+    ],
+    [
+     0.001921319859716246,
+     0.0034924835572271427
+    ]
+   ],
+   "cover_min_median_max": [
+    [
+     8.716706031923892e-05,
+     1e-09
+    ],
+    [
+     0.0006410383626964033,
+     0.0026016966186678077
+    ],
+    [
+     0.0023902471086871407,
+     0.00800079295368457
+    ]
+   ],
+   "tracking_min_median_max": [
+    1.5734471336958933e-08,
+    5.840450804917713e-06,
+    2.0826978726073975e-05
+   ],
+   "twist_error_min_median_max": [
+    5.270237701031188e-05,
+    0.0012322795788015338,
+    0.008128287711729474
+   ],
+   "wide": {
+    "slabs": 6,
+    "goal": 23,
+    "conditioning": 15,
+    "support": 2,
+    "covered": 2
+   }
+  },
+  "far": {
+   "stages": {
+    "1": 42,
+    "2": 4,
+    "3": 2
+   },
+   "median_samples": 961.0,
+   "decisions": {
+    "certified": 48
+   },
+   "verified_delivery": 48,
+   "strict": 46,
+   "direct": 3,
+   "multi_direct": 2,
+   "remaining": {
+    "1": 46,
+    "4": 2
+   },
+   "read_counts": {
+    "1": 45,
+    "0": 3
+   },
+   "point_delivery": 48,
+   "point_accepted": 48,
+   "early": 46,
+   "lost_true_order": [],
+   "overruns": [],
+   "failures": [],
+   "actual_min_median_max": [
+    [
+     1.1988348108516096e-06,
+     0.0
+    ],
+    [
+     1.3764913109336073e-05,
+     0.0001483182268451033
+    ],
+    [
+     0.0016029879701021672,
+     0.006629009803536093
+    ]
+   ],
+   "cover_min_median_max": [
+    [
+     0.00012110812870633482,
+     1e-09
+    ],
+    [
+     0.0004922334910378557,
+     0.004933870528235676
+    ],
+    [
+     0.00250565374983121,
+     0.012247258732135164
+    ]
+   ],
+   "progress_min_median_max": [
+    0.23365285984796846,
+    0.4709680641164049,
+    0.687808075718152
+   ],
+   "tracking_min_median_max": [
+    4.132490794006571e-09,
+    3.326423315963556e-08,
+    2.650093688344457e-05
+   ],
+   "twist_error_min_median_max": [
+    5.270237701031188e-05,
+    0.0011684660090505146,
+    0.008128287711729474
+   ],
+   "wide": {
+    "slabs": 6,
+    "goal": 26,
+    "conditioning": 14,
+    "support": 2
+   }
+  },
+  "stage_difference_far_minus_near": {
+   "0": 42,
+   "1": 4,
+   "2": 2
+  },
+  "direct_near_probe_far": 45,
+  "underestimates": [],
+  "ratio_min_median_max": [
+   1.0021064506930333,
+   1.003666971550688,
+   1.0049225368877854
+  ]
  }
 }

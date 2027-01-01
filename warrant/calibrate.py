@@ -8,8 +8,6 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 
-from .study import run
-
 DELTA = 1.0e-4
 CAP = 0.003
 
@@ -24,6 +22,8 @@ def halfwidth(still):
 
 
 def trial(args):
+    from .study import run
+
     return run(args, halfwidth)
 
 
