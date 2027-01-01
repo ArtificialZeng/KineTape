@@ -1,0 +1,340 @@
+{
+  "individual": {
+    "n": 32,
+    "event": 32,
+    "pull": 0,
+    "max_prefix": 0.02425121963463435,
+    "median_goal_mm": 84.57364566749061,
+    "failed": [
+      "1823212-0",
+      "1823213-1",
+      "1823224-0"
+    ],
+    "wrong": [
+      "1823213-1"
+    ],
+    "active_gap": [
+      4.9334884725988345e-06,
+      0.00016180855781168545
+    ],
+    "passive_gap": [
+      0.0003119663444429604,
+      0.019671321417778467
+    ],
+    "echo": {
+      "success": 29,
+      "wrong": 1,
+      "sent": 30,
+      "noncommit": 2,
+      "decline": 2,
+      "forced": 31,
+      "fits": 32,
+      "exact": 28,
+      "equivalent": 32,
+      "ideal": 32,
+      "mass_pct": 0.011434125087306235,
+      "spin": 0.0020342790248123466,
+      "mm": 0.0838644715729692,
+      "deg": 0.0598023248612225,
+      "transfer_ms": 1253.0
+    },
+    "passive": {
+      "success": 1,
+      "wrong": 0,
+      "sent": 1,
+      "noncommit": 31,
+      "decline": 26,
+      "forced": 3,
+      "fits": 32,
+      "exact": 19,
+      "equivalent": 22,
+      "ideal": 4,
+      "mass_pct": 0.38630728513210366,
+      "spin": 0.11151527579992937,
+      "mm": 0.12271322239602818,
+      "deg": 0.4443420439893233,
+      "transfer_ms": 1445,
+      "vs_echo": {
+        "win": 28,
+        "loss": 0,
+        "tie": 4,
+        "p": 7.450580596923828e-09
+      }
+    },
+    "polynomial": {
+      "success": 27,
+      "wrong": 3,
+      "sent": 30,
+      "noncommit": 2,
+      "decline": 2,
+      "forced": 29,
+      "fits": 32,
+      "exact": 28,
+      "equivalent": 32,
+      "ideal": 30,
+      "mass_pct": 0.01878770774736971,
+      "spin": 0.0037510441729445843,
+      "mm": 0.0740447624323756,
+      "deg": 0.08621545144206405,
+      "transfer_ms": 1253.0,
+      "vs_echo": {
+        "win": 2,
+        "loss": 0,
+        "tie": 30,
+        "p": 0.5
+      }
+    },
+    "previous": {
+      "success": 0,
+      "wrong": 0,
+      "sent": 0,
+      "noncommit": 32,
+      "decline": 16,
+      "forced": 0,
+      "fits": 32,
+      "exact": 1,
+      "equivalent": 1,
+      "ideal": 0,
+      "mass_pct": 5.215787179943887,
+      "spin": 0.49278082601256934,
+      "mm": null,
+      "deg": null,
+      "transfer_ms": null
+    }
+  },
+  "coupled": {
+    "n": 32,
+    "event": 32,
+    "pull": 0,
+    "max_prefix": 0.022373429532231207,
+    "median_goal_mm": 76.65154049417418,
+    "failed": [
+      "1831400-0",
+      "1831428-0"
+    ],
+    "wrong": [
+      "1831400-0"
+    ],
+    "active_gap": [
+      4.778883004068125e-06,
+      0.00013232685803764234
+    ],
+    "passive_gap": [
+      0.00029319708124739394,
+      0.017853092896950334
+    ],
+    "echo": {
+      "success": 30,
+      "wrong": 1,
+      "sent": 31,
+      "noncommit": 1,
+      "decline": 1,
+      "forced": 31,
+      "fits": 32,
+      "exact": 26,
+      "equivalent": 32,
+      "ideal": 32,
+      "mass_pct": 0.013467199993189016,
+      "spin": 0.002151094316278024,
+      "mm": 0.09865786880287716,
+      "deg": 0.06521757345802746,
+      "transfer_ms": 1181
+    },
+    "passive": {
+      "success": 0,
+      "wrong": 1,
+      "sent": 1,
+      "noncommit": 31,
+      "decline": 29,
+      "forced": 4,
+      "fits": 32,
+      "exact": 17,
+      "equivalent": 21,
+      "ideal": 5,
+      "mass_pct": 0.37192558205727533,
+      "spin": 0.05947505033823475,
+      "mm": 0.6780108835247056,
+      "deg": 0.753713610739517,
+      "transfer_ms": 1373,
+      "vs_echo": {
+        "win": 30,
+        "loss": 0,
+        "tie": 2,
+        "p": 1.862645149230957e-09
+      }
+    },
+    "polynomial": {
+      "success": 0,
+      "wrong": 1,
+      "sent": 1,
+      "noncommit": 31,
+      "decline": 25,
+      "forced": 1,
+      "fits": 32,
+      "exact": 14,
+      "equivalent": 17,
+      "ideal": 1,
+      "mass_pct": 0.2786338147200751,
+      "spin": 0.09178119328938544,
+      "mm": 0.9665071578831733,
+      "deg": 1.0586936933864939,
+      "transfer_ms": 1973,
+      "vs_echo": {
+        "win": 30,
+        "loss": 0,
+        "tie": 2,
+        "p": 1.862645149230957e-09
+      }
+    },
+    "previous": {
+      "success": 0,
+      "wrong": 0,
+      "sent": 0,
+      "noncommit": 32,
+      "decline": 22,
+      "forced": 0,
+      "fits": 32,
+      "exact": 10,
+      "equivalent": 11,
+      "ideal": 0,
+      "mass_pct": 2.6292545317901483,
+      "spin": 0.31482252901907165,
+      "mm": null,
+      "deg": null,
+      "transfer_ms": null
+    }
+  },
+  "clean": {
+    "n": 16,
+    "event": 16,
+    "pull": 0,
+    "max_prefix": 0.024274138786885877,
+    "median_goal_mm": 77.66675243906548,
+    "failed": [
+      "1851105-1"
+    ],
+    "wrong": [],
+    "active_gap": [
+      4.253512732616449e-06,
+      0.00013912972044767338
+    ],
+    "passive_gap": [
+      0.00027861975124793444,
+      0.019782388961452117
+    ],
+    "echo": {
+      "success": 15,
+      "wrong": 0,
+      "sent": 15,
+      "noncommit": 1,
+      "decline": 1,
+      "forced": 15,
+      "fits": 16,
+      "exact": 14,
+      "equivalent": 15,
+      "ideal": 15,
+      "mass_pct": 0.020278168397397378,
+      "spin": 0.002008414152922855,
+      "mm": 0.09557990640319425,
+      "deg": 0.049567826067569196,
+      "transfer_ms": 1253
+    },
+    "passive": {
+      "success": 15,
+      "wrong": 0,
+      "sent": 15,
+      "noncommit": 1,
+      "decline": 1,
+      "forced": 15,
+      "fits": 16,
+      "exact": 14,
+      "equivalent": 15,
+      "ideal": 15,
+      "mass_pct": 0.018628244327406618,
+      "spin": 0.0026808909160266903,
+      "mm": 0.10193571459666152,
+      "deg": 0.07290654279475678,
+      "transfer_ms": 1253,
+      "vs_echo": {
+        "win": 0,
+        "loss": 0,
+        "tie": 16,
+        "p": 1.0
+      }
+    },
+    "polynomial": {
+      "success": 14,
+      "wrong": 0,
+      "sent": 14,
+      "noncommit": 2,
+      "decline": 2,
+      "forced": 14,
+      "fits": 16,
+      "exact": 14,
+      "equivalent": 15,
+      "ideal": 14,
+      "mass_pct": 0.02642568046319904,
+      "spin": 0.004356251026455205,
+      "mm": 0.0966548674720909,
+      "deg": 0.08934051692178234,
+      "transfer_ms": 1229.0,
+      "vs_echo": {
+        "win": 1,
+        "loss": 0,
+        "tie": 15,
+        "p": 1.0
+      }
+    },
+    "previous": {
+      "success": 14,
+      "wrong": 1,
+      "sent": 15,
+      "noncommit": 1,
+      "decline": 0,
+      "forced": 14,
+      "fits": 16,
+      "exact": 15,
+      "equivalent": 16,
+      "ideal": 14,
+      "mass_pct": 0.10281281908509632,
+      "spin": 0.00764564518998212,
+      "mm": 0.17770004071693812,
+      "deg": 0.16446053669473812,
+      "transfer_ms": 1205
+    }
+  },
+  "development": {
+    "n": 8,
+    "event": 8,
+    "pull": 0,
+    "max_prefix": 0.02317157063653521,
+    "median_goal_mm": 74.55037651107666,
+    "failed": [],
+    "wrong": [],
+    "active_gap": [
+      3.5243490880005663e-06,
+      9.113898594321088e-05
+    ],
+    "passive_gap": [
+      0.00021593359655464465,
+      0.021112573519035796
+    ],
+    "echo": {
+      "success": 8,
+      "wrong": 0,
+      "sent": 8,
+      "noncommit": 0,
+      "decline": 0,
+      "forced": 8,
+      "fits": 8,
+      "exact": 6,
+      "equivalent": 8,
+      "ideal": 8,
+      "mass_pct": 0.012135164892640438,
+      "spin": 0.003147398869371598,
+      "mm": 0.14242473492903887,
+      "deg": 0.10200157895774689,
+      "transfer_ms": 1157.0
+    }
+  }
+}
