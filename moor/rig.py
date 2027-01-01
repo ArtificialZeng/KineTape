@@ -71,13 +71,18 @@ def inertial(node, x, mass, moment):
 
 
 class Drifter:
-    def __init__(self, seed, kind, sigma=1.0e-5, steps=4):
+    def __init__(
+        self, seed, kind, sigma=1.0e-5, steps=4, *, geometry=None, fraction=None
+    ):
         self.seed, self.kind, self.sigma = seed, kind, sigma
         rng = np.random.default_rng(seed)
         n = self.n = int(rng.integers(6, 10))
         rand_fraction = rng.uniform(0.14, 0.37)
         self.theta = {"light": 0.14, "heavy": 0.45, "tree": rand_fraction}[kind]
-        parent, v, p, mass, home, mom, load, ic = shape(
+        if fraction is not None:
+            self.theta = fraction
+        factory = geometry or shape
+        parent, v, p, mass, home, mom, load, ic = factory(
             rng, n, kind == "tree", self.theta
         )
         self.parent, self.v, self.p, self.mass, self.load = parent, v, p, mass, load
