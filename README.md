@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## When can a robot trust its body model?
+
+On their first pickup, **33 of 36** simulated machines with a singular reference and **34 of 36** unmodified machines delivered within 1 mm and 0.5°. Watch nine decisions to measure again and one costly misjudgment. A retrospective threshold matched every decision without the extra movement.
+
+[Replay the decisions](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=en) · [Study](unfold/README.md) · [Controller](unfold/contest.py) · [Derivation](unfold/THEORY.md) · [Records](https://github.com/ArtificialZeng/KineTape/releases/tag/unfold-1) · [中文](docs/unfold.zh-CN.md)
+
+[![A simulated robot takes an extra measurement before sending a command](docs/unfold.png)](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=en)
+
 ## Can a robot deliver before it knows its joint order?
 
 Thirty simulated machines found every load-bearing joint in order. **27 of 30 delivered** within 1 mm and 0.5°. The original solver passed 16 and a simple threshold change already reached 26. In a separate 36-pair study, the robot skipped 13 extra measurements and retained all 18 successful transfers. Explore which commands tolerate several possible bodies.

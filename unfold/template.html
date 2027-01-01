@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KineTape / Unfold</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a22;color:#f6f2e7;font:15px/1.55 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1150px,93%);padding-bottom:50px}
+header,nav,.split,.row,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.split{justify-content:space-between}header{border-bottom:1px solid #33444c;padding:15px 0}a{color:#a3e5dd;text-underline-offset:4px;text-decoration:none}a:hover{text-decoration:underline}
+b{font-weight:650}.brand{font-size:19px;font-weight:720;letter-spacing:-.6px}.brand i{font-style:normal;color:#f5b466;margin:0 10px}
+nav{gap:22px;font-size:14px}button,select{color:#e8eeeb;background:#1c303b;border:1px solid #415461;font:inherit;font-size:14px;padding:7px 13px;border-radius:7px;cursor:pointer}button:hover,button.on{background:#325063;color:white;border-color:#9cd8cf}button:focus-visible,select:focus-visible{outline:2px solid #f7b86e}
+h1{margin:22px 0 6px;font-weight:670;line-height:1.19;letter-spacing:-.035em;font-size:clamp(31px,4vw,48px)}h2{font-size:24px;letter-spacing:-.02em;margin:12px 0}h3{font-weight:540;margin:0;font-size:17px}p{color:#b1c2ce;margin:6px 0 14px}small,.dim{color:#9cb0be}.big{font-size:30px;line-height:1.28;letter-spacing:-1px}
+.wrap{display:grid;grid-template-columns:1.38fr 1fr;gap:16px;margin:14px 0}.box{border:1px solid #364855;padding:20px 22px;border-radius:15px;background:#162732;min-width:0}
+#tape{background:radial-gradient(ellipse at 40% 34%,#183746 0,#12222e 77%)}.amber{color:#ffb96c}.teal{color:#64e6cc}.red{color:#ff8d87}
+#plot{display:block;width:100%;overflow:visible}.mono,.tag{font:13px ui-monospace,Menlo,monospace;letter-spacing:.04em}.tag{font-weight:680;font-size:12px;letter-spacing:.1em;color:#aac1ce}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.banner{padding:12px 2px 5px;border-top:1px solid #3e535e;display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{gap:10px;flex-wrap:nowrap}.bar input{flex:1;min-width:0;accent-color:#5adeca;margin:0}.bar button{width:73px}.caption{font-size:13px;color:#aec1ce;margin:8px 0 0;min-height:1.6em}
+.rule{border-top:1px solid #374d5b;padding-top:15px;margin-top:14px}
+#path{display:flex;align-items:center;justify-content:space-between;margin:13px 0;background:linear-gradient(#42606e,#42606e) center/99% 2px no-repeat}
+#path span{display:grid;place-items:center;border:1px solid #4f6c79;background:#1a3442;width:47px;height:47px;border-radius:50%;font:600 16px ui-monospace,monospace}
+#path span.diff{border-color:#f99284;color:#f99284}#why{margin:0;font-size:14px;min-height:3.2em}
+#all{padding-top:14px;margin-top:16px}#all .row{gap:8px}.grid{display:grid;gap:5px;grid-template-columns:repeat(36,1fr);margin:10px 0 18px}.grid button{position:relative;min-width:0;height:25px;padding:0;border-radius:4px;border:none;background:#59c7b4}.grid .miss{background:#f88178}.grid .refused{background:#526672}.grid .visit:before{content:"";position:absolute;width:7px;height:7px;border-radius:100%;background:#142631;top:9px;left:calc(50% - 3px)}.grid .sel,.grid button:hover{outline:2px solid #fff;outline-offset:1px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{padding:9px 4px;border-bottom:1px solid #32434f}th{color:#a8bac6;font-size:13px;font-weight:500}th:first-child,td:first-child{text-align:left}td em{font-style:normal;color:#73e1cf}.lower{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}.lower .box{padding:17px}#decision{font-weight:670;font-size:23px;letter-spacing:-.01em}footer{padding:20px 0 0;border-top:1px solid #374c57}
+@media(max-width:850px){.wrap,.lower{grid-template-columns:1fr}.grid{grid-template-columns:repeat(18,1fr)}nav{gap:10px}.box{padding:15px}.tag{font-size:11px}.brand{font-size:16px}#path span{width:38px;height:38px}.big{font-size:26px}.bar button{padding:6px 4px;width:66px}.row{gap:7px}button,select{padding:6px 9px}h2{font-size:21px}.grid{gap:6px 5px}th,td{padding:7px 2px}table{font-size:13px}th{font-size:12px}.lower .box{padding:11px}.mono{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="brand">KineTape<i>/</i>Unfold</div><nav>
+<a id="paper" href="#"></a><a id="raw" href="https://github.com/ArtificialZeng/KineTape/releases/tag/unfold-1"></a><button id="lang"></button></nav></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="split"><div class="row"><button id="prev" aria-label="Previous">←</button><select id="selector" aria-label="Record"></select><button id="next" aria-label="Next">→</button></div><div class="row"><button id="gain"></button><button id="miss"></button><button id="order"></button><button id="no"></button></div></div>
+<div class="wrap">
+<section class="box" id="tape">
+<div class="split"><span id="flight" class="tag"></span><span id="ask" class="mono"></span></div>
+<svg id="plot" viewBox="0 0 620 310" role="img"></svg>
+<div class="bar"><button id="play"></button><input id="scrub" type="range" aria-label="Time" min="0" value="0"><span id="time" class="mono"></span></div>
+<div id="legend" class="caption"></div>
+</section>
+<section class="box" id="card"></section>
+</div>
+<div id="summary"></div>
+<section id="all"></section>
+<div class="lower"><section class="box" id="compare"></section><section class="box" id="query"></section></div>
+<section id="earlier" class="rule"></section><footer id="foot"></footer>
+</main>
+<script>
+const db=/*RECORDS*/, $=id=>document.getElementById(id),rows=db.duel;
+let zh=(new URLSearchParams(location.search).get("lang")||navigator.language).startsWith("zh"),i=rows.findIndex(x=>x.seed===Number(location.hash.slice(1))),timer=null;
+if(i<0)i=62;
+const t=(c,e)=>zh?c:e, fmt=(x,n=3)=>x.toFixed(n),norm=a=>Math.hypot(...a),
+family=k=>k==="aligned"?t("奇异组","Aligned"):t("普通组","Natural"),
+policy=k=>({legacy:t("六维","Six only"),switch:t("按阈值切换","Rank switch"),simple:t("两模型竞争","Two fits"),home:t("增加带符号拟合","Add signed fit"),active:t("允许主动补测","Optional visit")}[k]),
+status=a=>a.pass?t("达标","Pass"):a.accepted?t("超差","Miss"):t("拒绝","Decline"),
+color=a=>a.pass?"teal":a.accepted?"red":"dim",
+stat=(v,k,c="")=>'<div><div class="big '+c+'">'+v+'</div><small>'+k+'</small></div>',
+hdr=xs=>'<table><thead><tr>'+xs.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>',
+tr=xs=>'<tr>'+xs.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
+function stop(){clearInterval(timer);timer=null;$("play").textContent=t("回放","Play")}
+function project(m){
+ const data=[...m.track_mm,m.goal_mm],a=data[0],b=m.goal_mm;
+ const yaw=Math.atan2(b[1]-a[1],b[0]-a[0])+.38,
+ c=Math.cos(yaw),s=Math.sin(yaw);
+ let floor=Math.min(...data.map(p=>p[2]));
+ const raw=([x,y,z])=>[x*c+y*s,(-x*s+y*c)*.56-z*.83];
+ const cloud=[...data,...data.map(([x,y])=>[x,y,floor])].map(raw), box=k=>[Math.min(...cloud.map(p=>p[k])),Math.max(...cloud.map(p=>p[k]))];
+ const [l,r]=box(0),[u,d]=box(1),scale=Math.min(454/(r-l||1),200/(d-u||1)),mid=[(l+r)/2,(u+d)/2];
+ return {floor,scale,p:p=>raw(p).map((x,k)=>+( (x-mid[k])*scale+(k?157:310)).toFixed(2))};
+}
+function draw(){
+ let m=db.models[i],r=rows[i],visit=r.stop==="visit",path=m.track_mm,last=path.length-1,j=+$("scrub").value;
+ const {floor,scale,p}=project(m),shadow=path.map(([x,y])=>p([x,y,floor])),a=path.map(p),g=p(m.goal_mm),here=a[j],point=v=>v.join(",");
+ const line=(ps,cl,w,extra="")=>'<polyline points="'+ps.map(point).join(" ")+'" fill="none" stroke="'+cl+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>',
+ circle=([x,y],rad,cl,extra="")=>'<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+cl+'" '+extra+'/>',
+ label=([x,y],str,cl,off=-17)=>'<text x="'+Math.min(555,Math.max(65,x))+'" y="'+Math.min(298,Math.max(22,y+off))+'" font-size="16" font-weight="600" text-anchor="middle" fill="'+cl+'">'+str+'</text>';
+ let ink="#72eed5",gold="#ffb766",end=r.active.accepted?ink:"#c3cbd2";
+ let svg='<defs><pattern id="grid" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 13L23 0L46 13L23 26Z" fill="none" stroke="#6da7b7" opacity=".21" stroke-width=".8"/></pattern><radialGradient id="glow"><stop stop-color="#a0f8e4"/><stop offset="1" stop-color="#3cdad6" stop-opacity="0"/></radialGradient></defs><rect x="0" y="6" width="620" height="299" fill="url(#grid)"/>';
+ svg+=line(shadow,"#07151f",6,'opacity=".52"');
+ for(let k=0;k<a.length;k+=3)svg+=line([a[k],shadow[k]],"#84b4c4",.9,'opacity=".4"');
+ svg+=line(a,"#87a3ad",2,'stroke-dasharray="3 5" opacity=".55"');
+ const from=visit?36:0;
+ if(visit)svg+=line(a.slice(0,Math.min(j,36)+1),gold,4);
+ if(j>=from)svg+=line(a.slice(from,j+1),end,4,r.active.accepted?"":'stroke-dasharray="6 4"');
+ for(let k=0;k<=j;k+=4)svg+=circle(a[k],2.5,k<from?gold:end);
+ svg+=circle(a[0],6,"#12222e",'stroke="#e1e8eb" stroke-width="2"')+label(a[0],t("起点","Start"),"#c8d5da",a[0][1]<155?-19:28);
+ svg+=circle(g,14,"none",'stroke="'+end+'" stroke-width="1.7"')+circle(g,20,"none",'stroke="'+end+'" opacity=".32"')+label(g,t("目标","Goal"),end,g[1]<155?-29:36);
+ if(visit)svg+=circle(a[36],6,gold)+label(a[36],t("补测","Measure"),gold,a[36][1]<155?31:-21);
+ svg+=circle(here,25,"url(#glow)",'opacity=".54"')+circle(here,6,"#fff");
+ let unit=10**Math.floor(Math.log10(90/scale));if(unit*scale<42)unit*=2;
+ svg+=line([[18,288],[18+unit*scale,288]],"#adc4cc",2)+label([55,288],unit+" mm","#adc4cc",-9);
+ $("plot").innerHTML=svg;$("time").textContent=Math.min(m.frames-1,j*20)+" ms";
+}
+function select(index){
+ stop();i=(index+rows.length)%rows.length;
+ const r=rows[i],m=db.models[i],v=r.stop==="visit",a=r.active,style=color(a),y=a.forced,h=r.home;
+ $("selector").value=i;
+ for(const b of document.querySelectorAll(".grid button"))b.classList.toggle("sel",b.dataset.id==i);
+ for(const [id,n] of Object.entries({gain:62,miss:42,order:41,no:6}))$(id).classList.toggle("on",n===i);
+ $("flight").textContent=t("负载轨迹 · 接货坐标系","CARGO MOTION · APPROACH FRAME");
+ $("ask").textContent=fmt(norm(m.goal_mm),1)+" mm  /  "+fmt(m.angle_deg,1)+"°";
+ $("scrub").max=m.track_mm.length-1;$("scrub").value=$("scrub").max;
+ $("legend").innerHTML=(v?'<span class="amber">● '+t("边运动边补测 720 ms","Measurement in motion · 720 ms")+'</span>　':"")+(a.accepted?'<span class="teal">● '+t("实际搬运","Transfer")+'</span>':'<span class="dim">┄ '+t("拒绝后仅在评分分支中执行","Declined · hypothetical continuation")+'</span>')+'　'+t("投影图，每 20 ms 取样","Projection · 20 ms steps");
+ let verdict=(v?t("补测后","After visit · "):t("直接","Direct · "))+status(a);
+ let explain=!a.accepted?t("机器人拒绝提交。以下误差来自评分器强制执行，实际任务计失败。","Declined. Errors below are from a forced scoring fork. The task failed."):!a.pass?t("只有一个模型通过了风险检查。它把最后的螺旋关节认成铰链，低估了转角误差。","Only one model qualified. It classified a helical drive as a hinge and underestimated the angular error."):r.path.join()!=r.order.join()?t("两条直线轴的次序判断反了。这次仍然交付成功。","Two slides were reversed. This delivery still passed."):v?(h.accepted?t("几个模型对目标有分歧。补测前的方案也能通过评分。","The fits disagreed. The initial command also passed in its scoring fork."):t("多走一步后，估计风险下降。评分器验证了原本放弃的动作也能达标。","The extra movement reduced estimated risk. The declined first plan also passed in a scoring fork.")):t("其余通过筛选的模型没有提出异议，机器人直接发送了动作。","No other qualifying model objected. The controller sent its command immediately.");
+ $("card").innerHTML='<div class="split"><div class="'+style+'" id="decision">'+verdict+'</div><span class="mono">#'+r.seed+'</span></div><div class="split rule"><h3>'+t("识别出的承重顺序","Inferred carrying order")+'</h3><small>'+t("电机编号","Drive IDs")+'</small></div><div id="path">'+r.order.map((x,j)=>'<span class="'+(x!==r.path[j]?"diff":"")+'">'+x+'</span>').join("")+'</div><div class="split"><span class="dim">'+t("估计风险 / 阈值 1","Risk / limit 1")+'</span><b class="mono">'+fmt(h.risk)+(v?' → '+fmt(a.risk):"")+'</b></div><p id="why" class="rule">'+explain+'</p><div class="banner">'+stat(fmt(y.mm)+' mm',t("位置误差 ≤ 1 mm","Position limit 1 mm"),y.mm>1?"red":"")+stat(fmt(y.deg)+'°',t("转角误差 ≤ 0.5°","Angle limit 0.5°"),y.deg>.5?"red":"")+'</div>';
+ $("summary").innerHTML='<p class="caption">'+t("仿真记录 · 最后 200 ms 的最大误差，拒绝也计为失败。风险为模型估计值，并非出错概率。","Simulation · Maximum errors during the last 200 ms. Refusals count as failures. Risk is a model score, not a probability.")+'</p>';
+ $("query").innerHTML='<h3>#'+r.seed+'　'+t("身体模型能预测新姿态吗？","Will the model generalize?")+'</h3><p>'+t("抽取 12 个未走过的姿态，同样要求 1 mm 和 0.5°。","12 new configurations tested at the same 1 mm and 0.5° limits.")+'</p><div class="banner">'+stat(m.passes+" / 12",t("预测达标","Within tolerance"),m.passes<6?"red":"teal")+stat(fmt(m.mass_pct)+"%",t("质量与刚度之比误差","Mass / stiffness error"))+'</div><div class="caption">'+t("主惯量相对误差","Principal moments error")+"　"+fmt(m.moments_pct,2)+'% · '+t("识别出关节类型","Drive types correct")+"　"+m.kinds.filter((x,j)=>m.actual[j]===x).length+'/6</div><p class="caption">'+t("仅评分时使用真值，刚度以编号最小的承重电机为准。","Truth is used for scoring only. Stiffness refers to the lowest carrying port ID.")+'</p>';
+ draw();
+ try{history.replaceState(null,"","?lang="+(zh?"zh":"en")+"#"+r.seed)}catch{}
+}
+function render(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("paper").href="https://github.com/ArtificialZeng/KineTape/blob/main/"+t("docs/unfold.zh-CN.md","unfold/README.md");
+ for(const [id,v] of Object.entries({paper:t("研究说明","Study"),raw:t("原始记录","Records"),lang:t("English","中文"),title:t("机器人何时能相信自己的身体模型？","When can a robot trust its body model?"),intro:t("72 台陌生机器第一次接货。只读电机位置与速度，自己找出承重关节、规划动作，决定是否再测一次。","72 simulated first pickups. With position and velocity readings alone, infer the carrying chain, plan a move and decide whether to measure again."),gain:t("补测后达标","Extra visit"),miss:t("误判","Miss"),order:t("顺序有误","Wrong order"),no:t("拒绝","Decline")}))$(id).textContent=v;
+ $("selector").innerHTML=rows.map((r,j)=>'<option value="'+j+'">#'+r.seed+" · "+family(r.family)+'</option>').join("");
+ $("all").innerHTML='<div class="split"><h2>'+t("全部 72 次初遇","All 72 first encounters")+'</h2><span class="caption">'+t("绿为达标，红为超差，灰为拒绝。黑点表示补测。","Green passed, red missed, grey declined. Dots mark extra measurements.")+'</span></div>'+["aligned","natural"].map(k=>'<div class="split"><b>'+family(k)+'</b><span>'+db.followup[k].active.pass+' / 36</span></div><div class="grid">'+rows.map((r,j)=>r.family===k?'<button data-id="'+j+'" title="#'+r.seed+' · '+status(r.active)+'" class="'+(r.stop==="visit"?"visit ":"")+(r.active.pass?"":r.active.accepted?"miss":"refused")+'"></button>':"").join("")+'</div>').join("");
+ $("all").onclick=e=>{if(e.target.dataset.id)select(+e.target.dataset.id)};
+ $("compare").innerHTML='<h3>'+t("同一次接货，五种决策","Five policies, matched pickups")+'</h3>'+hdr([t("成功交付","Passed"),family("aligned"),family("natural")])+["legacy","switch","simple","home","active"].map(k=>tr([policy(k),...["aligned","natural"].map(f=>db.followup[f][k].pass+" / 36")])).join("")+'</tbody></table>';
+ $("earlier").innerHTML='<h2>'+t("补测究竟改变了什么？","What changed after measuring again?")+'</h2><p>'+t("9 次补测花了 6.48 秒仿真时间，多完成 4 次任务。4 个原本被拒绝的动作在评分分支中也都能通过。事后把风险阈值从 1 放宽到 1.25，沿用原动作，72 次接受或拒绝的决定与主动方案完全相同。","Nine visits cost 6.48 simulated seconds and added four deliveries. All four initially declined motions also passed if forced. A retrospective change of the initial risk limit from 1 to 1.25 copied every send or decline decision without visits.")+'</p><h2>'+t("前一轮 · 80 台机器的两种任务","Earlier study · Two tasks on 80 machines")+'</h2><p>'+t("预先给出目标时，对比两种拟合。另一项任务先抬升 8 mm，随后才公布微调目标。四种抬升方法使用相同的指令行程。","The supplied pose compares two fits. The late correction arrives only after an 8 mm lift. All four lifts use the same reference travel.")+'</p>'+hdr([t("成功交付","Passed"),family("aligned"),family("natural")])+["legacy","pose","open","random","null","volume"].map((k,j)=>tr([[t("预给目标 · 六维","Pose · six"),t("预给目标 · 自动降维","Pose · switch"),t("微调 · 重力残差","Late · gravity residual"),t("微调 · 随机方向","Late · random"),t("微调 · 零空间","Late · null"),t("微调 · 体积梯度","Late · volume")][j],...["aligned","natural"].map(f=>db.report[f][k].pass+" / "+db.report[f].n)])).join("")+'</tbody></table><p>'+t("关节、增益和载荷未知。固定基座、独立伺服、重力、采样频率、初始空载激励及任务坐标约定已给定。没有真机验证。","Unknown joints, gains and load. Fixed base, independent servos, gravity, sampling rate, empty excitation and task conventions are supplied. No hardware evaluation.")+'</p>';
+ $("foot").innerHTML='<a href="https://github.com/ArtificialZeng/KineTape/tree/main/unfold">KineTape / Unfold  ↗</a>';
+ select(i)
+}
+$("selector").onchange=e=>select(+e.target.value);
+$("lang").onclick=()=>{zh=!zh;render()};
+$("next").onclick=()=>select(i+1);$("prev").onclick=()=>select(i-1);
+for(const [id,n] of Object.entries({gain:62,miss:42,order:41,no:6}))$(id).onclick=()=>select(n);
+$("scrub").oninput=()=>{stop();draw()};
+$("play").onclick=()=>{
+ if(timer){stop();return}
+ const slider=$("scrub");if(slider.value===slider.max)slider.value=0;
+ $("play").textContent=t("暂停","Pause");draw();
+ timer=setInterval(()=>{slider.stepUp();draw();if(slider.value===slider.max)stop()},32);
+};
+render();
+</script></body></html>

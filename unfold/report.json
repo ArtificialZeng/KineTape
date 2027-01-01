@@ -1,0 +1,336 @@
+{
+  "aligned": {
+    "n": 60,
+    "rank": {
+      "5": 60
+    },
+    "exact_event": 60,
+    "pull_alarm": 0,
+    "exact_order": 60,
+    "reduced": 60,
+    "error": {},
+    "pose_median_mm": 38.87900223494702,
+    "pose_median_deg": 8.10067085896663,
+    "pose_vs_legacy": {
+      "win": 28,
+      "loss": 5,
+      "tie": 27,
+      "p": 6.618769839406013e-05
+    },
+    "pose": {
+      "pass": 39,
+      "commit": 40,
+      "wrong": [
+        840243
+      ],
+      "declined": 20,
+      "available": 60,
+      "forced": 56,
+      "errors": {}
+    },
+    "legacy": {
+      "pass": 16,
+      "commit": 17,
+      "wrong": [
+        840227
+      ],
+      "declined": 43,
+      "available": 34,
+      "forced": 25,
+      "errors": {
+        "weak": 26
+      }
+    },
+    "open": {
+      "pass": 27,
+      "commit": 27,
+      "wrong": [],
+      "declined": 33,
+      "available": 60,
+      "forced": 32,
+      "errors": {},
+      "lift_pass": 60,
+      "corrections": 27,
+      "measured": 60,
+      "minimum": 1.7242072261051002e-06,
+      "sigma": 0.0027109753358774994,
+      "lift": 7.880607794627216
+    },
+    "random": {
+      "pass": 24,
+      "commit": 24,
+      "wrong": [],
+      "declined": 36,
+      "available": 60,
+      "forced": 30,
+      "errors": {},
+      "lift_pass": 60,
+      "corrections": 24,
+      "measured": 60,
+      "minimum": 1.8363492240980912e-06,
+      "sigma": 0.0018937608601755657,
+      "lift": 7.829640667568999
+    },
+    "null": {
+      "pass": 20,
+      "commit": 20,
+      "wrong": [],
+      "declined": 40,
+      "available": 60,
+      "forced": 23,
+      "errors": {},
+      "lift_pass": 60,
+      "corrections": 20,
+      "measured": 60,
+      "minimum": 7.311166084661167e-07,
+      "sigma": 0.001433091826089509,
+      "lift": 7.883821286988564
+    },
+    "volume": {
+      "pass": 23,
+      "commit": 23,
+      "wrong": [],
+      "declined": 37,
+      "available": 60,
+      "forced": 29,
+      "errors": {},
+      "lift_pass": 60,
+      "corrections": 23,
+      "measured": 60,
+      "minimum": 3.121124719372107e-06,
+      "sigma": 0.0032498270483492945,
+      "lift": 7.8031283043882675
+    },
+    "open_vs_random": {
+      "minimum": {
+        "win": 37,
+        "loss": 20,
+        "tie": 3,
+        "p": 0.033143967787505446
+      },
+      "sigma": {
+        "win": 37,
+        "loss": 20,
+        "tie": 3,
+        "p": 0.033143967787505446
+      },
+      "pass": {
+        "win": 8,
+        "loss": 5,
+        "tie": 47,
+        "p": 0.5810546875
+      }
+    },
+    "open_vs_null": {
+      "minimum": {
+        "win": 43,
+        "loss": 14,
+        "tie": 3,
+        "p": 0.00015388902244434233
+      },
+      "sigma": {
+        "win": 43,
+        "loss": 14,
+        "tie": 3,
+        "p": 0.00015388902244434233
+      },
+      "pass": {
+        "win": 9,
+        "loss": 2,
+        "tie": 49,
+        "p": 0.0654296875
+      }
+    },
+    "open_vs_volume": {
+      "minimum": {
+        "win": 31,
+        "loss": 26,
+        "tie": 3,
+        "p": 0.5966417603730826
+      },
+      "sigma": {
+        "win": 31,
+        "loss": 26,
+        "tie": 3,
+        "p": 0.5966417603730826
+      },
+      "pass": {
+        "win": 8,
+        "loss": 4,
+        "tie": 48,
+        "p": 0.3876953125
+      }
+    }
+  },
+  "natural": {
+    "n": 20,
+    "rank": {
+      "6": 17,
+      "5": 3
+    },
+    "exact_event": 20,
+    "pull_alarm": 0,
+    "exact_order": 20,
+    "reduced": 9,
+    "error": {},
+    "pose_median_mm": 31.47086068623576,
+    "pose_median_deg": 8.142761772708214,
+    "pose_vs_legacy": {
+      "win": 0,
+      "loss": 4,
+      "tie": 16,
+      "p": 0.125
+    },
+    "pose": {
+      "pass": 12,
+      "commit": 12,
+      "wrong": [],
+      "declined": 8,
+      "available": 20,
+      "forced": 16,
+      "errors": {}
+    },
+    "legacy": {
+      "pass": 16,
+      "commit": 16,
+      "wrong": [],
+      "declined": 4,
+      "available": 20,
+      "forced": 19,
+      "errors": {}
+    },
+    "open": {
+      "pass": 14,
+      "commit": 16,
+      "wrong": [
+        840272,
+        840273
+      ],
+      "declined": 4,
+      "available": 20,
+      "forced": 14,
+      "errors": {},
+      "lift_pass": 20,
+      "corrections": 14,
+      "measured": 20,
+      "minimum": 8.385193336970685e-05,
+      "sigma": 0.01441348270338259,
+      "lift": 7.856301133997775
+    },
+    "random": {
+      "pass": 12,
+      "commit": 14,
+      "wrong": [
+        840266,
+        840273
+      ],
+      "declined": 6,
+      "available": 20,
+      "forced": 13,
+      "errors": {},
+      "lift_pass": 20,
+      "corrections": 12,
+      "measured": 20,
+      "minimum": 6.591516711472307e-05,
+      "sigma": 0.013641620020440694,
+      "lift": 7.733111143924807
+    },
+    "null": {
+      "pass": 13,
+      "commit": 16,
+      "wrong": [
+        840266,
+        840272,
+        840275
+      ],
+      "declined": 4,
+      "available": 20,
+      "forced": 13,
+      "errors": {},
+      "lift_pass": 20,
+      "corrections": 13,
+      "measured": 20,
+      "minimum": 5.767984186706864e-05,
+      "sigma": 0.013707720260495906,
+      "lift": 7.84405945272527
+    },
+    "volume": {
+      "pass": 13,
+      "commit": 15,
+      "wrong": [
+        840272,
+        840275
+      ],
+      "declined": 5,
+      "available": 20,
+      "forced": 13,
+      "errors": {},
+      "lift_pass": 20,
+      "corrections": 13,
+      "measured": 20,
+      "minimum": 6.385297219953402e-05,
+      "sigma": 0.013435181373360389,
+      "lift": 7.770601342489542
+    },
+    "open_vs_random": {
+      "minimum": {
+        "win": 10,
+        "loss": 7,
+        "tie": 3,
+        "p": 0.629058837890625
+      },
+      "sigma": {
+        "win": 10,
+        "loss": 7,
+        "tie": 3,
+        "p": 0.629058837890625
+      },
+      "pass": {
+        "win": 2,
+        "loss": 0,
+        "tie": 18,
+        "p": 0.5
+      }
+    },
+    "open_vs_null": {
+      "minimum": {
+        "win": 7,
+        "loss": 10,
+        "tie": 3,
+        "p": 0.629058837890625
+      },
+      "sigma": {
+        "win": 7,
+        "loss": 10,
+        "tie": 3,
+        "p": 0.629058837890625
+      },
+      "pass": {
+        "win": 2,
+        "loss": 1,
+        "tie": 17,
+        "p": 1.0
+      }
+    },
+    "open_vs_volume": {
+      "minimum": {
+        "win": 9,
+        "loss": 8,
+        "tie": 3,
+        "p": 1.0
+      },
+      "sigma": {
+        "win": 9,
+        "loss": 8,
+        "tie": 3,
+        "p": 1.0
+      },
+      "pass": {
+        "win": 2,
+        "loss": 1,
+        "tie": 17,
+        "p": 1.0
+      }
+    }
+  }
+}

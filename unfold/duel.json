@@ -1,0 +1,7980 @@
+[
+  {
+    "seed": 901600,
+    "event": 4508,
+    "estimated": 4508,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      0,
+      5,
+      1,
+      3,
+      7,
+      6
+    ],
+    "order": [
+      0,
+      5,
+      1,
+      3,
+      7,
+      6
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.9756011118076128,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.25396746840610646,
+        "deg": 0.16893729423476905,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.9756011118076128,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.25396746840610646,
+        "deg": 0.16893729423476905,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.8029596753673061,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4183739534110832,
+        "deg": 0.23947560798504156,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.9756011118076128,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.8029596753673061,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.8029596753673061,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4183739534110832,
+        "deg": 0.23947560798504156,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901601,
+    "event": 2490,
+    "estimated": 2490,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "order": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 1.0883056684535526,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.3468647450521688,
+        "deg": 0.10785881653981202,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "six",
+      "risk": 1.0883056684535526,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.3468647450521688,
+        "deg": 0.10785881653981202,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 1.0883056684535526,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.3468647450521688,
+        "deg": 0.10785881653981202,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 1.0883056684535526,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.3468647450521688,
+        "deg": 0.10785881653981202,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 1.0883056684535526,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.00011570840389923251,
+      0.00012069857259575787,
+      0.00014545888860410566,
+      0.00020586297608649734,
+      0.00010572939382474277,
+      0.0002425569797160213,
+      6.150003221030965e-06,
+      1.8610312787316863e-05,
+      7.901440026970852e-05,
+      2.1119181992046066e-05
+    ],
+    "updated": [
+      {
+        "key": "six",
+        "risk": 0.7299667006986558,
+        "physical": true,
+        "surprise": 0.9703256822051741,
+        "accepted": true
+      }
+    ],
+    "active": {
+      "key": "six",
+      "risk": 0.7299667006986558,
+      "physical": true,
+      "surprise": 0.9703256822051741,
+      "accepted": true,
+      "forced": {
+        "mm": 0.35985811013697266,
+        "deg": 0.15502322491726536,
+        "ok": true
+      },
+      "pass": true
+    }
+  },
+  {
+    "seed": 901602,
+    "event": 3578,
+    "estimated": 3578,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      1,
+      5,
+      2,
+      3,
+      4,
+      7
+    ],
+    "order": [
+      1,
+      5,
+      2,
+      3,
+      4,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.40941415880904214,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.07764589559267861,
+        "deg": 0.15553598298094864,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.17484648895559946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02430073515850258,
+        "deg": 0.04523944235109998,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.17484648895559946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02430073515850258,
+        "deg": 0.04523944235109998,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.17484648895559946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02430073515850258,
+        "deg": 0.04523944235109998,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.17484648895559946,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.18434766512328635,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.40941415880904214,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.17484648895559946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02430073515850258,
+        "deg": 0.04523944235109998,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901603,
+    "event": 4528,
+    "estimated": 4528,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      6,
+      9,
+      5,
+      2,
+      3
+    ],
+    "order": [
+      7,
+      6,
+      9,
+      5,
+      2,
+      3
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.8848187326268114,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06962010804621996,
+        "deg": 0.1684359882591257,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.8848187326268114,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06962010804621996,
+        "deg": 0.1684359882591257,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.8848187326268114,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06962010804621996,
+        "deg": 0.1684359882591257,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.8848187326268114,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06962010804621996,
+        "deg": 0.1684359882591257,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.8848187326268114,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.8848187326268114,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06962010804621996,
+        "deg": 0.1684359882591257,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901604,
+    "event": 2219,
+    "estimated": 2219,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      8,
+      6,
+      1,
+      0,
+      2,
+      3
+    ],
+    "order": [
+      8,
+      6,
+      1,
+      0,
+      2,
+      3
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.2445619282580383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06474203018443189,
+        "deg": 0.08136948052345555,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.2445619282580383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06474203018443189,
+        "deg": 0.08136948052345555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.2445619282580383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06474203018443189,
+        "deg": 0.08136948052345555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.2445619282580383,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.3423167336731441,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.2445619282580383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06474203018443189,
+        "deg": 0.08136948052345555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901605,
+    "event": 3807,
+    "estimated": 3807,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      6,
+      2,
+      3,
+      9,
+      4
+    ],
+    "order": [
+      5,
+      6,
+      2,
+      3,
+      9,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.8375680219955854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03992595185584172,
+        "deg": 0.025447178464946194,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.8375680219955854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03992595185584172,
+        "deg": 0.025447178464946194,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.8375680219955854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03992595185584172,
+        "deg": 0.025447178464946194,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.8375680219955854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03992595185584172,
+        "deg": 0.025447178464946194,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.8375680219955854,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.8375680219955854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03992595185584172,
+        "deg": 0.025447178464946194,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901606,
+    "event": 3140,
+    "estimated": 3140,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      3,
+      2,
+      6,
+      4,
+      0,
+      7
+    ],
+    "order": [
+      3,
+      2,
+      6,
+      4,
+      0,
+      7
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.2240138236069682,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.050308419181436234,
+        "deg": 0.09879311568359729,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.2240138236069682,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.050308419181436234,
+        "deg": 0.09879311568359729,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.2240138236069682,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.050308419181436234,
+        "deg": 0.09879311568359729,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.2240138236069682,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.25033803308774405,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0004318217022244305,
+      0.00033976125020067756,
+      0.00022505387490758718,
+      0.0008566968453982317,
+      0.00017887515971633713,
+      0.0005113572230095061,
+      0.00034406359706453294,
+      0.0006586389527838216,
+      0.0003897718959502731,
+      0.0006439950034383915
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 0.11899535668654762,
+        "physical": false,
+        "surprise": 1.532492677140357,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.1298067891736749,
+        "physical": false,
+        "surprise": 1.6110859452194777,
+        "accepted": false
+      }
+    ],
+    "active": {
+      "key": "five",
+      "risk": 0.11899535668654762,
+      "physical": false,
+      "surprise": 1.532492677140357,
+      "accepted": false,
+      "forced": {
+        "mm": 0.0486782434423262,
+        "deg": 0.11985365565736679,
+        "ok": true
+      },
+      "pass": false
+    }
+  },
+  {
+    "seed": 901607,
+    "event": 4197,
+    "estimated": 4197,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      3,
+      1,
+      0,
+      2,
+      4
+    ],
+    "order": [
+      7,
+      3,
+      1,
+      0,
+      2,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.5572072629434269,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.057493861153379615,
+        "deg": 0.110884661483845,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.1602011576179223,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.15822141535564613,
+        "deg": 0.7790209206187307,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.5572072629434269,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.057493861153379615,
+        "deg": 0.110884661483845,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.5572072629434269,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.057493861153379615,
+        "deg": 0.110884661483845,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.1602011576179223,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.5787999212003525,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.5572072629434269,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.5572072629434269,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.057493861153379615,
+        "deg": 0.110884661483845,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901608,
+    "event": 4111,
+    "estimated": 4111,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      8,
+      7,
+      6,
+      2,
+      1,
+      0
+    ],
+    "order": [
+      8,
+      7,
+      6,
+      2,
+      1,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 1.0889958465116318,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.1984155029191078,
+        "deg": 0.04163710065399456,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.6236055423889267,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.21175957145160024,
+        "deg": 0.060714728499858664,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.6236055423889267,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.21175957145160024,
+        "deg": 0.060714728499858664,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.5936922160281857,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0958495599538471,
+        "deg": 0.019384668300380232,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.6236055423889267,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.5936922160281857,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 1.0889958465116318,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.5936922160281857,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0958495599538471,
+        "deg": 0.019384668300380232,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901609,
+    "event": 2919,
+    "estimated": 2919,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      1,
+      2,
+      5,
+      4,
+      0
+    ],
+    "order": [
+      7,
+      1,
+      2,
+      5,
+      4,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.2727011415794055,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20762866304628733,
+        "deg": 0.0918662778335496,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.2727011415794055,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20762866304628733,
+        "deg": 0.0918662778335496,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.2727011415794055,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20762866304628733,
+        "deg": 0.0918662778335496,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.2727011415794055,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20762866304628733,
+        "deg": 0.0918662778335496,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.2727011415794055,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.2727011415794055,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20762866304628733,
+        "deg": 0.0918662778335496,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901610,
+    "event": 2816,
+    "estimated": 2816,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      5,
+      6,
+      2,
+      1,
+      8
+    ],
+    "order": [
+      7,
+      5,
+      6,
+      2,
+      1,
+      8
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.7111074166268738,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.8445781333537897,
+        "deg": 0.1952848258633529,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.26822041241439615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07775941404448607,
+        "deg": 0.07049292387347195,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.26822041241439615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07775941404448607,
+        "deg": 0.07049292387347195,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.26822041241439615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07775941404448607,
+        "deg": 0.07049292387347195,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.26822041241439615,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.27219805520214224,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.7111074166268738,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.26822041241439615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07775941404448607,
+        "deg": 0.07049292387347195,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901611,
+    "event": 3823,
+    "estimated": 3823,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      0,
+      2,
+      4,
+      7,
+      8,
+      6
+    ],
+    "order": [
+      0,
+      2,
+      4,
+      7,
+      8,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.5166452743509721,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05932639939131953,
+        "deg": 0.04932808697479052,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.5166452743509721,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05932639939131953,
+        "deg": 0.04932808697479052,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.5166452743509721,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05932639939131953,
+        "deg": 0.04932808697479052,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.5166452743509721,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05932639939131953,
+        "deg": 0.04932808697479052,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.5166452743509721,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.5166452743509721,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05932639939131953,
+        "deg": 0.04932808697479052,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901612,
+    "event": 2458,
+    "estimated": 2458,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      2,
+      3,
+      0,
+      1,
+      6
+    ],
+    "order": [
+      5,
+      2,
+      3,
+      0,
+      1,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.29738405107248167,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.03495765678103147,
+        "deg": 0.11912076774209747,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.31186398947831445,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024439452244396746,
+        "deg": 0.07605810662034604,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.31186398947831445,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024439452244396746,
+        "deg": 0.07605810662034604,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.28482768939610575,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.018214020955477795,
+        "deg": 0.083551124742043,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.31186398947831445,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.28482768939610575,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.29738405107248167,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.28482768939610575,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.018214020955477795,
+        "deg": 0.083551124742043,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901613,
+    "event": 4545,
+    "estimated": 4545,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      0,
+      1,
+      5,
+      2,
+      6,
+      4
+    ],
+    "order": [
+      0,
+      1,
+      5,
+      2,
+      6,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.34607602132057536,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09867378909567513,
+        "deg": 0.06603993889010555,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 6.8272639757605695,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.38223069601618864,
+        "deg": 0.42474761765053737,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.34607602132057536,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09867378909567513,
+        "deg": 0.06603993889010555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.34607602132057536,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09867378909567513,
+        "deg": 0.06603993889010555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 6.8272639757605695,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.37990577001022674,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.34607602132057536,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.34607602132057536,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09867378909567513,
+        "deg": 0.06603993889010555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901614,
+    "event": 3467,
+    "estimated": 3467,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      9,
+      1,
+      7,
+      0,
+      3
+    ],
+    "order": [
+      5,
+      9,
+      1,
+      7,
+      0,
+      3
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 11.968170960628884,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.211995342679079,
+        "deg": 6.598038930584301,
+        "ok": false
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.5878188719871048,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05158898442498403,
+        "deg": 0.14531118478426425,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.5878188719871048,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05158898442498403,
+        "deg": 0.14531118478426425,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.5878188719871048,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05158898442498403,
+        "deg": 0.14531118478426425,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.5878188719871048,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.6700254956247563,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 11.968170960628884,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.5878188719871048,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05158898442498403,
+        "deg": 0.14531118478426425,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901615,
+    "event": 3319,
+    "estimated": 3319,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      8,
+      2,
+      1,
+      0,
+      6
+    ],
+    "order": [
+      7,
+      8,
+      2,
+      1,
+      0,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.273496608164722,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03385708115266014,
+        "deg": 0.09426783422144287,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.3841668529790868,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10812606938394954,
+        "deg": 0.065364658945154,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.273496608164722,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03385708115266014,
+        "deg": 0.09426783422144287,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.24635103928072044,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024029141386713034,
+        "deg": 0.042955461719191984,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.3841668529790868,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.24635103928072044,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.273496608164722,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.24635103928072044,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024029141386713034,
+        "deg": 0.042955461719191984,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901616,
+    "event": 3998,
+    "estimated": 3998,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      2,
+      5,
+      1,
+      0,
+      6,
+      4
+    ],
+    "order": [
+      2,
+      5,
+      1,
+      0,
+      6,
+      4
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.4276353687584553,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.15874987807061658,
+        "deg": 0.2625735576019877,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.4276353687584553,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.15874987807061658,
+        "deg": 0.2625735576019877,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.4138538205842393,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12538365981857724,
+        "deg": 0.22024879471729059,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.4276353687584553,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.4138538205842393,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.4138538205842393,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12538365981857724,
+        "deg": 0.22024879471729059,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901617,
+    "event": 3345,
+    "estimated": 3345,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      3,
+      5,
+      1,
+      6,
+      4,
+      2
+    ],
+    "order": [
+      3,
+      5,
+      1,
+      6,
+      4,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.8280528183346842,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0436781980325228,
+        "deg": 0.11874228413756818,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.8280528183346842,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0436781980325228,
+        "deg": 0.11874228413756818,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.8280528183346842,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0436781980325228,
+        "deg": 0.11874228413756818,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.8280528183346842,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0436781980325228,
+        "deg": 0.11874228413756818,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.8280528183346842,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.8280528183346842,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0436781980325228,
+        "deg": 0.11874228413756818,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901618,
+    "event": 2909,
+    "estimated": 2909,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      8,
+      0,
+      7,
+      4,
+      3,
+      6
+    ],
+    "order": [
+      8,
+      0,
+      7,
+      4,
+      3,
+      6
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.15966242922254,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0818689853436166,
+        "deg": 0.03253568558462913,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.15966242922254,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0818689853436166,
+        "deg": 0.03253568558462913,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.15966242922254,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0818689853436166,
+        "deg": 0.03253568558462913,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.15966242922254,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.15990986917447084,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.15966242922254,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0818689853436166,
+        "deg": 0.03253568558462913,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901619,
+    "event": 3232,
+    "estimated": 3232,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      2,
+      4,
+      3,
+      5,
+      0
+    ],
+    "order": [
+      1,
+      2,
+      4,
+      3,
+      5,
+      0
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.7552593396357383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.161944818843581,
+        "deg": 1.1859784657542767,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 2.7552593396357383,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.161944818843581,
+        "deg": 1.1859784657542767,
+        "ok": false
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.19443907559690637,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.1361569170159092,
+        "deg": 0.08793767886719896,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.7552593396357383,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.19443907559690637,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.19443907559690637,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.1361569170159092,
+        "deg": 0.08793767886719896,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901620,
+    "event": 4540,
+    "estimated": 4540,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      3,
+      2,
+      6,
+      0,
+      8,
+      5
+    ],
+    "order": [
+      3,
+      2,
+      6,
+      0,
+      8,
+      5
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.39602975017640857,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12903046600608312,
+        "deg": 0.08824443725849954,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.34876023082903634,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10162402570930457,
+        "deg": 0.05537353834493163,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.34876023082903634,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10162402570930457,
+        "deg": 0.05537353834493163,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.34876023082903634,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10162402570930457,
+        "deg": 0.05537353834493163,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.34876023082903634,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.4902862905702693,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.39602975017640857,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.34876023082903634,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10162402570930457,
+        "deg": 0.05537353834493163,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901621,
+    "event": 2334,
+    "estimated": 2334,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      6,
+      0,
+      3,
+      9,
+      5
+    ],
+    "order": [
+      1,
+      6,
+      0,
+      3,
+      9,
+      5
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.1565641364694614,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.40617075539027114,
+        "deg": 0.3430485189622159,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 1.1565641364694614,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.40617075539027114,
+        "deg": 0.3430485189622159,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.871857356446597,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.40764392361613533,
+        "deg": 0.11366087640834613,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.1565641364694614,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.871857356446597,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.871857356446597,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.40764392361613533,
+        "deg": 0.11366087640834613,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901622,
+    "event": 2315,
+    "estimated": 2315,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      9,
+      2,
+      8,
+      0,
+      7,
+      4
+    ],
+    "order": [
+      9,
+      2,
+      8,
+      0,
+      7,
+      4
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.5958453613091993,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.39330063362361056,
+        "deg": 0.22288803900323045,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.5958453613091993,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.39330063362361056,
+        "deg": 0.22288803900323045,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.5958453613091993,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.39330063362361056,
+        "deg": 0.22288803900323045,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.5958453613091993,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.6128079301144588,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.5958453613091993,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.39330063362361056,
+        "deg": 0.22288803900323045,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901623,
+    "event": 3507,
+    "estimated": 3507,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      6,
+      1,
+      0,
+      3,
+      5
+    ],
+    "order": [
+      7,
+      6,
+      1,
+      0,
+      3,
+      5
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.42062969858157706,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2607802466492055,
+        "deg": 0.10244063167767496,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.226613730879107,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.9515100019171072,
+        "deg": 1.3589213078694315,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.42062969858157706,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2607802466492055,
+        "deg": 0.10244063167767496,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.21019860831311943,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.15658327476992223,
+        "deg": 0.06927500135187446,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.226613730879107,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.21019860831311943,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.42062969858157706,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.21019860831311943,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.15658327476992223,
+        "deg": 0.06927500135187446,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901624,
+    "event": 4188,
+    "estimated": 4188,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      1,
+      0,
+      7,
+      8,
+      2
+    ],
+    "order": [
+      5,
+      1,
+      0,
+      7,
+      8,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.6241113171003922,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.8076107483455163,
+        "deg": 0.1808216566493086,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.6861588227796572,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2838008374436435,
+        "deg": 0.11473166985743899,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.6241113171003922,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.8076107483455163,
+        "deg": 0.1808216566493086,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.6241113171003922,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.8076107483455163,
+        "deg": 0.1808216566493086,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.6861588227796572,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.6828946771980955,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.6241113171003922,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.6241113171003922,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.8076107483455163,
+        "deg": 0.1808216566493086,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901625,
+    "event": 2349,
+    "estimated": 2349,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      8,
+      5,
+      1,
+      2,
+      6,
+      0
+    ],
+    "order": [
+      8,
+      5,
+      1,
+      2,
+      6,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.43914286123979274,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024087131022441612,
+        "deg": 0.04715035528540814,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.43914286123979274,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024087131022441612,
+        "deg": 0.04715035528540814,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.43914286123979274,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024087131022441612,
+        "deg": 0.04715035528540814,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.43914286123979274,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024087131022441612,
+        "deg": 0.04715035528540814,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.43914286123979274,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.43914286123979274,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.024087131022441612,
+        "deg": 0.04715035528540814,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901626,
+    "event": 3424,
+    "estimated": 3424,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      2,
+      5,
+      1,
+      3,
+      6,
+      9
+    ],
+    "order": [
+      2,
+      5,
+      1,
+      3,
+      6,
+      9
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 1.0038309015190228,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.8638414984381002,
+        "deg": 0.6539058539807323,
+        "ok": false
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.458852203382499,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4375635143098675,
+        "deg": 0.22010410299130545,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.458852203382499,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4375635143098675,
+        "deg": 0.22010410299130545,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.38363130620701197,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.49239419609175716,
+        "deg": 0.2873038924230332,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.458852203382499,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.38363130620701197,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 1.0038309015190228,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.38363130620701197,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.49239419609175716,
+        "deg": 0.2873038924230332,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901627,
+    "event": 3836,
+    "estimated": 3836,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      6,
+      5,
+      8,
+      9,
+      7
+    ],
+    "order": [
+      1,
+      6,
+      5,
+      8,
+      9,
+      7
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.3057870273188878,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.22908841111184075,
+        "deg": 0.23953445187138195,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 1.3057870273188878,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.22908841111184075,
+        "deg": 0.23953445187138195,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 1.1912916824179844,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2120887889066515,
+        "deg": 0.29581458910653174,
+        "ok": true
+      },
+      "pass": false
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.3057870273188878,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 1.1912916824179844,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0008838849515390852,
+      0.0008326677303156848,
+      0.0008903992884402738,
+      0.0008971451488094927,
+      0.000709727353755137,
+      0.0013493032224726371,
+      0.0012794752546188134,
+      0.0012909578906107045,
+      0.0005878229006737293,
+      0.0006898888934870289
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 1.3334432151678866,
+        "physical": true,
+        "surprise": 2.663858229688498,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.7132258111758503,
+        "physical": true,
+        "surprise": 0.49598304099085433,
+        "accepted": true
+      }
+    ],
+    "active": {
+      "key": "signed",
+      "risk": 0.7132258111758503,
+      "physical": true,
+      "surprise": 0.49598304099085433,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2391342529207637,
+        "deg": 0.24737218789851464,
+        "ok": true
+      },
+      "pass": true
+    }
+  },
+  {
+    "seed": 901628,
+    "event": 2243,
+    "estimated": 2243,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      2,
+      0,
+      5,
+      4,
+      3
+    ],
+    "order": [
+      7,
+      2,
+      0,
+      5,
+      4,
+      3
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.5469172970115501,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.022622879722538777,
+        "deg": 0.03950862669701162,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.5469172970115501,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.022622879722538777,
+        "deg": 0.03950862669701162,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.5225066739908156,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.01957573570892248,
+        "deg": 0.04206313244378737,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.5469172970115501,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.5225066739908156,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.5225066739908156,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.01957573570892248,
+        "deg": 0.04206313244378737,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901629,
+    "event": 3091,
+    "estimated": 3091,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      3,
+      2,
+      7,
+      1,
+      0,
+      4
+    ],
+    "order": [
+      3,
+      2,
+      7,
+      1,
+      0,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.2547466810202155,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12293379806067135,
+        "deg": 0.06305567671177388,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.906922416064229,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.029414945354162,
+        "deg": 1.5817262955863303,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.2547466810202155,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12293379806067135,
+        "deg": 0.06305567671177388,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.2503766926986133,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08785952393211877,
+        "deg": 0.11073787765866555,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.906922416064229,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.2503766926986133,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.2547466810202155,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.2503766926986133,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08785952393211877,
+        "deg": 0.11073787765866555,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901630,
+    "event": 4449,
+    "estimated": 4449,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      6,
+      3,
+      4,
+      5,
+      7,
+      1
+    ],
+    "order": [
+      6,
+      3,
+      4,
+      5,
+      7,
+      1
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.029320476459816048,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.004837007255482363,
+        "deg": 0.03096597175331894,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.029320476459816048,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.004837007255482363,
+        "deg": 0.03096597175331894,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.15719331236189302,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.007195595710912284,
+        "deg": 0.07489631769867423,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.029320476459816048,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.15719331236189302,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.15719331236189302,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.007195595710912284,
+        "deg": 0.07489631769867423,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901631,
+    "event": 3350,
+    "estimated": 3350,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      5,
+      3,
+      2,
+      8,
+      4
+    ],
+    "order": [
+      1,
+      5,
+      3,
+      2,
+      8,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.5545749127725601,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04392601300788676,
+        "deg": 0.05547334393554888,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.9267677219435626,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.4313411906423223,
+        "deg": 4.239426348650201,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.5545749127725601,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04392601300788676,
+        "deg": 0.05547334393554888,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.5545749127725601,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04392601300788676,
+        "deg": 0.05547334393554888,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.9267677219435626,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.5977628051722466,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.5545749127725601,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.5545749127725601,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04392601300788676,
+        "deg": 0.05547334393554888,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901632,
+    "event": 4418,
+    "estimated": 4418,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      0,
+      5,
+      7,
+      6,
+      4,
+      2
+    ],
+    "order": [
+      0,
+      5,
+      7,
+      6,
+      4,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.5517240188954167,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.1284252209766815,
+        "deg": 0.07520316267519887,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.49515515279915306,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.17144904882588657,
+        "deg": 0.22387257809549105,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.49515515279915306,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.17144904882588657,
+        "deg": 0.22387257809549105,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.4584258414433946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2086581238712361,
+        "deg": 0.1885911024092156,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.49515515279915306,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.4584258414433946,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.5517240188954167,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.4584258414433946,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2086581238712361,
+        "deg": 0.1885911024092156,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901633,
+    "event": 3205,
+    "estimated": 3205,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      7,
+      6,
+      2,
+      3,
+      1,
+      0
+    ],
+    "order": [
+      7,
+      6,
+      2,
+      3,
+      1,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.20915787432525262,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14161363676998193,
+        "deg": 0.024983467344731607,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.3020182149517377,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06655873649486373,
+        "deg": 0.2671906322096175,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.20915787432525262,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14161363676998193,
+        "deg": 0.024983467344731607,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.2009296293940798,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08136283789024384,
+        "deg": 0.03478418137404958,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.3020182149517377,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.2009296293940798,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.20915787432525262,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.2009296293940798,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08136283789024384,
+        "deg": 0.03478418137404958,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901634,
+    "event": 2703,
+    "estimated": 2703,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      0,
+      7,
+      4,
+      6,
+      3,
+      5
+    ],
+    "order": [
+      0,
+      7,
+      4,
+      6,
+      3,
+      5
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.3213493755479544,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08873562039691012,
+        "deg": 0.10263308495188286,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.462506939987922,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.029133168030943915,
+        "deg": 0.1515398549090826,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.3213493755479544,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08873562039691012,
+        "deg": 0.10263308495188286,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.3213493755479544,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08873562039691012,
+        "deg": 0.10263308495188286,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.462506939987922,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.37530808513089475,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.3213493755479544,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.3213493755479544,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08873562039691012,
+        "deg": 0.10263308495188286,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901635,
+    "event": 3647,
+    "estimated": 3647,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      6,
+      3,
+      8,
+      7,
+      4,
+      2
+    ],
+    "order": [
+      6,
+      3,
+      8,
+      7,
+      4,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.7228178240177615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.6477355180890754,
+        "deg": 0.14281730959401162,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.0093377607953253,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.3965063383688898,
+        "deg": 1.933737902390429,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.7228178240177615,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.6477355180890754,
+        "deg": 0.14281730959401162,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.7177751219734709,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20839450776862561,
+        "deg": 0.10363961589670578,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.0093377607953253,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.7177751219734709,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.7228178240177615,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.7177751219734709,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20839450776862561,
+        "deg": 0.10363961589670578,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901636,
+    "event": 3708,
+    "estimated": 3708,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      2,
+      1,
+      0,
+      8,
+      6
+    ],
+    "order": [
+      7,
+      2,
+      1,
+      0,
+      8,
+      6
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.4519495440928069,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.014336815263695105,
+        "deg": 0.20937723776526515,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.4519495440928069,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.014336815263695105,
+        "deg": 0.20937723776526515,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.5381162026399599,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0256556953781151,
+        "deg": 0.26264571967204414,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.4519495440928069,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.5381162026399599,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.5381162026399599,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0256556953781151,
+        "deg": 0.26264571967204414,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901637,
+    "event": 2797,
+    "estimated": 2797,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      6,
+      7,
+      3,
+      8,
+      1,
+      2
+    ],
+    "order": [
+      6,
+      7,
+      3,
+      8,
+      1,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.41723735041510346,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.5655976476210728,
+        "deg": 0.13232696101219066,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.5196157723415465,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.482749116566246,
+        "deg": 0.19095486072112441,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.41723735041510346,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.5655976476210728,
+        "deg": 0.13232696101219066,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.41671754235462016,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.5701865646901517,
+        "deg": 0.14432733941841955,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.5196157723415465,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.41671754235462016,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.41723735041510346,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.41671754235462016,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.5701865646901517,
+        "deg": 0.14432733941841955,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901638,
+    "event": 3672,
+    "estimated": 3672,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      2,
+      3,
+      6,
+      1,
+      4
+    ],
+    "order": [
+      7,
+      2,
+      3,
+      6,
+      1,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.7139827669151557,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.17354148397163494,
+        "deg": 0.3139446690249312,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.6514038244171926,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09945452339039307,
+        "deg": 0.10573312094800351,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.6514038244171926,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09945452339039307,
+        "deg": 0.10573312094800351,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.6514038244171926,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09945452339039307,
+        "deg": 0.10573312094800351,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.6514038244171926,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.7008528499900953,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.7139827669151557,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.6514038244171926,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09945452339039307,
+        "deg": 0.10573312094800351,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901639,
+    "event": 2971,
+    "estimated": 2971,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      8,
+      9,
+      5,
+      0,
+      6
+    ],
+    "order": [
+      1,
+      8,
+      9,
+      5,
+      0,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.39446116382927976,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06410376925394107,
+        "deg": 0.08501306828874401,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.39446116382927976,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06410376925394107,
+        "deg": 0.08501306828874401,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.39446116382927976,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06410376925394107,
+        "deg": 0.08501306828874401,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.39446116382927976,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06410376925394107,
+        "deg": 0.08501306828874401,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.39446116382927976,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.39446116382927976,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06410376925394107,
+        "deg": 0.08501306828874401,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901640,
+    "event": 2609,
+    "estimated": 2609,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      4,
+      3,
+      8,
+      2,
+      0,
+      1
+    ],
+    "order": [
+      4,
+      3,
+      8,
+      2,
+      0,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 2.310563463865108,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.5160401478600931,
+        "deg": 1.1702915645176803,
+        "ok": false
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.912529518602362,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6743395622855326,
+        "deg": 0.2837858536708755,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 1.912529518602362,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6743395622855326,
+        "deg": 0.2837858536708755,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 1.5373309332136451,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.4100634191848415,
+        "deg": 0.18197097175456992,
+        "ok": true
+      },
+      "pass": false
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.912529518602362,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 1.5373309332136451,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "six",
+        "risk": 2.310563463865108,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0018708586870411306,
+      0.0011329991861074883,
+      0.001712664056160616,
+      0.0012852529345509095,
+      0.0013228535263756335,
+      0.00162575561470968,
+      0.0009516928695171231,
+      0.0017279502578021243,
+      0.0008516784566375259,
+      0.0014197995503410935
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 1.3677285043842622,
+        "physical": true,
+        "surprise": 0.6386518750044688,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 1.278790819845289,
+        "physical": true,
+        "surprise": 1.0350603399366396,
+        "accepted": false
+      },
+      {
+        "key": "six",
+        "risk": 2.4459939494240848,
+        "physical": true,
+        "surprise": 1.7003906633136037,
+        "accepted": false
+      }
+    ],
+    "active": {
+      "key": "five",
+      "risk": 1.3677285043842622,
+      "physical": true,
+      "surprise": 0.6386518750044688,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6022683970344185,
+        "deg": 0.24426823117792812,
+        "ok": true
+      },
+      "pass": false
+    }
+  },
+  {
+    "seed": 901641,
+    "event": 4635,
+    "estimated": 4635,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      0,
+      6,
+      2,
+      3,
+      7
+    ],
+    "order": [
+      1,
+      0,
+      2,
+      6,
+      3,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.4597138510381727,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.027075836099899612,
+        "deg": 0.10722856133454088,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 3.803101977216799,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.969174957627063,
+        "deg": 1.7269724958654746,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.4597138510381727,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.027075836099899612,
+        "deg": 0.10722856133454088,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.3987499414752229,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02863955857958294,
+        "deg": 0.09297645426369935,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 3.803101977216799,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.3987499414752229,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.4597138510381727,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.3987499414752229,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.02863955857958294,
+        "deg": 0.09297645426369935,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901642,
+    "event": 3493,
+    "estimated": 3493,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      6,
+      3,
+      2,
+      8,
+      9,
+      1
+    ],
+    "order": [
+      6,
+      3,
+      2,
+      8,
+      9,
+      1
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.212340321725083,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.15339477177764188,
+        "deg": 2.3402693900927467,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 2.212340321725083,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.15339477177764188,
+        "deg": 2.3402693900927467,
+        "ok": false
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.6100921221333265,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14878349971046617,
+        "deg": 0.9230695141145485,
+        "ok": false
+      },
+      "pass": false
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.212340321725083,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.6100921221333265,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.6100921221333265,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14878349971046617,
+        "deg": 0.9230695141145485,
+        "ok": false
+      },
+      "pass": false,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901643,
+    "event": 3694,
+    "estimated": 3694,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      2,
+      1,
+      5,
+      7,
+      3,
+      6
+    ],
+    "order": [
+      2,
+      1,
+      5,
+      7,
+      3,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.2617987706112257,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07205744566924077,
+        "deg": 0.04513451745441535,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 5.35735502292794,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 2.7834974777544246,
+        "deg": 5.466969460030576,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.2617987706112257,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07205744566924077,
+        "deg": 0.04513451745441535,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.2617987706112257,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07205744566924077,
+        "deg": 0.04513451745441535,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 5.35735502292794,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.33456396511151304,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.2617987706112257,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.2617987706112257,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07205744566924077,
+        "deg": 0.04513451745441535,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901644,
+    "event": 4718,
+    "estimated": 4718,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      3,
+      4,
+      7,
+      8,
+      0
+    ],
+    "order": [
+      5,
+      3,
+      4,
+      7,
+      8,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.7110384780166749,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.5152312126717431,
+        "deg": 0.38376370389219616,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.643680012221952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2670883291367474,
+        "deg": 0.18660055481484641,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.643680012221952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2670883291367474,
+        "deg": 0.18660055481484641,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.643680012221952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2670883291367474,
+        "deg": 0.18660055481484641,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.643680012221952,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.6487410857672156,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.7110384780166749,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.643680012221952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.2670883291367474,
+        "deg": 0.18660055481484641,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901645,
+    "event": 4648,
+    "estimated": 4648,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      2,
+      7,
+      1,
+      3,
+      4
+    ],
+    "order": [
+      5,
+      2,
+      7,
+      1,
+      3,
+      4
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.3266747643157914,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09145392863545064,
+        "deg": 0.08835421503761694,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.3329845578961854,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.14693975611357252,
+        "deg": 1.574006104373979,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.3266747643157914,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09145392863545064,
+        "deg": 0.08835421503761694,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.29951961441817576,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14142175304400192,
+        "deg": 0.09905677839647906,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.3329845578961854,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.29951961441817576,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.3266747643157914,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.29951961441817576,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.14142175304400192,
+        "deg": 0.09905677839647906,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901646,
+    "event": 4466,
+    "estimated": 4466,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      9,
+      4,
+      2,
+      3,
+      0,
+      1
+    ],
+    "order": [
+      9,
+      4,
+      2,
+      3,
+      0,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.8028070015173762,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.18530451757684727,
+        "deg": 0.10505437485441008,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.8341260454608583,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.18600122487690515,
+        "deg": 0.23029856949270014,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.8028070015173762,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.18530451757684727,
+        "deg": 0.10505437485441008,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.8028070015173762,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.18530451757684727,
+        "deg": 0.10505437485441008,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.8341260454608583,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 1.1084185076654824,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "six",
+        "risk": 0.8028070015173762,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.8028070015173762,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.18530451757684727,
+        "deg": 0.10505437485441008,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901647,
+    "event": 2923,
+    "estimated": 2923,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      2,
+      6,
+      1,
+      8,
+      3
+    ],
+    "order": [
+      5,
+      2,
+      6,
+      1,
+      8,
+      3
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 2.022219226587612,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.8147012987097301,
+        "deg": 0.11533057179707548,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "six",
+      "risk": 2.022219226587612,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.8147012987097301,
+        "deg": 0.11533057179707548,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 2.022219226587612,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.8147012987097301,
+        "deg": 0.11533057179707548,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 2.022219226587612,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.8147012987097301,
+        "deg": 0.11533057179707548,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 2.022219226587612,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.00016651822297161163,
+      0.0004488564360587968,
+      0.00019903644832282047,
+      0.000538139103848058,
+      0.0006211777584762276,
+      0.001033576120526579,
+      0.0007512379074393937,
+      0.0010010578951753699,
+      0.0006619552396501327,
+      0.0005789165850219631
+    ],
+    "updated": [
+      {
+        "key": "six",
+        "risk": 1.9945315383876625,
+        "physical": true,
+        "surprise": 1.811327212620213,
+        "accepted": false
+      }
+    ],
+    "active": {
+      "key": "six",
+      "risk": 1.9945315383876625,
+      "physical": true,
+      "surprise": 1.811327212620213,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2935750757427174,
+        "deg": 0.05324851895749147,
+        "ok": true
+      },
+      "pass": false
+    }
+  },
+  {
+    "seed": 901648,
+    "event": 3333,
+    "estimated": 3333,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      0,
+      5,
+      4,
+      6,
+      8,
+      2
+    ],
+    "order": [
+      0,
+      5,
+      4,
+      6,
+      8,
+      2
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 2.041616533851242,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6715125367296428,
+        "deg": 0.5567648318256383,
+        "ok": false
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.5801911460333623,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4933454755471233,
+        "deg": 0.06513817747754959,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.5801911460333623,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4933454755471233,
+        "deg": 0.06513817747754959,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.5801911460333623,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4933454755471233,
+        "deg": 0.06513817747754959,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.5801911460333623,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.6596278818437119,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 2.041616533851242,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.5801911460333623,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4933454755471233,
+        "deg": 0.06513817747754959,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901649,
+    "event": 3630,
+    "estimated": 3630,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      0,
+      8,
+      5,
+      4,
+      9,
+      7
+    ],
+    "order": [
+      0,
+      8,
+      5,
+      4,
+      9,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.3548985457169418,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0493765033813822,
+        "deg": 0.04945064528543611,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.3548985457169418,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0493765033813822,
+        "deg": 0.04945064528543611,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.3548985457169418,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0493765033813822,
+        "deg": 0.04945064528543611,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.3548985457169418,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0493765033813822,
+        "deg": 0.04945064528543611,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.3548985457169418,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.3548985457169418,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0493765033813822,
+        "deg": 0.04945064528543611,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901650,
+    "event": 3155,
+    "estimated": 3155,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      4,
+      6,
+      0,
+      3,
+      7,
+      8
+    ],
+    "order": [
+      4,
+      6,
+      0,
+      3,
+      7,
+      8
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.4025034974378653,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20173026729250143,
+        "deg": 0.07784937229368848,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.4025034974378653,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.20173026729250143,
+        "deg": 0.07784937229368848,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.2829993519544961,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.22235165944125504,
+        "deg": 0.047957518504427615,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.4025034974378653,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.2829993519544961,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.2829993519544961,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.22235165944125504,
+        "deg": 0.047957518504427615,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901651,
+    "event": 2768,
+    "estimated": 2768,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      0,
+      8,
+      2,
+      7,
+      5,
+      1
+    ],
+    "order": [
+      0,
+      8,
+      2,
+      7,
+      5,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.3199349353113956,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06856821081139539,
+        "deg": 0.21761429103399538,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.1386272321638866,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.23700147332600843,
+        "deg": 0.3049434664897607,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.3199349353113956,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06856821081139539,
+        "deg": 0.21761429103399538,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.3199349353113956,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06856821081139539,
+        "deg": 0.21761429103399538,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.1386272321638866,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.3207298384489135,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.3199349353113956,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.3199349353113956,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06856821081139539,
+        "deg": 0.21761429103399538,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901652,
+    "event": 4013,
+    "estimated": 4013,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      4,
+      6,
+      7,
+      1,
+      3
+    ],
+    "order": [
+      5,
+      4,
+      6,
+      7,
+      1,
+      3
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.12404221429649667,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03228216352579739,
+        "deg": 0.018609158840129442,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.12404221429649667,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03228216352579739,
+        "deg": 0.018609158840129442,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.12404221429649667,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03228216352579739,
+        "deg": 0.018609158840129442,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.12404221429649667,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.14662323435123958,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.12404221429649667,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03228216352579739,
+        "deg": 0.018609158840129442,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901653,
+    "event": 2489,
+    "estimated": 2489,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      2,
+      8,
+      5,
+      4,
+      7,
+      9
+    ],
+    "order": [
+      2,
+      8,
+      5,
+      4,
+      7,
+      9
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.24255855558610973,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05719198380412262,
+        "deg": 0.10524120818080208,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.5216742950888908,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.33649112410923326,
+        "deg": 0.7474560801005391,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.24255855558610973,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05719198380412262,
+        "deg": 0.10524120818080208,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.24255855558610973,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05719198380412262,
+        "deg": 0.10524120818080208,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.5216742950888908,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.24800811789478439,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.24255855558610973,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.24255855558610973,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05719198380412262,
+        "deg": 0.10524120818080208,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901654,
+    "event": 4028,
+    "estimated": 4028,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      2,
+      4,
+      1,
+      5,
+      3
+    ],
+    "order": [
+      7,
+      2,
+      4,
+      1,
+      5,
+      3
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.10789892714453074,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.005615980724484668,
+        "deg": 0.044968988560444983,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.10789892714453074,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.005615980724484668,
+        "deg": 0.044968988560444983,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.10789892714453074,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.005615980724484668,
+        "deg": 0.044968988560444983,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.10789892714453074,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.11545688728300707,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.10789892714453074,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.005615980724484668,
+        "deg": 0.044968988560444983,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901655,
+    "event": 4668,
+    "estimated": 4668,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      6,
+      1,
+      3,
+      4,
+      7,
+      0
+    ],
+    "order": [
+      6,
+      1,
+      3,
+      4,
+      7,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.37553751539912195,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.16802378950168234,
+        "deg": 0.10130316781353534,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 3.0868257462742177,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 1.0672220548778917,
+        "deg": 0.6544572283200701,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.37553751539912195,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.16802378950168234,
+        "deg": 0.10130316781353534,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.37553751539912195,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.16802378950168234,
+        "deg": 0.10130316781353534,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 3.0868257462742177,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.3850176158168164,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.37553751539912195,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.37553751539912195,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.16802378950168234,
+        "deg": 0.10130316781353534,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901656,
+    "event": 2578,
+    "estimated": 2578,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      2,
+      3,
+      1,
+      5,
+      6,
+      7
+    ],
+    "order": [
+      2,
+      3,
+      1,
+      5,
+      6,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.8430689626028474,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4958873925129108,
+        "deg": 0.6027264156368317,
+        "ok": false
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 2.6365525366047016,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.07023250951613617,
+        "deg": 0.7882125464176063,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.8430689626028474,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.4958873925129108,
+        "deg": 0.6027264156368317,
+        "ok": false
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.7128267499169647,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04941813305077177,
+        "deg": 0.12767607719156882,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 2.6365525366047016,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.7128267499169647,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.8430689626028474,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0020708286903287965,
+      0.001338311425131864,
+      0.004409507787619871,
+      0.0016817000386614104,
+      0.0034526805615316077,
+      0.003933559041298404,
+      0.0024792785361328518,
+      0.00202103702782725,
+      0.0028348290498784665,
+      0.0017967237506804892
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 1.8348113254396416,
+        "physical": true,
+        "surprise": 1.43409851414954,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.4927462759534049,
+        "physical": true,
+        "surprise": 1.5822997038488824,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.9874621985864525,
+        "physical": false,
+        "surprise": 2.3169797408787236,
+        "accepted": false
+      }
+    ],
+    "active": {
+      "key": "signed",
+      "risk": 0.4927462759534049,
+      "physical": true,
+      "surprise": 1.5822997038488824,
+      "accepted": true,
+      "forced": {
+        "mm": 0.17817484102606965,
+        "deg": 0.14341721386220754,
+        "ok": true
+      },
+      "pass": true
+    }
+  },
+  {
+    "seed": 901657,
+    "event": 4154,
+    "estimated": 4154,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      6,
+      1,
+      8,
+      5,
+      4,
+      7
+    ],
+    "order": [
+      6,
+      1,
+      8,
+      5,
+      4,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 10.064643219896181,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.10493236199068043,
+        "deg": 0.27050419546761034,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.9129694208119559,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2353471111399753,
+        "deg": 0.20813438570889325,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 1.9129694208119559,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2353471111399753,
+        "deg": 0.20813438570889325,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 1.9129694208119559,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2353471111399753,
+        "deg": 0.20813438570889325,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.9129694208119559,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 2.1889283748459385,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "six",
+        "risk": 10.064643219896181,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0313934037970731,
+      0.015062395447001352,
+      0.009074668376915458,
+      0.09767194646545768,
+      0.020899134828699494,
+      0.04940745476305644,
+      0.03566740469431427,
+      0.02841752454202469,
+      0.07595898203733911,
+      0.006257270157137927
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 3.325254213440879,
+        "physical": false,
+        "surprise": 2.0188757327114306,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 3.2973414959463105,
+        "physical": false,
+        "surprise": 2.0136003673656893,
+        "accepted": false
+      },
+      {
+        "key": "six",
+        "risk": 11.084039353475967,
+        "physical": false,
+        "surprise": 2.0365168906196063,
+        "accepted": false
+      }
+    ],
+    "active": {
+      "key": "signed",
+      "risk": 3.2973414959463105,
+      "physical": false,
+      "surprise": 2.0136003673656893,
+      "accepted": false,
+      "forced": {
+        "mm": 0.2396106961860152,
+        "deg": 0.25930590956477,
+        "ok": true
+      },
+      "pass": false
+    }
+  },
+  {
+    "seed": 901658,
+    "event": 4403,
+    "estimated": 4403,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      7,
+      2,
+      6,
+      5,
+      4,
+      1
+    ],
+    "order": [
+      7,
+      2,
+      6,
+      5,
+      4,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.7644808024299071,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.3347142762854469,
+        "deg": 0.32001490794022314,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.45374857858274953,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09367535128633223,
+        "deg": 0.07457700744877008,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.45374857858274953,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09367535128633223,
+        "deg": 0.07457700744877008,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.3838593775162379,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12165785981752021,
+        "deg": 0.06313558762628801,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.45374857858274953,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.3838593775162379,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.7644808024299071,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.3838593775162379,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.12165785981752021,
+        "deg": 0.06313558762628801,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901659,
+    "event": 3881,
+    "estimated": 3881,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      2,
+      3,
+      7,
+      6,
+      0,
+      1
+    ],
+    "order": [
+      2,
+      3,
+      7,
+      6,
+      0,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 1.1484582396163903,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.19761083190742051,
+        "deg": 0.49067113599986817,
+        "ok": true
+      },
+      "pass": false
+    },
+    "switch": {
+      "key": "six",
+      "risk": 1.1484582396163903,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.19761083190742051,
+        "deg": 0.49067113599986817,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 1.1484582396163903,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.19761083190742051,
+        "deg": 0.49067113599986817,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 1.1484582396163903,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.19761083190742051,
+        "deg": 0.49067113599986817,
+        "ok": true
+      },
+      "pass": false,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 1.1484582396163903,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0002277278933595164,
+      7.692362314825723e-05,
+      0.00025509873821669,
+      0.00019283599767905317,
+      0.00016042090675064477,
+      0.00046017173097124626,
+      0.00015552021446347262,
+      2.265490060496025e-05,
+      0.000425279835290783,
+      7.202293086108508e-05
+    ],
+    "updated": [
+      {
+        "key": "six",
+        "risk": 0.6635068303296123,
+        "physical": true,
+        "surprise": 0.8676270825731959,
+        "accepted": true
+      }
+    ],
+    "active": {
+      "key": "six",
+      "risk": 0.6635068303296123,
+      "physical": true,
+      "surprise": 0.8676270825731959,
+      "accepted": true,
+      "forced": {
+        "mm": 0.1379539862292857,
+        "deg": 0.4840629544020278,
+        "ok": true
+      },
+      "pass": true
+    }
+  },
+  {
+    "seed": 901660,
+    "event": 2970,
+    "estimated": 2970,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      4,
+      7,
+      3,
+      0,
+      2,
+      6
+    ],
+    "order": [
+      4,
+      7,
+      3,
+      0,
+      2,
+      6
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.332917160766971,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0323358068672322,
+        "deg": 0.1374540125892459,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.332917160766971,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0323358068672322,
+        "deg": 0.1374540125892459,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.332917160766971,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0323358068672322,
+        "deg": 0.1374540125892459,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.332917160766971,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.3444616980064089,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.332917160766971,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0323358068672322,
+        "deg": 0.1374540125892459,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901661,
+    "event": 4486,
+    "estimated": 4486,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      6,
+      3,
+      4,
+      9,
+      8,
+      0
+    ],
+    "order": [
+      6,
+      3,
+      4,
+      9,
+      8,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.6854661886312963,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05232984573444854,
+        "deg": 0.08593811099687201,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 3.7896894635781297,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.4833890323103616,
+        "deg": 2.368665622548339,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.6854661886312963,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05232984573444854,
+        "deg": 0.08593811099687201,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.6854661886312963,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05232984573444854,
+        "deg": 0.08593811099687201,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 3.7896894635781297,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.6881528736516226,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.6854661886312963,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.6854661886312963,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.05232984573444854,
+        "deg": 0.08593811099687201,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901662,
+    "event": 3805,
+    "estimated": 3805,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      6,
+      3,
+      0,
+      1,
+      4,
+      8
+    ],
+    "order": [
+      6,
+      3,
+      0,
+      1,
+      4,
+      8
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.1332133996231433,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.08381907100533181,
+        "deg": 0.08232652699532532,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 1.1332133996231433,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.08381907100533181,
+        "deg": 0.08232652699532532,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 1.1332133996231433,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.08381907100533181,
+        "deg": 0.08232652699532532,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.1332133996231433,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 1.17396176668437,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": false
+      }
+    ],
+    "stop": "visit",
+    "contrasts": [
+      0.0006831410222684774,
+      0.00041771854132604874,
+      0.0004397893189567488,
+      6.651824967327842e-05,
+      0.00031375358453242214,
+      0.0003097410785070375,
+      0.0001929191217648131,
+      0.0002806140378813746,
+      0.0005359333914708056,
+      0.0006504302296046248
+    ],
+    "updated": [
+      {
+        "key": "five",
+        "risk": 0.31465776010821056,
+        "physical": true,
+        "surprise": 1.613395425494674,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.3244048049488373,
+        "physical": true,
+        "surprise": 1.7200463656173748,
+        "accepted": true
+      }
+    ],
+    "active": {
+      "key": "five",
+      "risk": 0.31465776010821056,
+      "physical": true,
+      "surprise": 1.613395425494674,
+      "accepted": true,
+      "forced": {
+        "mm": 0.0963615652142844,
+        "deg": 0.021222380908812996,
+        "ok": true
+      },
+      "pass": true
+    }
+  },
+  {
+    "seed": 901663,
+    "event": 4857,
+    "estimated": 4857,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      4,
+      2,
+      5,
+      9,
+      0
+    ],
+    "order": [
+      1,
+      4,
+      2,
+      5,
+      9,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.27547188896262825,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.048094325977074866,
+        "deg": 0.023187044477771812,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.27547188896262825,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.048094325977074866,
+        "deg": 0.023187044477771812,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.27547188896262825,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.048094325977074866,
+        "deg": 0.023187044477771812,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.27547188896262825,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.048094325977074866,
+        "deg": 0.023187044477771812,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.27547188896262825,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.27547188896262825,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.048094325977074866,
+        "deg": 0.023187044477771812,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901664,
+    "event": 2631,
+    "estimated": 2631,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      8,
+      3,
+      2,
+      6,
+      7,
+      1
+    ],
+    "order": [
+      8,
+      3,
+      2,
+      6,
+      7,
+      1
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.22110352872967806,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06759209759638501,
+        "deg": 0.09265723926921127,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.22110352872967806,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06759209759638501,
+        "deg": 0.09265723926921127,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.22110352872967806,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06759209759638501,
+        "deg": 0.09265723926921127,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.22110352872967806,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.2535650824091267,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.22110352872967806,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.06759209759638501,
+        "deg": 0.09265723926921127,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901665,
+    "event": 4731,
+    "estimated": 4731,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      1,
+      7,
+      2,
+      5,
+      6,
+      0
+    ],
+    "order": [
+      1,
+      7,
+      2,
+      5,
+      6,
+      0
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.32176466592926434,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10902413644617705,
+        "deg": 0.16782486737358365,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 3.6292606074457825,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.5644123081315506,
+        "deg": 3.1464345688060584,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.32176466592926434,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10902413644617705,
+        "deg": 0.16782486737358365,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.32176466592926434,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10902413644617705,
+        "deg": 0.16782486737358365,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 3.6292606074457825,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.3446053015936972,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.32176466592926434,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.32176466592926434,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.10902413644617705,
+        "deg": 0.16782486737358365,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901666,
+    "event": 4717,
+    "estimated": 4717,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      3,
+      0,
+      9,
+      7,
+      2,
+      6
+    ],
+    "order": [
+      3,
+      0,
+      9,
+      7,
+      2,
+      6
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.5778885222611188,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.23200199172509187,
+        "deg": 0.1602450045947007,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.2105206056376952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09159047605963211,
+        "deg": 0.04320849292695742,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.2105206056376952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09159047605963211,
+        "deg": 0.04320849292695742,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "five",
+      "risk": 0.2105206056376952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09159047605963211,
+        "deg": 0.04320849292695742,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.2105206056376952,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.2119158914382083,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.5778885222611188,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "five",
+      "risk": 0.2105206056376952,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.09159047605963211,
+        "deg": 0.04320849292695742,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    }
+  },
+  {
+    "seed": 901667,
+    "event": 2630,
+    "estimated": 2630,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      6,
+      0,
+      4,
+      7,
+      1
+    ],
+    "order": [
+      5,
+      6,
+      0,
+      4,
+      7,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.3922931487184755,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03911439096468378,
+        "deg": 0.08561524856193392,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.3922931487184755,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03911439096468378,
+        "deg": 0.08561524856193392,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.3922931487184755,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03911439096468378,
+        "deg": 0.08561524856193392,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.3922931487184755,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03911439096468378,
+        "deg": 0.08561524856193392,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.3922931487184755,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.3922931487184755,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.03911439096468378,
+        "deg": 0.08561524856193392,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901668,
+    "event": 3812,
+    "estimated": 3812,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      5,
+      2,
+      0,
+      6,
+      4,
+      1
+    ],
+    "order": [
+      5,
+      2,
+      0,
+      6,
+      4,
+      1
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.2631903932991869,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.064769594976993,
+        "deg": 0.02630864591599287,
+        "ok": true
+      },
+      "pass": true
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.2631903932991869,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.064769594976993,
+        "deg": 0.02630864591599287,
+        "ok": true
+      },
+      "pass": true,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.23950058667934035,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08673215209549438,
+        "deg": 0.03400040980448342,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.2631903932991869,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "signed",
+        "risk": 0.23950058667934035,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.23950058667934035,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.08673215209549438,
+        "deg": 0.03400040980448342,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901669,
+    "event": 2599,
+    "estimated": 2599,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      3,
+      1,
+      2,
+      4,
+      7
+    ],
+    "order": [
+      5,
+      3,
+      1,
+      2,
+      4,
+      7
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.25034508617630374,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04265403243418556,
+        "deg": 0.0575924800167824,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "six",
+      "risk": 0.25034508617630374,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04265403243418556,
+        "deg": 0.0575924800167824,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.25034508617630374,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04265403243418556,
+        "deg": 0.0575924800167824,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.25034508617630374,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04265403243418556,
+        "deg": 0.0575924800167824,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "six",
+        "risk": 0.25034508617630374,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.25034508617630374,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.04265403243418556,
+        "deg": 0.0575924800167824,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  },
+  {
+    "seed": 901670,
+    "event": 4603,
+    "estimated": 4603,
+    "pull": null,
+    "family": "aligned",
+    "path": [
+      6,
+      3,
+      5,
+      4,
+      0,
+      2
+    ],
+    "order": [
+      6,
+      3,
+      5,
+      4,
+      0,
+      2
+    ],
+    "legacy": {
+      "pass": false,
+      "error": "no fit"
+    },
+    "switch": {
+      "key": "five",
+      "risk": 0.6122616398933183,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6156923908313461,
+        "deg": 0.05962710641596117,
+        "ok": true
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "five",
+      "risk": 0.6122616398933183,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 0.6156923908313461,
+        "deg": 0.05962710641596117,
+        "ok": true
+      },
+      "pass": false,
+      "source": "switch"
+    },
+    "home": {
+      "key": "signed",
+      "risk": 0.1905049928157347,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07579666767378962,
+        "deg": 0.12314562494864587,
+        "ok": true
+      },
+      "pass": true
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 0.6122616398933183,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.1905049928157347,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "signed",
+      "risk": 0.1905049928157347,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.07579666767378962,
+        "deg": 0.12314562494864587,
+        "ok": true
+      },
+      "pass": true,
+      "source": "home"
+    }
+  },
+  {
+    "seed": 901671,
+    "event": 2307,
+    "estimated": 2307,
+    "pull": null,
+    "family": "natural",
+    "path": [
+      5,
+      7,
+      6,
+      4,
+      0,
+      1
+    ],
+    "order": [
+      5,
+      7,
+      6,
+      4,
+      0,
+      1
+    ],
+    "legacy": {
+      "key": "six",
+      "risk": 0.38262513454022196,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.11197470984121133,
+        "deg": 0.08878337103698027,
+        "ok": true
+      },
+      "pass": true
+    },
+    "switch": {
+      "key": "five",
+      "risk": 1.7100857967532292,
+      "physical": false,
+      "surprise": 0.0,
+      "accepted": false,
+      "forced": {
+        "mm": 2.0240068999447463,
+        "deg": 3.0724428694898225,
+        "ok": false
+      },
+      "pass": false
+    },
+    "simple": {
+      "key": "six",
+      "risk": 0.38262513454022196,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.11197470984121133,
+        "deg": 0.08878337103698027,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "home": {
+      "key": "six",
+      "risk": 0.38262513454022196,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.11197470984121133,
+        "deg": 0.08878337103698027,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    },
+    "initial": [
+      {
+        "key": "five",
+        "risk": 1.7100857967532292,
+        "physical": false,
+        "surprise": 0.0,
+        "accepted": false
+      },
+      {
+        "key": "signed",
+        "risk": 0.40562641376567893,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      },
+      {
+        "key": "six",
+        "risk": 0.38262513454022196,
+        "physical": true,
+        "surprise": 0.0,
+        "accepted": true
+      }
+    ],
+    "stop": "direct",
+    "active": {
+      "key": "six",
+      "risk": 0.38262513454022196,
+      "physical": true,
+      "surprise": 0.0,
+      "accepted": true,
+      "forced": {
+        "mm": 0.11197470984121133,
+        "deg": 0.08878337103698027,
+        "ok": true
+      },
+      "pass": true,
+      "source": "legacy"
+    }
+  }
+]
