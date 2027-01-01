@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Echo · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+.board{grid-template-columns:56% 1fr}.dark{background:radial-gradient(circle at 70% 45%,#1f4055,#102338 66%)}#chart{margin:14px 0 4px}.dark .legend{color:#d0dfe6;gap:12px;margin-top:11px}.dark button[aria-pressed=true]{background:#9cf3d3;color:#122e3c}.dark .line{gap:8px}#note{min-height:0}#stats{grid-template-columns:repeat(3,1fr)}#grid{grid-template-columns:repeat(8,1fr)}.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scores>div{padding:12px;background:#eef3f1;border-radius:13px}#badge{background:#e0ede6;padding:5px 12px;border-radius:20px;font-size:14px;font-weight:600;color:#10594c}.names{margin-top:20px;color:#546c7b;font-weight:650}.meter{height:8px;background:#e6e8ec;border-radius:5px;overflow:hidden;margin-top:6px}.meter div{height:8px;background:#61809c}#score{padding:16px 0 8px}.win{color:#04755f}.meter .strong{background:#128674}.quiet{color:#546c7b}.measure{font-weight:650;font-size:22px;color:#9cf3d3}#adjust{color:#afc7d4}#events{margin-top:12px}.full{font-size:14px;color:#597488}.intro{font-size:15px}
+@media(max-width:850px){.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(4,1fr)}.dark .line{gap:8px}.measure{font-size:18px}#chart{margin:7px auto 0}#stats p{display:block}#stats big{font-size:20px}}
+</style>
+<main>
+<header><a href="https://artificialzeng.github.io/KineTape/">KINETAPE <strong> /　ECHO</strong></a><div class="line"><small id="id"></small><button id="language"></button></div></header>
+<div class="line"><h1 id="title"></h1><span id="tag"></span></div>
+<p id="intro"></p>
+<div class="board">
+<section class="panel dark">
+<div class="line"><h2 id="ct"></h2><span><button id="pos"></button> <button id="vel"></button></span></div>
+<div class="legend" id="lg"></div>
+<svg viewBox="0 0 600 272" id="chart" role="img"></svg>
+<div class="line"><strong class="measure" id="factor"></strong><small id="adjust"></small></div>
+<small id="note"></small>
+</section>
+<section class="panel">
+<div class="line"><h2 id="out"></h2><div id="badge"></div></div>
+<div id="score" class="scores"></div>
+<div id="counts"></div>
+<div id="events" class="full"></div>
+</section>
+</div>
+<div class="bar"><button id="prev"></button><label for="cursor" id="scrub"></label><input id="cursor" aria-label="Window" type="range" min="0" max="58" value="41"><output id="time"></output><button id="next"></button></div>
+<div id="stats"></div>
+<section id="cases"><p id="context"></p><div class="line" id="jumps"></div><div class="legend" id="guide"></div><div id="grid"></div></section>
+<details open><summary id="info"></summary><p id="text"></p></details>
+<p><a id="doc" href="#"></a>　·　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/echo-1">GitHub ↗</a></p>
+</main>
+<script>
+const R=@@SCORES@@,D=@@DATA@@,S=@@REPORT@@,$=id=>document.getElementById(id)
+let i=R.findIndex(r=>r.name===location.hash.slice(1)),zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),mode=0
+if(i<0)i=33
+const t=(a,b)=>zh?a:b,txt=(id,a,b)=>$(id).textContent=t(a,b),f=(x,k=3)=>Number(x).toFixed(k)
+const line=(a,b,c,w=1,more='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${more}/>`
+const label=(x,y,s,c,size=14,b=500,anc="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anc}" font-weight="${b}">${s}</text>`
+const family=k=>({individual:t('单轴干扰','Individual'),coupled:t('多轴耦合干扰','Coupled'),clean:t('无额外干扰','Clean'),development:t('旧失败案例','Development')})[k]
+function draw(){
+ const r=R[i],data=D[i],k=Number($('cursor').value)
+ $('time').textContent=30*(k+1)+' / 1770 ms'
+ $('pos').setAttribute('aria-pressed',mode===0);$('vel').setAttribute('aria-pressed',mode===1)
+ txt('pos','位置','Position');txt('vel','速度','Velocity')
+ txt('ct','接货前后的运动偏差','Mismatch across pickup')
+ $('lg').innerHTML=`<span style="color:#90f3d2">━ ${t('主动匹配','Active match')}</span><span style="color:#ffb889">━ ${t('重放指令','Repeat commands')}</span>${t('对数刻度','Log scale')}`
+ const X=v=>61+523*v/1770,lo=mode?-6:-7,hi=mode?0:-2,Y=v=>18+199*(hi-Math.log10(v))/(hi-lo)
+ let h=`<rect x="61" y="18" width="${X(400)-61}" height="199" rx="5" fill="#385361" opacity=".4"/>`
+ for(let j=lo;j<=hi;j++){
+   let y=Y(10**j)
+   h+=line([61,y],[584,y],'#405966')+label(50,y+5,'1e'+j,'#bdd3df',13,500,'end')
+ }
+ for(let s of [0,400,800,1200,1500,1770])h+=label(X(s),240,s,'#bdd3df',13)
+ h+=line([X(400),18],[X(400),217],'#c7d6e1',1,'stroke-dasharray="4 4"')
+ h+=line([X(k*30+15),18],[X(k*30+15),217],'white',1.2)
+ for(let [key,c] of [['passive','#ffb889'],['active','#90f3d2']]){
+   let a=data[key][mode],v=a[k]
+   h+=`<polyline fill="none" stroke="${c}" stroke-width="2.7" stroke-linejoin="round" points="${a.map((p,j)=>[X(j*30+15),Y(p)].join(',')).join(' ')}"/><circle cx="${X(k*30+15)}" cy="${Y(v)}" r="5" fill="${c}" stroke="#fff" stroke-width="1.3"/>`
+ }
+ h+=label(315,266,t('承重测量时间（毫秒）','Loaded measurement time (ms)'),'#c3d9e4',14)
+ $('chart').innerHTML=h
+ $('factor').textContent=t('窗口偏差比　','Gap ratio　')+f(data.passive[mode][k]/data.active[mode][k],1)+'×'
+ $('adjust').textContent='Echo　'+data.active[mode][k].toExponential(2)+'　/　'+data.passive[mode][k].toExponential(2)
+ txt('note','每点为 30 毫秒内各电机的均方根偏差。偏差比为重放除以主动匹配。','Each point is a 30 ms RMS gap across ports. Ratio is replay divided by active.')
+}
+function select(x){
+ i=(x+R.length)%R.length
+ const r=R[i],a=r.echo,group=r.family,g=S[group],dev=group==='development'
+ document.documentElement.lang=zh?'zh':'en'
+ $('id').textContent='#'+r.name
+ txt('language','EN','中文');txt('title','让空载与承重的运动重合','Match the motion to isolate the load')
+ txt('tag','仿真 · 80 台新机器','Simulation · 80 fresh bodies')
+ txt('intro','机器人记住接货前的动作，接货后每 24 毫秒修正一次指令。两段运动越接近，越容易看清负载带来的变化。','The robot adjusts its commands every 24 ms to match its earlier motion and expose the effect of the load.')
+ txt('scrub','测量时刻','Window');txt('prev','← 上一台','← Back');txt('next','下一台 →','Next →')
+ txt('out','本次送达 · Echo','This delivery · Echo')
+ $('badge').textContent=a.pass?t('达标','Pass'):a.status==='sent'?t('超差','Miss'):t('未执行','Declined')
+ $('badge').style.background=a.pass?'#e0ede6':'#ffe2d7';$('badge').style.color=a.pass?'#10594c':'#9e412c'
+ $('score').innerHTML=[[t('位置误差','Position error'),a.mm,' mm'],[t('姿态误差','Orientation error'),a.deg,'°']].map(([z,v,u])=>`<div><p class="full">${z}</p><big>${a.status==='sent'?f(v)+u:'—'}</big></div>`).join('')
+ let counts=`<div class="names">${family(group)}　·　${t('成功送达','Delivered')}</div>`
+ for(let [key,name] of [['echo',t('主动匹配','Active match')],['passive',t('重放指令','Repeat commands')],['polynomial',t('八阶多项式','Additive polynomial')],['previous','Crossdrive']]){
+   if(!g[key])continue
+   let m=g[key].success
+   counts+=`<div class="line" style="margin-top:11px"><span>${name}</span><b>${m} / ${g.n}</b></div><div class="meter"><div class="${key==='echo'?'strong':''}" style="width:${100*m/g.n}%"></div></div>`
+ }
+ $('counts').innerHTML=counts
+ $('events').textContent=dev?t('这 8 次旧失败用于开发，未计入 80 台新机器。','These eight development attempts are separate from the 80 new bodies.'):t('拒绝和超时也计为失败。','Declines and timeouts count as failures.')
+ const stats=[[f(g.passive_gap[0]/g.active_gap[0],1)+'×','位置偏差中位数之比','Median position gap ratio'],[g.echo.equivalent+' / '+g.n,'承重顺序相符¹','Equivalent order¹'],[g.echo.wrong+' / '+g.echo.sent,'已执行但超差','Misses among sent']]
+ $('stats').innerHTML=stats.map(([v,z,e])=>`<div><big>${v}</big><p>${t(z,e)}</p></div>`).join('')
+ $('context').textContent=t('目标位移 ','Target ')+f(r.distance,1)+' mm　·　'+t('推断的承重顺序 ','Inferred order ')+a.order.map(v=>'M'+v).join(' → ')+t('　·　理想传动下 ','　·　Ideal transmission ')+f(a.ideal.mm)+' mm / '+f(a.ideal.deg)+'°'
+ $('jumps').innerHTML=[[0,'单轴干扰','Individual'],[33,'多轴干扰','Coupled'],[32,'错误执行','Miss'],[64,'无干扰','Clean'],[80,'旧失败重测','Development']].map(([k,z,e])=>`<button data-i="${k}">${t(z,e)}</button>`).join('')
+ txt('guide','绿色达标，红色执行超差，灰色未执行。最后 8 次为旧失败重测。','Green passed, red missed, gray declined. Last eight are development cases.')
+ $('grid').innerHTML=R.map((v,k)=>`<button data-i="${k}" class="seed ${i===k?'sel':''} ${v.echo.pass?'':v.echo.status==='sent'?'loss':'skip'}">${v.name}</button>`).join('')
+ txt('info','如何阅读这张图','Reading the experiment')
+ txt('text','¹ 只允许相邻滑动关节在同一段内交换。位置偏差比用测量开始 400 毫秒后的两组中位数相除，电机单位与实际送达的毫米误差不同。每次送达都要连续 200 毫秒满足 1 毫米、0.5° 和电机跟踪限制。八阶对照可学习各电机位置对每个输出的独立影响，未加入跨轴乘积。若额外告诉它正确的耦合方向，事后分析中的 32 个理想终点计划全部达标。后者未测试实际送达。','¹ Adjacent slides may swap within a run. The gap ratio divides median motor RMS values after 400 ms. Delivery requires 1 mm, 0.5° and motor tracking limits throughout 200 ms. The passive polynomial model uses additive powers through degree eight. Given the hidden mixing directions after the study, all 32 coupled plans met ideal pose tolerances. That check excluded transfer and tracking.')
+ txt('doc','研究说明与限制 ↗','Study and limitations ↗')
+ $('doc').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+t('docs/echo.zh-CN.md','echo/README.md')
+ draw()
+}
+function jump(n){select(n);location.hash=R[i].name}
+$('language').onclick=()=>{zh=!zh;select(i)}
+$('cursor').oninput=draw;$('pos').onclick=()=>{mode=0;draw()};$('vel').onclick=()=>{mode=1;draw()}
+$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1)
+document.addEventListener('click',e=>{if(e.target.dataset.i!==undefined)jump(Number(e.target.dataset.i))})
+window.onhashchange=()=>{const n=R.findIndex(r=>r.name===location.hash.slice(1));if(n>=0&&n!==i)select(n)}
+select(i)
+</script>
+</html>
