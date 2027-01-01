@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Pivot · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#192f37;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1310px;margin:auto;padding:24px 40px 50px}header,.line,.filters,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header a{letter-spacing:.08em;text-decoration:none}a{color:inherit;font-weight:650}header span{font-size:13px;margin-left:13px;color:#547061}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd5ce;background:white;border-radius:9px;color:inherit;padding:7px 14px;max-width:100%}button:hover,select:focus{border-color:#057560}h1{font-size:clamp(30px,3.25vw,46px);margin:22px 0 4px;letter-spacing:-.04em;line-height:1.23}p{margin:6px 0;color:#52656b}h2{font-size:21px;line-height:1.26;margin:0}h3{font-size:15px;margin:0}section{border:1px solid #d8dfdc;background:white;border-radius:20px;padding:22px}article{display:grid;grid-template-columns:1.43fr 1fr;gap:16px;margin:18px 0}.plot{background:#102f37;color:#f6fbf7;border:0;min-width:0;padding:24px}.plot p{color:#c1d4d5;font-size:14px}.label{font:550 12px/1.5 ui-monospace,monospace;color:#597070;letter-spacing:.055em}#badge{display:inline-block;border-radius:30px;font-size:13px;font-weight:700;padding:6px 14px;background:#dbefe2;color:#11624c}#badge.fail{color:#8a3817;background:#fee2ce}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.metric div{border-radius:12px;background:#f3f5f1;padding:12px 14px;color:#4f626a;font-size:14px}.metric b{display:block;font-size:clamp(23px,2.25vw,31px);font-weight:650;line-height:1.23;color:#112f37;letter-spacing:-.04em}.metric div:nth-child(2){background:#e1f2e7}.metric div:nth-child(2) b{color:#087157}#physical{font-size:14px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e8e2;padding:8px 0}.row b{text-align:right}svg{width:100%;display:block;overflow:visible;font-family:inherit}#chart{margin:3px 0}#summary{margin-top:12px;font-size:14px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#sheet p{font-size:14px}#cases{margin:20px 0}.buttons{justify-content:flex-start;gap:6px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin-top:16px}#list button{background:#dbefe4;border:2px solid transparent;padding:4px;color:#0b5748;font-size:12px}#list .bad{background:#ffe0ce;color:#902900}#list .chosen{border-color:#102f37}#cases p,footer{font-size:14px}footer{margin-top:18px}#timing{margin-top:6px}.plot .label{color:#afcbca}.plot .line{margin-bottom:6px}
+@media(max-width:860px){main{padding:15px 18px 26px}article,#sheet{grid-template-columns:1fr}section,.plot{padding:17px}.plot{padding-bottom:14px}#sheet{gap:12px}h1{margin-top:18px}.label{font-size:11px}#chart text{font-size:19px}#timing text{font-size:16px}.row{line-height:1.35}.filters select{max-width:100%}header span{margin-left:7px}}
+
+
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}nav button,.switch button{border-radius:30px;font-size:14px;padding:6px 15px}.on{background:#172f39;color:white;border-color:#172f39}article{margin-top:14px;grid-template-columns:1.48fr 1fr}.plot{background:#102936}#right{min-width:0}#right svg{margin-top:10px}.plot .label{color:#99b7c2;font-weight:500}#chart{margin:10px 0 0}#key{color:white;font-size:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}#key b{display:inline-block;width:18px;height:4px;border-radius:5px;margin-right:6px;vertical-align:middle}#hint,#info{font-size:14px}#chart .lab{font-size:14px}.switch{display:flex;gap:4px;flex-wrap:wrap}.switch button{font-size:13px;padding:5px 11px}#info{margin-top:10px}.metric div{padding:9px 13px}.metric b{font-size:clamp(21px,2vw,29px)}.short{font-size:13px;color:#71818c}#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:start;padding:16px 0}#sheet div{padding:0 23px;border-left:1px solid #e6e8e6}#sheet div:first-child{border:none}#sheet b{font-size:23px;color:#1e594f;display:block;margin-bottom:2px}#sheet p{margin:0;line-height:1.55}footer a{margin-right:20px}#case{width:128px}#list .neutral{background:#e4ebed;color:#294350}
+@media(max-width:860px){article,#sheet{grid-template-columns:1fr}#sheet{gap:10px}#sheet div{border:none}.plot{padding:16px}#chart .lab{font-size:20px}#right svg text{font-size:15px}nav button{font-size:13px;padding:6px 11px}.line h2{font-size:18px}}
+</style><main>
+<header><div><a id="home" href="../index.html">KINETAPE</a><span>56　/　PIVOT</span></div><button id="lang">English</button></header>
+<h1 id="title"></h1><p id="sub"></p>
+<nav id="nav"></nav>
+<article><section class="plot"><div class="line"><h2 id="head"></h2><span id="sample" class="label"></span></div>
+<p id="desc"></p><svg viewBox="0 0 650 286" id="chart" role="img"></svg><div id="key"></div></section>
+<section id="right"><div class="line"><h2 id="question"></h2><div id="action" class="switch"></div><span id="badge"></span></div>
+<div id="small"></div><div class="metric" id="numbers"></div><div id="detail"></div><p id="info"></p></section></article>
+<section id="sheet"></section>
+<section id="cases"><div class="line"><h2 id="choose"></h2><div class="buttons"><button id="miss"></button><select id="case" aria-label="Seed"></select></div></div><p id="hint"></p><div id="list"></div></section>
+<footer id="foot"></footer></main>
+<script>
+const R=/*DATA*/, $=x=>document.getElementById(x),mint='#63e1bb',gold='#ffbd69'
+let zh=new URLSearchParams(location.search).get('lang')!=='en',i=0,mode=0
+const t=(a,b)=>zh?a:b,norm=v=>Math.hypot(...v),fix=(v,k=2)=>v==null?'—':v.toFixed(k),pct=x=>x==null?'—':fix(100*x)+'%',exp=x=>x.toExponential(1),batch=x=>Math.floor(x.seed/1000)-2351
+function key(a,b){$('key').innerHTML='<span><b style="background:'+mint+'"></b>'+a+'</span>'+(b?'<span><b style="background:'+gold+'"></b>'+b+'</span>':'')}
+function num(a,b,c,d){$('numbers').innerHTML=`<div>${a}<b>${b}</b></div><div>${c}<b>${d}</b></div>`}
+function row(a,b){return `<div class="row"><span>${a}</span><b>${b}</b></div>`}
+function label(x,y,txt,color,anchor='start'){return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" class="lab">${txt}</text>`}
+function line(x,y,u,v,c,dash=''){return `<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-dasharray="${dash}"/>`}
+function plot(id,series,xmax,unit,small=false,markers=[],lower=0){
+ let w=small?414:650,h=small?142:286,l=small?52:56,b=h-34,e=w-14,top=17,ink=small?'#5b7278':'#b2cad4',grid=small?'#d7e2e0':'#33505c',all=series.flat()
+ let hi=Math.max(...all),lo=Math.min(...all,lower),gap=(hi-lo)*.04||1
+ hi+=gap
+ let X=x=>l+x*(e-l)/xmax,Y=y=>b-(y-lo)*(b-top)/(hi-lo)
+ let out=''
+ for(let j=0;j<=4;j++){
+ let x=X(xmax*j/4),z=lo+(hi-lo)*j/4,y=Y(z)
+ if(!small||j%2===0)out+=line(l,y,e,y,grid)+label(l-9,y+5,fix(z,small?2:1),ink,'end')
+ out+=line(x,top,x,b,grid,'3 5')+label(x,b+24,fix(xmax*j/4,2)+(j===4?unit:''),ink,j===4?'end':'middle')
+ }
+ for(let z of markers)out+=line(l,Y(z),e,Y(z),'#ffac6f','6 5')
+ series.forEach((arr,k)=>{
+ let c=small?['#00937d','#de7a2e'][k]:[mint,gold][k],u=arr.map((v,j)=>[X(markers.length&&j>0&&j<arr.length-1?.01+.04*(j-1):xmax*j/(arr.length-1)),Y(v)])
+ out+=`<polyline fill="none" stroke="${c}" stroke-width="${small?3:3.6}" stroke-linejoin="round" stroke-dasharray="${k?'7 4':''}" points="${u.join(' ')}"/><circle cx="${e}" cy="${Y(arr.at(-1))}" r="4" fill="${c}"/>`
+ })
+ $(id).innerHTML=out
+}
+function toggle(a,b){$('action').innerHTML=[a,b].map((v,j)=>`<button data-mode="${j}" class="${mode===j?'on':''}">${v}</button>`).join('')}
+function witness(r){
+ $('head').textContent=t('两件货物走了多远？','Unseen cargo displacement')
+ $('desc').textContent=t('自由漂浮时，载荷中心到起点的距离 · 毫米','Free flight  ·  Distance from each start in mm')
+ plot('chart',r.twin_tracks.map(s=>s.map(v=>norm(v)*1000)),1.49,' s')
+ key('A　'+t('载荷占比 ','fraction ')+pct(r.theta),'B　'+t('载荷占比 ','fraction ')+pct(r.twin_theta))
+ $('question').textContent=t('机器人看到什么？','Onboard signals')
+ toggle(t('自由漂浮','Free'),t('支点约束','Pivot'))
+ const data=mode?r.pivot_pose:r.free_pose,k=mode?4:7
+ let signals=data.map(s=>s.map(x=>x[k]*180/Math.PI)),delta=Math.max(...signals[0].map((v,j)=>Math.abs(v-signals[1][j])))
+ $('small').innerHTML=`<p class="short">${t('第一个关节的角度 · 度','First hinge angle in degrees')}　 A ─　 B ┄</p><svg viewBox="0 0 414 142" id="signal"></svg>`
+ plot('signal',signals,1.49,' s',true)
+ num(t('读数最大差','Max angle gap'),(delta<1e-8?exp(delta):fix(delta,3))+'°',t('自由时货物最大间距','Free cargo gap'),fix(r.separation*1000)+' mm')
+ $('info').textContent=mode?t('同一对机器空载时绕固定点自由转动。支座不提供读数，关节历史已经不同。','An empty run turns freely around a fixed point. The joint responses differ without a support sensor.'):t('两条关节曲线重合，货物却越走越远。点击「支点约束」，看同一对机器在支撑下的空载响应。','The joint curves overlap while the loads diverge. Choose Pivot to inspect a supported empty run on this pair.')
+}
+function limits(r){
+ $('head').textContent=t('同一目标的最坏误差下界','Worst-case error lower bound')
+ $('desc').textContent=t('48 对机器，20 毫米目标 · 每条横坐标代表一对','48 pairs with a 20 mm goal  ·  Each bar represents one pair')
+ let bars=R.slice(0,48).map((a,j)=>`<rect x="${48+j*12.1}" y="${250-a.bound_mm*67}" width="8" height="${a.bound_mm*67}" rx="3" fill="${i===j?gold:mint}"/>`).join('')
+ $('chart').innerHTML=bars+line(38,183,635,183,'#ffbc63','7 4')+[0,1,2,3].map(z=>label(28,255-z*67,z,'#c5dae1','end')).join('')+label(45,276,'01','#c5dae1')+label(629,276,'48','#c5dae1','end')
+ key(t('误差下界 · 毫米','Bound in mm'),t('当前样本及 1 毫米目标线','Selection and 1 mm tolerance'))
+ $('question').textContent=t('这一对能否都送准？','Can both succeed?')
+ num(t('位移比例','Distance ratio'),fix(r.ratio,3)+'×',t('误差下界','Error floor'),fix(r.bound_mm)+' mm')
+ $('detail').innerHTML=row(t('载荷占比 A / B','Fractions A / B'),pct(r.theta)+' / '+pct(r.twin_theta))+row(t('自由载货时最大读数差','Loaded pose gap'),exp(r.loaded.max_pose))+row(t('支撑时最大读数差','Pivot pose gap'),exp(r.pivot.max_pose))+row(t('货物最大间距','Peak separation'),fix(r.separation*1000)+' mm')
+ $('info').textContent=t('读数差取位姿分量绝对差的最大值。选择第一对查看运动曲线。','Pose gaps use the largest absolute component difference. Select pair 01 to view the trajectories.')
+}
+function pairs(r){
+ toggle(t('原配','Matched'),t('对调支撑','Swapped'))
+ $('head').textContent=t('仅替换支撑记录','Only the support record changes')
+ $('desc').textContent=t('载荷占总质量的比例 · 每行比较真实值与估计值','Payload fraction  ·  Compare truth and estimate for each body')
+ let values=r.members.map((x,j)=>[x.theta,r.members[j^mode].fit]),peak=Math.max(.4,...values.flat().map(Math.abs))
+ let bar=''
+ values.forEach((m,j)=>{let y=39+127*j
+ bar+=label(15,y+29,j?'B':'A','#fff')
+ m.forEach((v,k)=>{
+ let w=464*Math.abs(v)/peak
+ bar+=`<rect x="54" y="${y+39*k-10}" width="${w}" height="27" rx="5" fill="${k?gold:mint}"/>`+label(w+66,y+k*39+10,pct(v),'white')
+ })})
+ $('chart').innerHTML=bar
+ key(t('真实值','Truth'),t('估计值','Estimate'))
+ $('question').textContent=t('双机辨识','Paired estimates')
+ num(...values.flatMap(([a,b],j)=>[(j?'B':'A')+t(' 绝对误差',' absolute error'),fix(Math.abs(a-b)*100,3)+t(' 个百分点',' pp')]))
+ $('detail').innerHTML=row(t('两次自由记录','Free histories'),t('完全相同','Identical'))+row(t('载货观测时长','Loaded window'),'1.67 s')+row(t('两台均通过','Both correct'),(!mode&&r.hit)?t('是','Yes'):t('否','No'))
+ $('info').textContent=t('两台机器共用同一份自由和载货数据。只交换空载支撑记录，检查两个估计是否随之互换。这里使用分段记录，不计交付。','These estimates share byte-identical empty free and loaded streams. Swap only the pivot records. This stitched experiment measures identification.')
+}
+function delivery(r){
+ $('head').textContent=t('货物离目标还有多远？','Remaining distance to target')
+ $('desc').textContent=t('接货后的真实三维误差 · 毫米，末点为实测终点','Actual 3D error after pickup  ·  mm, including final endpoint')
+ plot('chart',[r.progress],(r.ticks-5290)*.002,' s',false,[1])
+ key(t('真实误差','Actual error'),t('1 毫米容差','1 mm tolerance'))
+ $('question').textContent=t('控制器的判断','Controller outcome')
+ $('badge').style.display='inline-block'
+ $('badge').className=r.hit?'':'fail'
+ $('badge').textContent=r.hit?t('送准','Delivered'):r.state==='stop'?t('误报完成','False stop'):r.state==='budget'?t('耗尽预算','Budget spent'):t('拒绝执行','Withheld')
+ let goal=r.goal.map(v=>1000*v)
+ num(t('终点误差','Final error'),fix(norm(goal.map((v,k)=>v-r.final[k]*1000)),3)+' mm',t('含支撑总用时','Total simulation'),fix(r.ticks*.002)+' s')
+ $('detail').innerHTML=row(t('载荷占比 · 真值 / 估计','Fraction · true / fit'),pct(r.theta)+' / '+pct(r.fit))+row(t('关节轴线平均偏差','Mean axis offset'),fix(r.mean_line_mm,3)+' mm')+row(t('真实承载路径','True load path'),r.path.join(' → '))+row(t('估计承载路径','Fitted load path'),r.measured_path?.join(' → ')||'—')+row(t('载荷累计行程','Sampled travel'),fix(r.route_mm,1)+' mm')
+ $('info').textContent=t('同一段 0.70 秒载货记录，完整模型与去掉支撑方程后分别辨识正确','Correct path and fraction at 0.70 s with and without pivot equations')+'　'+[r.prefix.both,r.prefix.free].map(a=>a.correct?'✓':'×').join(' / ')
+}
+const names=()=>[t('等价机器','Dynamics'),t('配对辨识','Paired fits'),t('末端接货','Tip delivery'),t('随机树','Trees'),t('六倍噪声','6× noise')]
+function show(j){
+ i=j
+ let r=R[i],g=batch(r),list=R.filter(x=>batch(x)===g)
+ $('nav').innerHTML=names().map((s,k)=>`<button class="${g===k?'on':''}" data-g="${k}">${s}　${R.filter(x=>batch(x)===k).length}</button>`).join('')
+ $('sample').textContent='#'+r.seed
+ $('action').innerHTML=$('small').innerHTML=$('detail').innerHTML=''
+ $('badge').style.display='none'
+ if(!i)witness(r);else if(g===0)limits(r);else if(g===1)pairs(r);else delivery(r)
+ $('chart').setAttribute('aria-label',$('desc').textContent)
+ $('choose').textContent=names()[g]+' · '+t('逐例查看','Case browser')
+ $('hint').textContent=g===0?t('第一对有完整曲线。其余样本显示误差下界和读数差。','Pair 01 includes trajectories. Other cases show bounds and signal gaps.'):t('绿色代表通过，橙色代表失败。配对成绩按原配记录计算。','Green indicates a pass and orange a failure. Paired scores use matched records.')
+ $('miss').textContent=g===0?t('回到曲线','To trajectories'):t('下一次失败','Next failure')
+ $('case').innerHTML=list.map(x=>`<option ${x===r?'selected':''}>${x.seed}</option>`).join('')
+ $('list').innerHTML=list.map((x,k)=>`<button data-i="${R.indexOf(x)}" class="${g===0?'neutral':x.hit?'':'bad'} ${x===r?'chosen':''}">${String(k+1).padStart(2,'0')}</button>`).join('')
+}
+function init(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='https://artificialzeng.github.io/KineTape/?lang='+document.documentElement.lang
+ $('lang').textContent=zh?'English':'中文'
+ $('title').textContent=t('身体读数完全相同，货物却落在不同位置','Identical sensor histories, different cargo positions')
+ $('sub').textContent=t('空间机械臂仿真 · 给机身一个能自由转动的支点，能否辨认出自己的身体？','Spatial robot simulation  ·  Can a freely rotating support let the robot identify its body?')
+ let cards=[['12.97 mm',t('48 对机器自由漂浮时，货物最大间距的中位数。','Median peak cargo separation in 48 free pairs.')],['59 / 64',t('两台都认对路径和载荷占比。交换支撑记录后为 0 对。','Both bodies identified. Swapping the support records yielded zero pairs.')],['94 / 96',t('末端接货，送准至 1 毫米。六倍噪声下仅 14/32。','Tip deliveries within 1 mm. At sixfold noise only 14/32 passed.')]]
+ $('sheet').innerHTML=cards.map(([v,s])=>`<div><b>${v}</b><p>${s}</p></div>`).join('')
+ $('foot').innerHTML=`<a href="https://github.com/ArtificialZeng/KineTape/blob/main/${t('docs/pivot.zh-CN.md','pivot/README.md')}">${t('研究说明','Study')}</a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/pivot/THEORY.md">${t('推导','Theory')}</a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/pivot-1">${t('原始记录','Records')}</a>`
+ show(i)
+}
+$('case').onchange=e=>show(R.findIndex(x=>x.seed===+e.target.value))
+$('list').onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)}
+$('miss').onclick=()=>{let g=batch(R[i]);if(!g)return show(0);let x=R.slice(i+1).concat(R.slice(0,i+1)).find(r=>batch(r)===g&&!r.hit);show(R.indexOf(x))}
+$('nav').onclick=e=>{if(e.target.dataset.g){mode=0;show(R.findIndex(x=>batch(x)===+e.target.dataset.g))}}
+$('action').onclick=e=>{if(e.target.dataset.mode){mode=+e.target.dataset.mode;show(i)}}
+$('lang').onclick=()=>{zh=!zh;init()}
+init()
+</script></html>
