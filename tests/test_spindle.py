@@ -67,3 +67,26 @@ def test_unknown_noise_high_abstain():
     h = perform(m.n, m.goal, m.sigma, m.sense)
     assert h[-1][1] != "go"
     assert np.max(abs(m.record[-1][0][-1, 0, 1:])) < 1.0e-12
+
+
+def test_refit_uses_common_parameters():
+    from spindle.refit import perform_refit
+
+    m = Machine(19, "grid", 0.0001)
+    state, body, options = perform_refit(m.n, m.goal, m.sigma, m.sense)
+    assert state in options
+    assert np.array_equal(body.parent, m.parent)
+    assert max(m.errors(options[state][0], m.goal)) <= LIMIT
+    assert m.tick == 2 * (COUNT + 1)
+
+
+def test_released_cohorts():
+    from spindle import outcomes, report
+
+    data = report.rows()
+    extra = outcomes.rows()
+    ids = [(r["seed"], r["family"]) for r in data + extra if not r.get("retrospective")]
+    assert len(ids) == len(set(ids)) == 576
+    assert sum(r.get("retrospective", False) for r in extra) == 64
+    assert report.summary(data)["both"] == 32
+    assert outcomes.summary(extra)["harder"]["wrong_tree_or_tip"] == 1
