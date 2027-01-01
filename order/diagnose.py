@@ -28,12 +28,14 @@ def perfect(row, x):
     P = r.V[o] + np.cross(W, r.home)
     f = Frame(W, P, np.array([0.0, 0.0, 1.0]), None, r.mass, o, 0, 0, 0, None)
     q = command(f, s.start, s.velocity, r.goal)
-    G = x["M"][1] - x["M"][0]
-    ev = np.linalg.eigvalsh(G[np.ix_(o, o)])
+    sixth = None
+    if "M" in x:
+        G = x["M"][1] - x["M"][0]
+        sixth = float(np.linalg.eigvalsh(G[np.ix_(o, o)])[-6])
     return {
         "exact_geometry_ik": assess(s, [q]),
         "count_at_limit": int(sum(abs(q[o]) > 0.4999)),
-        "sixth": float(ev[-6]),
+        "sixth": sixth,
         "peak": float(abs(q[o]).max()),
     }
 
