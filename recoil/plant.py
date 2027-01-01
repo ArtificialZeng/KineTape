@@ -112,6 +112,7 @@ class Rig:
                 I.set("quat", "1 0 0 0")
                 I.set("pos", vec([*np.fromstring(I.get("pos"), sep=" ")[:2], 0]))
             self.p[2] = 0
+        self.empty_xml = E.tostring(root, encoding="unicode")
         self.modes = [build()]
         m, d = self.modes[0]
         self.idx = np.array([m.joint(f"p{i}").qposadr[0] for i in range(n)])
