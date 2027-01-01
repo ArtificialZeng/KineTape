@@ -23,20 +23,20 @@ def pair(angle):
     J = np.full(2, 0.00018)
     L = np.eye(3) * (0.001 + J.sum())
     A = np.linalg.solve(L, W * J)
-    return dict(
-        j=J,
-        cross=J,
-        d=np.full(2, 0.014),
-        gains=np.ones(2),
-        W=W,
-        xyz=np.zeros((2, 3)),
-        hull=np.full(3, 0.001),
-        mass=np.full(2, 0.07),
-        A=A,
-        M=np.diag(J) - (W * J).T @ A,
-        lock=L,
-        goal=exp([np.pi / 2, 0, 0]),
-    )
+    return {
+        "j": J,
+        "cross": J,
+        "d": np.full(2, 0.014),
+        "gains": np.ones(2),
+        "W": W,
+        "xyz": np.zeros((2, 3)),
+        "hull": np.full(3, 0.001),
+        "mass": np.full(2, 0.07),
+        "A": A,
+        "M": np.diag(J) - (W * J).T @ A,
+        "lock": L,
+        "goal": exp([np.pi / 2, 0, 0]),
+    }
 
 
 class Two(Bench):

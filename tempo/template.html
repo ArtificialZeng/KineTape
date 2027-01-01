@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08151d;color:#eaf6f9;font:16px/1.5 system-ui,-apple-system,'PingFang SC',sans-serif;--a:#65e6d0;--muted:#a1b6c3;--line:#29414e;--gold:#ffbf77}
+main{width:min(1200px,93vw);margin:auto;padding:22px 0 45px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:650;letter-spacing:.08em;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:14px}header strong{color:var(--a)}
+h1{font-size:clamp(33px,4.25vw,63px);letter-spacing:-.042em;margin:24px 0 9px;line-height:1.14}h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em;margin:0}
+p{margin:8px 0 18px;color:#b8cbd3}#intro{max-width:970px;font-size:18px}
+button,select{border:1px solid #3c5866;background:#102833;color:inherit;border-radius:8px;font:inherit;padding:7px 13px;cursor:pointer;max-width:100%}
+button.active,button:hover{border-color:var(--a);color:var(--a);background:#103539}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0e212c;margin:26px 0 15px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr}
+.sky{background:radial-gradient(ellipse at 50% 48%,#123d4b 0%,#091d29 69%);position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0}
+canvas{width:100%;display:block;aspect-ratio:640/445;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+.small,.cap,small{font-size:13px;color:var(--muted)}.cap{letter-spacing:.09em;font-weight:600;color:#a6c6d3}
+.legend{display:flex;justify-content:center;gap:20px;padding:0 10px 17px;flex-wrap:wrap;font-size:14px}
+.legend b{font-size:17px}.legend b:nth-child(2){color:var(--a)}.legend b:nth-child(3){color:var(--gold)}
+.info{padding:24px 27px;display:flex;flex-direction:column;justify-content:center}
+#body{font:15px ui-monospace,monospace}
+#stamp{font-size:13px;color:var(--a);letter-spacing:.07em}#stamp.bad{color:var(--gold)}
+#degree{font-weight:650;font-size:clamp(40px,5vw,66px);letter-spacing:-.043em;line-height:1.15;font-variant-numeric:tabular-nums}
+#anglelabel{font-size:16px;color:var(--muted)}#bars{margin:17px 0 8px}
+.tape{height:7px;background:#213b49;border-radius:6px;margin:6px 0 13px}.tape div{border-radius:6px;height:100%}
+#locked{background:var(--gold)}#pass{background:var(--a);min-width:2px}
+#bars .row{font-size:14px;color:#d7e7ef;gap:2px}#bars strong{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2b4552;padding-top:13px;gap:8px}.tiles b{display:block;font-size:22px;line-height:1.25;font-variant-numeric:tabular-nums}.tiles small{display:block}
+#context{margin:14px 0 0;font-size:14px;color:#b8cbd3;min-height:42px}
+.strip{padding:17px 25px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:17px;align-items:center}
+#stage{color:var(--a);font-weight:600}input{accent-color:var(--a);width:100%;margin:10px 0 0}#when{font-variant-numeric:tabular-nums}
+#mark{height:20px}.lower{padding:22px 0;border-top:1px solid var(--line)}
+#angles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px 0}
+#angles span{display:block;font-size:13px;color:var(--muted)}#angles .fail{color:var(--gold)}
+#bottom{margin-top:22px}#guide{max-width:1100px;margin-bottom:0}
+table{width:100%;text-align:left;border-collapse:collapse;color:#bfd0da}td,th{border-bottom:1px solid var(--line);padding:11px 8px}th{color:#ecf3f6}td:nth-child(2){color:var(--a)}td:not(:first-child){font-variant-numeric:tabular-nums}
+footer{display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.info{padding:16px}.legend{gap:12px}.strip{padding:14px 12px;gap:8px}.strip button{padding:6px 10px}.tiles b{font-size:18px}.tiles small{font-size:12px}#angles{grid-template-columns:repeat(4,1fr)}#angles button{padding:6px}table{font-size:13px}td,th{padding:7px 4px}#intro{font-size:16px}.sky{padding-top:6px}.cap{font-size:12px}#when{font-size:13px}#stage{font-size:14px}.legend b{font-size:14px}#body{font-size:13px}header{font-size:12px}.info .row{gap:6px}#mark{height:8px}}
+</style></head>
+<body><main>
+<header><div>KINETAPE　 /　 <strong>TEMPO</strong></div><div class="row"><a id="back"></a><button id="lang"></button></div></header>
+<h1 id="head"></h1><p id="intro"></p>
+<div class="card"><div class="grid">
+<div class="sky"><canvas id="sphere" width="1280" height="890"></canvas><div class="legend" id="legend"></div></div>
+<div class="info">
+<div class="row"><span id="stamp"></span><select id="body" aria-label="Select trial"></select></div>
+<div style="margin-top:14px"><span id="degree"></span> <span id="anglelabel"></span></div>
+<div id="bars">
+<div class="row"><span id="lab1"></span><strong id="bound"></strong></div><div class="tape"><div id="locked"></div></div>
+<div class="row"><span id="lab2"></span><strong id="final"></strong></div><div class="tape"><div id="pass"></div></div>
+</div>
+<div class="tiles" id="metrics"></div><p id="context"></p>
+</div></div>
+<div class="strip"><button id="left" aria-label="Previous">←</button><div><div class="row"><span id="stage"></span><span id="when"></span></div><input id="slider" type="range" min="0" aria-label="Endpoint"></div><button id="right" aria-label="Next">→</button></div>
+</div>
+<p class="small" id="guide"></p>
+<div id="mark"></div>
+<section class="lower"><h2 id="twin"></h2><p id="twdesc"></p><div id="angles"></div><div class="row"><p id="twout"></p><button id="reset"></button></div></section>
+<section class="lower"><h2 id="outages"></h2><p id="blurb"></p><table id="comparison"></table><p id="bottom"></p></section>
+<footer><a id="study"></a><a href="https://github.com/ArtificialZeng/KineTape/blob/main/tempo/THEORY.md" id="proof"></a><a href="https://github.com/ArtificialZeng/KineTape/releases/tag/tempo-1" id="data"></a></footer>
+</main>
+<script>
+const cases=@DATA@;
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s, ctx=$('sphere').getContext('2d');
+let zh=new URLSearchParams(location.search).get('lang')==='zh', chosen=25, pos, rot=0;
+const t=(cn,en)=>zh?cn:en, dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0), add=(a,b)=>a.map((v,i)=>v+b[i]), scale=(a,s)=>a.map(v=>v*s), unit=a=>scale(a,1/Math.max(1e-9,Math.hypot(...a))), cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+const teal='#65e6d0',gold='#ffbf77',white='#eefbff';
+function draw(){
+ const c=ctx,r=195,d=cases[chosen],path=d.events.map(e=>e.slice(1,4)),start=path[0],goal=d.target;
+ const u=unit(add(goal,scale(start,-1))),w=unit(add(start,goal)),v=unit(cross(w,u));
+ const U=add(scale(u,Math.cos(rot)),scale(w,Math.sin(rot))),W=cross(U,v);
+ function proj(p){let x=dot(p,U),y=dot(p,v);return [320+r*(x*.92+y*.392),222+r*(y*.92-x*.392),dot(p,W)]}
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,640,445);
+ function circle(x,y,s,fill,line,width=1){c.beginPath();c.arc(x,y,s,0,2*Math.PI);if(fill){c.fillStyle=fill;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=width;c.stroke()}}
+ let grad=c.createRadialGradient(259,124,2,340,225,225);grad.addColorStop(0,'#215364');grad.addColorStop(.72,'#0e3345');grad.addColorStop(1,'#071e2c');
+ circle(320,222,r+11,null,'#315263');circle(320,222,r,grad,'#547887',1.3);
+ function line(a,b,color,width,alpha=1){c.globalAlpha=alpha;c.beginPath();c.moveTo(...a.slice(0,2));c.lineTo(...b.slice(0,2));c.lineWidth=width;c.strokeStyle=color;c.stroke();c.globalAlpha=1}
+ for(let i=0;i<60;i++){let a=i*Math.PI/30;const p=k=>[320+k*Math.cos(a),222+k*Math.sin(a)];line(p(r+11),p(r+(i%5?15:21)),'#4c7282',1)}
+ function curve(fn){let old;for(let i=0;i<=130;i++){let p=proj(fn(i*Math.PI/65));if(old&&p[2]>0)line(old,p,'#a0cad4',.8,.25);old=p}}
+ for(let i=-5;i<6;i++){let b=i*Math.PI/12;curve(a=>[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)])}
+ for(let i=0;i<12;i++){let b=i*Math.PI/12;curve(a=>[Math.sin(b)*Math.cos(a),Math.sin(a),Math.cos(b)*Math.cos(a)])}
+ for(let i=1;i<path.length;i++){
+  let prev=proj(path[i-1]);
+  for(let k=1;k<=60;k++){let next=proj(unit(add(scale(path[i-1],60-k),scale(path[i],k))));if(next[2]>0||k%5<3)line(prev,next,i<=pos?teal:'#7898a7',i<=pos?2.6:1.35,(next[2]<0?.52:1)*(i<=pos?1:.6));prev=next}
+ }
+ path.forEach((p,i)=>{let [x,y,z]=proj(p);circle(x,y,i===pos?7:3.7,i<=pos?teal:'#738d9e','#0b2830',1.5)});
+ let [sx,sy]=proj(start),[gx,gy]=proj(goal),[px,py]=proj(path[pos]);
+ circle(sx,sy,6,white,'#0e2631',2);circle(gx,gy,12,null,gold,2);circle(gx,gy,18,null,'#e4a96d88',1);circle(px,py,9,null,teal,2);
+ c.font='600 15px system-ui';c.textAlign='right';c.fillStyle=white;c.fillText(t('起点','START'),sx-18,sy+6);c.textAlign='left';c.fillStyle=gold;c.fillText(t('目标','GOAL'),gx+24,gy+6);
+ c.fillStyle='#a3c1cb';c.font='13px system-ui';c.fillText(t('机身轴向  /  拖动旋转','BODY AXIS  /  DRAG'),20,28);
+ c.textAlign='right';c.fillText('SO(3) → S²',618,423);
+}
+function step(i){
+ const d=cases[chosen];pos=Math.min(d.events.length-1,Math.max(0,i));$('slider').value=pos;
+ const [time,x,y,z,err,tag,port]=d.events[pos];
+ put('degree',err.toFixed(3)+'°');put('when',time.toFixed(1)+' s　'+pos+' / '+(d.events.length-1));
+ put('stage',({start:t('初始姿态','Start'),find:t('试探端口 ','Probe port ')+port,balance:t('抵消初始输入','Balance'),test:t('测量被动效应','Test burst'),read:t('辨识复合动作','Calibrate'),turn:t('执行转向 ','Turn ')+d.events.slice(0,pos+1).filter(e=>e[5]==='turn').length})[tag]);
+ draw()
+}
+function select(i){
+ chosen=+i;rot=0;const d=cases[chosen];$('body').value=i;
+ put('stamp',d.ok?t('通过　/　仿真','PASS　/　SIMULATION'):t('未到达　/　仿真','UNRESOLVED　/　SIMULATION'));$('stamp').className=d.ok?'':'bad';
+ $('slider').max=d.events.length-1;
+ put('bound',d.locked.toFixed(2)+'°');put('final',d.final.toFixed(3)+'°');$('locked').style.width=d.locked/1.8+'%';$('pass').style.width=d.final/1.8+'%';
+ $('metrics').innerHTML=[[d.reads,t('姿态读数','attitude reads')],[d.cycles,t('正反周期','pulse pairs')],[d.seconds.toFixed(1)+' s',t('仿真用时','elapsed time')]].map(a=>'<div><b>'+a[0]+'</b><small>'+a[1]+'</small></div>').join('');
+ put('context',t('只有端口 '+d.live+' 通电。被动轮的峰值速度为 '+d.peak.toFixed(2)+' rad/s，末段所有轮的最大角度偏差为 '+d.home.toExponential(1)+' rad。','Only port '+d.live+' is powered. Passive peak speed '+d.peak.toFixed(2)+' rad/s. Maximum angle left on any rotor over the final hold '+d.home.toExponential(1)+' rad.'));
+ document.querySelectorAll('#angles button').forEach((b,j)=>b.classList.toggle('active',j+48===chosen));
+ step(d.events.length-1);
+}
+function setup(){
+ document.documentElement.lang=zh?'zh':'en';put('lang',t('English','中文'));put('back',t('全部研究','All studies'));$('back').href='https://artificialzeng.github.io/KineTape/?lang='+(zh?'zh':'en');
+ put('head',t('只剩一台电机，还能三维转向吗？','One motor left. Can it still turn in 3D?'));
+ put('intro',t('48 台陌生的六轮仿真机全部到达目标，六个飞轮都回到原角度。机器人只观察机身姿态，靠其余五个断电飞轮的被动转动，获得了新的转向方向。','All 48 unfamiliar simulated bodies reached their targets and returned all six rotors home. The controller saw only attitude. Five unpowered rotors could still turn, giving the machine a second direction to work with.'));
+ $('legend').innerHTML='<b>● '+t('起点','Start')+'</b><b>● '+t('动作末端','Endpoints')+'</b><b>◎ '+t('目标','Goal')+'</b>';
+ put('anglelabel',t('当前姿态误差','attitude error'));put('lab1',t('锁死被动轮时，误差至少为','Locked bearings · minimum possible error ≥'));put('lab2',t('被动轮自由时，末段最大误差','Free bearings · final hold error'));
+ $('body').innerHTML=cases.map((d,i)=>'<option value="'+i+'">'+(i<48?'#'+d.seed:t('双轮 ','Two rotors ')+d.angle+'°')+'</option>').join('');
+ put('guide',t('球面画出主动轮稳态响应轴在空间中的方向。点取自仿真器，连线只帮助辨认顺序，背面用虚线。滑块可查看动作末端，转向期间机器人只在整组结束后读一次姿态。右侧误差衡量完整三维姿态。','The sphere tracks the driven wheel’s steady response axis in space. Dots are simulator endpoints. Connecting arcs guide the eye, dashed behind the sphere. Scrub the actions. The controller observed only the end of the entire turn sequence. Error measures full 3D attitude.'));
+ put('twin',t('只改一个被动轮的轴向','Change just the passive axis'));
+ put('twdesc',t('两只球形惯量轮，驱动轴竖直，目标是绕水平轴转 90°。选择夹角查看同一控制器的八次实验。','Two rotors with spherical inertia. The powered axis is vertical. The goal is a 90° turn around a horizontal axis. Pick the angle between the shafts.'));
+ $('angles').innerHTML=cases.slice(48).map((d,i)=>'<button class="'+(d.ok?'':'fail')+'" data-i="'+(i+48)+'">'+d.angle+'°<span>'+(d.ok?d.seconds.toFixed(0)+' s':t('未到达','Miss'))+'</span></button>').join('');
+ document.querySelectorAll('#angles button').forEach(b=>b.onclick=()=>{select(b.dataset.i);document.querySelector('.card').scrollIntoView()});
+ put('twout',t('平行时方向重复，垂直时被动轮不动。接近垂直时，转向时间急剧上升。','Parallel axes duplicate a direction. At 90° the passive rotor stays still. Close to 90° the turn becomes slow.'));put('reset',t('回看六轮最大误差样本','Show largest six-rotor error'));
+ put('outages',t('另一项挑战 · 在转向期间连续断电','A separate test · losing motors mid-turn'));put('blurb',t('72 台机器，每台有 4、6 或 8 个端口，最多损失到只剩两个。三种控制器的姿态读数上限相同。','72 bodies with 4, 6 or 8 ports. Up to all but two fail. The three policies share an attitude reading budget.'));
+ $('comparison').innerHTML=[[t('断电条件','Outages'),t('主动辨别','Infer'),t('枚举配对','Pairs'),t('忽略残余转动','Scale')],[t('最后一次在制动末尾','Final cut late in braking'),'72/72','41/72','0/72'],[t('诊断时也断电','Cut during diagnosis'),'72/72','—','—'],[t('固定时刻断电','Preset clock'),'72/72','72/72','—'],[t('无断电','No cuts'),'72/72','—','—']].map((a,i)=>'<tr>'+a.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('');
+ put('bottom',t('横线表示未运行。制动末尾的断电时刻随控制器动作而变，定时实验的断电时刻对两组相同。仿真没有机械限位、碰撞、外力矩或热限制。','Dashes mark untested combinations. Late cuts depend on the commands. Clock schedules are identical across policies. Simulation omits angle stops, collisions, external torques and thermal limits.'));
+ put('study',t('实验说明 ↗','Study ↗'));$('study').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+t('docs/tempo.zh-CN.md','tempo/README.md');
+ put('proof',t('数学证明 ↗','Proof ↗'));put('data',t('原始数据 ↗','Records ↗'));select(chosen)
+}
+$('lang').onclick=()=>{let i=pos;zh=!zh;setup();step(i)};$('slider').oninput=e=>step(+e.target.value);$('left').onclick=()=>step(pos-1);$('right').onclick=()=>step(pos+1);
+$('body').onchange=e=>select(e.target.value);$('reset').onclick=()=>{select(25);document.querySelector('.card').scrollIntoView()};
+let anchor;const canvas=$('sphere');canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);anchor=e.clientX};canvas.onpointermove=e=>{if(anchor===undefined)return;rot+=(e.clientX-anchor)*5/canvas.clientWidth;anchor=e.clientX;draw()};canvas.onpointerup=canvas.onpointercancel=()=>anchor=undefined;setup();
+</script></body></html>
