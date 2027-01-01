@@ -99,9 +99,7 @@ struct Robot {
 
   // v[3:6] stores angular velocity. Translation and attitude do not enter
   // the force calculation in a free, uniform, zero-gravity world.
-  bool acceleration(const double *s, const double *v, const double *act,
-                    double *dv) {
-    double q[D] = {}, rhs[D], A[D][D];
+  void frames(const double *s, const double *v) {
     for (int k = -1; k < n; k++) {
       int j = k < 0 ? n : order[k];
       auto &b = f[j];
@@ -122,6 +120,11 @@ struct Robot {
       b.I = b.Q * inertia[j] * tr(b.Q);
       b.e = b.Q * ell[j];
     }
+  }
+  bool acceleration(const double *s, const double *v, const double *act,
+                    double *dv) {
+    double q[D] = {}, rhs[D], A[D][D];
+    frames(s, v);
     inverse(s, v, q, rhs);
     for (int i = 0; i < d; i++)
       rhs[i] = -rhs[i];
