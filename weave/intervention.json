@@ -1,0 +1,60 @@
+{
+  "n": 64,
+  "empty_refusal": 11,
+  "tree": 51,
+  "tip": {
+    "prefix": 0,
+    "strength": 1.5651363535586857e-18,
+    "accepted": 0,
+    "identified": 0,
+    "success": 0,
+    "false": 0
+  },
+  "one": {
+    "prefix": 23,
+    "strength": 2.0126893110914587e-05,
+    "accepted": 37,
+    "identified": 30,
+    "success": 27,
+    "false": 9
+  },
+  "base": {
+    "prefix": 53,
+    "strength": 0.0002718781461337275,
+    "accepted": 53,
+    "identified": 53,
+    "success": 43,
+    "false": 1
+  },
+  "chosen": {
+    "prefix": 53,
+    "strength": 0.0002718781461337275,
+    "accepted": 53,
+    "identified": 53,
+    "success": 43,
+    "false": 1
+  },
+  "one_vs_tip": [
+    23,
+    0,
+    2.384185791015625e-07
+  ],
+  "chosen_vs_one": [
+    30,
+    0,
+    1.862645149230957e-09
+  ],
+  "chosen_vs_base": [
+    0,
+    0,
+    1.0
+  ],
+  "chosen_depths": [
+    53,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

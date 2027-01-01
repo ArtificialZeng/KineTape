@@ -93,6 +93,7 @@ def matvec(m, x):
 
 
 def forward(q, parent, h, w, R=None, c=None):
+    """Local center increment or rotated center and its full Jacobian if c is given."""
     n = len(parent)
     S = np.sin(q)
     C = 1 - np.cos(q)
@@ -117,7 +118,7 @@ def forward(q, parent, h, w, R=None, c=None):
     delta = sum(dfs(j, R) for j in np.flatnonzero(parent < 0))
     if c is None:
         return delta
-    return matvec(R, delta + c) - c, jac
+    return matvec(R, delta + c), jac
 
 
 def improve(raw, parent, c, h, w, iters=7):
@@ -125,7 +126,7 @@ def improve(raw, parent, c, h, w, iters=7):
     h = h - (w * h).sum(1, keepdims=True) * w
     for _ in range(iters):
         change, jac = forward(q, parent, h, w, R, c)
-        residual = dd(change + d)
+        residual = dd(change - c + d)
         A = dd(jac).reshape(-1, jac.shape[2])
         dx = np.linalg.lstsq(A, -residual.ravel(), rcond=None)[0]
         c = c + dx[:3]
