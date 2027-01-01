@@ -1,0 +1,221 @@
+{
+  "aligned": {
+    "n": 36,
+    "exact_event": 36,
+    "exact_order": 36,
+    "pull_alarm": 0,
+    "error": {},
+    "stop": {
+      "direct": 32,
+      "visit": 4
+    },
+    "visit_ms": 2880,
+    "visit_pass": [
+      901656,
+      901662
+    ],
+    "legacy": {
+      "pass": 9,
+      "sent": 10,
+      "wrong": [
+        901656
+      ],
+      "decline": 26,
+      "available": 18,
+      "forced": 13,
+      "selected": {
+        "six": 10
+      }
+    },
+    "switch": {
+      "pass": 27,
+      "sent": 27,
+      "wrong": [],
+      "decline": 9,
+      "available": 36,
+      "forced": 34,
+      "selected": {
+        "five": 27
+      }
+    },
+    "simple": {
+      "pass": 27,
+      "sent": 28,
+      "wrong": [
+        901656
+      ],
+      "decline": 8,
+      "available": 36,
+      "forced": 34,
+      "selected": {
+        "five": 24,
+        "six": 4
+      }
+    },
+    "home": {
+      "pass": 32,
+      "sent": 33,
+      "wrong": [
+        901642
+      ],
+      "decline": 3,
+      "available": 36,
+      "forced": 35,
+      "selected": {
+        "signed": 15,
+        "five": 15,
+        "six": 3
+      }
+    },
+    "active": {
+      "pass": 33,
+      "sent": 34,
+      "wrong": [
+        901642
+      ],
+      "decline": 2,
+      "available": 36,
+      "forced": 35,
+      "selected": {
+        "signed": 15,
+        "five": 16,
+        "six": 3
+      }
+    },
+    "active_vs_home": {
+      "win": 1,
+      "loss": 0,
+      "tie": 35,
+      "p": 1.0
+    },
+    "home_vs_simple": {
+      "win": 5,
+      "loss": 0,
+      "tie": 31,
+      "p": 0.0625
+    },
+    "active_vs_legacy": {
+      "win": 24,
+      "loss": 0,
+      "tie": 12,
+      "p": 1.1920928955078125e-07
+    },
+    "active_vs_switch": {
+      "win": 6,
+      "loss": 0,
+      "tie": 30,
+      "p": 0.03125
+    },
+    "simple_vs_legacy": {
+      "win": 18,
+      "loss": 0,
+      "tie": 18,
+      "p": 7.62939453125e-06
+    }
+  },
+  "natural": {
+    "n": 36,
+    "exact_event": 36,
+    "exact_order": 35,
+    "pull_alarm": 0,
+    "error": {},
+    "stop": {
+      "visit": 5,
+      "direct": 31
+    },
+    "visit_ms": 3600,
+    "visit_pass": [
+      901601,
+      901627,
+      901659
+    ],
+    "legacy": {
+      "pass": 29,
+      "sent": 29,
+      "wrong": [],
+      "decline": 7,
+      "available": 33,
+      "forced": 33,
+      "selected": {
+        "six": 29
+      }
+    },
+    "switch": {
+      "pass": 14,
+      "sent": 14,
+      "wrong": [],
+      "decline": 22,
+      "available": 36,
+      "forced": 22,
+      "selected": {
+        "six": 11,
+        "five": 3
+      }
+    },
+    "simple": {
+      "pass": 29,
+      "sent": 29,
+      "wrong": [],
+      "decline": 7,
+      "available": 36,
+      "forced": 35,
+      "selected": {
+        "six": 29
+      }
+    },
+    "home": {
+      "pass": 31,
+      "sent": 31,
+      "wrong": [],
+      "decline": 5,
+      "available": 36,
+      "forced": 36,
+      "selected": {
+        "six": 21,
+        "signed": 10
+      }
+    },
+    "active": {
+      "pass": 34,
+      "sent": 34,
+      "wrong": [],
+      "decline": 2,
+      "available": 36,
+      "forced": 36,
+      "selected": {
+        "six": 23,
+        "signed": 11
+      }
+    },
+    "active_vs_home": {
+      "win": 3,
+      "loss": 0,
+      "tie": 33,
+      "p": 0.25
+    },
+    "home_vs_simple": {
+      "win": 2,
+      "loss": 0,
+      "tie": 34,
+      "p": 0.5
+    },
+    "active_vs_legacy": {
+      "win": 5,
+      "loss": 0,
+      "tie": 31,
+      "p": 0.0625
+    },
+    "active_vs_switch": {
+      "win": 20,
+      "loss": 0,
+      "tie": 16,
+      "p": 1.9073486328125e-06
+    },
+    "simple_vs_legacy": {
+      "win": 0,
+      "loss": 0,
+      "tie": 36,
+      "p": 1.0
+    }
+  }
+}

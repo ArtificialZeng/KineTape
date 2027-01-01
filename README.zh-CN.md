@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 机器人何时能相信自己的身体模型？
+
+第一次接货，机器人自己推断承重关节和物理参数，生成动作。**奇异组 33/36、普通组 34/36** 在 1 毫米和 0.5° 内完成仿真交付。逐台查看 9 次补测和 1 次误判。事后只调整决策阈值，也能复现全部接受和拒绝决定。
+
+[逐台回放](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh) · [研究说明](docs/unfold.zh-CN.md) · [控制器](unfold/contest.py) · [公式推导](unfold/THEORY.md) · [原始记录](https://github.com/ArtificialZeng/KineTape/releases/tag/unfold-1) · [English](unfold/README.md)
+
+[![机器人在一次搬运中决定补测还是执行](docs/unfold.png)](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=zh)
+
 ## 关节顺序还没弄清，货能送到吗？
 
 30 台陌生仿真机器都找对了承重顺序，**27 台在 1 毫米、0.5° 内完成交付**。旧方法完成 16 台，只提高连边阈值就能完成 26 台。另测 36 台更难的机器，省去 13 次补测，保住了原有的 18 次成功交付。逐台查看机器人如何应对几种都说得通的身体结构。
