@@ -1,6 +1,6 @@
 # KineTape · Learning the body in motion
 
-[中文说明](README.zh-CN.md) · [Explore 61 studies](https://artificialzeng.github.io/KineTape/?lang=en) · [Latest research data](https://github.com/ArtificialZeng/KineTape/releases/tag/chorus-1) · [Simulator and installation](#engine)
+[中文说明](README.zh-CN.md) · [Explore 62 studies](https://artificialzeng.github.io/KineTape/?lang=en) · [Latest research data](https://github.com/ArtificialZeng/KineTape/releases/tag/blink-1) · [Simulator and installation](#engine)
 
 This editorial ranking weighs scientific contribution to first action with an unfamiliar body, testable theory, strength of controls and scope of evidence. Success rates across tasks and sensors are not directly comparable. Results are simulations or mathematical analyses except where offline hardware records are identified.
 
@@ -9,73 +9,84 @@ This editorial ranking weighs scientific contribution to first action with an un
 
 | Rank | Study | Contribution |
 |---:|---|---|
-| 01 | [Chorus](#r01) | Plan through hidden faults and bound the error on a balanced rotor model |
-| 02 | [Drift](#r02) | Recover from an unannounced fault by moving toward the goal |
-| 03 | [Chord](#r03) | Build a simulator from intact motion and plan the first move after power loss |
-| 04 | [Orbital](#r04) | Recover a hidden 3D trajectory from recoil and test which motion reveals distance |
-| 05 | [Skate](#r05) | Choose a one-direction support and recover hidden load changes in transit |
-| 06 | [Pivot](#r06) | Prove a free-flight ambiguity and recover hinge lines with one pivot |
-| 07 | [Weave](#r07) | Infer the moving body and choose a grip that reveals the load |
-| 08 | [Recoil](#r08) | Read the joint tree and hidden cargo motion from 3D recoil |
-| 09 | [Regrasp](#r09) | Use one handoff to infer the body and predict new load locations |
-| 10 | [Preload](#r10) | Learn the body and move the target with one early helper |
-| 11 | [Ballast](#r11) | Cancel scale uncertainty for two bodies with one command tape |
-| 12 | [Overlap](#r12) | Recover scale and hidden mass loss during handover |
-| 13 | [Prism](#r13) | Determine how much to measure from the task tolerance |
-| 14 | [Wake](#r14) | Choose the missing sensor from the mechanical response to pickup |
-| 15 | [Beam](#r15) | Make the delivery motion determine when an onboard switch trips |
-| 16 | [Keystone](#r16) | Revise the body model and correct the payload after the switch closes |
-| 17 | [Sounding](#r17) | Learning when and how to measure on the first pickup |
-| 18 | [Cove](#r18) | Learning the body in transit and bounding what a single range can buy |
-| 19 | [Moor](#r19) | Which tasks survive an unobservable change of mass? |
-| 20 | [Catfall](#r20) | Identifying a body from positions and steering with idle branches |
-| 21 | [Spindle](#r21) | Reconstructing a slide tree from a single torque signal |
-| 22 | [Echo](#r22) | Matching motion across pickup to isolate load dynamics |
-| 23 | [Crossdrive](#r23) | Calibrating the last drive during simultaneous motion |
-| 24 | [Odometer](#r24) | Measuring nonlinear transmissions in motion |
-| 25 | [Screw](#r25) | Spatial joint discovery from load reactions |
-| 26 | [Warrant](#r26) | When a task requires another observation |
-| 27 | [Tare](#r27) | Pickup or pull from motor readings |
-| 28 | [Unfold](#r28) | Model recovery at a singular configuration |
-| 29 | [Turn](#r29) | Reorientation with incomplete inertia |
-| 30 | [Prefix](#r30) | Early mass inference on recorded hardware |
-| 31 | [Transfer](#r31) | Learning support mechanics during handoff |
-| 32 | [Horizon](#r32) | Identical local predictions and unequal fleet risk |
-| 33 | [KineTape](#r33) | Exact multi-robot counterfactuals and dispatch |
-| 34 | [Budget](#r34) | Travel limits and the need to measure |
-| 35 | [Plumb](#r35) | Recovering spatial motion from motor inertia |
-| 36 | [Relay](#r36) | Stable grid identification and damage localization |
-| 37 | [Ripple](#r37) | Parallel action from torque-driven discovery |
-| 38 | [Glide](#r38) | Committing to open-loop motion in flight |
-| 39 | [Ask](#r39) | Adaptive sensor selection |
-| 40 | [Tray](#r40) | Tracking slip without vision |
-| 41 | [Order](#r41) | Ordering a carrying chain |
-| 42 | [Carried](#r42) | Identification under sustained load |
-| 43 | [Transport](#r43) | One feasible path for multiple loads |
-| 44 | [Keel](#r44) | Estimating angular gain in one turn |
-| 45 | [Bitlab](#r45) | Robust decisions from binary observations |
-| 46 | [Orbit](#r46) | Goal-dependent stopping |
-| 47 | [Lift](#r47) | From point clouds to a first lift |
-| 48 | [Stranger](#r48) | Learning a joint tree from permuted markers |
-| 49 | [Nameless](#r49) | Reconstruction with three partial views |
-| 50 | [Bough](#r50) | Concurrent tasks from inferred branches |
-| 51 | [Fulcrum](#r51) | Choosing informative tilts |
-| 52 | [Compass](#r52) | Replanning after a slip |
-| 53 | [Swivel](#r53) | Revealing hidden transmissions with a pickup |
-| 54 | [Wrist](#r54) | Inferring wrist axis order |
-| 55 | [Choice](#r55) | Selecting supports after handoff |
-| 56 | [Moment](#r56) | Holding forces under changing gravity |
-| 57 | [Probe](#r57) | Localizing a speed cap with aggregate sensors |
-| 58 | [Snapshot](#r58) | Local braking decisions from a single range |
-| 59 | [Arbor](#r59) | Diagnosing coaxial structure from logs |
-| 60 | [Fingertip](#r60) | Ordering joints from a single point |
-| 61 | [Reach](#r61) | Shortening the first identification path |
+| 01 | [Blink](#r01) | Determine when enough working motors are known to act after mid-motion failures |
+| 02 | [Chorus](#r02) | Plan through hidden faults and bound the error on a balanced rotor model |
+| 03 | [Drift](#r03) | Recover from an unannounced fault by moving toward the goal |
+| 04 | [Chord](#r04) | Build a simulator from intact motion and plan the first move after power loss |
+| 05 | [Orbital](#r05) | Recover a hidden 3D trajectory from recoil and test which motion reveals distance |
+| 06 | [Skate](#r06) | Choose a one-direction support and recover hidden load changes in transit |
+| 07 | [Pivot](#r07) | Prove a free-flight ambiguity and recover hinge lines with one pivot |
+| 08 | [Weave](#r08) | Infer the moving body and choose a grip that reveals the load |
+| 09 | [Recoil](#r09) | Read the joint tree and hidden cargo motion from 3D recoil |
+| 10 | [Regrasp](#r10) | Use one handoff to infer the body and predict new load locations |
+| 11 | [Preload](#r11) | Learn the body and move the target with one early helper |
+| 12 | [Ballast](#r12) | Cancel scale uncertainty for two bodies with one command tape |
+| 13 | [Overlap](#r13) | Recover scale and hidden mass loss during handover |
+| 14 | [Prism](#r14) | Determine how much to measure from the task tolerance |
+| 15 | [Wake](#r15) | Choose the missing sensor from the mechanical response to pickup |
+| 16 | [Beam](#r16) | Make the delivery motion determine when an onboard switch trips |
+| 17 | [Keystone](#r17) | Revise the body model and correct the payload after the switch closes |
+| 18 | [Sounding](#r18) | Learning when and how to measure on the first pickup |
+| 19 | [Cove](#r19) | Learning the body in transit and bounding what a single range can buy |
+| 20 | [Moor](#r20) | Which tasks survive an unobservable change of mass? |
+| 21 | [Catfall](#r21) | Identifying a body from positions and steering with idle branches |
+| 22 | [Spindle](#r22) | Reconstructing a slide tree from a single torque signal |
+| 23 | [Echo](#r23) | Matching motion across pickup to isolate load dynamics |
+| 24 | [Crossdrive](#r24) | Calibrating the last drive during simultaneous motion |
+| 25 | [Odometer](#r25) | Measuring nonlinear transmissions in motion |
+| 26 | [Screw](#r26) | Spatial joint discovery from load reactions |
+| 27 | [Warrant](#r27) | When a task requires another observation |
+| 28 | [Tare](#r28) | Pickup or pull from motor readings |
+| 29 | [Unfold](#r29) | Model recovery at a singular configuration |
+| 30 | [Turn](#r30) | Reorientation with incomplete inertia |
+| 31 | [Prefix](#r31) | Early mass inference on recorded hardware |
+| 32 | [Transfer](#r32) | Learning support mechanics during handoff |
+| 33 | [Horizon](#r33) | Identical local predictions and unequal fleet risk |
+| 34 | [KineTape](#r34) | Exact multi-robot counterfactuals and dispatch |
+| 35 | [Budget](#r35) | Travel limits and the need to measure |
+| 36 | [Plumb](#r36) | Recovering spatial motion from motor inertia |
+| 37 | [Relay](#r37) | Stable grid identification and damage localization |
+| 38 | [Ripple](#r38) | Parallel action from torque-driven discovery |
+| 39 | [Glide](#r39) | Committing to open-loop motion in flight |
+| 40 | [Ask](#r40) | Adaptive sensor selection |
+| 41 | [Tray](#r41) | Tracking slip without vision |
+| 42 | [Order](#r42) | Ordering a carrying chain |
+| 43 | [Carried](#r43) | Identification under sustained load |
+| 44 | [Transport](#r44) | One feasible path for multiple loads |
+| 45 | [Keel](#r45) | Estimating angular gain in one turn |
+| 46 | [Bitlab](#r46) | Robust decisions from binary observations |
+| 47 | [Orbit](#r47) | Goal-dependent stopping |
+| 48 | [Lift](#r48) | From point clouds to a first lift |
+| 49 | [Stranger](#r49) | Learning a joint tree from permuted markers |
+| 50 | [Nameless](#r50) | Reconstruction with three partial views |
+| 51 | [Bough](#r51) | Concurrent tasks from inferred branches |
+| 52 | [Fulcrum](#r52) | Choosing informative tilts |
+| 53 | [Compass](#r53) | Replanning after a slip |
+| 54 | [Swivel](#r54) | Revealing hidden transmissions with a pickup |
+| 55 | [Wrist](#r55) | Inferring wrist axis order |
+| 56 | [Choice](#r56) | Selecting supports after handoff |
+| 57 | [Moment](#r57) | Holding forces under changing gravity |
+| 58 | [Probe](#r58) | Localizing a speed cap with aggregate sensors |
+| 59 | [Snapshot](#r59) | Local braking decisions from a single range |
+| 60 | [Arbor](#r60) | Diagnosing coaxial structure from logs |
+| 61 | [Fingertip](#r61) | Ordering joints from a single point |
+| 62 | [Reach](#r62) | Shortening the first identification path |
 
 </details>
 
 <a id="r01"></a>
 
-## 01 · Chorus · One sequence for 57 motor configurations
+## 01 · Blink · When is it enough to act?
+
+**47 of 48 unfamiliar simulated bodies passed both outage tests.** Repeating corrections passed both on one body under the same cap of five extra observations. In 60 successful turns several explanations remained, but every one included the chosen motor pair.
+
+[Replay](https://artificialzeng.github.io/KineTape/results/blink.html?lang=en) · [Study](blink/README.md) · [Derivation](blink/THEORY.md) · [Controller](blink/select.py) · [Records](https://github.com/ArtificialZeng/KineTape/releases/tag/blink-1) · [中文](docs/blink.zh-CN.md)
+
+[![Determine when enough working motors are known to act after mid-motion failures](docs/blink.png)](https://artificialzeng.github.io/KineTape/results/blink.html?lang=en)
+
+<a id="r02"></a>
+
+## 02 · Chorus · One sequence for 57 motor configurations
 
 One sequence turns a balanced rotor model 37° and resets its rotors with any two or more motors working. **The final error is bounded by 0.130° for fixed gain errors up to ±1%.** In a separate simulation, 76 of 96 unfamiliar bodies passed all seven conditions with one plan per body.
 
@@ -83,9 +94,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Plan through hidden faults and bound the error on a balanced rotor model](docs/chorus.png)](https://artificialzeng.github.io/KineTape/results/chorus.html?lang=en)
 
-<a id="r02"></a>
+<a id="r03"></a>
 
-## 02 · Drift · One move toward the goal reveals a hidden failure
+## 03 · Drift · One move toward the goal reveals a hidden failure
 
 **87 of 96 unfamiliar simulated robots reached all four targets in every one of seven conditions.** No support or fault label. Waiting, optimizing one three-waypoint tape and ignoring the diagnosis each gave zero all-condition passes. Always moving also gave 87.
 
@@ -93,9 +104,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Recover from an unannounced fault by moving toward the goal](docs/drift.png)](https://artificialzeng.github.io/KineTape/results/drift.html?lang=en)
 
-<a id="r03"></a>
+<a id="r04"></a>
 
-## 03 · Chord · One motor loses power. The robot gets one try.
+## 04 · Chord · One motor loses power. The robot gets one try.
 
 **126 of 144 simulated robots completed a turn after one motor lost power.** Each knew the port ID and received no feedback during execution. Leaving power on in the model gave 45 successes. On a separate delivery task, virtual trials passed 109/128 versus 90/128 for the previous random policy.
 
@@ -103,9 +114,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Build a simulator from intact motion and plan the first move after power loss](docs/chord.png)](https://artificialzeng.github.io/KineTape/results/chord.html?lang=en)
 
-<a id="r04"></a>
+<a id="r05"></a>
 
-## 04 · Orbital · Which way should a robot move to locate an unseen load?
+## 05 · Orbital · Which way should a robot move to locate an unseen load?
 
 **Moving across the estimated radius improved localization in 91 of 96 simulated bodies.** At matched command amplitude, median radial error fell from 4.434 to 0.695 mm. In a separate serial delivery trial, model-selected directions passed 89/128 and random directions passed 102/128.
 
@@ -113,9 +124,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Recover a hidden 3D trajectory from recoil and test which motion reveals distance](docs/orbital.png)](https://artificialzeng.github.io/KineTape/results/orbital.html?lang=en)
 
-<a id="r05"></a>
+<a id="r06"></a>
 
-## 05 · Skate · Can a robot correct for motion it cannot see?
+## 06 · Skate · Can a robot correct for motion it cannot see?
 
 **Sixfold acceleration noise and two hidden changes.** In simulation, 89 of 96 unfamiliar chains delivered and held within 1 mm, versus 25 with Pivot. Gradual changes proved harder. A multiscale update passed 42 of 64 with 13 false stops.
 
@@ -123,9 +134,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Choose a one-direction support and recover hidden load changes in transit](docs/skate.png)](https://artificialzeng.github.io/KineTape/results/skate.html?lang=en)
 
-<a id="r06"></a>
+<a id="r07"></a>
 
-## 06 · Pivot · Identical sensor histories, different cargo positions
+## 07 · Pivot · Identical sensor histories, different cargo positions
 
 **Two simulated robots can produce identical sensor histories while their cargo moves different distances.** A freely rotating support distinguished both members in 59 of 64 pairs. In separate tip deliveries, 94 of 96 finished within 1 mm. Sixfold noise cut this to 14 of 32.
 
@@ -133,9 +144,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Prove a free-flight ambiguity and recover hinge lines with one pivot](docs/pivot.png)](https://artificialzeng.github.io/KineTape/results/pivot.html?lang=en)
 
-<a id="r07"></a>
+<a id="r08"></a>
 
-## 07 · Weave · Can a different grip reveal the load?
+## 08 · Weave · Can a different grip reveal the load?
 
 **64 simulated chains received matched commands for 0.91 s.** None passed identification at the tip, 23 passed one joint inward and 53 near the base. Of the 64, 43 delivered near the base. A separate 200-body study tests single pickup and slip.
 
@@ -143,9 +154,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Infer the moving body and choose a grip that reveals the load](docs/weave.png)](https://artificialzeng.github.io/KineTape/results/weave.html?lang=en)
 
-<a id="r08"></a>
+<a id="r09"></a>
 
-## 08 · Recoil · Can a robot feel an unseen load slip?
+## 09 · Recoil · Can a robot feel an unseen load slip?
 
 **All 96 simulated robots recovered their trees and load paths.** After a hidden 9 mm shift, 56 delivered within 1 mm and correctly stopped, versus zero with rigid estimates. On 80 new bodies, closed-path compensation cut median first observation error from 0.539 to 0.139 mm.
 
@@ -153,9 +164,9 @@ One sequence turns a balanced rotor model 37° and resets its rotors with any tw
 
 [![Read the joint tree and hidden cargo motion from 3D recoil](docs/recoil.png)](https://artificialzeng.github.io/KineTape/results/recoil.html?lang=en)
 
-<a id="r09"></a>
+<a id="r10"></a>
 
-## 09 · Regrasp · Can one handoff reveal the body?
+## 10 · Regrasp · Can one handoff reveal the body?
 
 One object and at most one handoff. **39 of 40 regular chain quartets** passed the first delivery, pivot and every open-loop test at unused supports. Exported models passed 198/200 changed-load forecasts in planar simulation.
 
@@ -163,9 +174,9 @@ One object and at most one handoff. **39 of 40 regular chain quartets** passed t
 
 [![Use one handoff to infer the body and predict new load locations](docs/regrasp.png)](https://artificialzeng.github.io/KineTape/results/regrasp.html?lang=en)
 
-<a id="r10"></a>
+<a id="r11"></a>
 
-## 10 · Preload · How much work can one early load save?
+## 11 · Preload · How much work can one early load save?
 
 The most exchange-intensive simulated receiver went from 49 cycles to one. The median across 48 fell from two to one. **All five machines passed in 29 of 32 fresh regular draws.** Earlier access to an external station adds a measurement opportunity.
 
@@ -173,9 +184,9 @@ The most exchange-intensive simulated receiver went from 49 cycles to one. The m
 
 [![Learn the body and move the target with one early helper](docs/preload.png)](https://artificialzeng.github.io/KineTape/results/preload.html?lang=en)
 
-<a id="r11"></a>
+<a id="r12"></a>
 
-## 11 · Ballast · Two different bodies. One command tape.
+## 12 · Ballast · Two different bodies. One command tape.
 
 Under matched changes in load fraction, **46 of 48 silent partners completed the full simulated task**. Using the source helper mass in kilograms gave 0/48 with the original commands. Local replanning with a larger exchange budget recovered 46/48.
 
@@ -183,9 +194,9 @@ Under matched changes in load fraction, **46 of 48 silent partners completed the
 
 [![Cancel scale uncertainty for two bodies with one command tape](docs/ballast.png)](https://artificialzeng.github.io/KineTape/results/ballast.html?lang=en)
 
-<a id="r12"></a>
+<a id="r13"></a>
 
-## 12 · Overlap · Can a handover reveal a hidden mass change?
+## 13 · Overlap · Can a handover reveal a hidden mass change?
 
 Acceleration closes before pickup. The combined center of two loads reveals hidden loss during release. **94/96 regular machines completed the task** with hidden loss. All 32 coincident mounts led to a refusal.
 
@@ -193,9 +204,9 @@ Acceleration closes before pickup. The combined center of two loads reveals hidd
 
 [![Recover scale and hidden mass loss during handover](docs/overlap.png)](https://artificialzeng.github.io/KineTape/results/overlap.html?lang=en)
 
-<a id="r13"></a>
+<a id="r14"></a>
 
-## 13 · Prism · How many bits does a shorter trip save?
+## 14 · Prism · How many bits does a shorter trip save?
 
 Under regular noise, 64 same-end simulated machines each requested three bits from an auxiliary accelerometer for a 20 mm move and skipped it at 2 mm. **All 64 completed both tasks.** Opposite-end replies fell from five to two bits. Each query uses 2,798 local frames on a different link. Only return bits are counted.
 
@@ -203,9 +214,9 @@ Under regular noise, 64 same-end simulated machines each requested three bits fr
 
 [![Determine how much to measure from the task tolerance](docs/prism.png)](https://artificialzeng.github.io/KineTape/results/prism.html?lang=en)
 
-<a id="r14"></a>
+<a id="r15"></a>
 
-## 14 · Wake · Four machines. One empty history.
+## 15 · Wake · Four machines. One empty history.
 
 Four simulated machines share the same empty readings. Only one sensor can reopen after pickup. An analytic bound shows that preselecting it leaves at least one machine outside 1 mm in each constructed quartet. **Wake chooses after sensing the mechanical response. All four completed the task in 31/32 regular and 12/20 stress quartets.**
 
@@ -213,9 +224,9 @@ Four simulated machines share the same empty readings. Only one sensor can reope
 
 [![Choose the missing sensor from the mechanical response to pickup](docs/wake.png)](https://artificialzeng.github.io/KineTape/results/wake.html?lang=en)
 
-<a id="r15"></a>
+<a id="r16"></a>
 
-## 15 · Beam · A switch that trips on arrival
+## 16 · Beam · A switch that trips on arrival
 
 Two machines with nearly identical internal readings follow one movement until a switch trips. Each possible mass ratio maps to a different arrival time. **All 64 regular far-end bodies were within 1 mm at the trigger. 30/32 pairs completed the full task.** Median switch reads fell from 187.5 to 25.5 compared with 100 Hz polling. Under stress 11/20 pairs passed.
 
@@ -223,9 +234,9 @@ Two machines with nearly identical internal readings follow one movement until a
 
 [![Make the delivery motion determine when an onboard switch trips](docs/beam.png)](https://artificialzeng.github.io/KineTape/results/beam.html?lang=en)
 
-<a id="r16"></a>
+<a id="r17"></a>
 
-## 16 · Keystone · The last 0.90 seconds. Move or wait?
+## 17 · Keystone · The last 0.90 seconds. Move or wait?
 
 With acceleration and the switch off, the robot keeps learning from heading and slide readings. **Under stress, full-task success rose from 36/60 draws with Beam to 45/60.** Across 75 executions, pivot cycles fell from 237 to 171. The position-only variant passed 46 draws using 234 cycles. All five methods passed 92/96 regular draws.
 
@@ -233,9 +244,9 @@ With acceleration and the switch off, the robot keeps learning from heading and 
 
 [![Revise the body model and correct the payload after the switch closes](docs/keystone.png)](https://artificialzeng.github.io/KineTape/results/keystone.html?lang=en)
 
-<a id="r17"></a>
+<a id="r18"></a>
 
-## 17 · Sounding · When does a robot need one more measurement?
+## 18 · Sounding · When does a robot need one more measurement?
 
 A robot infers its slide tree, sensor link and mass relationships during pickup. Where the accelerometer sits determines if it must take a range. **With the sensor at the far end, an active pose completed 61/64 simulated pairs and a random pose 44/64.** Relocating the sensor allowed 63/64 pairs to finish without ranging.
 
@@ -243,9 +254,9 @@ A robot infers its slide tree, sensor link and mass relationships during pickup.
 
 [![Learning when and how to measure on the first pickup](docs/sounding.png)](https://artificialzeng.github.io/KineTape/results/sounding.html?lang=en)
 
-<a id="r18"></a>
+<a id="r19"></a>
 
-## 18 · Cove · Learning in a tight corridor
+## 19 · Cove · Learning in a tight corridor
 
 From the instant of pickup, the load must stay within 20 mm of the route. The robot infers its body in transit and takes at most one range. **Under regular noise, 18/32 far-end pairs passed, versus 0/32 with the old pose rule.** A centerline waypoint also passed 18 pairs. Under stress the primary method passed just 5/20.
 
@@ -253,9 +264,9 @@ From the instant of pickup, the load must stay within 20 mm of the route. The ro
 
 [![Learning the body in transit and bounding what a single range can buy](docs/cove.png)](https://artificialzeng.github.io/KineTape/results/cove.html?lang=en)
 
-<a id="r19"></a>
+<a id="r20"></a>
 
-## 19 · Moor · Turning around a stationary load
+## 20 · Moor · Turning around a stationary load
 
 Even adaptive probing can leave two bodies with different masses indistinguishable. A shared motion law lets both deliver a load and turn while keeping it within 1% of the capture radius in world space. **The path model completed 90 of 96 regular tasks, smooth interpolation 2 and live yaw feedback 89.** At 10× noise it completed 27/64.
 
@@ -263,9 +274,9 @@ Even adaptive probing can leave two bodies with different masses indistinguishab
 
 [![Which tasks survive an unobservable change of mass?](docs/moor.png)](https://artificialzeng.github.io/KineTape/results/moor.html?lang=en)
 
-<a id="r20"></a>
+<a id="r21"></a>
 
-## 20 · Catfall · Turning without a steering motor
+## 21 · Catfall · Turning without a steering motor
 
 The bearing has no motor. A robot senses a moving pickup from positions alone, discovers its load path and turns using other branches. **All 128 regular simulations recovered the capture time, port and tree. 126 completed the task within a 5 mm cargo guard**, versus 104 with nominal cancellation. At 10× noise, 33/64 passed.
 
@@ -273,9 +284,9 @@ The bearing has no motor. A robot senses a moving pickup from positions alone, d
 
 [![Identifying a body from positions and steering with idle branches](docs/catfall.png)](https://artificialzeng.github.io/KineTape/results/catfall.html?lang=en)
 
-<a id="r21"></a>
+<a id="r22"></a>
 
-## 21 · Spindle · Discovering the body in a single turn
+## 22 · Spindle · Discovering the body in a single turn
 
 One yaw effort signal before and after pickup reveals branches, slide vectors and relative masses. **All 256 low-noise simulations recovered the tree and delivered**. Acting at the first resolved tree would miss on 21. At 40× noise the original rule declined every trial. A local approximation delivered on 121 of 128 fresh bodies. This assumes a planar slide tree with a common trunk and exact tracking.
 
@@ -283,9 +294,9 @@ One yaw effort signal before and after pickup reveals branches, slide vectors an
 
 [![Reconstructing a slide tree from a single torque signal](docs/spindle.png)](https://artificialzeng.github.io/KineTape/results/spindle.html?lang=en)
 
-<a id="r22"></a>
+<a id="r23"></a>
 
-## 22 · Echo · Match the motion to isolate the load
+## 23 · Echo · Match the motion to isolate the load
 
 The robot actively reproduces its unloaded motion to reduce the effect of hidden forces on body identification. **30/32 new simulated bodies delivered under coupled disturbances**, versus 0 with command replay and 0 with an additive polynomial fit at equal measurement duration. Active and replay tied at 15/16 on clean bodies. Across 80 new trials, two commitments missed and four were declined.
 
@@ -293,9 +304,9 @@ The robot actively reproduces its unloaded motion to reduce the effect of hidden
 
 [![Matching motion across pickup to isolate load dynamics](docs/echo.png)](https://artificialzeng.github.io/KineTape/results/echo.html?lang=en)
 
-<a id="r23"></a>
+<a id="r24"></a>
 
-## 23 · Crossdrive · How can the last drive calibrate itself?
+## 24 · Crossdrive · How can the last drive calibrate itself?
 
 All carrying drives have unknown nonlinear transmissions. Coupling between moving axes reveals ratios and lets the robot revise the command. **Both twins delivered in 22/36 three-spin pairs and 20/24 varied pairs**, versus 0 and 3 with the previous serial policy. A common tip endpoint is excluded for 35 pairs in the first cohort. Eight individual commitments missed.
 
@@ -303,9 +314,9 @@ All carrying drives have unknown nonlinear transmissions. Coupling between movin
 
 [![Calibrating the last drive during simultaneous motion](docs/crossdrive.png)](https://artificialzeng.github.io/KineTape/results/crossdrive.html?lang=en)
 
-<a id="r24"></a>
+<a id="r25"></a>
 
-## 24 · Odometer · When the same command must fail
+## 25 · Odometer · When the same command must fail
 
 Two simulated robots share their entire pickup record and goal. A lower bound rules out every common motor endpoint in all 48 three-spin pairs. **41/48 pairs succeeded on both robots** after estimating their variable transmissions in motion. Replaying the same movement and retaining the initial endpoint passed 0/48. A second group with 6–8 carrying axes passed 22/24 pairs. The bound applies only to the first group.
 
@@ -313,9 +324,9 @@ Two simulated robots share their entire pickup record and goal. A lower bound ru
 
 [![Two different motor endpoints for the same goal](docs/odometer.png)](https://artificialzeng.github.io/KineTape/results/odometer.html?lang=en)
 
-<a id="r25"></a>
+<a id="r26"></a>
 
-## 25 · Screw · One move reveals the order of an unfamiliar body
+## 26 · Screw · One move reveals the order of an unfamiliar body
 
 Two simulated machines have identical locked readings and disjoint goal commands. One shared first move lets each deliver. In a separate frozen study, the robot recognized 662 sliding, rotating and helical joints across 120 bodies and delivered on all 120. Directly fitting every order to the goal delivered on 108. See the noise failures and two follow-ups.
 
@@ -323,9 +334,9 @@ Two simulated machines have identical locked readings and disjoint goal commands
 
 [![One first move separates two hidden orders](docs/screw.png)](https://artificialzeng.github.io/KineTape/results/screw.html?lang=en)
 
-<a id="r26"></a>
+<a id="r27"></a>
 
-## 26 · Warrant · Same body, different stopping point
+## 27 · Warrant · Same body, different stopping point
 
 With the same initial readings, 71 of 72 simulated robots could certify a near goal with several joint orders still possible and took one measurement during the move for the far goal. Inspect 132 paired machines, the cost of overconservative error bounds and a case in which extra information is provably needed.
 
@@ -333,9 +344,9 @@ With the same initial readings, 71 of 72 simulated robots could certify a near g
 
 [![Joint orders retained for two goals](docs/warrant.png)](https://artificialzeng.github.io/KineTape/results/warrant.html?lang=en)
 
-<a id="r27"></a>
+<a id="r28"></a>
 
-## 27 · Tare · Can a robot tell a pickup from an equally heavy pull?
+## 28 · Tare · Can a robot tell a pickup from an equally heavy pull?
 
 Every static posture feels identical. Motion reveals the extra inertia. With unknown drive gains and only their commands, motor positions and velocities, 48 of 60 simulated robots delivered within 1 mm and 0.5°. All 60 pull trials stayed quiet. See the three mistaken commitments and nine declines alongside the successes.
 
@@ -343,9 +354,9 @@ Every static posture feels identical. Motion reveals the extra inertia. With unk
 
 [![Compare paired motor histories and scrub a transfer](docs/tare.png)](https://artificialzeng.github.io/KineTape/results/tare.html?lang=en)
 
-<a id="r28"></a>
+<a id="r29"></a>
 
-## 28 · Unfold · When can a robot trust its body model?
+## 29 · Unfold · When can a robot trust its body model?
 
 On their first pickup, **33 of 36** simulated machines with a singular reference and **34 of 36** unmodified machines delivered within 1 mm and 0.5°. Watch nine decisions to measure again and one costly misjudgment. A retrospective threshold matched every decision without the extra movement.
 
@@ -353,9 +364,9 @@ On their first pickup, **33 of 36** simulated machines with a singular reference
 
 [![A simulated robot takes an extra measurement before sending a command](docs/unfold.png)](https://artificialzeng.github.io/KineTape/results/unfold.html?lang=en)
 
-<a id="r29"></a>
+<a id="r30"></a>
 
-## 29 · Turn · Any pose before complete identification
+## 30 · Turn · Any pose before complete identification
 
 A fully actuated free body can reach any pose after measuring the action of its inertia on a plane. One inertia entry remains unknown. On 36 paired turning tasks, the constructed motion passed both objects in 36 cases and a direct shortest turn in two. The new path uses more angular travel.
 
@@ -363,9 +374,9 @@ A fully actuated free body can reach any pose after measuring the action of its 
 
 [![Any pose before complete identification](docs/turn.png)](https://artificialzeng.github.io/KineTape/results/turn.html?lang=en)
 
-<a id="r30"></a>
+<a id="r31"></a>
 
-## 30 · Prefix · How early can the arm tell?
+## 31 · Prefix · How early can the arm tell?
 
 Two calibration lifts and 32 distinct Franka recordings. At 55% progress the mass estimate averaged 26.25 g absolute error. Inspect an early mistake and a later correct decision from the same signals. Offline replay of physical measurements.
 
@@ -373,9 +384,9 @@ Two calibration lifts and 32 distinct Franka recordings. At 55% progress the mas
 
 [![An early mistake on a 300 g lift](docs/prefix.png)](https://artificialzeng.github.io/KineTape/results/prefix.html?lang=en)
 
-<a id="r31"></a>
+<a id="r32"></a>
 
-## 31 · Transfer · What can a robot learn in one handoff?
+## 32 · Transfer · What can a robot learn in one handoff?
 
 A loaded array completes one required exchange with no additional sensing stroke. Reassigning the same three motion profiles preserves each row and column's command histogram. Aligned, shuffled and separated timings all passed the first exchange on 48 simulated layouts. On the subsequent open-loop lift they passed **0, 28 and 48**. In a new task-aware study the next goal stayed achievable on 48/48 layouts with a 2.81% reduction in aggregate positive mechanical work relative to full identification.
 
@@ -383,9 +394,9 @@ A loaded array completes one required exchange with no additional sensing stroke
 
 [![Matched handoff trajectories and the next lift](docs/transfer.png)](https://artificialzeng.github.io/KineTape/results/transfer.html?lang=en)
 
-<a id="r32"></a>
+<a id="r33"></a>
 
-## 32 · Horizon · When local predictions agree and fleet risks diverge
+## 33 · Horizon · When local predictions agree and fleet risks diverge
 
 Two constructed laws give identical joint delay distributions at every eight-cart window of a single 64-cart line. The probability of any contact is **1/9 versus 9/9**. We give a sharp diameter theorem, a two-flow algorithm for identified bounds and minimax regret results for limited interventions.
 
@@ -393,9 +404,9 @@ Two constructed laws give identical joint delay distributions at every eight-car
 
 [![Two response laws with the same local predictions](docs/local-risk.png)](results/local-risk.html)
 
-<a id="r33"></a>
+<a id="r34"></a>
 
-## 33 · KineTape · Exact counterfactual rollouts for interacting robots
+## 34 · KineTape · Exact counterfactual rollouts for interacting robots
 
 A deterministic simulator can share local trajectories across different command combinations. For one fixed 64-cart scenario, a 4,016-byte table supports new dispatch decisions. The dynamics, initial state, available actions and horizon must stay fixed.
 
@@ -403,9 +414,9 @@ A deterministic simulator can share local trajectories across different command 
 
 [![Edited dispatch goals](docs/dispatch.png)](results/dispatch.html)
 
-<a id="r34"></a>
+<a id="r35"></a>
 
-## 34 · Budget · When does the robot need another measurement?
+## 35 · Budget · When does the robot need another measurement?
 
 A 30° turn about an unmeasured inertia axis needs 143.875° of total travel for an exact shared motion, rounded. A 150° cap permits a detour. A 90° cap forces another reading in this continuous free-rotation model.
 
@@ -413,9 +424,9 @@ A 30° turn about an unmeasured inertia axis needs 143.875° of total travel for
 
 [![When does the robot need another measurement?](docs/budget.png)](https://artificialzeng.github.io/KineTape/results/budget.html?lang=en)
 
-<a id="r35"></a>
+<a id="r36"></a>
 
-## 35 · Plumb · What can a robot learn from one pickup?
+## 36 · Plumb · What can a robot learn from one pickup?
 
 With only motor readings, 82 of 100 simulated robots chose to lift and delivered within 1 mm and 0.5°. Separately, 72 predicted all 12 unseen poses. In the noisy group only 6 of 40 delivered. Explore the exact six-axis example, the cost of slow motion and the limits of the stopping rule.
 
@@ -423,9 +434,9 @@ With only motor readings, 82 of 100 simulated robots chose to lift and delivered
 
 [![Adjust the inferred load path and compare with the hidden model](docs/plumb.png)](https://artificialzeng.github.io/KineTape/results/plumb.html?lang=en)
 
-<a id="r36"></a>
+<a id="r37"></a>
 
-## 36 · Relay · How many times must a machine probe its own body?
+## 37 · Relay · How many times must a machine probe its own body?
 
 On a grounded grid of vertical actuators, three full-field poses identify a planar model without noise. Four are necessary and sufficient for a worst-case stability bound independent of grid size. After a restricted class of changes, two more poses localized all 544 weakened links across 24 simulated platforms. The updated controller passed 24/24 transfers with three handoffs each. The stale controller passed 0/24.
 
@@ -433,9 +444,9 @@ On a grounded grid of vertical actuators, three full-field poses identify a plan
 
 [![KineTape Relay paired platform replay](docs/relay.png)](https://artificialzeng.github.io/KineTape/results/relay.html)
 
-<a id="r37"></a>
+<a id="r38"></a>
 
-## 37 · Ripple · Can a robot learn its body on its first reach?
+## 38 · Ripple · Can a robot learn its body on its first reach?
 
 All motors run under torque control from the first tick. One tracked point and noisy motor readings guided simultaneous delivery and side jobs on 31 of 35 simulated bodies. Compare with 21 for the weakest couplings and 9 for a random subset. Explore why one wrong tree worked and a correct tree led to refusal.
 
@@ -443,9 +454,9 @@ All motors run under torque control from the first tick. One tracked point and n
 
 [![Torque control and side tasks](docs/ripple.png)](https://artificialzeng.github.io/KineTape/results/ripple.html?lang=en)
 
-<a id="r38"></a>
+<a id="r39"></a>
 
-## 38 · Glide · Finish with feedback switched off
+## 39 · Glide · Finish with feedback switched off
 
 An unfamiliar body gets a point goal. During its first motion the controller locks every motor command for the final 950 ms. All 48 main simulations passed, while velocity jitter led to 6 passes and 10 refusals in a separate cohort. A separate derivation gives a sharp ten-vector query bound for exact inverse dynamics in a specified model class.
 
@@ -455,9 +466,9 @@ An unfamiliar body gets a point goal. During its first motion the controller loc
 
 [![Finish with feedback switched off](docs/glide.png)](https://artificialzeng.github.io/KineTape/results/glide.html?lang=en)
 
-<a id="r39"></a>
+<a id="r40"></a>
 
-## 39 · Ask · Which spring should move next?
+## 40 · Ask · Which spring should move next?
 
 One reading changes the next move in a loaded handoff. On a designed family with eight stations, choosing a support takes at most **two** individual measurements, while every fixed order needs **nine** in the worst case. Remove the calibrated alternatives and a third measurement can be necessary to compute the chosen forces. On 48 separate randomized MuJoCo worlds, adapting the measurement order saved 13.50% of pair splits over fixed priority with the same early stopping rule. Both passed all 48 lifts.
 
@@ -465,9 +476,9 @@ One reading changes the next move in a loaded handoff. On a designed family with
 
 [![One measurement routes the next during a loaded transfer](docs/ask.png)](https://artificialzeng.github.io/KineTape/results/ask.html?lang=en)
 
-<a id="r40"></a>
+<a id="r41"></a>
 
-## 40 · Tray · A slip out of sight
+## 41 · Tray · A slip out of sight
 
 An unfamiliar arm carries a free box with only noisy joint measurements after loading. The monitor passed 62/63 simulated continuations. A retrospective last-clock correction passed 63/63. Inspect the measured paths, the one missed event and a short certificate of model failure.
 
@@ -475,9 +486,9 @@ An unfamiliar arm carries a free box with only noisy joint measurements after lo
 
 [![A slip out of sight](docs/tray.png)](https://artificialzeng.github.io/KineTape/results/tray.html?lang=en)
 
-<a id="r41"></a>
+<a id="r42"></a>
 
-## 41 · Order · Can a robot deliver before it knows its joint order?
+## 42 · Order · Can a robot deliver before it knows its joint order?
 
 Thirty simulated machines found every load-bearing joint in order. **27 of 30 delivered** within 1 mm and 0.5°. The original solver passed 16 and a simple threshold change already reached 26. In a separate 36-pair study, the robot skipped 13 extra measurements and retained all 18 successful transfers. Explore which commands tolerate several possible bodies.
 
@@ -485,9 +496,9 @@ Thirty simulated machines found every load-bearing joint in order. **27 of 30 de
 
 [![Compatible orders and alternative motion for a single pickup](docs/order.png)](https://artificialzeng.github.io/KineTape/results/order.html?lang=en)
 
-<a id="r42"></a>
+<a id="r43"></a>
 
-## 42 · Carried · Can a machine learn its mechanics without setting the load down?
+## 43 · Carried · Can a machine learn its mechanics without setting the load down?
 
 Each pad takes a turn supporting a rigid plate. Its effort reading is discarded while it carries. Four full-field poses and three heights suffice for stable static identification on an open square spring grid. A signed variant passed 48/48 gradual-change trials in MuJoCo. Sudden changes exposed support loss and motivated two paired standby experiments.
 
@@ -495,9 +506,9 @@ Each pad takes a turn supporting a rigid plate. Its effort reading is discarded 
 
 [![Loaded identification and paired standby experiments](docs/carried.png)](https://artificialzeng.github.io/KineTape/results/carried.html?lang=en)
 
-<a id="r43"></a>
+<a id="r44"></a>
 
-## 43 · Transport · Two loads, one motor program
+## 44 · Transport · Two loads, one motor program
 
 A newly discovered serial arm takes one loaded step. Two different objects give the same readings. Changing the whole path made all 28 plans admissible, up from 21 with a final orientation constraint. Both methods passed on the original 28 pairs. Two endpoint-only paths fail the subsequent worst-case effort test.
 
@@ -505,9 +516,9 @@ A newly discovered serial arm takes one loaded step. Two different objects give 
 
 [![Two loads, one motor program](docs/transport.png)](https://artificialzeng.github.io/KineTape/results/transport.html?lang=en)
 
-<a id="r44"></a>
+<a id="r45"></a>
 
-## 44 · Keel · When has a turn told us enough?
+## 45 · Keel · When has a turn told us enough?
 
 An unfamiliar robot chose a load-bearing motor and learned its angular gain during one forward turn. Under prescribed motion with bounded current error, 93/100 steady-speed and 37/40 variable-speed machines finished within 0.5°. A separate encoder-only spatial transfer passed 9/20 pairs. Explore every refusal and the corrections that made a delivery worse.
 
@@ -515,9 +526,9 @@ An unfamiliar robot chose a load-bearing motor and learned its angular gain duri
 
 [![One turn shrinks the range of possible motor gains](docs/keel.png)](https://artificialzeng.github.io/KineTape/results/keel.html?lang=en)
 
-<a id="r45"></a>
+<a id="r46"></a>
 
-## 45 · Bitlab · A contact intervention in 16 adaptive bits
+## 46 · Bitlab · A contact intervention in 16 adaptive bits
 
 A dispatcher can give just one follower extra headway. In the fixed simulator and binary sensing model, the exact worst-case cost is **16 adaptive answers with three arbitrary flips**. No fixed comparator schedule works even with all 24 slots.
 
@@ -527,9 +538,9 @@ A dispatcher can give just one follower extra headway. In the fixed simulator an
 
 ![Adaptive questions and headway intervention](docs/one-bit.png)
 
-<a id="r46"></a>
+<a id="r47"></a>
 
-## 46 · Orbit · One unfamiliar body, three decisions
+## 47 · Orbit · One unfamiliar body, three decisions
 
 The same first motion supplies the same measurements. Change which point has to move and the controller commits after 5, 8 or 10 observations. All 16 simulated fixed-base bodies gave this pattern. Explore the point matches, remaining ambiguity and 1,900-command continuation.
 
@@ -539,9 +550,9 @@ The same first motion supplies the same measurements. Change which point has to 
 
 [Research note · PDF](handoff/ten-measurements.pdf) · [When is the model good enough?](handoff/README.md) · A new sensitivity check eliminated two failed launches in 48 paired trials. Passes held at 27 and refusals rose from 19 to 21.
 
-<a id="r47"></a>
+<a id="r48"></a>
 
-## 47 · Lift · The first lift with an unfamiliar arm
+## 48 · Lift · The first lift with an unfamiliar arm
 
 Three shuffled point clouds, an unknown load and a decision to measure again. Seven modified arms carried both physical alternatives to a requested pose in all 28 latest simulated tasks. Disabling the added pose check also passed 28. The first two cohorts include four misses and three refusals.
 
@@ -549,9 +560,9 @@ Three shuffled point clouds, an unknown load and a decision to measure again. Se
 
 [![The first lift with an unfamiliar arm](docs/lift.png)](https://artificialzeng.github.io/KineTape/results/lift.html?lang=en)
 
-<a id="r48"></a>
+<a id="r49"></a>
 
-## 48 · Stranger · A body it has never seen
+## 49 · Stranger · A body it has never seen
 
 On 36 new simulated robots the controller recovered the joint tree, types and motor assignments from two moving observations, then decided whether it had enough information to reach and hold. Only 12 could commit at that point. All 36 completed the task with active feedback disabled for the final 400 ms. A separate tenfold-noise experiment triggered eight refusals in 12 bodies. The model assumes precise encoders and tracked centers of mass.
 
@@ -559,9 +570,9 @@ On 36 new simulated robots the controller recovered the joint tree, types and mo
 
 [![Reconstruction from a moving ten-joint body](docs/stranger.png)](https://artificialzeng.github.io/KineTape/results/stranger.html?lang=en)
 
-<a id="r49"></a>
+<a id="r50"></a>
 
-## 49 · Nameless · Three incomplete views of an unfamiliar robot
+## 50 · Nameless · Three incomplete views of an unfamiliar robot
 
 Each pair of views shares only two points per link. Combining three reveals all 15 distances. On eight modified MuJoCo Menagerie mechanisms, the solver recovered the correspondences, motor tree and holding law to task tolerance in 32/32 exact cases. With 5 µm point error there were 17 complete passes, 12 refusals and three excess force errors. Static placement precedes the simulated hold.
 
@@ -569,9 +580,9 @@ Each pair of views shares only two points per link. Combining three reveals all 
 
 [![Discovering moving links in shuffled point clouds](docs/nameless.png)](https://artificialzeng.github.io/KineTape/results/nameless.html?lang=en)
 
-<a id="r50"></a>
+<a id="r51"></a>
 
-## 50 · Bough · Which invisible limbs can keep moving?
+## 51 · Bough · Which invisible limbs can keep moving?
 
 One tracked point and motor readings recovered the task path in 35/35 simulated first encounters and the entire tree in 34. Allocating concurrent side motions by inferred attachment completed both tasks on 32 bodies, compared with 20 by coupling strength and 12 at random. Discovery begins with an ideal position drive.
 
@@ -579,9 +590,9 @@ One tracked point and motor readings recovered the task path in 35/35 simulated 
 
 [![Hidden branches and competing tasks](docs/bough.png)](https://artificialzeng.github.io/KineTape/results/bough.html?lang=en)
 
-<a id="r51"></a>
+<a id="r52"></a>
 
-## 51 · Fulcrum · Let gravity reveal the drives before turning
+## 52 · Fulcrum · Let gravity reveal the drives before turning
 
 An arm inclines the load it must carry to identify several hidden transmission gains at once. On 35 simulated first encounters, load-directed tilt passed 34 cases including all 15 multi-drive cases. A fixed direction passed 29. Committing after one aligned tilt delivered all 35 loads with one incorrect carrier order.
 
@@ -589,9 +600,9 @@ An arm inclines the load it must carry to identify several hidden transmission g
 
 [![A load reveals five working drives](docs/fulcrum.png)](https://artificialzeng.github.io/KineTape/results/fulcrum.html?lang=en)
 
-<a id="r52"></a>
+<a id="r53"></a>
 
-## 52 · Compass · When is it time to correct course?
+## 53 · Compass · When is it time to correct course?
 
 A robot uses the joint responses learned during its first reach to bound the position of a box after a hidden push. With an additional drive bias, Adaptive passed 35/42 simulations, fixed trimming 34/42 and the previous method 13/42. Explore the conditional decisions and a separate sharp five-heading result.
 
@@ -599,9 +610,9 @@ A robot uses the joint responses learned during its first reach to bound the pos
 
 [![Joint readings and a load correction](docs/compass.png)](https://artificialzeng.github.io/KineTape/results/compass.html?lang=en)
 
-<a id="r53"></a>
+<a id="r54"></a>
 
-## 53 · Swivel · Which motor turns the load?
+## 54 · Swivel · Which motor turns the load?
 
 Six simulations had identical empty readings for 9,482 steps. After pickup the same controller identified a different working drive in each. Compare action designs during a blind transfer. On a separate 35-body study all three strategies passed 30 times.
 
@@ -609,9 +620,9 @@ Six simulations had identical empty readings for 9,482 steps. After pickup the s
 
 [![Cargo angle and possible transmissions](docs/swivel.png)](https://artificialzeng.github.io/KineTape/results/swivel.html?lang=en)
 
-<a id="r54"></a>
+<a id="r55"></a>
 
-## 54 · Wrist · Which way will the box turn?
+## 55 · Wrist · Which way will the box turn?
 
 The robot inferred a hidden spatial wrist order during its first transfer. It passed 24/28 spatial cases, compared with 22 using raw inertia rank and 2 by averaging over all permutations. On 35 fresh bodies, using wrist reactions to calibrate the carrier increased strict passes from 27 to 31. Simulation only.
 
@@ -619,9 +630,9 @@ The robot inferred a hidden spatial wrist order during its first transfer. It pa
 
 [![Paired comparison of relative payload orientation](docs/wrist.png)](https://artificialzeng.github.io/KineTape/results/wrist.html?lang=en)
 
-<a id="r55"></a>
+<a id="r56"></a>
 
-## 55 · Choice · Which three pads should lift?
+## 56 · Choice · Which three pads should lift?
 
 After one loaded exchange the robot gets a new list of eligible pads. It chooses a triangle using two response windows per pad. In 32 paired MuJoCo layouts it changed the choice in 31 pairs and matched the screened static optimum in 63 of 64 worlds. An old-model selector matched it twice. Both passed all 64 lifts with identical feedback. Mean maximum effort during the final hold fell 14.70%, while the mean peak over the entire delivery fell 0.66%.
 
@@ -629,9 +640,9 @@ After one loaded exchange the robot gets a new list of eligible pads. It chooses
 
 [![Two different support triangles after a loaded exchange](docs/choice.png)](https://artificialzeng.github.io/KineTape/results/choice.html?lang=en)
 
-<a id="r56"></a>
+<a id="r57"></a>
 
-## 56 · Moment · Turn gravity. Will it hold?
+## 57 · Moment · Turn gravity. Will it hold?
 
 The robot learns with markers mounted away from the centers of mass. A scoring program picks the worst direction of gravity after the controller has committed to a holding law. In 24 noisy simulations, upright-only sensing certified four transfers. Fixed cycling and adaptive changes of direction each completed all 24 in 77 readings. The latter two arms have an extra intervention. All 24 also passed the easier upright-only task.
 
@@ -639,9 +650,9 @@ The robot learns with markers mounted away from the centers of mass. A scoring p
 
 [![Predicted and true motor efforts for a new gravity direction](docs/gravity.png)](https://artificialzeng.github.io/KineTape/results/gravity.html?lang=en)
 
-<a id="r57"></a>
+<a id="r58"></a>
 
-## 57 · Probe · Research preview · Which robot has a speed cap?
+## 58 · Probe · Research preview · Which robot has a speed cap?
 
 ![64 robots sharing eight speed patterns](docs/probe-en.png)
 
@@ -649,17 +660,17 @@ Eight carts receive each of eight forward-speed sequences. With range feedback o
 
 [Open the offline demo after download](results/probe.html) · [Check the certificates](benchmarks/check_probes.py) · [Rebuild the Blender renders](visuals/README.md)
 
-<a id="r58"></a>
+<a id="r59"></a>
 
-## 58 · Snapshot · Can a single range reading tell a follower when to leave more room?
+## 59 · Snapshot · Can a single range reading tell a follower when to leave more room?
 
 [![Local decisions for multiple simultaneous stops](docs/one-snapshot.png)](results/one-snapshot.html)
 
 At 1.28 s after warm-up, a follower uses one gap reading and its own command bit to decide on extra headway. Continuous driving feedback remains active. Under nominal parameters the training-free selector matches every capped-to-uncapped boundary on 2,048 lane inputs. With independent lanes these compose into 2⁶⁴ assignments. On 2,340 additional healthy and single-cap cases every action was correctly selected, yet one rear contact still occurred.
 
-<a id="r59"></a>
+<a id="r60"></a>
 
-## 59 · Arbor · Which shaft comes first?
+## 60 · Arbor · Which shaft comes first?
 
 Combine inertial coupling during the reach with holding effort after contact. In a retrospective analysis all 15 multi-drive paths matched, while only 14 of 35 complete shaft forests were uniquely resolved. Try two reversed mechanisms with matching unloaded dynamics.
 
@@ -667,9 +678,9 @@ Combine inertial coupling during the reach with holding effort after contact. In
 
 [![Unloaded and loaded reconstruction](docs/arbor.png)](https://artificialzeng.github.io/KineTape/results/arbor.html?lang=en)
 
-<a id="r60"></a>
+<a id="r61"></a>
 
-## 60 · Fingertip · Can one moving point reveal the arm?
+## 61 · Fingertip · Can one moving point reveal the arm?
 
 One tracked XYZ point plus joint measurements recovered the port order in all 21 simulated first encounters. Active passed 17 with four refusals. The time-matched control passed 19. Explore a sharp fourth-order case for position-only identification.
 
@@ -677,9 +688,9 @@ One tracked XYZ point plus joint measurements recovered the port order in all 21
 
 [![One moving point, one hidden chain](docs/fingertip.png)](https://artificialzeng.github.io/KineTape/results/fingertip.html?lang=en)
 
-<a id="r61"></a>
+<a id="r62"></a>
 
-## 61 · Reach · Learning the arm during a reach
+## 62 · Reach · Learning the arm during a reach
 
 With no fixed opening waveform, all 28 simulated encounters recovered the motor order. Median tray travel while sensing fell from 4.22 m to 0.83 m. The new policy passed 20 times and the multisine control passed 24. Examine the refusals and a separate minimax bound on the price of a sideways detour.
 
