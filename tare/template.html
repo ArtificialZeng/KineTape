@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Tare · KineTape</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f3ef;--ink:#172c37;--main:#086b61;--gold:#b04921;--line:#d6dfdb;--teal:#72f1cc;--orange:#ffb279}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,93%);margin:auto}
+header,.flex,.tools,nav,footer,.tabs,.scrub,.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.flex,.tools,footer{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid #ccd4d0}
+nav{font-size:13px;gap:18px}
+a{text-decoration:none;color:var(--main);font-weight:600}
+strong{font-size:20px;letter-spacing:-.7px}
+strong i{display:inline-block;width:19px;height:19px;border-radius:50%;border:5px double var(--main);vertical-align:-2px;margin-right:8px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 10px}
+.intro{padding:21px 0 17px}
+p,small{color:#4c626b}
+.eyebrow,.small,.tag,.n,td{font:600 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+.eyebrow{color:var(--main);letter-spacing:.12em}
+button,select{cursor:pointer;font:600 13px/1.2 system-ui,-apple-system,sans-serif;border:1px solid #c8d4d1;background:#fafbf9;color:var(--ink);padding:9px 12px;border-radius:7px}
+button:hover,select:hover{border-color:var(--main)}
+button.on{background:#153a3e;color:#fff;border-color:#153a3e}
+button:disabled{opacity:.5;cursor:default}
+.panels{display:grid;grid-template-columns:1.09fr 1fr;background:#102733;color:white;overflow:hidden;border-radius:17px;margin:13px 0}
+section{min-width:0;padding:20px 22px;position:relative}
+.left{background:linear-gradient(125deg,#112d3a,#0b202b)}
+.right{border-left:1px solid #405563;background:radial-gradient(ellipse at 65% 45%,#234855,#0e2732 75%)}
+.panels p,.panels small,.tag{color:#a8c3cb;font-size:12px}
+.panels button{background:#223e48;border-color:#4e6b75;color:white;padding:7px 10px}
+.panels .on{color:var(--teal);border-color:var(--teal)}
+.panels svg{display:block;width:100%;font:12px ui-monospace,monospace}
+#chart{margin:10px 0 3px}
+#pose{height:257px}
+.green{color:var(--teal)}.orange{color:var(--orange)}
+.legends{font-size:13px;gap:20px;margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{background:white;border:1px solid #dde3df;border-radius:11px;padding:12px 17px;color:#52666c;font-size:13px}
+.metric b{display:block;font-size:26px;color:#173b41;line-height:1.26}
+.details{font-size:13px;margin:12px 0}
+.scrub{margin:0 0 10px;flex-wrap:nowrap}
+.scrub input{width:100%;min-width:0;accent-color:var(--teal)}
+.scrub button,.n{white-space:nowrap}
+.out{display:flex;border-top:1px solid #375363;padding-top:12px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.out b{font-size:18px}
+#verdict{line-height:1.25}
+#verdict div{font-size:12px;margin:4px 0}
+h2{margin:27px 0 8px;font-size:23px}
+.scroller{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:10px;background:white}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#e2eae5;font-size:12px}
+td{font-size:13px;font-weight:500}
+td button{padding:5px 10px}
+tr:hover,tr.current{background:#ebf8f4}.good{color:var(--main)}.bad{color:var(--gold)}
+footer{padding:20px 0 38px;color:#51636d;font-size:13px}
+@media(max-width:875px){.panels{grid-template-columns:1fr}.right{border-left:0;border-top:1px solid #405563}.metrics{grid-template-columns:1fr 1fr}.metric{padding:11px}.metric b{font-size:22px}section{padding:16px}.tabs,.wrap{gap:5px}.tools button,.tools select{font-size:12px;padding:8px}nav{gap:10px}#pose{height:auto}.left p{font-size:12px}h1{font-size:32px}}
+</style>
+<main>
+<header><strong><i></i>KineTape &nbsp; / &nbsp; Tare</strong><nav><a id="doc" href="https://github.com/ArtificialZeng/KineTape/tree/main/tare"></a><a id="data" href="https://github.com/ArtificialZeng/KineTape/releases/tag/tare-1"></a><button id="lang"></button></nav></header>
+<div class="intro"><div class="eyebrow">FIRST CONTACT 19 &nbsp; / &nbsp; BLIND PICKUP &nbsp; / &nbsp; MUJOCO</div><h1 id="title"></h1><p id="lead"></p></div>
+<div class="tools"><div class="tabs"><button id="enc"></button><button id="eff"></button></div>
+<div class="wrap"><button id="failure"></button><button id="prev" aria-label="Previous">←</button><select aria-label="Pair" id="case"></select><button id="next" aria-label="Next">→</button></div></div>
+<div class="panels">
+<section class="left">
+<div class="flex"><b id="diff"></b><span class="tag" id="at"></span></div>
+<div class="flex legends"><span class="green" id="real"></span><span class="orange" id="shadow"></span><small id="axis"></small></div>
+<svg id="chart" viewBox="0 0 540 218" role="img"></svg>
+<p id="expl"></p><div class="out" style="margin-top:12px" id="decision"></div>
+</section>
+<section class="right">
+<div class="flex"><b id="journey"></b><button id="baseline"></button></div>
+<svg viewBox="0 0 492 256" id="pose" role="img"></svg>
+<div class="scrub"><button id="play"></button><input type="range" id="tick" min="0" max="99" value="99" aria-label="Playback"><span class="n" id="time"></span></div>
+<div class="out" id="measure"></div>
+</section></div>
+<div id="metrics" class="metrics"></div>
+<p class="details" id="note"></p>
+<h2 id="all"></h2><p class="details" id="under"></p>
+<div class="scroller"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<footer><span id="foot"></span><a href="https://github.com/ArtificialZeng/KineTape/blob/main/tare/THEORY.md" id="proof"></a></footer>
+</main>
+<script>
+const sets=@@DATA@@
+const id=s=>document.getElementById(s),put=(s,v)=>id(s).textContent=v
+let zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')
+let mode=0,i=43,compare=false,frame=99,playing=false,timer
+const t=(a,b)=>zh?a:b,current=()=>sets[mode][i],fmt=x=>x.toFixed(2),green='#72f1cc',orange='#ffb279',gray='#a6c2cb'
+const pts=v=>v.map(p=>p.join(',')).join(' ')
+function line(u,v,c,w=1,dash=''){return '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function text(p,v,c=gray,align='middle',sz=12){return '<text x="'+p[0]+'" y="'+p[1]+'" fill="'+c+'" text-anchor="'+align+'" font-size="'+sz+'">'+v+'</text>'}
+function path(q,c,w=1.8,dash=''){return '<polyline points="'+pts(q)+'" stroke-linejoin="round" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function circle(p,c,w){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+w+'" fill="'+c+'"/>'}
+function graph(r){
+ const n=r.load.length,top=Math.max(2,Math.ceil(Math.log10(Math.max(...r.load,...r.pull))))
+ const x=j=>42+479*j/(n-1),y=v=>181-160*(Math.max(-1,Math.log10(Math.max(.1,v)))+1)/(top+1)
+ let s=''
+ for(let k=-1;k<=top;k++){
+  let v=10**k,h=y(v)
+  s+=line([42,h],[521,h],k===0?'#97adb5':'#355362',1,k===0?'5 4':'')+text([32,h+4],v+'×',gray,'end')
+ }
+ s+=line([x(20),13],[x(20),184],'#cbe0e4',1,'4 4')
+ s+=text([x(20)-5,12],t('事件','Event'),gray,'end')
+ for(let k of [0,20,n-1])s+=text([x(k),202],(k-20)+' ms')
+ for(let [v,c] of [[r.load,green],[r.pull,orange]]){
+  let dots=v.map((z,j)=>[x(j),y(z)])
+  s+=path(dots,c,2.1)+circle(dots[20],c,3.7)
+ }
+ id('chart').innerHTML=s
+ id('chart').setAttribute('aria-label',t('接载和等重拉力相对于报警阈值的动态残差变化','Motion residual change for the load and pull, relative to threshold'))
+}
+function add(a,b){return a.map((v,j)=>v+b[j])}
+function mult(a,k){return a.map(v=>v*k)}
+function dot(a,b){return a.reduce((r,x,j)=>r+x*b[j],0)}
+function cross([x,y,z],[a,b,c]){return [y*c-z*b,z*a-x*c,x*b-y*a]}
+function rotate(x,w){
+ let n=Math.hypot(...w)
+ if(n<1e-10)return x
+ let k=mult(w,1/n)
+ return add(add(mult(x,Math.cos(n)),mult(cross(k,x),Math.sin(n))),mult(k,dot(k,x)*(1-Math.cos(n))))
+}
+function pose(){
+ const r=current(),track=compare?r.control:r.trace,w=compare?orange:green
+ put('time',track?(frame*15)+' ms':'—');id('tick').value=frame;id('tick').disabled=!track;id('play').disabled=!track
+ put('play',playing?t('暂停','Pause'):t('回放','Play'))
+ put('journey',compare?t('等增益对照 · 强制回放','Equal gains · forced'):r.commit?t('举升轨迹','Delivery path'):t('已拒绝 · 强制回放','Declined · forced'))
+ if(!track){id('pose').innerHTML=text([246,128],t('没有可执行指令','No command available'));return}
+ const G=r.goal,phi=Math.atan2(G[1],G[0])+.51
+ const raw=([x,y,z])=>[x*Math.cos(phi)+y*Math.sin(phi),.42*(y*Math.cos(phi)-x*Math.sin(phi))-.9075*z]
+ const all=track.concat([G,[0,0,0]]).map(raw)
+ let bounds=[0,1].map(j=>[Math.min(...all.map(p=>p[j])),Math.max(...all.map(p=>p[j]))])
+ let scale=Math.min(310/(bounds[0][1]-bounds[0][0]+1),153/(bounds[1][1]-bounds[1][0]+1),8.2)
+ const proj=x=>raw(x).map((v,j)=>[245,129][j]+scale*(v-(bounds[j][0]+bounds[j][1])/2))
+ let s=''
+ for(let d=-20;d<=20;d++)for(let j=0;j<2;j++){
+  let f=v=>proj(j?[v,d*5,0]:[d*5,v,0])
+  s+=line(f(-120),f(120),'#325362',.6)
+ }
+ const origin=proj([0,0,0]),end=proj(G),bot=proj([G[0],G[1],0])
+ s+=line(origin,bot,'#bcd0d7',1,'3 3')+line(bot,end,'#bcd0d7',1,'3 3')
+ s+=circle(origin,'#effaff',3)+text([origin[0]-12,origin[1]+5],t('接载','Pickup'),gray,'end')
+ s+=path(track.map(proj),'#90aeb9',1.4,'3 4')+path(track.slice(0,frame+1).map(proj),w,3.4)
+ function box(state,ghost){
+  let base=proj(state),rot=state.slice(3),corners=Array.from({length:8},(_,k)=>add(base,raw(rotate([0,1,2].map(j=>[29,20,21][j]*(k&(1<<j)?1:-1)),rot))))
+  if(!ghost){
+   let faces=[[[0,1,3,2],0,-1],[[4,5,7,6],0,1],[[0,4,5,1],1,-1],[[2,6,7,3],1,1],[[0,2,6,4],2,-1],[[1,3,7,5],2,1]]
+   for(let [f,j,side] of faces){
+    let v=[0,0,0]; v[[2,1,0][j]]=side
+    if(dot(rotate(v,rot),[-.9075*Math.sin(phi),.9075*Math.cos(phi),.42])<0)continue
+    s+='<polygon points="'+pts(f.map(k=>corners[k]))+'" fill="'+[w,compare?'#b15d31':'#197970',compare?'#d88e4a':'#39b49b'][j]+'" stroke="#e7fbf6" stroke-width="1.1"/>'
+   }
+   s+=line(base,add(base,raw(rotate([0,0,46],rot))),'white',2)+circle(base,'white',3)
+  }else for(let k=0;k<8;k++)for(let j of [1,2,4])if(!(k&j))s+=line(corners[k],corners[k+j],'#cddde3',1,'3 4')
+ }
+ box(G,true);box(track[frame],false)
+ s+=text([14,21],t('目标倾角 ','Target tilt ')+fmt(r.tilt)+'°',gray,'start',13)
+ s+=text([14,43],t('水平位移 ','Travel ')+fmt(Math.hypot(G[0],G[1]))+' mm',gray,'start',13)
+ s+=text([475,242],t('姿态示意 · 5 mm 网格','Pose glyph · 5 mm grid'),gray,'end',11)
+ id('pose').innerHTML=s
+ id('pose').setAttribute('aria-label',t('实际质心轨迹及相对旋转','Measured center trajectory and relative rotation'))
+}
+
+function stop(){clearInterval(timer);playing=false}
+function selectCase(j){
+ stop();i=(j+sets[mode].length)%sets[mode].length;frame=99;compare=false;render()
+}
+function render(){
+ const r=current(),rows=sets[mode],N=rows.length
+ document.documentElement.lang=zh?'zh':'en'
+ put('lang',t('English','中文'));put('doc',t('研究说明 ↗','Study ↗'))
+ id('doc').href='https://github.com/ArtificialZeng/KineTape/'+t('blob/main/docs/tare.zh-CN.md','tree/main/tare')
+ put('data',t('下载记录 ↗','Raw logs ↗'));put('proof',t('推导与边界 ↗','Theory and limits ↗'))
+ put('title',t('一样沉，哪边真的接到了货？','Same weight. Which one has the load?'))
+ put('lead',t('一个是真实负载，一个是等重拉力。静止时每个关节承受的力都相同。观察机器怎样利用运动区分两者，再沿接载时的速度送出并倾斜货物。','A rigid load and a downward pull produce identical static joint effort at every pose. Watch motion reveal the difference, then replay a transfer guided by pickup velocity.'))
+ put('enc',t('位置与速度 · 60 对','Encoders · 60 pairs'));put('eff',t('力矩重新归零 · 100 对','With tared effort · 100 pairs'))
+ id('enc').classList.toggle('on',!mode);id('eff').classList.toggle('on',!!mode)
+ put('failure',t('查看误判','Show a miss'))
+ id('case').innerHTML=rows.map((a,j)=>'<option value="'+j+'">#'+a.id+' · '+a.m+t(' 轴',' axes')+'</option>').join('')
+ id('case').value=i
+ put('diff',t('运动中识别惯性','Motion reveals inertia'));put('at','T₀ '+r.event+' ms')
+ put('real',t('━  刚性负载','━  Rigid load'));put('shadow',t('━  等重拉力','━  Pull only'))
+ put('axis',t('残差变化 / 阈值 · 对数','Change / threshold · log'))
+ graph(r)
+ put('expl',t('两边都可能出现尖峰。12 个采样点中至少有 7 个超阈值才触发判断。横轴零点为真实接载时刻。','Either side may spike. An alarm requires at least 7 hits in 12 samples. Time zero is the actual switch.'))
+ id('decision').innerHTML='<div><small>'+t('报警延迟','Alarm delay')+'</small><br><b>'+r.alarm+' ms</b></div><div><small>'+t('承重测量','Loaded sweeps')+'</small><br><b>'+r.stages+t(' 轮','×')+'</b></div><div id="verdict"><div>'+t('机器人决策','Decision')+'</div><b class="'+(r.passed?'green':'orange')+'">'+(r.passed?t('执行达标','Delivered'):r.commit?t('执行超差','Missed'):t('拒绝执行','Declined'))+'</b></div>'
+ id('baseline').style.visibility=mode?'hidden':'visible'
+ put('baseline',compare?t('返回自校准','Use calibration'):t('假设增益相同','Assume equal gains'))
+ id('baseline').classList.toggle('on',compare)
+ const a=compare?r.equal:r.result
+ id('measure').innerHTML='<div><small>'+t('末段最大位置误差','Worst hold error')+'</small><br><b class="'+(a&&a.mm<=1?'green':'orange')+'">'+(a?a.mm.toFixed(3)+' mm':'—')+'</b></div><div><small>'+t('最大姿态误差','Worst rotation')+'</small><br><b class="'+(a&&a.deg<=.5?'green':'orange')+'">'+(a?a.deg.toFixed(3)+'°':'—')+'</b></div><div><small>'+t('目标高度变化','Vertical shift')+'</small><br><b>'+fmt(r.goal[2])+' mm</b></div>'
+ pose()
+ const stats=[N+' / '+N,'0 / '+N,rows.filter(x=>x.passed).length+' / '+N,rows.filter(x=>x.hits===12).length+' / '+N]
+ id('metrics').innerHTML=stats.map((v,j)=>'<div class="metric"><b>'+v+'</b>'+(zh?['接载采样点定位正确','等重拉力误报','通过完整配对任务','12 个新姿态全部预测达标']:['Exact switch sample','Pull false alarms','Passed the paired task','Passed all 12 forecasts'])[j]+'</div>').join('')
+ put('note',mode?t('本组接载时抹去静态重量信号，再改变各电机零点。机器人只看到位置、速度和带偏置的力矩。','This group has position, velocity and force readings with the static weight removed at pickup and new unknown offsets.'):t('本组只读取电机位置和速度，各电机增益未知。相同记录和起点下，强制执行自校准指令通过 50/60，等增益假设通过 2/60。','This group receives only position and velocity, with unknown servo gains. Forced commands passed 50/60 with calibration and 2/60 with equal gains on identical histories.'))
+ put('all',t('逐台核对','Inspect individual trials'))
+ put('under',t('点击种子查看。举升结束前 200 ms 全部保持在 1 mm、0.5° 以内才算达标。拒绝后回放的候选仅用于评分。','Choose a seed. Every sample in the final 200 ms must stay within 1 mm and 0.5°. Declined commands are replayed only for evaluation.'))
+ const headings=zh?['种子','工作轴 / 端口','报警延迟 ms','决策结果','位置 mm','姿态 °','新姿态 / 12','增益比误差 %']:['Seed','Axes / ports','Alarm ms','Outcome','Position mm','Angle °','Poses / 12','Gain error %']
+ if(mode)headings.pop()
+ id('head').innerHTML='<tr>'+headings.map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+ id('rows').innerHTML=rows.map((a,j)=>{
+  const out=a.passed?t('通过','Pass'):a.commit?t('超差','Miss'):t('拒绝','Declined')
+  const v=['<button onclick="jump('+j+')">'+a.id+'</button>',a.m+' / '+a.n,a.alarm,'<span class="'+(a.passed?'good':'bad')+'">'+out+'</span>',a.result?.mm.toFixed(3),a.result?.deg.toFixed(3),a.hits]
+  if(!mode)v.push(a.gain?.toFixed(4))
+  return '<tr class="'+(i===j?'current':'')+'">'+v.map(s=>'<td>'+(s??'—')+'</td>').join('')+'</tr>'
+ }).join('')
+ put('foot',t('仿真 · 已知刚体与伺服模型族 · 理想接载 · 时间不含求解延迟 · 箱体为姿态示意','Simulation · known rigid and servo families · ideal coupling · solver latency excluded · schematic box'))
+}
+function jump(j){selectCase(j);window.scrollTo(0,0)}
+id('enc').onclick=()=>{mode=0;selectCase(43)}
+id('eff').onclick=()=>{mode=1;selectCase(3)}
+id('prev').onclick=()=>selectCase(i-1)
+id('next').onclick=()=>selectCase(i+1)
+id('case').onchange=e=>selectCase(+e.target.value)
+id('failure').onclick=()=>{for(let k=1;k<=sets[mode].length;k++){let j=(i+k)%sets[mode].length,r=sets[mode][j];if(r.commit&&!r.passed){selectCase(j);break}}}
+id('lang').onclick=()=>{zh=!zh;render()}
+id('baseline').onclick=()=>{stop();compare=!compare;render()}
+id('tick').oninput=e=>{stop();frame=+e.target.value;pose()}
+id('play').onclick=()=>{if(playing){stop();pose();return}if(frame===99)frame=0;playing=true;pose();timer=setInterval(()=>{frame++;if(frame>=99)stop();pose()},24)}
+render()
+</script></html>

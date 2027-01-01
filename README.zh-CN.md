@@ -2,6 +2,14 @@
 
 [English](README.md) · [更换派单](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [会车实验](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo 车队回放](https://artificialzeng.github.io/KineTape/results/replay.html) · [验证原理](docs/contract.md)
 
+## 一样沉，机器人怎么知道自己接到了货？
+
+接上重物和受到等重拉力，静止时的受力完全一样。运动能揭示惯性差异。隐藏电机增益、只给自身指令和位置速度读数后，60 台仿真机器中，48 台把物体送到 1 毫米、0.5° 以内，3 台执行超差，9 台放弃。60 次只有拉力的对照都没有误报。
+
+[逐对回放 160 对实验](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh) · [研究说明](docs/tare.zh-CN.md) · [推导](tare/THEORY.md) · [原始测量](https://github.com/ArtificialZeng/KineTape/releases/tag/tare-1) · [English](tare/README.md)
+
+[![对比有货和只有拉力时的运动记录，回放交付动作](docs/tare.png)](https://artificialzeng.github.io/KineTape/results/tare.html?lang=zh)
+
 ## 只读电机，能推断自己的身体吗？
 
 一台仿真机器接上未知重物，靠电机读数推断关节和三维运动规律。常规组 100 台中，82 台决定执行并举升达标，72 台能预测对全部 12 个未见姿态。加噪组仅 6/40 台执行达标。查看六轴精确实例和增加慢动作的配对实验。

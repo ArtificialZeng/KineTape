@@ -1,0 +1,120 @@
+{
+  "pairs": 60,
+  "pair_success": 48,
+  "strict_pair_success": 48,
+  "detected": 60,
+  "missed": 0,
+  "premature": 0,
+  "wrong_timestamps": {},
+  "alarm_ms_min_med_max": [
+    13,
+    39.5,
+    65
+  ],
+  "pull_alarm": [],
+  "pull_commit": [],
+  "commits": 51,
+  "deliveries": 48,
+  "false_commits": [
+    348211,
+    348238,
+    348257
+  ],
+  "early_commits": 25,
+  "early_deliveries": 23,
+  "decisions": {
+    "accept": 51,
+    "reach": 3,
+    "physics": 2,
+    "angle": 4
+  },
+  "final_forced": {
+    "available": 60,
+    "success": 50,
+    "median_mm": 0.061845772316094345,
+    "median_deg": 0.1641522182564139
+  },
+  "committed": {
+    "available": 51,
+    "success": 48,
+    "median_mm": 0.046746477227845445,
+    "median_deg": 0.1315912706928471
+  },
+  "horizontal_mm_min_med_max": [
+    0.07575410905300914,
+    6.51487954112501,
+    26.397475972287115
+  ],
+  "vertical_mm_min_med_max": [
+    13.823393252597016,
+    30.819316262401266,
+    46.39048828763348
+  ],
+  "tilt_deg_min_med_max": [
+    0.03319122322567392,
+    2.8544566603845083,
+    11.565900893606273
+  ],
+  "nontrivial_targets": 56,
+  "models": 60,
+  "support": 60,
+  "exact_tree": 42,
+  "kinds_correct": 475,
+  "kinds_total": 480,
+  "forecast_all_12": 36,
+  "forecast_mm": 0.17024392853435488,
+  "forecast_deg": 0.21562174933289807,
+  "both": 33,
+  "by_axes_commit_pair_strict_forecast": {
+    "6": [
+      10,
+      10,
+      10,
+      11
+    ],
+    "7": [
+      10,
+      9,
+      9,
+      7
+    ],
+    "8": [
+      11,
+      10,
+      10,
+      7
+    ],
+    "9": [
+      10,
+      9,
+      9,
+      7
+    ],
+    "10": [
+      10,
+      10,
+      10,
+      4
+    ]
+  },
+  "mass_per_anchor_error_pct": 0.052237177141867264,
+  "I_per_anchor_error_pct": 4.212592084777935,
+  "max_ratio_pct_min_med_max": [
+    0.0023426799424242084,
+    0.014743355863044982,
+    0.0797917193833042
+  ],
+  "equal_assumed": {
+    "available": 38,
+    "success": 2,
+    "median_mm": 3.0763908268656373,
+    "median_deg": 3.3452755883157215
+  },
+  "discordant": {
+    "both": 2,
+    "neither": 10,
+    "two_sided_exact_sign_p": 7.105427357601002e-15,
+    "equal_only": 0,
+    "recovered_only": 48
+  }
+}

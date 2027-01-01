@@ -2,6 +2,14 @@
 
 **Exact counterfactual rollouts for interacting robots** · [中文说明](README.zh-CN.md) · [Edit dispatch goals](https://artificialzeng.github.io/KineTape/results/dispatch.html) · [Live lab](https://artificialzeng.github.io/KineTape/results/lab.html) · [MuJoCo replay](https://artificialzeng.github.io/KineTape/results/replay.html)
 
+## Can a robot tell a pickup from an equally heavy pull?
+
+Every static posture feels identical. Motion reveals the extra inertia. With unknown drive gains and only their commands, motor positions and velocities, 48 of 60 simulated robots delivered within 1 mm and 0.5°. All 60 pull trials stayed quiet. See the three mistaken commitments and nine declines alongside the successes.
+
+[Compare 160 pairs](https://artificialzeng.github.io/KineTape/results/tare.html?lang=en) · [Study](tare/README.md) · [Derivation](tare/THEORY.md) · [Measurements](https://github.com/ArtificialZeng/KineTape/releases/tag/tare-1) · [中文](docs/tare.zh-CN.md)
+
+[![Compare paired motor histories and scrub a transfer](docs/tare.png)](https://artificialzeng.github.io/KineTape/results/tare.html?lang=en)
+
 ## What can a robot learn from one pickup?
 
 With only motor readings, 82 of 100 simulated robots chose to lift and delivered within 1 mm and 0.5°. Separately, 72 predicted all 12 unseen poses. In the noisy group only 6 of 40 delivered. Explore the exact six-axis example, the cost of slow motion and the limits of the stopping rule.
