@@ -14,4 +14,3 @@ For regular trees use 256 seeds from 1941300, alternating unrestricted axis fram
 For 32 fresh seeds from 1943300 use two balanced four-slide worlds per seed, the same target and noise sequence within each pair, σ = 0.0001. Move just the attachment of the idle slide. Count pairs with both deliveries, evaluate swapped actions, and compare the tolerance with the analytic worst-case error floor |Re(goal)|/3 for any shared command. Pair members are dependent.
 
 The simulator prescribes motion and computes inverse dynamics. It has neither tracking dynamics nor contacts. These tests do not establish a hardware failure probability. Archive every effort series, including declines, and every decision. No resampling failed cases.
-

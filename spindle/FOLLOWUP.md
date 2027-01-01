@@ -12,4 +12,3 @@ The decision uses only 1680 loaded samples following the original empty record, 
 * Alternate random and orthogonal frames within each cohort. Include all misses, incorrect structures, abstentions and risk underestimates. Count deliveries and measure maximum tip error. Compare both plans only on cases where both are available.
 
 This follow-up is frozen on the public branch before generating the new trials. It is an author-run test.
-
