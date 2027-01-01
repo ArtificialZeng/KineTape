@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Regrasp · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#192f37;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1310px;margin:auto;padding:24px 40px 50px}header,.line,.filters,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header a{letter-spacing:.08em;text-decoration:none}a{color:inherit;font-weight:650}header span{font-size:13px;margin-left:13px;color:#547061}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd5ce;background:white;border-radius:9px;color:inherit;padding:7px 14px;max-width:100%}button:hover,select:focus{border-color:#057560}h1{font-size:clamp(30px,3.25vw,46px);margin:22px 0 4px;letter-spacing:-.04em;line-height:1.23}p{margin:6px 0;color:#52656b}h2{font-size:21px;line-height:1.26;margin:0}h3{font-size:15px;margin:0}section{border:1px solid #d8dfdc;background:white;border-radius:20px;padding:22px}article{display:grid;grid-template-columns:1.43fr 1fr;gap:16px;margin:18px 0}.plot{background:#102f37;color:#f6fbf7;border:0;min-width:0;padding:24px}.plot p{color:#c1d4d5;font-size:14px}.label{font:550 12px/1.5 ui-monospace,monospace;color:#597070;letter-spacing:.055em}#badge{display:inline-block;border-radius:30px;font-size:13px;font-weight:700;padding:6px 14px;background:#dbefe2;color:#11624c}#badge.fail{color:#8a3817;background:#fee2ce}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}.metric div{border-radius:12px;background:#f3f5f1;padding:12px 14px;color:#4f626a;font-size:14px}.metric b{display:block;font-size:clamp(23px,2.25vw,31px);font-weight:650;line-height:1.23;color:#112f37;letter-spacing:-.04em}.metric div:nth-child(2){background:#e1f2e7}.metric div:nth-child(2) b{color:#087157}#physical{font-size:14px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e8e2;padding:8px 0}.row b{text-align:right}svg{width:100%;display:block;overflow:visible;font-family:inherit}#chart{margin:3px 0}#summary{margin-top:12px;font-size:14px}#sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#sheet p{font-size:14px}#cases{margin:20px 0}.buttons{justify-content:flex-start;gap:6px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;margin-top:16px}#list button{background:#dbefe4;border:2px solid transparent;padding:4px;color:#0b5748;font-size:12px}#list .bad{background:#ffe0ce;color:#902900}#list .chosen{border-color:#102f37}#cases p,footer{font-size:14px}footer{margin-top:18px}#timing{margin-top:6px}.plot .label{color:#afcbca}.plot .line{margin-bottom:6px}
+@media(max-width:860px){main{padding:15px 18px 26px}article,#sheet{grid-template-columns:1fr}section,.plot{padding:17px}.plot{padding-bottom:14px}#sheet{gap:12px}h1{margin-top:18px}.label{font-size:11px}#chart text{font-size:19px}#timing text{font-size:16px}.row{line-height:1.35}.filters select{max-width:100%}header span{margin-left:7px}}
+
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px;align-items:center}.nav button{border-radius:30px}.nav .on{background:#133c42;color:white;border-color:#133c42}article{margin-top:13px}.nav button:disabled{opacity:.48;cursor:default}#tag{margin-left:auto;font-size:14px;font-weight:600;color:#52656b}.plot{background:#112d38}#chart{margin:14px 0 7px}#key{display:flex;gap:17px;flex-wrap:wrap;margin:9px 0;color:white;font-size:14px}#key i{display:inline-block;width:16px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}#network{margin-top:4px}#network text{font-weight:700}#network g{cursor:pointer}#network g:hover circle{stroke:#264e91;stroke-width:3}#cards b{letter-spacing:-.025em;font-size:clamp(20px,2.2vw,30px)}#cards{margin-bottom:5px}#choice button{font-size:13px;padding:5px 10px}#choice .on{border-color:#457e70;background:#e9f3e9;color:#164333}#why{margin-bottom:6px}#status{margin-top:7px;font-size:13px}#cases{margin-top:17px}#right{padding:21px}#site{padding:5px 10px;font-size:13px}#legend{margin-top:6px}.label{letter-spacing:.025em}#network{max-height:147px}#stamp{font-size:13px;margin-left:10px;color:#b3cecc}.plot .line{align-items:baseline}.metric div{padding:9px 13px}#sheet{padding:18px 23px;grid-template-columns:1.4fr 1fr}#sheet #extra{border-left:1px solid #dce6df;padding-left:26px}#extra b{font-size:21px;display:inline-block;margin-right:8px}#chart text{font-family:inherit}#next,#prev{padding:7px 12px}h1{letter-spacing:-.028em}#seed{margin-top:8px}footer a{white-space:nowrap}
+@media(max-width:860px){#tag{display:none}#sheet{grid-template-columns:1fr}#sheet #extra{border:0;border-top:1px solid #dce6df;padding:10px 0 0}#network text{font-size:14px}.nav button{font-size:13px;padding:7px 9px}.plot h2{font-size:18px}#chart text{font-size:19px}#key{gap:9px;font-size:13px}.metric div{font-size:13px;padding:9px}#chart{margin:5px 0 0}#right{padding:17px}}
+</style>
+<main>
+<header><a id="home" href="https://artificialzeng.github.io/KineTape/">KINETAPE <span>REGRASP　/　53</span></a><button id="lang"></button></header>
+<h1 id="title"></h1><p id="lede"></p>
+<div class="nav"><button id="first"></button><button id="unseen"></button><button id="future"></button><span id="tag"></span></div>
+<article>
+<section class="plot"><div class="line"><h2 id="name"></h2><span class="label" id="units"></span></div>
+<svg id="chart" viewBox="0 0 660 279" role="img"></svg>
+<div id="key"></div><p id="legend"></p></section>
+<section id="right"><div class="line"><h2 id="case"></h2><span id="badge"></span></div>
+<p class="label" id="seed"></p><svg id="network" viewBox="0 0 435 118" role="img"></svg><p id="status"></p>
+<div class="line"><div class="buttons" id="choice"></div><select id="site" aria-label="Support"></select></div>
+<div class="metric" id="cards"></div><div id="physical"></div></section>
+</article>
+<section id="sheet"><div><h2 id="why"></h2><p id="method"></p></div><div id="extra"></div></section>
+<section id="cases"><div class="filters"><select id="group" aria-label="Group"></select><select id="pick" aria-label="Trial"></select>
+<div class="buttons"><button id="prev">←</button><button id="next">→</button><button id="miss"></button></div></div>
+<p id="result"></p><div id="list"></div></section>
+<footer><p id="notes"></p><a id="study"></a>　<a id="code" href="https://github.com/ArtificialZeng/KineTape/blob/main/regrasp/export.py"></a>　<a id="data" href="https://github.com/ArtificialZeng/KineTape/releases/tag/regrasp-1"></a></footer>
+</main>
+<script>
+const R=/*DATA*/
+let zh=new URLSearchParams(location.search).get('lang')!=='en',i=0,mode='future',subset=[],port=0,control='pose'
+const $=s=>document.getElementById(s),tr=(a,b)=>zh?a:b,put=(s,v)=>$(s).textContent=v
+const mm=(x,d=3)=>x==null?'—':(x*1000).toFixed(d)+' mm',seconds=x=>x.toFixed(2).replace(/\.00$/,'')+' s'
+const names=()=>({regular:tr('常规','Regular'),stress:tr('高噪声','Stress'),adjacent:tr('相邻换手','Adjacent'),opposite:tr('跨端换手','Opposite tip'),same:tr('同一连杆','Sham'),short:tr('2 毫米任务','Short move')})
+const where=r=>({near:tr('同端','Near'),far:tr('对端','Far'),tree:tr('树形','Tree')})[r.layout]+({light:tr(' · 轻',' · Light'),heavy:tr(' · 重',' · Heavy'),tree:''})[r.kind]
+const why=x=>({mass:tr('非正质量','Nonpositive mass'),'no model':tr('未获得模型','No model'),'same grip':tr('同连杆，拒绝执行','Same link, declined'),guard:tr('转向漂移','Drift'),range:tr('行程限制','Range'),turn:tr('转角超差','Turn'),heading:tr('朝向超差','Heading'),diagonal:tr('空载拟合失败','Empty fit'),terminal:tr('终点超差','Terminal'),uncertain:tr('证据不足','Uncertain'),placement:tr('放置超差','Placement')})[x]||x||tr('超差','Exceeded')
+const txt=(x,y,t,c='#bcd2d2',a='start',size=15)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" font-size="${size}">${t}</text>`
+const line=(x,y,u,v,c,w=1,d='')=>`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" fill="none"/>`
+const green='#69e4be',orange='#ffad71',white='#def0f3',sky='#9ecbff'
+function graph(a,b,seconds,goal,main){
+ if(!a?.length){$('chart').innerHTML=txt(331,135,tr('无可用轨迹','No trajectory'),'#ffe3c1','middle',22);return}
+ let low=main?Math.min(0,...a)/1000:0,high=Math.max(goal,...a,...b)/1000
+ let step=[.2,.5,1,2,5,10,20,40,80,160,320,640,1500].find(v=>v>=(high-low)/5)||Math.ceil((high-low)/5)
+ high=Math.ceil(high/step)*step;low=Math.floor(low/step)*step
+ let X=t=>53+581*t, Y=v=>231-(v-low)/(high-low)*206,s=''
+ for(let z=low;z<=high+.001;z+=step)s+=line(X(0),Y(z),X(1),Y(z),'#294954')+txt(40,Y(z)+5,+z.toFixed(2),'#bbd0d1','end')
+ for(let j=0;j<=4;j++)s+=txt(X(j/4),262,+(j*seconds/4).toFixed(3)+(j===4?' s':''),'#bdd4d4',j===4?'end':'middle')
+ let h=Y(goal/1000)
+ s+=line(X(0),h,X(1),h,'#9db6c3',1.3,'6 5')
+ function stroke(d,c,w){
+  if(!d.length)return ''
+  let points=d.map((z,i)=>X(i/(d.length-1)).toFixed(1)+','+Y(z/1000).toFixed(2)).join(' ')
+  return `<polyline points="${points}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
+ }
+ s+=stroke(b,orange,2.4)+stroke(a,green,3.2)
+ if(b?.length && Math.max(...b)>Math.max(...a)*1.6){
+  let j=b.indexOf(Math.max(...b)),x=X(j/(b.length-1)),y=Y(b[j]/1000)
+  s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${orange}"/>`+txt(x,y-10,(b[j]/1000).toFixed(2)+' mm',orange,x>557?'end':x<110?'start':'middle',16)
+ }
+ $('chart').innerHTML=s
+ $('chart').setAttribute('aria-label',$('name').textContent)
+}
+function tree(r,port){
+ const a=r.policy.parent||r.parent_ref
+ const cols=[],pts={},gripped=r.policy.other
+ const depth=j=>j<0?0:1+depth(a[j])
+ for(let j=-1;j<a.length;j++)(cols[depth(j)]??=[]).push(j)
+ for(let [k,c] of cols.entries())c.forEach((j,n)=>pts[j]=[22+391*k/(cols.length-1),59+Math.min(37,89/c.length)*(n-(c.length-1)/2)])
+ let link='',dot=''
+ for(let j=-1;j<a.length;j++){
+  let [x,y]=pts[j],active=port===j
+  if(j>=0)link+=line(...pts[a[j]],x,y,'#99b4bc',2.6)
+  let color=j<0?'#164653':j===gripped?'#e49555':active?'#048866':'#edf1ec'
+  let text=j<0?'A':j===gripped?'B':j
+  let size=cols[depth(j)].length>3?10:15
+  let ok=r.unseen?.some(t=>t.site===j)
+  dot+=`<g ${ok?'data-j="'+j+'"':''}><title>${j<0?'A':'#'+j}</title><circle cx="${x}" cy="${y}" r="${size}" fill="${color}" stroke="${active?'#10413e':'#c0d0cd'}" stroke-width="1.5"/>${txt(x,y+4.5,text,j<0||active?'white':'#183946','middle',13)}</g>`
+ }
+ $('network').innerHTML=link+dot
+ $('network').setAttribute('aria-label',tr('连杆拓扑图','Link topology'))
+}
+const wins=r=>mode==='future'?!!r.f?.predicted?.success:mode==='first'?r.score.success:r.unseen?.every(x=>x.active?.success)
+function show(j,refresh=false,k=null){
+ i=j
+ let r=R[i],p=r.policy
+ if((mode==='future'&&!r.f)||(mode==='unseen'&&!r.unseen))mode='first'
+ let fut=mode==='future',first=mode==='first',trial=mode==='unseen'
+ let u=r.unseen?.find(x=>x.site===k)||r.unseen?.[0],F=r.f
+ port=first?null:fut?F.site:u.site
+ for(let a of ['future','first','unseen'])$(a).className=a===mode?'on':''
+ $('future').disabled=!r.f
+ $('unseen').disabled=!r.unseen
+ if(refresh){
+  subset=R.flatMap((v,a)=>v.group===r.group?[a]:[])
+  $('group').innerHTML=Object.entries(names()).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')
+  $('group').value=r.group
+  $('pick').innerHTML=subset.map(a=>`<option value="${a}">${R[a].seed}　${where(R[a])} ${wins(R[a])?'✓':'×'}</option>`).join('')
+  $('list').innerHTML=subset.map((a,n)=>`<button data-i="${a}" title="${R[a].seed} ${where(R[a])}" class="${wins(R[a])?'':'bad'}">${n+1} ${wins(R[a])?'✓':'×'}</button>`).join('')
+  let n=subset.filter(a=>wins(R[a])).length
+  put('result',tr('本组通过 '+n+' / '+subset.length+' 台。新支点页要求该机所有新支点均通过。',n+' / '+subset.length+' bodies passed in this group. New supports requires all sites to pass.'))
+  $('miss').disabled=n===subset.length
+ }
+ $('pick').value=i
+ for(let e of $('list').children)e.classList.toggle('chosen',Number(e.dataset.i)===i)
+ let ctrl=({pose:tr('仅跟踪关节','Pose only'),original:tr('沿用原支点','Old support'),fixed:tr('锁定朝向','Zero yaw')})
+ $('choice').innerHTML=trial?Object.entries(ctrl).map(([v,t])=>`<button data-c="${v}" class="${v===control?'on':''}">${t}</button>`).join(''):''
+ $('site').hidden=!trial
+ if(trial){
+  $('site').innerHTML=r.unseen.map(x=>`<option value="${x.site}">#${x.site} ${x.active?.success?'✓':'×'}</option>`).join('')
+  $('site').value=port
+ }
+ let s=first?r.score:fut?F.predicted:u.active
+ put('case',first?tr('第一次搬运','First delivery'):fut?tr('支点 #'+port+'　载荷 ×'+F.factor,'Site #'+port+'　Load ×'+F.factor):tr('新支点 #'+port,'New site #'+port))
+ put('badge',s?.success?tr('通过','Pass'):why(first?r.score.reason:fut?F.reason:u.reason))
+ $('badge').className=s?.success?'':'fail'
+ put('seed','MUJOCO　/　'+r.seed+'　·　'+where(r)+'　·　'+r.n+tr(' 路驱动',' drives'))
+ tree(r,port)
+ const b=p.other!=null?'B = #'+p.other:''
+ put('status',tr((p.parent?'推断拓扑':'真实拓扑')+'　A 为初始夹爪　'+b+(first?'':'　绿色为新支点'),(p.parent?'Inferred':'True')+' links · First grip A　'+b+(first?'':'　Green = new site')))
+ let a=first?r.trace:fut?F.curves?.predicted:u.curves.active
+ let alt=first?[]:fut?F.curves?.unchanged:u.curves[control]
+ let duration=first?r.seconds-(r.at+1)/400:fut?3:.455
+ put('name',first?tr('接货后的目标方向位移','Progress after pickup'):fut?tr('随机指令下的货物位置预测误差','Payload forecast error'):tr('按时搬运的轨迹误差','Timed tracking error'))
+ put('units',first?tr('位移 / mm','TRAVEL / mm'):tr('误差 / mm','ERROR / mm'))
+ graph(a,alt||[],duration,first?r.length:1000,first)
+ const key=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`
+ $('key').innerHTML=key(green,first?tr('实际位移','Measured'):fut?tr('更新载荷的模型','Updated load'):tr('逆动力学','Inverse dynamics'))+(first?'':key(orange,fut?tr('忽略载荷变化','Original load'):ctrl[control]))+key('#9db6c3',first?tr('目标','Goal'):tr('1 mm 上限','1 mm limit'))
+ put('legend',first?tr('投影曲线每秒显示 10 帧。全程判分还要求恢复朝向、转向和原地保持。','10 Hz projection. The task includes heading recovery and a pivot with a drift guard.'):fut?tr('给定新支点和质量倍数。模型只接收指令，连续预测 3 秒。图示每秒 80 帧，判分使用全部 1,200 帧。','Given a site and load multiplier, forecast for 3 s without observations. Show 80 Hz and score all 1,200 samples.'):tr('控制器提前生成整段指令和朝向预测。橙色曲线为选中的对照，若无可行方案则不绘制。','All commands and headings are set in advance. The orange control trace is absent if planning failed.'))
+ const card=(x,y)=>`<div>${x}<b>${y}</b></div>`
+ let y=fut?F.unchanged?.peak:first?s.placement:u[control]?.error
+ $('cards').innerHTML=card(first?tr('放置误差','Placement'):tr('对照峰值','Control peak'),mm(y))+card(first?tr('终点误差','Final error'):tr('模型峰值','Model peak'),mm(first?s.final:fut?s?.peak:s?.error))
+ let row=(x,y)=>`<div class="row"><span>${x}</span><b>${y}</b></div>`
+ $('physical').innerHTML=row(first?tr('换手时相对速度','Relative speed'):tr('最大朝向误差','Peak yaw error'),first?(r.exchange.speed==null?'—':r.exchange.speed.toFixed(3)+' m/s'):(s?.yaw!=null?(s.yaw*1000).toFixed(3)+' mrad':'—'))+row(tr('货物占比 · 真值 / 估计','Share · true / fit'),(r.theta*100).toFixed(3)+'% / '+(p.h==null?'—':(100/(1+p.h)).toFixed(3)+'%'))
+ put('why',first?tr('何时需要换手？','When to change grips?'):fut?tr('由动作反推一个能运行的身体','From motion to an executable body'):tr('换一个支点，重算每个驱动的动作','Replan every drive for a new holder'))
+ put('method',first?tr('若一组可能身体的位移差异超过预算，控制器会请求一次换手，推断哪个夹爪接住了货物。若两个夹爪在同一连杆上，它可以拒绝猜测。','If the displacement uncertainty exceeds budget, change grips and infer the new holder. The controller can abstain when both grips share one link.'):fut?tr('从第一次搬运前冻结的参数生成独立 MuJoCo 模型。让未承重的连杆夹住货物，改变质量和转动惯量，再用一段全新随机指令检验预测。','Compile a separate MuJoCo body from the pre-delivery fit. Change the support, mass and spin inertia. Compare both predictions against the original machine on new random commands.'):tr('从静止姿态出发，在 280 毫秒内移动 20 毫米。测试每条从未承重的连杆。选中图中的编号可查看该位置的数据。','Move 20 mm in 280 ms from rest. Test every unused holder. Select a numbered link to inspect its result.'))
+ $('extra').innerHTML=`<b>${first?'194 / 200':fut?'198 / 200':'1,383 / 1,385'}</b>${tr('常规组','Regular')}<p>${first?tr('首次搬运和转向全部通过的机器。','Bodies passing delivery and pivot.'):fut?tr('位置、朝向和所有滑动关节同时达标。高噪声下为 72/100。','All three tests passed. Under higher noise, 72/100 passed.'):tr('新支点测试通过次数，同一机器的多次测试相互关联。','Passing sites. Sites on one machine share the same fit.')}</p>`
+}
+function draw(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='https://artificialzeng.github.io/KineTape/?lang='+document.documentElement.lang
+ put('title',tr('只换一次手，能认出自己的身体吗？','Can one handoff reveal the body?'))
+ put('lang',zh?'English':'中文')
+ put('lede',tr('一件货物，两个安装位置未知的夹爪。机器人从承重变化辨识身体，生成新动作，预测改变载荷后的运动。','One object, two unlabelled grips. Learn the body, plan for new supports and predict motion under a changed load.'))
+ put('first',tr('01　首次搬运','01　Delivery'))
+ put('unseen',tr('02　新支点','02　New supports'))
+ put('future',tr('03　盲预测','03　Forecast'))
+ put('tag',tr('无预训练　/　平面仿真','NO PRETRAINING　/　PLANAR SIMULATION'))
+ put('miss',tr('下一次失败','Next failure'))
+ put('notes',tr('真实仿真轨迹，示意图只表示连杆关系。预测实验是补充分析。部分高噪声辨识产生了非正质量，模型导出器将拒绝此类结果。','Recorded simulation. The topology diagram is schematic. Forecasts are a secondary analysis. The exporter rejects nonpositive inferred masses under high noise.'))
+ $('study').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+tr('docs/regrasp.zh-CN.md','regrasp/README.md')
+ put('study',tr('研究与局限 ↗','Study ↗'));put('code',tr('模型导出器 ↗','XML exporter ↗'));put('data',tr('完整数据 ↗','Records ↗'))
+ show(i,true,port)
+}
+for(let m of ['future','first','unseen'])$(m).onclick=()=>{mode=m;show(i,true,port)}
+$('network').onclick=e=>{let el=e.target.closest('[data-j]');if(el){mode='unseen';show(i,true,+el.dataset.j)}}
+$('choice').onclick=e=>{if(e.target.dataset.c){control=e.target.dataset.c;show(i,false,port)}}
+$('site').onchange=e=>show(i,false,+e.target.value)
+$('lang').onclick=()=>{zh=!zh;draw()}
+$('group').onchange=e=>show(R.findIndex(x=>x.group===e.target.value),true)
+$('pick').onchange=e=>show(+e.target.value)
+$('list').onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)}
+const step=j=>subset[(subset.indexOf(i)+j+subset.length)%subset.length]
+$('next').onclick=()=>show(step(1))
+$('prev').onclick=()=>show(step(-1))
+$('miss').onclick=()=>{for(let j=1;j<=subset.length;j++){let r=R[step(j)];if(!wins(r)){show(step(j),false,r.unseen?.find(x=>!x.active?.success)?.site);break}}}
+draw()
+</script></html>

@@ -117,7 +117,8 @@ class Drifter:
         a = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
         cargo = ET.SubElement(base, "body", name="load", pos=vec([p.real, p.imag, 0.0]))
         inertial(cargo, 0j, load, ic)
-        b = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+        self.loaded_xml = ET.tostring(root, encoding="unicode")
+        b = mj.MjModel.from_xml_string(self.loaded_xml)
         self.devices = [(a, mj.MjData(a)), (b, mj.MjData(b))]
         self.drive = np.zeros((n + 3, n))
         self.address = np.array([a.joint(f"j{i}").dofadr[0] for i in self.port])
