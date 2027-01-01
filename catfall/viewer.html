@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Catfall · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+
+.board{grid-template-columns:52% 1fr}.dark{background:radial-gradient(ellipse at 60% 40%,#173d4c,#101e32 75%)}#tree{margin:9px 0}.dark .legend{color:#cfdfec}.status{font-size:14px}.light{display:flex;flex-direction:column;justify-content:space-between}.light .line{gap:4px}#tag{padding:6px 11px;font-size:13px}.line h2{font-size:18px}#chart{margin:10px 0}#cases{margin-top:20px}#jumps{display:flex;flex-wrap:wrap;gap:7px}.row{padding:9px 12px;font-size:14px}select{font:inherit;max-width:100%;background:#fff;border:1px solid #b5caca;border-radius:7px;padding:8px;color:inherit}#note{min-height:0;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf;text-align:right}table{width:100%;font-size:14px;border-collapse:collapse}#context{margin:8px 0 16px}#status{font-weight:bold}#group{flex:1}#port{font-size:14px;margin-top:9px}#stats{margin-top:20px}button[aria-pressed=true]{background:#dfeee4}.rail{overflow:auto}#stats p{line-height:1.3}#stat{white-space:nowrap}.fine{color:#c4d7e3;font-size:13px}#legend{gap:8px}#legend span{white-space:nowrap}#caption{min-height:40px;line-height:1.45;font-size:14px;margin-top:10px}#tag.warn{background:#f5e7df;color:#9d3b2c}
+@media(max-width:850px){.board{grid-template-columns:1fr}#group{flex:none;max-width:100%}#tree{max-height:340px}.light .line{gap:8px}}@media(max-width:480px){.panel{padding:12px}main{padding:13px}.legend{font-size:12px}#stats{gap:8px}.line h2{font-size:16px}.row{font-size:13px}header strong{font-size:10px}#tag{font-size:12px}#stat{white-space:normal}#caption{font-size:13px}}
+
+.board{grid-template-columns:49% 1fr}#dial{margin:2px auto 0;max-height:320px}.dark{background:radial-gradient(ellipse at 30% 54%,#163f4c 10%,#0c2034 72%)}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}#metrics div{padding:8px 12px;border-radius:10px;background:#edf5f3}#metrics div:last-child{background:#fff3ec}#metrics small{display:block;font-weight:bold}#keys{gap:13px}#note{line-height:1.45;min-height:38px;margin-top:4px}#stats{margin-top:14px}.bar{margin:12px 0}.bar button{min-width:78px}#stamp{font-size:14px;font-weight:650;min-width:75px;text-align:right}#cursor{width:50%}select{font-size:15px}#chart{margin:2px auto}#chart:focus,#dial:focus{outline:2px solid #0e9c86}#stage{font-size:13px;color:#c3dce6}#cases{padding:4px 0}#details{display:flex;gap:13px;flex-wrap:wrap;align-items:center}#details strong{font-size:14px;color:#0d6372}#details a{font-size:14px}#group{max-width:330px}th,td{white-space:nowrap}#stats big{display:inline-block}h2#titleL{font-size:17px}
+@media(max-width:850px){.board{grid-template-columns:1fr}.dark{padding:12px}.dark .line{gap:6px}#stats big{display:block}.bar label{display:none}#stamp{min-width:48px}#metrics big{font-size:21px}#stats{margin-top:9px}#stats big{margin:0;font-size:21px}#metrics small{font-size:11px}#tag{font-size:11px}#titleL{font-size:15px}#note{font-size:12px}.bar{flex-wrap:wrap}#group{max-width:100%}}
+</style><main>
+<header><a id="home" href="../index.html">KINETAPE <strong>CATFALL　/　01</strong></a><button id="language"></button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="board">
+<section class="panel dark"><div class="line"><h2 id="titleL"></h2><div><button id="idle"></button> <button id="null"></button></div></div>
+<svg id="dial" role="img" viewBox="0 0 530 313"></svg>
+<div id="legend" class="legend"></div><small id="note"></small>
+</section>
+<section class="panel light"><div class="line"><h2 id="titleR"></h2><span id="tag"></span></div>
+<svg id="chart" role="img" viewBox="0 0 520 230"></svg>
+<div id="metrics"></div><p id="caption"></p></section></div>
+<div class="bar"><button id="play"></button><label for="cursor" id="time"></label><input id="cursor" aria-label="Time" type="range" min="0" step="1"><output id="stamp"></output></div>
+<div id="stats"></div>
+<section id="cases"><div class="line"><h2 id="picker"></h2><select id="group" aria-label="Group"></select><div><button id="prev" aria-label="Previous">←</button> <select id="case" aria-label="Seed"></select> <button id="next" aria-label="Next">→</button></div></div>
+<div id="jumps"></div><div id="details"></div><p id="context"></p>
+<div class="rail"><table id="params"></table></div>
+<details open><summary id="how"></summary><p id="limit"></p><p id="links"></p></details></section></main>
+<script>
+const R=/*DATA*/,T=/*TAPES*/, $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s
+let i=R.findIndex(r=>r.seed===Number(location.hash.slice(1))),zh=new URLSearchParams(location.search).get('lang')!=='en',mode='idle',frames,taskTimer=null
+if(i<0)i=4
+const names=()=>zh?['常规组','十倍位置噪声','有轴承阻力','空载冲击']:['Regular','10× position noise','Bearing drag','Shock without cargo'],group=r=>['main','noise','drag','shock'].indexOf(r.group)
+const teal='#008578',coral='#ca502d',sun='#ffcb77',mint='#69efcd',silver='#c0d9e1',ink='#12273c',degree=x=>(x*180/Math.PI).toFixed(1)+'°'
+const tr=(a,b)=>zh?a:b,format=(x,n=3)=>Number(x).toFixed(n),pct=(x,n=3)=>format(x*100,n)+'%',point=x=>x.map(t=>format(t)).join(', ')
+const line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const label=(x,y,s,c='#536777',size=14,a='middle',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,r,c,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`
+
+function load(){
+ const r=R[i],key=r[mode]?mode:'survey',u=Uint8Array.from(atob(T[i][key]),ch=>ch.charCodeAt(0))
+ const data=new Int16Array(u.buffer),n=r.n+1
+ frames=Array.from({length:data.length/n},(_,j)=>Array.from(data.subarray(j*n,j*n+n),x=>x/10000))
+ $('cursor').max=frames.length-1
+}
+function poly(data,x,y,c,w=2){
+ return `<polyline fill="none" stroke="${c}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${w}" points="${data.map((d,j)=>x(j)+','+y(d)).join(' ')}"/>`
+}
+const arc=(a,b,r,c,w)=>`<path d="M${r*Math.cos(a)} ${-r*Math.sin(a)} A${r} ${r} 0 ${Math.abs(a-b)>Math.PI?1:0} ${b<a?1:0} ${r*Math.cos(b)} ${-r*Math.sin(b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`
+function tick(){
+ const r=R[i],f=+$('cursor').value,p=frames[f],angle=p[0],n=r.n
+ const path=[];if(r.group!=='shock')for(let k=r.tip;k>=0;k=r.parent[k])path.push(k)
+ let s=`<g transform="translate(143 150)">`+dot(0,0,126,'#0c2436','#3f6470',1.2)+dot(0,0,108,'#112f40','#547787',1)+dot(0,0,82,'#0d2537','#33566a',1)
+ const ray=(a,d,e,c,w)=>line(d*Math.cos(a),-d*Math.sin(a),e*Math.cos(a),-e*Math.sin(a),c,w)
+ for(let j=0;j<72;j++)s+=ray(j*Math.PI/36,j%6===0?109:116,123,j%6===0?silver:'#557586',j%6===0?2:1)
+ s+=arc(0,angle,95,mint,10)+ray(r.target,83,134,sun,3)+dot(132*Math.cos(r.target),-132*Math.sin(r.target),5,sun)
+ s+=dot(95*Math.cos(angle),-95*Math.sin(angle),8,'white','#75f5d6',3)
+ s+=label(0,-31,tr('底座角度','BEARING'),silver,13,'middle',700)+label(0,11,degree(angle),'#fff',34,'middle',750)+label(0,42,tr('目标 ','Goal ')+degree(r.target),sun,15,'middle',650)+'</g>'
+ s+=label(144,302,tr('起点 ','Start ')+degree(frames[0][0])+'　→　'+degree(frames.at(-1)[0]),silver,14,'middle',650)
+ s+=label(325,22,tr('电机','Port'),silver,13,'middle',600)+label(437,22,tr('实际滑轨位置','Measured slides'),silver,14,'middle',650)
+ const step=238/Math.max(1,n-1)
+ for(let j=0;j<n;j++){
+ let y=45+j*step,c=path.includes(j)?sun:mint
+ s+=label(325,y+4,j,c,14,'middle',700)+line(358,y,518,y,'#395c6a',6)+line(438,y-6,438,y+6,'#a5c5cb',1)
+ if(r.end)s+=line(438+80*r.end[j],y-7,438+80*r.end[j],y+7,'#f5f7ef',2)
+ s+=line(438,y,438+80*p[j+1],y,c,4)+dot(438+80*p[j+1],y,5,c,ink,1.3)
+ }
+ s+=label(358,306,'−1',silver,12)+label(438,306,'0',silver,12)+label(518,306,'+1',silver,12)
+ put('dial',s);$('dial').setAttribute('aria-label',degree(angle))
+ put('stamp',format(f/10,1)+' s')
+ const marker=$('marker');if(marker){let x=48+456*f/Math.max(1,Number(marker.dataset.len)-1);marker.setAttribute('x1',x);marker.setAttribute('x2',x)}
+}
+function chart(){
+ const r=R[i],t=T[i],forced=r.state==='drag'&&!!r.idle,paired=!!r.null,display=!!r.idle
+ let a=paired?t.idle_peak.map(v=>v/1000):frames.map(p=>p[0]*180/Math.PI),b=paired?t.null_peak.map(v=>v/1000):[]
+ let limit=paired?5:r.target*180/Math.PI
+ let coast=forced&&t.coast?t.coast.map(v=>v/1e5*180/Math.PI):[]
+ const n=Math.max(a.length+coast.length,b.length),hi=Math.ceil(Math.max(...a,...b,...coast,limit)*1.13+0.2),lo=paired?0:Math.floor(Math.min(...a,...coast,limit,0)-1)
+ const X=k=>48+456*k/(n-1),Y=v=>190-163*(v-lo)/(hi-lo)
+ let s=''
+ for(let j=0;j<=4;j++){
+ const v=lo+(hi-lo)*j/4,y=Y(v)
+ s+=line(48,y,504,y,'#dbe5e6')+label(39,y+5,format(v,hi-lo<12?1:0),'#546e80',13,'end')
+ s+=label(X(j*(n-1)/4),213,format(j*(n-1)/40,1)+'s','#546e80',13,'middle')
+ }
+ s+=line(48,Y(limit),504,Y(limit),'#aa7230',1.6,'6 5')
+ s+=label(50,15,paired?tr('偏移量 · mm','Excursion · mm'):tr('底座转角 · °','Bearing · °'),ink,14,'start',600)
+ s+=label(504,15,paired?tr('虚线为 5 mm 限值','Dashed limit 5 mm'):tr('虚线为目标角度','Dashed target'),'#996221',13,'end',600)
+ if(paired)s+=poly(b,X,Y,coral,2.2)
+ s+=poly(a,X,Y,teal,2.5)
+ if(coast.length)s+=poly(coast,k=>X(k+a.length),Y,coral,2.6)
+ if(!display)s+=line(X(r.event/40),28,X(r.event/40),190,'#366284',1.8,'5 4')
+ s+=`<line id="marker" data-len="${n}" y1="22" y2="191" stroke="#334e64" stroke-width="1.4" opacity=".68"/>`
+ put('chart',s)
+ put('titleR',paired?tr('转向时货物偏移了多少？','How far does the load move?'):forced?tr('强制转向后还能停稳吗？','Does forced steering hold?'):tr('辨识阶段的底座运动','Bearing during identification'))
+ $('chart').setAttribute('aria-label',$('titleR').innerText)
+ let state=r.state==='go'?(r[mode].pass?tr('全程达标','Pass'):tr('未达标','Miss')):forced?tr('拒绝 · 强制测试','Refused · forced test'):tr('暂缓执行','Declined')
+ put('tag',state);$('tag').className=r.state==='go'&&r[mode].pass?'':'warn'
+ const box=(name,v,c)=>`<div style="color:${c}"><small>${name}</small><big>${v}</big></div>`
+ const peak=k=>format(r[k].peak*1000,2)+' mm'
+ put('metrics',paired?box(tr('仅动空载支路','Idle branches'),peak('idle'),teal)+box(tr('承重电机抵消','Jacobian null space'),peak('null'),coral):
+ forced?box(tr('强制执行时角度误差','Forced heading error'),degree(r.idle.angle),teal)+box(tr('继续保持 18 秒','18 s later'),degree(r.idle.after_hold),coral):
+ box(tr('记录时长','Survey time'),r.history.at(-1).seconds+' s',teal)+box(tr('输入冲击时刻','Impulse time'),format((r.event+1)/400,3)+' s',coral))
+ let cap=paired?tr(`从同一状态出发，${r.idle.turns===r.null.turns?"两种方案都走了 "+r.idle.turns+" 圈。":"两种方案分别走了 "+r.idle.turns+" 和 "+r.null.turns+" 圈。"}曲线显示货物在底座坐标系内偏离目标的距离。`,`Same state, ${r.idle.turns} vs ${r.null.turns} loops. Distance from the cargo target in the rotating frame.`):
+ forced?tr('此处展示评估者强制执行的结果。橙线是继续保持电机指令后的漂移。','Evaluator override. Orange shows drift while holding the last references.'):
+ tr('竖虚线标记真实冲击。控制器没有收到接货时间或传感器噪声等级。','Vertical line marks the actual impulse. Neither time nor noise level was given.')
+ put('caption',cap)
+}
+function stop(){
+ clearInterval(taskTimer);taskTimer=null
+ put('play',tr('▶ 回放','▶ Play'))
+}
+function draw(){
+ const r=R[i],paired=!!r.null
+ put('titleL',tr('无动力转台','Passive yaw')+'　'+r.seed)
+ put('idle',tr('空载支路','Idle only'));put('null',tr('动作抵消','Null space'))
+ for(let k of ['idle','null']){$(k).hidden=!paired;$(k).setAttribute('aria-pressed',mode===k)}
+ put('legend',`<span style="color:${sun}">● ${tr('承重路径','Loaded path')}</span><span style="color:${mint}">● ${tr('其余电机','Other ports')}</span><span>${r.end?tr('白线为末端指令','White marks show the goal'):tr('正在辨识','Survey')}</span>`)
+ put('note',paired?tr('转台没有电机。滑轨完成一圈动作后回到原位，底座却多转了一个角度。','The pivot has no motor. Each closed slide loop leaves a net change in heading.'):tr('面板回放实际位置。承重标记取自评估者保存的连接图。','Positions from the simulation. The evaluator supplies load-path labels.'))
+ put('time',r.idle?tr('转向片段','Steering'):tr('辨识片段','Survey'))
+ chart();tick()
+}
+
+function select(j,link=true){
+ stop();i=j;mode='idle';const r=R[i];load()
+ $('cursor').value=String(Math.min(28,frames.length-1))
+ if(link)history.replaceState(null,'','#'+r.seed)
+ $('group').value=group(r)
+ put('case',R.map((v,k)=>group(v)===group(r)?`<option value="${k}">${v.seed} ${v.family}</option>`:'').join(''));$('case').value=i
+ put('context',names()[group(r)]+'　·　'+tr('真实冲击','Impulse')+' '+format((r.event+1)/400,4)+' s　·　'+tr('判断时刻','Decision')+' '+r.history.at(-1).seconds+' s　·　'+tr('目标转角','Goal')+' '+degree(r.target)+'　·　'+tr('位置噪声','Position noise')+' '+r.sigma)
+ const vocab={go:['执行','Go'],confirm:['再确认','Confirm'],drag:['轴承有阻力','Drag'],bearing:['阻力不确定','Drag unclear'],event:['冲击不明确','Weak event'],precision:['精度不足','Too uncertain'],fit:['拟合失败','Fit failed'],tree:['结构不确定','Tree unclear'],short:['样本不足','Too short'],rank:['激励不足','Low rank'],scale:['尺度不确定','Scale unclear'],range:['行程不够','Range'],radius:['半径太小','Radius'],inertia:['惯量不确定','Inertia']}
+ put('details',r.history.map(h=>`<strong>${h.seconds}s　${vocab[h.state]?tr(...vocab[h.state]):h.state}</strong>`).join(''))
+ if(r.group==='noise'&&r.state==='drag')$('context').innerHTML+='　'+tr('误报阻力，图为强制执行','False drag detection. Forced continuation shown.')
+ const comp=(a,b)=>a+' / '+(b??'—')
+ put('params','<tr>'+[tr('电机','Port'),tr('父节点 真 / 估','Parent true / fit'),tr('质量比 真 / 估','Mass true / fit'),tr('滑轨向量 真 / 估','Slide true / fit'),tr('目标指令','Setpoint')].map(s=>'<th>'+s+'</th>').join('')+'</tr>'+r.parent.map((k,j)=>`<tr><td>${j}</td><td>${comp(k,r.estimated_parent?.[j])}</td><td>${comp(r.group==='shock'?'—':format(r.mass[j]),r.estimated_mass?format(r.estimated_mass[j]):null)}</td><td>${comp(r.group==='shock'?'—':point(r.axes[j]),r.estimated_axes?point(r.estimated_axes[j]):null)}</td><td>${r.end?format(r.end[j],4):'—'}</td></tr>`).join(''))
+ draw()
+}
+function language(){
+ document.documentElement.lang=zh?'zh':'en';$('home').href='../index.html?lang='+(zh?'zh':'en')
+ put('language',zh?'English':'中文')
+ put('title',tr('没有转向电机，机器人怎样带着货物转身？','How can a robot turn without a steering motor?'))
+ put('intro',tr('机器在运动中接货，只读位置，自己找出哪些滑轨在承重。它要转到指定朝向，同时让货物在转台上的偏移不超过 5 毫米。','A moving robot identifies the load path from positions alone. It must steer while keeping the cargo within 5 mm of its target on the deck.'))
+ put('stats',[['128 / 128',tr('认对结构、接货端和时刻','Correct tree, tip and time')],['126 / 128',tr('仅用空载支路转向达标','Full passes using idle branches')],['104 / 128',tr('允许承重电机抵消时达标','Full passes with cancellation')]].map(([v,s])=>`<div><big>${v}</big><p>${s}</p></div>`).join(''))
+ put('picker',tr('全部 248 台机器','All 248 machines'))
+ put('group',names().map((s,j)=>`<option value="${j}">${s} · ${[128,64,32,24][j]}</option>`).join(''))
+ put('jumps',[tr('同为三圈','Three loops'),tr('转角不足','Short turn'),tr('对照获胜','Control wins'),tr('阻力误报','False drag'),tr('停住后漂移','Drift'),tr('只有冲击','Shock only')].map((s,k)=>`<button data-seed="${[2061004,2061064,2061096,2062005,2063002,2064000][k]}">${s}</button>`).join(''))
+ put('how',tr('实验与读图说明','How to read the experiment'))
+ put('limit',tr('以上三项统计来自常规组。滑块和圆盘回放 MuJoCo 正向动力学记录，每秒显示 10 帧。右侧偏移曲线保留每段 0.1 秒内的峰值，表格中 −1 表示底座。时间从转向前最后 0.25 秒开始，暂缓时可查看辨识过程。转台只绕竖直轴转动。仿真假设水平滑轨、共同根节点与理想瞬时刚性接货。没有实机验证。','Headline counts refer to the regular cohort. Playback samples forward dynamics at 10 Hz. Excursion traces preserve 0.1 s maxima. Parent −1 denotes the bearing. The clock starts 0.25 s before steering or shows the survey for abstentions. This simulation assumes horizontal slides, a common trunk, one vertical pivot and ideal impulsive capture. No hardware tests.'))
+ const url='https://github.com/ArtificialZeng/KineTape/'
+ put('links',`<a href="${url}blob/main/${zh?'docs/catfall.zh-CN.md':'catfall/README.md'}">${tr('研究报告','Study')}</a>　<a href="${url}blob/main/catfall/THEORY.md">${tr('数学推导','Derivation')}</a>　<a href="${url}releases/tag/catfall-1">${tr('原始记录','Recordings')}</a>`)
+ select(i,false)
+}
+$('play').onclick=()=>{
+ if(taskTimer){stop();return}
+ if(+$('cursor').value===frames.length-1)$('cursor').value=0
+ put('play',tr('Ⅱ 暂停','Ⅱ Pause'))
+ taskTimer=setInterval(()=>{$('cursor').stepUp();tick();if(+$('cursor').value===frames.length-1)stop()},100)
+}
+$('cursor').oninput=()=>{stop();tick()}
+for(let k of ['idle','null'])$(k).onclick=()=>{stop();mode=k;load();draw()}
+$('language').onclick=()=>{zh=!zh;language()}
+$('case').onchange=e=>select(+e.target.value)
+$('group').onchange=e=>select(R.findIndex(r=>group(r)===+e.target.value))
+$('prev').onclick=()=>select((i+R.length-1)%R.length)
+$('next').onclick=()=>select((i+1)%R.length)
+$('jumps').onclick=e=>{if(e.target.dataset.seed)select(R.findIndex(r=>r.seed===+e.target.dataset.seed))}
+language()
+</script></html>
