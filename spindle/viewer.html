@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Spindle · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+
+.board{grid-template-columns:52% 1fr}.dark{background:radial-gradient(ellipse at 60% 40%,#173d4c,#101e32 75%)}#tree{margin:9px 0}.dark .legend{color:#cfdfec}.status{font-size:14px}.light{display:flex;flex-direction:column;justify-content:space-between}.light .line{gap:4px}#tag{padding:6px 11px;font-size:13px}.line h2{font-size:18px}#chart{margin:10px 0}#cases{margin-top:20px}#jumps{display:flex;flex-wrap:wrap;gap:7px}.row{padding:9px 12px;font-size:14px}select{font:inherit;max-width:100%;background:#fff;border:1px solid #b5caca;border-radius:7px;padding:8px;color:inherit}#note{min-height:0;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf;text-align:right}table{width:100%;font-size:14px;border-collapse:collapse}#context{margin:8px 0 16px}#status{font-weight:bold}#group{flex:1}#port{font-size:14px;margin-top:9px}#stats{margin-top:20px}button[aria-pressed=true]{background:#dfeee4}.rail{overflow:auto}#stats p{line-height:1.3}#stat{white-space:nowrap}.fine{color:#c4d7e3;font-size:13px}#legend{gap:8px}#legend span{white-space:nowrap}#caption{min-height:40px;line-height:1.45;font-size:14px;margin-top:10px}#tag.warn{background:#f5e7df;color:#9d3b2c}
+@media(max-width:850px){.board{grid-template-columns:1fr}#group{flex:none;max-width:100%}#tree{max-height:340px}.light .line{gap:8px}}@media(max-width:480px){.panel{padding:12px}main{padding:13px}.legend{font-size:12px}#stats{gap:8px}.line h2{font-size:16px}.row{font-size:13px}header strong{font-size:10px}#tag{font-size:12px}#stat{white-space:normal}#caption{font-size:13px}}
+</style>
+<main>
+<header><a id="home" href="../index.html">KINETAPE <strong>SPINDLE　/　01</strong></a><button id="language"></button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="board">
+<section class="panel dark">
+<div class="line"><h2 id="heading"></h2><div><button id="model"></button> <button id="truth"></button></div></div>
+<svg id="tree" viewBox="0 0 560 316" role="img"></svg>
+<div id="legend" class="legend"></div>
+<div class="fine" id="port"></div>
+</section>
+<section class="panel light">
+<div class="line"><h2 id="metric"></h2><span id="tag"></span></div>
+<div><svg id="chart" viewBox="0 0 500 219" role="img"></svg><div class="legend" id="keys"></div></div>
+<div><div class="row" id="row"></div><p id="caption"></p></div>
+</section></div>
+<div id="stats"></div>
+<section id="cases">
+<div class="line"><h2 id="picker"></h2><select id="group"></select><div><button id="prev" aria-label="Previous">←</button> <select id="case"></select> <button id="next" aria-label="Next">→</button></div></div>
+<div id="jumps"></div><p id="context"></p>
+<div class="rail"><table id="params"></table></div>
+<details open><summary id="how"></summary><p id="limit"></p><p id="links"></p></details>
+</section></main>
+<script>
+const R=/*RECORDS*/, $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s
+const tag=r=>r.seed+'-'+r.family,choose=s=>R.findIndex(r=>tag(r)===s),group=r=>r.n===4?2:r.looks?(r.sigma===.004?1:0):(r.sigma===.004?3:4)
+let zh=new URLSearchParams(location.search).get('lang')!=='en',i=choose(location.hash.slice(1)),reveal=false
+if(i<0)i=114
+const tr=(a,b)=>zh?a:b,format=(x,n=3)=>Number(x).toFixed(n),pct=(x,n=3)=>format(x*100,n)+'%',point=x=>x.map(t=>format(t)).join(', ')
+const line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const label=(x,y,s,c='#536777',size=14,a='middle',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,r,c,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`
+function tree(r){
+ const solved=!!r.estimated_parent,real=reveal||!solved,p=real?r.parent:r.estimated_parent,t=real?r.tip:r.estimated_tip,U=real?r.axes:r.estimated_axes,M=real?r.mass:r.estimated_mass
+ $('model').disabled=!solved
+ $('model').setAttribute('aria-pressed',!real);$('truth').setAttribute('aria-pressed',real)
+ put('heading',tr('滑轨连接图','Slide tree')+'　'+r.seed)
+ put('model',tr('推断','Estimate'));put('truth',tr('真实','Truth'))
+ const path=[];for(let j=t;j>=0;j=p[j])path.push(j)
+ let depth=[],pos=[],count=0,leaves=[]
+ function layout(j,d){depth[j]=d;const kids=p.map((v,k)=>v===j?k:-1).filter(v=>v>=0)
+ if(!kids.length){leaves.push(j);pos[j]=count++;return}
+ kids.forEach(k=>layout(k,d+1));pos[j]=kids.reduce((a,k)=>a+pos[k],0)/kids.length}
+ layout(p.indexOf(-1),0)
+ const X=k=>65+depth[k]*452/Math.max(...depth),Y=k=>count<=1?160:35+pos[k]*232/(count-1)
+ let s='',mint='#77edd3',gold='#ffcb78',blue='#8cbddb',ink='#142b40'
+ for(let k=0;k<=Math.max(...depth);k++){let x=X(depth.indexOf(k));s+=line(x,12,x,300,'#315165',1,'3 6')}
+ p.forEach((v,k)=>{if(v<0)return
+ const a=X(v),b=Y(v),c=X(k),d=Y(k),m=(a+c)/2
+ s+=`<path d="M${a} ${b} C${m} ${b}, ${m} ${d}, ${c} ${d}" fill="none" stroke="${path.includes(k)?gold:'#578498'}" stroke-width="${path.includes(k)?4:2.3}"/>`})
+ p.forEach((v,k)=>{
+ const x=X(k),y=Y(k),c=path.includes(k)?gold:leaves.includes(k)?mint:blue,ang=-Math.atan2(U[k][1],U[k][0])*180/Math.PI
+ s+=`<g><title>${k} · ${format(M[k])} × m</title>`+dot(x,y,19,ink,c,2)+dot(x,y,15,c)+label(x,y+5.5,k,ink,16,'middle',800)
+ s+=`<path transform="translate(${x} ${y}) rotate(${ang})" d="M27 0 L18 -5 L18 5Z" fill="${c}"/>`
+ s+=label(x,y+41,format(M[k],2),'#d0e5ec',14,'middle',600)+'</g>'
+ if(v<0)s+=line(9,y,39,y,gold,3)+line(9,y-15,9,y+15,gold,5)
+ })
+ put('tree',s);$('tree').setAttribute('aria-label',tr('各电机的父节点','Parents by port')+' '+p.join(', '))
+ put('legend',`<span style="color:${gold}">● ${tr('承重路径','Loaded path')}</span><span style="color:${mint}">● ${tr('空载末端','Idle tips')}</span><span>▲ ${tr('滑轨方向','Slide axis')}</span><span>${tr('下方为质量比','Mass ratios below')}</span>`)
+ put('port',tr('每个圆代表一个电机，横向连线表示父子关系。','Each circle is one port. Lines show ancestry.')+' '+(solved?(r.structure===false?tr('本例顺序有误。','Order error here.'):tr('结构与真值一致。','Tree matches truth.')):tr('未识别，显示真值。','No estimate. Showing truth.')))
+}
+
+const family=()=>zh?['低噪声 · 256 台','40 倍噪声 · 原方法 64 台','一阶相同 · 32 对','40 倍噪声 · 新方法 128 台','120 倍噪声 · 新方法 64 台']:['Low noise · 256','40× noise · Original 64','Matching to first order · 32 pairs','40× noise · Refit 128','120× noise · Refit 64']
+function chart(r){
+ const first=!!r.looks,g=group(r),L=r.looks||[],K=L.at(-1),done=first?!!r.errors:r.error!=null,err=done?(first?Math.max(...r.errors):r.error):null
+ let h=first?L.map(k=>[k.count/320+'s',k.bound,k.error]):['plain','variance'].map((a,j)=>[j?tr('按不确定性','Variance'):tr('最小动作','Min norm'),r[a]?.risk,r[a]?.error])
+ if(g===2)h.push([tr('共用动作','Common'),null,r.shared_floor],[tr('交换动作','Swapped'),null,r.exchanged])
+ const x=j=>65+(j+.5)*418/h.length,red='#c85439',teal='#007d73',navy='#203e58',Y=v=>180-(Math.log10(Math.max(.00001,v))+5)*34
+ let s=''
+ for(let v of [.00001,.0001,.001,.01,.1,1])s+=line(63,Y(v),490,Y(v),'#dce5e4')+label(54,Y(v)+4,pct(v,Math.max(0,-Math.log10(v)-2)),'#526b7c',13,'end')
+ s+=line(62,Y(.008),489,Y(.008),'#9b6d32',1.4,'5 4')
+ h.forEach(([name,width,actual],j)=>{
+ const xx=x(j)
+ s+=label(xx,205,name,navy,14,'middle',650)
+ if(actual==null){s+=label(xx,133,'…','#8499a7',23);return}
+ if(width!=null)s+=line(xx,Y(width),xx,Y(actual),'#98b9b9',2)+dot(xx,Y(width),6,'white',navy,2.6)
+ s+=dot(xx,Y(actual),5.4,actual>.008?red:teal)
+ if(g!==2&&width!=null&&j&&h[j-1][1]!=null&&first){
+ for(let a of [1,2])s+=line(x(j-1)+5,Y(h[j-1][a]),xx-5,Y(h[j][a]),a===1?navy:teal,1.3,'3 4')}
+ })
+ if(!h.some(v=>v[1]))s+=label(279,103,tr('未形成可执行的估计','No usable estimate'),'#577186',16)
+ put('chart',s);$('chart').setAttribute('aria-label',tr('各次判断的最差末端误差','Worst tip errors')+' '+JSON.stringify(h))
+ put('metric',g===2?tr('两台机器能共用动作吗？','One action for both?'):first?tr('接货后，何时可以执行？','When is it enough?'):tr('两套动作的误差','Two candidate plans'))
+ put('tag',!done?tr('暂缓','Declined'):r.structure===false?tr('送达 · 结构有误','Hit · wrong tree'):tr('送达 · ','Hit · ')+(first?K.count/320:5.25)+' s')
+ $('tag').className=(!done||r.structure===false)?'warn':''
+ put('keys',`<span>○ ${first?tr('误差上界','Upper bound'):tr('局部估计','Local risk')}</span><span class="teal">● ${tr('实际误差','Actual')}</span><span style="color:#915d2d">┄ ${tr('容差 0.8%','Limit 0.8%')}</span>`)
+ put('row',`<span>${tr('最差末端','Worst tip')}</span><big>${done?format(err*r.radius*1000)+' mm':'—'}</big><small>${tr('容差 ','Limit ')}${format(8*r.radius,2)} mm</small>`)
+ const firstPlan=L.find(v=>v.error!=null)
+ const notes=[firstPlan?tr(`首次判清结构时，若立即执行，误差为 ${pct(firstPlan.error)}。圆点按接货半径归一化，纵轴为对数刻度。`,`Acting as soon as the tree resolved would miss by ${pct(firstPlan.error)}. Log scale in fractions of pickup radius.`):'',
+ tr('噪声提高 40 倍后，原判据在 64 台机器上均未放行。省略号表示还不能形成方案。','The original gate declined all 64 at 40× noise. Dots marked … have no plan.'),
+ tr('共用动作一栏是两台中较差一台的理论误差下限。交换动作一栏是这台机器换用另一台的动作。','Common shows the minimax lower bound across the pair. Swapped tests the other machine’s action here.'),
+ tr('两套动作共用同一次拟合。局部估计假设连接图正确，不能提供严格误差保证。','The plans share a fitted model. Local risk assumes a correct tree and can underestimate error.'),
+ r.structure===false?tr('4 号和 7 号顺序认反了。两者仍在同一条空载路径上，控制器几乎没有使用它们。','Ports 4 and 7 are reversed on one idle path. The plan barely uses them.'):tr('噪声提高至 120 倍。共 38 台送达，其中一台识别错了结构。','At 120× noise, 38 delivered. One had a wrong tree.')]
+ put('caption',notes[g])
+}
+function draw(){
+ const r=R[i],g=group(r)
+ tree(r);chart(r)
+ put('context',family()[g]+'　·　'+tr('目标','Goal')+' ('+point(r.goal)+')　·　'+tr('接货半径','Pickup radius')+' '+format(r.radius*1000,1)+' mm　·　σ '+r.sigma+'　·　'+tr('接货端口','Loaded port')+' '+r.tip)
+ const part=(a,b)=>a+' / '+(b??'—'),command=r.looks?(r.errors?r.action:null):r[r.state]?.action
+ put('params','<tr>'+[tr('电机','Motor'),tr('父节点 真 / 估','Parent true / fit'),tr('质量比 真 / 估','Mass true / fit'),tr('方向与行程 真 / 估','Slide vector true / fit'),tr('末端指令','Command')].map(s=>'<th>'+s+'</th>').join('')+'</tr>'+r.parent.map((k,j)=>`<tr class="${r.estimated_parent&&r.estimated_parent[j]!==k?'loss':''}"><td>${j}</td><td>${part(k,r.estimated_parent?.[j])}</td><td>${part(format(r.mass[j]),r.estimated_mass?format(r.estimated_mass[j]):null)}</td><td>${part(point(r.axes[j]),r.estimated_axes?point(r.estimated_axes[j]):null)}</td><td>${command?format(command[j],5):'—'}</td></tr>`).join(''))
+ $('group').value=g
+ put('case',R.map((v,j)=>group(v)===g?`<option value="${j}">${v.seed} ${v.family}</option>`:'').join(''));$('case').value=i
+}
+function select(j){i=j;reveal=false;draw();history.replaceState(null,'','#'+tag(R[i]))}
+function language(){
+ document.documentElement.lang=zh?'zh':'en'
+ $('home').href='../index.html?lang='+(zh?'zh':'en')
+ put('language',zh?'English':'中文')
+ put('title',tr('只测一处力矩，能认出整棵机械树吗？','Can one torque signal reveal a whole tree?'))
+ put('intro',tr('在一次转身接货中，机器人要让承重端前进、所有空载端退让。它知道电机数，却不知道滑轨怎么连接。','One turn, one pickup. Move the loaded tip forward and every idle tip back. The controller knows the family and port count. Wiring is hidden.'))
+ put('group',family().map((s,j)=>`<option value="${j}">${s}</option>`).join(''))
+ put('stats',[['256 / 256',tr('低噪声下认对结构并送达','Trees and deliveries at low noise')],['21 / 256',tr('认清结构就执行会超差','Would miss at first resolved tree')],['121 / 128',tr('40 倍噪声下新方法送达','Refit deliveries at 40× noise')]].map(([v,s])=>`<div><big>${v}</big><p>${s}</p></div>`).join(''))
+ put('picker',tr('全部 576 次仿真','All 576 simulations'))
+ put('jumps',[tr('首次识别','First fit'),tr('信息不足','Decline'),tr('双机 A','Twin A'),tr('双机 B','Twin B'),tr('高噪声','High noise'),tr('认错仍送达','Wrong tree, hit')].map((s,j)=>`<button data-id="${[114,256,320,321,384,536][j]}">${s}</button>`).join(''))
+ put('how',tr('读图与边界','Reading the experiment'))
+ put('limit',tr('左图按父子关系排布，几何位置只作示意。-1 表示转台。质量以货物为单位，向量以接货半径为单位。模型假设单根公共滑轨、水平平移、理想刚性接货、运动精确跟踪和已知噪声规格。原方法用同时置信区间判断是否执行。新方法用局部近似。全部为 MuJoCo 逆动力学仿真。','The layout shows ancestry schematically. −1 denotes the rotor. Masses use payload units and vectors use pickup-radius units. Assumptions include one shared slide, planar translations, ideal rigid pickup, exact prescribed tracking and a known noise specification. The original gate uses simultaneous intervals. The refit uses local uncertainty. All trials are MuJoCo inverse dynamics.'))
+ const url='https://github.com/ArtificialZeng/KineTape/'
+ put('links',`<a href="${url}blob/main/${zh?'docs/spindle.zh-CN.md':'spindle/README.md'}">${tr('研究报告','Study')}</a>　<a href="${url}blob/main/spindle/THEORY.md">${tr('推导','Proof')}</a>　<a href="${url}releases/tag/spindle-1">${tr('原始记录','Records')}</a>`)
+ draw()
+}
+$('model').onclick=()=>{reveal=false;draw()};$('truth').onclick=()=>{reveal=true;draw()}
+$('language').onclick=()=>{zh=!zh;language()}
+$('case').onchange=e=>select(+e.target.value)
+$('group').onchange=e=>select(R.findIndex(r=>group(r)===+e.target.value))
+$('prev').onclick=()=>select((i+R.length-1)%R.length)
+$('next').onclick=()=>select((i+1)%R.length)
+$('jumps').onclick=e=>{if(e.target.dataset.id)select(+e.target.dataset.id)}
+language()
+</script>
+</html>
