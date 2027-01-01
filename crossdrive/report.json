@@ -1,0 +1,337 @@
+{
+  "terminal": {
+    "pairs": 36,
+    "events": 36,
+    "pull_alarms": 0,
+    "orders": 36,
+    "max_prefix": 0.02344947987944301,
+    "median_distance_mm": 74.0154492631429,
+    "mass_over_gain_abs_pct_median": 0.05280955784147667,
+    "ideal": 25,
+    "status": {
+      "sent": 48,
+      "unknown": 8,
+      "decline": 16
+    },
+    "errors": {
+      "window exhausted": 8
+    },
+    "failed_pairs": [
+      1570924,
+      1570935,
+      1571169,
+      1571171,
+      1571241,
+      1571321,
+      1571753,
+      1572171,
+      1572174,
+      1572179,
+      1572306,
+      1572352,
+      1572364,
+      1572440
+    ],
+    "wrong_worlds": [
+      [
+        1571753,
+        "slow",
+        false
+      ],
+      [
+        1571753,
+        "fast",
+        false
+      ],
+      [
+        1572364,
+        "slow",
+        false
+      ],
+      [
+        1572364,
+        "fast",
+        false
+      ]
+    ],
+    "ticks_median": 1325.0,
+    "serial_ticks_median": 3949.0,
+    "complete": 64,
+    "unanchored": 62,
+    "all_advance": 62,
+    "min_sv": 0.07163488310594297,
+    "knots": 10749,
+    "over_eps": 997,
+    "ratio_max": 0.014542897033912983,
+    "axis_budgets": 384,
+    "outside": 0,
+    "tip_abs_median": 8.21846591360087e-05,
+    "tip_abs_max": 0.0006894872047885081,
+    "worst_median": 0.0003707227622231288,
+    "worst_max": 0.0008454076831154178,
+    "tube_bound": [
+      0.38946946470398996,
+      1.2726295414419275,
+      2.5780589098331452
+    ],
+    "excluded": 35,
+    "excluded_pass": 22,
+    "inconclusive": [
+      1571241
+    ],
+    "active": {
+      "both": 22,
+      "individual": 44,
+      "sent": 48,
+      "wrong": 4,
+      "forced_physical": 52,
+      "mm_median": 0.14307119731640738,
+      "deg_median": 0.21209459245510864,
+      "force_pairs": 26,
+      "same_gate_pairs": 22
+    },
+    "serial": {
+      "both": 0,
+      "individual": 0,
+      "sent": 64,
+      "wrong": 64,
+      "forced_physical": 0,
+      "mm_median": 6.487338825973377,
+      "deg_median": 2.018082386163748,
+      "vs_active": {
+        "win": 22,
+        "loss": 0,
+        "tie": 14,
+        "p": 4.76837158203125e-07
+      }
+    },
+    "swapped": {
+      "both": 0,
+      "individual": 0,
+      "sent": 64,
+      "wrong": 64,
+      "forced_physical": 0,
+      "mm_median": 14.44813575239809,
+      "deg_median": 4.04009998047504,
+      "vs_active": {
+        "win": 22,
+        "loss": 0,
+        "tie": 14,
+        "p": 4.76837158203125e-07
+      }
+    },
+    "frozen": {
+      "both": 0,
+      "individual": 0,
+      "sent": 72,
+      "wrong": 72,
+      "forced_physical": 0,
+      "mm_median": 10.08039897093955,
+      "deg_median": 2.463678036471702
+    },
+    "linear": {
+      "both": 26,
+      "individual": 52,
+      "sent": 64,
+      "wrong": 12,
+      "forced_physical": 52,
+      "mm_median": 0.3376956405484753,
+      "deg_median": 0.27991829462866313,
+      "force_pairs": 26,
+      "same_gate_pairs": 22
+    },
+    "home": {
+      "both": 1,
+      "individual": 3,
+      "sent": 64,
+      "wrong": 61,
+      "forced_physical": 3,
+      "mm_median": 2.2685887263212603,
+      "deg_median": 0.7211404859782811,
+      "force_pairs": 1,
+      "same_gate_pairs": 1
+    },
+    "single": {
+      "both": 0,
+      "individual": 0,
+      "sent": 64,
+      "wrong": 64,
+      "forced_physical": 0,
+      "mm_median": 3.7938269324823546,
+      "deg_median": 0.8852274550869734,
+      "force_pairs": 0,
+      "same_gate_pairs": 0
+    },
+    "diagonal": {
+      "both": 0,
+      "individual": 1,
+      "sent": 64,
+      "wrong": 63,
+      "forced_physical": 1,
+      "mm_median": 3.440740863167232,
+      "deg_median": 1.0175208665881308,
+      "force_pairs": 0,
+      "same_gate_pairs": 0
+    },
+    "tip_1e3_effective_median": {
+      "sent": 0.08386303330031042,
+      "decline": 0.07172730731659638
+    }
+  },
+  "varied": {
+    "pairs": 24,
+    "events": 24,
+    "pull_alarms": 0,
+    "orders": 23,
+    "max_prefix": 0.02317157063653521,
+    "median_distance_mm": 67.63213598585725,
+    "mass_over_gain_abs_pct_median": 0.12052847003487521,
+    "ideal": 20,
+    "status": {
+      "sent": 44,
+      "decline": 4
+    },
+    "errors": {},
+    "failed_pairs": [
+      1590703,
+      1590704,
+      1590714,
+      1590715
+    ],
+    "wrong_worlds": [
+      [
+        1590703,
+        "slow",
+        false
+      ],
+      [
+        1590703,
+        "fast",
+        false
+      ],
+      [
+        1590715,
+        "slow",
+        false
+      ],
+      [
+        1590715,
+        "fast",
+        false
+      ]
+    ],
+    "ticks_median": 1241.0,
+    "serial_ticks_median": 4093.0,
+    "complete": 48,
+    "unanchored": 36,
+    "all_advance": 36,
+    "min_sv": 0.07957221381099172,
+    "knots": 8419,
+    "over_eps": 1028,
+    "ratio_max": 0.016548684080001763,
+    "axis_budgets": 338,
+    "outside": 4,
+    "tip_abs_median": 9.166677514207966e-05,
+    "tip_abs_max": 0.0012357440647257079,
+    "worst_median": 0.00031760257512853524,
+    "worst_max": 0.001363994779012473,
+    "active": {
+      "both": 20,
+      "individual": 40,
+      "sent": 44,
+      "wrong": 4,
+      "forced_physical": 40,
+      "mm_median": 0.2216418424168134,
+      "deg_median": 0.2255441252710189,
+      "force_pairs": 20,
+      "same_gate_pairs": 20
+    },
+    "serial": {
+      "both": 3,
+      "individual": 6,
+      "sent": 48,
+      "wrong": 42,
+      "forced_physical": 6,
+      "mm_median": 2.4984588084660686,
+      "deg_median": 1.0518997441802231,
+      "vs_active": {
+        "win": 17,
+        "loss": 0,
+        "tie": 7,
+        "p": 1.52587890625e-05
+      }
+    },
+    "swapped": {
+      "both": 2,
+      "individual": 4,
+      "sent": 48,
+      "wrong": 44,
+      "forced_physical": 4,
+      "mm_median": 5.081802761905406,
+      "deg_median": 2.007126234825296,
+      "vs_active": {
+        "win": 18,
+        "loss": 0,
+        "tie": 6,
+        "p": 7.62939453125e-06
+      }
+    },
+    "frozen": {
+      "both": 0,
+      "individual": 0,
+      "sent": 48,
+      "wrong": 48,
+      "forced_physical": 0,
+      "mm_median": 5.5951734922353165,
+      "deg_median": 1.6022816339101893
+    },
+    "linear": {
+      "both": 15,
+      "individual": 30,
+      "sent": 48,
+      "wrong": 18,
+      "forced_physical": 30,
+      "mm_median": 0.7593901254705568,
+      "deg_median": 0.3073454392750511,
+      "force_pairs": 15,
+      "same_gate_pairs": 15
+    },
+    "home": {
+      "both": 0,
+      "individual": 0,
+      "sent": 48,
+      "wrong": 48,
+      "forced_physical": 0,
+      "mm_median": 3.905313597374909,
+      "deg_median": 1.4131466434908866,
+      "force_pairs": 0,
+      "same_gate_pairs": 0
+    },
+    "single": {
+      "both": 2,
+      "individual": 5,
+      "sent": 48,
+      "wrong": 43,
+      "forced_physical": 5,
+      "mm_median": 2.2958149299494623,
+      "deg_median": 0.632150748494546,
+      "force_pairs": 2,
+      "same_gate_pairs": 2
+    },
+    "diagonal": {
+      "both": 0,
+      "individual": 1,
+      "sent": 48,
+      "wrong": 47,
+      "forced_physical": 1,
+      "mm_median": 2.0196709474420302,
+      "deg_median": 0.610454317142098,
+      "force_pairs": 0,
+      "same_gate_pairs": 0
+    },
+    "tip_1e3_effective_median": {
+      "sent": 0.08812954281309238,
+      "decline": 0.6962007170763507
+    }
+  }
+}

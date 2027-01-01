@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Crossdrive · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+</style>
+<main>
+<header><a href="https://artificialzeng.github.io/KineTape/">KINETAPE <strong> /　CROSSDRIVE</strong></a><div class="line"><small id="id"></small><button id="language"></button></div></header>
+<div class="line"><h1 id="title"></h1><span id="tag"></span></div>
+<p id="intro"></p>
+<div class="board">
+<section class="panel dark">
+<div class="line"><h2 id="gtitle"></h2><span><button id="loop"></button> <button id="tree"></button></span></div>
+<svg viewBox="0 0 460 334" id="graph" role="img"></svg>
+<div class="line"><span id="rank"></span><small id="sample"></small></div>
+<small id="note"></small>
+</section>
+<section class="panel">
+<h2 id="chartTitle"></h2><div class="legend" id="legend"></div>
+<svg viewBox="0 0 540 214" id="chart" role="img"></svg>
+<div id="metrics"></div><small id="limit"></small>
+</section>
+</div>
+<div class="bar"><button id="prev"></button><label for="cursor" id="scrub"></label><input id="cursor" aria-label="Window" type="range" min="0" max="100" value="76"><output id="time"></output><button id="next"></button></div>
+<div id="stats"></div>
+<section id="cases"><p id="context"></p><div class="line" id="jumps"></div><div class="legend" id="guide"></div><div id="grid"></div></section>
+<details open><summary id="info"></summary><p id="text"></p></details>
+<p><a id="doc" href="#"></a>　·　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/crossdrive-1">GitHub ↗</a></p>
+</main>
+<script>
+const R=@@SCORES@@,D=@@DATA@@,$=id=>document.getElementById(id),keys=['slow','fast'],colors=['#038779','#df6644']
+let i=Math.max(0,R.findIndex(r=>String(r.seed)===location.hash.slice(1))),zh=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh'),loop=true
+const t=(a,b)=>zh?a:b,txt=(id,a,b)=>$(id).textContent=t(a,b),f=(x,k=3)=>Number(x).toFixed(k)
+const line=(a,b,c,w=1,more='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${more}/>`
+const label=(x,y,s,c,size=14,b=500,anc="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anc}" font-weight="${b}">${s}</text>`
+function draw(){
+ const r=R[i],pair=D[i],u=$('cursor').value/100,n=r.order.length,j=r.order.indexOf(r.port),s=pair.slow
+ const end=Math.max(...keys.map(k=>r[k].ticks)),now=Math.round(101+(end-101)*u),idx=v=>Math.max(0,v.ticks.filter(h=>h<=now).length-1)
+ $('time').textContent=now+' / '+end+' ms'
+ $('tree').setAttribute('aria-pressed',!loop);$('loop').setAttribute('aria-pressed',loop)
+ txt('gtitle','传动比乘积示意','Ratio products')
+ txt('loop','加一条边','Odd cycle');txt('tree','只留树','Tree')
+ txt('chartTitle','末轴传动比 · 两台机器的沿途估计','Last drive · estimated ratios on the twins')
+ $('legend').innerHTML=`<span class="teal">● ${t('慢端','Slow tip')}</span><span class="coral">● ${t('快端','Fast tip')}</span><span>— ${t('隐藏真值','Hidden truth')}</span><span>• ${t('估计','Estimate')}</span>`
+ if(s){
+  let k=idx(s),a=s.truth[k],h='',coords=[]
+  const factor=loop?1:Math.min(1.15,...a.map((v,b)=>b%2?v/0.5:1.5/v))
+  for(let b=0;b<n;b++){
+    let angle=(b+1)*2*Math.PI/n-Math.PI/2
+    coords.push([230+162*Math.cos(angle),166+130*Math.sin(angle)])
+  }
+  const edge=(v,w,c,wide=2)=>line(coords[v],coords[w],c,wide)
+  for(let v=1;v<n;v++)h+=edge(v-1,v,'#6db6c2',2.6)
+  if(loop)h+=edge(0,2,'#faaf77',3.6)
+  for(let v=0;v<n;v++){
+    let [x,y]=coords[v],tip=v===j,color=tip?'#ffb47d':loop||v%2===0?'#8be9cf':'#abd2fe'
+    h+=`<circle cx="${x}" cy="${y}" r="31" fill="#123044" stroke="${color}" stroke-width="2"/>`
+    h+=label(x,y-5,'M'+r.order[v],color,12,650)+label(x,y+13,f(a[v]*(v%2?1/factor:factor)),'#fff',14,700)
+  }
+  h+=label(207,149,t('末轴','TIP')+'  M'+r.port,'#ffc298',14,700)
+  h+=label(207,181,loop?t('可解','Unique'):t('多解','Ambiguous'),'white',21,680)
+  $('graph').innerHTML=h
+  $('rank').textContent=t('无锚点时的秩','Rank without anchors')+'  '+(loop?n:n-1)+' / '+n
+  $('sample').textContent=(loop?t('慢端真值','Slow twin truth'):t('另一组解','Alternative')+' ×'+f(factor))+' · '+s.ticks[k]+' ms'
+  txt('note',loop?'橙色连线闭合三角形。即使没有已知传动比，边上的乘积也能唯一确定各点数值。':'数值已交替乘除同一系数。每条边的乘积和原先相同，末轴的传动比却变了。',loop?'The orange edge closes a triangle. Edge products now fix all positive ratios, even without anchors.':'Alternate vertices now scale by reciprocal factors. The tip ratio changes while every retained edge product stays fixed.')
+ }else{
+  $('graph').innerHTML=label(230,158,t('测量超时','Window exhausted'),'white',25,700)
+  $('rank').textContent=$('sample').textContent=''
+  txt('note','未生成完整的求解轨迹。','No completed solve trace.')
+ }
+ let X=x=>43+481*x/end,Y=d=>15+164*(1.5-d),h=''
+ for(let y of [0.5,0.75,1,1.25,1.5])h+=line([43,Y(y)],[524,Y(y)],y===1?'#8ea4ab':'#dee7e6')+label(33,Y(y)+5,f(y,2),'#5d7581',13,500,'end')
+ for(let a=0;a<=4;a++)h+=label(X(a*end/4),202,f(a*end/4000,2)+'s','#607687',13)
+ let status=''
+ keys.forEach((key,l)=>{
+   let v=pair[key],w=r[key],score=w.active,c=colors[l]
+   if(v&&j>=0){
+    let points=v.ticks.map((b,k)=>[X(b),Y(v.truth[k][j])])
+    h+=`<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" opacity=".65" stroke-width="2"/>`
+    v.ticks.forEach((b,k)=>{h+=`<circle cx="${X(b)}" cy="${Y(v.d[k][j])}" r="${k===idx(v)?5.5:2.2}" fill="${c}" stroke="white" stroke-width=".65"/>`})
+   }
+   let state=w.status==='unknown'?t('超时','Timeout'):!score.sent?t('拒绝执行','Declined'):score.pass?t('通过','Pass'):t('超差','Miss')
+   let text=score.sent?f(score.mm)+' mm　'+f(score.deg)+'°':t('未发送终点','No command')
+   status+=`<div class="row"><span style="color:${c}">${l?t('快端','Fast'):t('慢端','Slow')}</span><span><small>${t('终点','End')}　</small><big>${w.end==null?'—':f(w.end,4)}</big></span><span class="status"><b class="${score.pass?'teal':'coral'}">${state}</b><br><small>${text}</small></span></div>`
+ })
+ h+=line([X(now),11],[X(now),182],'#233b4f',1.3,'stroke-dasharray="4 4"')
+ $('chart').innerHTML=h;$('metrics').innerHTML=status
+ txt('limit','终点为电机坐标。误差取最后 200 毫秒内的最大值。','Motor endpoints. Errors are maxima over the last 200 ms.')
+}
+function select(n){
+ i=(n+R.length)%R.length
+ let r=R[i],main=r.family==='terminal'
+ document.documentElement.lang=zh?'zh':'en'
+ $('id').textContent='#'+r.seed
+ txt('language','EN','中文');txt('title','最后一根轴，靠谁来校准？','How does the last drive calibrate itself?')
+ txt('tag','仿真 · 60 对陌生身体','Simulation · 60 pairs')
+ txt('intro','同样的搬运目标，相同的接货读数。只改变末轴的传动，看看两台机器怎样在途中改写动作。','Same goal and pickup readings. Only the last transmission changes. Watch both robots revise their commands in motion.')
+ txt('scrub','测量时间','Sample time');txt('prev','← 上一对','← Back');txt('next','下一对 →','Next →')
+ const stats=main?[['22 / 36','联合求解双机通过','Pairs delivered'],['0 / 36','逐轴旧法双机通过','Previous serial policy'],['35 / 36','可排除共用终点','No shared tip endpoint']]:[['20 / 24','联合求解双机通过','Pairs delivered'],['3 / 24','逐轴旧法双机通过','Previous serial policy'],['2 / 24','互换指令双机通过','Exchanged endpoints']]
+ $('stats').innerHTML=stats.map(([x,a,b])=>`<div><big>${x}</big><p>${t(a,b)}</p></div>`).join('')
+ $('context').textContent=(main?t('三转轴组','Three spins'):t('混合组','Varied'))+'  ·  '+r.path.length+t(' 根承重轴',' carrying drives')+'  ·  '+t('目标位移 ','Target ')+f(r.distance,1)+' mm  ·  '+(main?t('共用末轴终点的姿态误差下界 ','Lower bound with shared tip ')+f(r.lower)+'°':t('本组不计算共用终点下界','No bound for this family'))+'  ·  '+t('理想传动下的模型误差 ','Model error under perfect calibration ')+f(r.ideal.mm,2)+' mm / '+f(r.ideal.deg,2)+'°'
+ $('jumps').innerHTML=[[0,'首对','First pair'],[36,'两段传动','Two transitions'],[R.findIndex(v=>v.seed===1571753),'错误执行','False commitment'],[1,'测量超时','Timeout'],[R.findIndex(v=>v.seed===1590714),'顺序识别失败','Wrong order']].map(([k,z,e])=>`<button data-i="${k}">${t(z,e)}</button>`).join('')
+ txt('guide','绿色为双机通过，红色为发送后超差，灰色为拒绝或超时。前 36 对为三转轴组。','Green delivered both. Red missed after sending. Gray declined or timed out. First 36 pairs have three spins.')
+ $('grid').innerHTML=R.map((v,k)=>`<button data-i="${k}" class="seed ${i===k?'sel':''} ${keys.every(j=>v[j].active.pass)?'':keys.some(j=>v[j].active.sent)?'loss':'skip'}">${v.seed}</button>`).join('')
+ txt('info','如何解读这张图','Reading the illustration')
+ txt('text','左图从慢端各轴的隐藏真值出发，切换到树后显示另一组解。每条边代表两个比值的乘积。切换边只演示无锚点时的代数可辨识性，不会重新运行物理仿真。控制器使用筛选后的多条实测耦合以及中心区内的已知比值。右图显示实际记录和完成后的指令，快端结束后保留最后一个读数。通过要求两台机器都满足 1 毫米、0.5° 及电机跟踪限制。','The illustration starts from the slow twin’s true ratios. Tree mode shows an alternative solution. Each edge represents a product. Switching edges illustrates identifiability without anchors and leaves the recorded simulation unchanged. The controller uses multiple filtered couplings and known central ratios. The chart shows recorded windows and final commands. The cursor holds the latest reading after each trace ends. Both robots must satisfy 1 mm, 0.5° and the motor tracking limits.')
+ txt('doc','研究说明与限制 ↗','Study and limitations ↗')
+ $('doc').href='https://github.com/ArtificialZeng/KineTape/blob/main/'+t('docs/crossdrive.zh-CN.md','crossdrive/README.md')
+ draw()
+}
+function jump(n){select(n);location.hash=R[i].seed}
+$('language').onclick=()=>{zh=!zh;select(i)}
+$('cursor').oninput=draw;$('tree').onclick=()=>{loop=false;draw()};$('loop').onclick=()=>{loop=true;draw()}
+$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1)
+document.addEventListener('click',e=>{if(e.target.dataset.i!==undefined)jump(Number(e.target.dataset.i))})
+window.onhashchange=()=>{const n=R.findIndex(r=>String(r.seed)===location.hash.slice(1));if(n>=0&&n!==i)select(n)}
+select(i)
+</script>
+</html>
