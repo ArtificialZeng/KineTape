@@ -1,0 +1,60 @@
+{
+  "shift": {
+    "N": 80,
+    "withheld": 0,
+    "closure": {
+      "observation_mm": [
+        0.1392379259231991,
+        0.31352393555257835,
+        0.6194613426074239
+      ],
+      "pass": 55,
+      "false": 1,
+      "gated_pass": 53,
+      "gated_false": 0
+    },
+    "drift": {
+      "observation_mm": [
+        0.5391157473455483,
+        0.894652797617292,
+        1.536485085643431
+      ],
+      "pass": 49,
+      "false": 7,
+      "gated_pass": 7,
+      "gated_false": 0
+    },
+    "closure_only": 6,
+    "drift_only": 0,
+    "paired_p": 0.03125
+  },
+  "noise": {
+    "N": 40,
+    "withheld": 0,
+    "closure": {
+      "observation_mm": [
+        0.7645444119230855,
+        1.607546857009637,
+        2.1497990440817496
+      ],
+      "pass": 14,
+      "false": 13,
+      "gated_pass": 0,
+      "gated_false": 0
+    },
+    "drift": {
+      "observation_mm": [
+        2.2881647489275663,
+        5.179076733222439,
+        7.549216246427612
+      ],
+      "pass": 2,
+      "false": 22,
+      "gated_pass": 0,
+      "gated_false": 0
+    },
+    "closure_only": 12,
+    "drift_only": 0,
+    "paired_p": 0.00048828125
+  }
+}
