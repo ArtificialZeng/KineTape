@@ -139,6 +139,7 @@ class Rig:
                 stiffness="1100",
                 damping="88",
             )
+        self.loaded_xml = E.tostring(root, encoding="unicode")
         self.modes.append(build())
         self.state = np.r_[0, d.qpos, d.qvel, d.act]
         self.mode = 0
