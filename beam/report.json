@@ -1,0 +1,1548 @@
+{
+  "far_1": {
+    "bodies": 64,
+    "draws": 32,
+    "prefix_s": {
+      "9": 58,
+      "10": 6
+    },
+    "decision": {
+      "scan": 64
+    },
+    "exits": {
+      "stable": 64
+    },
+    "event": 62,
+    "structure": 64,
+    "early_breach": 1,
+    "task": {
+      "success": 30,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 62,
+        "guard": 1,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.2164371547108599,
+        "min": 0.01079885291503648,
+        "max": 0.5024335133825346
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.2551650483883339,
+        "min": 0.030836827300801995,
+        "max": 0.6254647927160968
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.87,
+        "min": 23.53,
+        "max": 46.63
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0018126006717348875,
+        "min": 4.331550133607198e-05,
+        "max": 0.006567044350284379
+      },
+      "readings": {
+        "n": 64,
+        "median": 25.5,
+        "min": 7,
+        "max": 55
+      },
+      "planned": {
+        "n": 64,
+        "median": 46.0,
+        "min": 44,
+        "max": 62
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 0,
+      "covers": 61,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 0.3012136238087003,
+        "min": 0.02368796837503588,
+        "max": 0.9356681845391783
+      },
+      "at_stop_in_tol": 64,
+      "stop_s": {
+        "n": 64,
+        "median": 4.390000000000001,
+        "min": 3.52,
+        "max": 5.36
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.715,
+        "min": 12.52,
+        "max": 15.36
+      }
+    },
+    "fine": {
+      "success": 28,
+      "reference_only": 0,
+      "method_only": 3,
+      "reasons_by_body": {
+        "pass": 60,
+        "terminal": 3,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.09951919561954232,
+        "min": 0.0045582236729433,
+        "max": 0.39709224423834255
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.18455478751709792,
+        "min": 0.018165650303888826,
+        "max": 0.5540422597895768
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.880000000000003,
+        "min": 23.52,
+        "max": 46.63
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0007868547446969465,
+        "min": 1.9195539269212247e-08,
+        "max": 0.005088409150310114
+      },
+      "readings": {
+        "n": 64,
+        "median": 94.0,
+        "min": 14,
+        "max": 264
+      },
+      "planned": {
+        "n": 64,
+        "median": 146.0,
+        "min": 103,
+        "max": 351
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 8,
+      "covers": 56,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 0.1315047219009579,
+        "min": 0.00788569431655712,
+        "max": 0.850881832159364
+      },
+      "at_stop_in_tol": 63,
+      "stop_s": {
+        "n": 64,
+        "median": 4.37,
+        "min": 3.51,
+        "max": 5.38
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.700000000000001,
+        "min": 12.51,
+        "max": 15.379999999999999
+      }
+    },
+    "as_fine": {
+      "success": 25,
+      "reference_only": 5,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 56,
+        "tight miss": 6,
+        "guard": 1,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.2164371547108599,
+        "min": 0.01079885291503648,
+        "max": 0.5024335133825346
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.2551650483883339,
+        "min": 0.030836827300801995,
+        "max": 0.6254647927160968
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.87,
+        "min": 23.53,
+        "max": 46.63
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0018126006717348875,
+        "min": 4.331550133607198e-05,
+        "max": 0.006567044350284379
+      },
+      "readings": {
+        "n": 64,
+        "median": 25.5,
+        "min": 7,
+        "max": 55
+      },
+      "planned": {
+        "n": 64,
+        "median": 46.0,
+        "min": 44,
+        "max": 62
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 0,
+      "covers": 61,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 0.3012136238087003,
+        "min": 0.02368796837503588,
+        "max": 0.9356681845391783
+      },
+      "at_stop_in_tol": 64,
+      "stop_s": {
+        "n": 64,
+        "median": 4.390000000000001,
+        "min": 3.52,
+        "max": 5.36
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.715,
+        "min": 12.52,
+        "max": 15.36
+      }
+    },
+    "dense": {
+      "success": 30,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 62,
+        "guard": 1,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.06865509669488062,
+        "min": 0.0045582232152288965,
+        "max": 0.383425877160675
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.18518976986316912,
+        "min": 0.019890443070532112,
+        "max": 0.5211788630187281
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.875,
+        "min": 23.51,
+        "max": 46.63
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.000727434057456372,
+        "min": 1.9195539269212247e-08,
+        "max": 0.0045990832698203366
+      },
+      "readings": {
+        "n": 64,
+        "median": 187.5,
+        "min": 101,
+        "max": 286
+      },
+      "planned": {
+        "n": 64,
+        "median": 351.0,
+        "min": 351,
+        "max": 351
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 0,
+      "covers": 51,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 0.12384071602792972,
+        "min": 0.015231653779246644,
+        "max": 0.850881832159364
+      },
+      "at_stop_in_tol": 64,
+      "stop_s": {
+        "n": 64,
+        "median": 4.365,
+        "min": 3.5,
+        "max": 5.35
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.700000000000001,
+        "min": 12.5,
+        "max": 15.35
+      }
+    },
+    "stationary": {
+      "success": 31,
+      "reference_only": 0,
+      "method_only": 1,
+      "reasons_by_body": {
+        "pass": 63,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.21414158326964788,
+        "min": 0.02184897309085557,
+        "max": 0.5534306981560898
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.2663156240640374,
+        "min": 0.03211701242077023,
+        "max": 0.9764064006229735
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.88,
+        "min": 30.52,
+        "max": 46.66
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0018357716306812433,
+        "min": 6.82732711809464e-05,
+        "max": 0.0056754169551706535
+      },
+      "readings": {
+        "n": 64,
+        "median": 25.5,
+        "min": 7,
+        "max": 48
+      },
+      "planned": {
+        "n": 64,
+        "median": 46.5,
+        "min": 44,
+        "max": 55
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 0,
+      "covers": 57,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 19.99699503572492,
+        "min": 19.723158268635444,
+        "max": 20.33043693718454
+      },
+      "at_stop_in_tol": 0,
+      "stop_s": {
+        "n": 64,
+        "median": 4.37,
+        "min": 3.52,
+        "max": 5.37
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.715,
+        "min": 12.52,
+        "max": 15.370000000000001
+      }
+    },
+    "range": {
+      "success": 22,
+      "reference_only": 9,
+      "method_only": 1,
+      "reasons_by_body": {
+        "pass": 53,
+        "placement": 8,
+        "terminal": 2,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.36669972446930144,
+        "min": 0.040717466485270665,
+        "max": 2.502814830415166
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.4076818712672923,
+        "min": 0.016657466164387867,
+        "max": 2.4150485157011445
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 30.5,
+        "min": 30.5,
+        "max": 45.0
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0038271548454616167,
+        "min": 0.0002137576407418018,
+        "max": 0.027413724868840417
+      }
+    },
+    "precise": {
+      "success": 31,
+      "reference_only": 0,
+      "method_only": 1,
+      "reasons_by_body": {
+        "pass": 63,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.03828199376841422,
+        "min": 0.00610003420106317,
+        "max": 0.23710413933148344
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.16001623678262267,
+        "min": 0.0038116108143818606,
+        "max": 0.5978691148457518
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 30.5,
+        "min": 30.5,
+        "max": 45.0
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.00034361084657624774,
+        "min": 1.138870749223253e-05,
+        "max": 0.0031403515396152826
+      }
+    },
+    "force9": {
+      "success": 30,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 62,
+        "guard": 1,
+        "corridor": 1
+      },
+      "placement_mm": {
+        "n": 64,
+        "median": 0.2164371547108599,
+        "min": 0.01079885291503648,
+        "max": 0.4893348361698063
+      },
+      "end_mm": {
+        "n": 64,
+        "median": 0.2530682786575701,
+        "min": 0.030836827300801995,
+        "max": 0.6254647927160968
+      },
+      "tube_mm": {
+        "n": 64,
+        "median": 6.173988222045022,
+        "min": 2.4845543059635324,
+        "max": 22.519642183503198
+      },
+      "total_s": {
+        "n": 64,
+        "median": 31.795,
+        "min": 23.53,
+        "max": 46.63
+      },
+      "fraction_error": {
+        "n": 64,
+        "median": 0.0018126006717348875,
+        "min": 4.331550133607198e-05,
+        "max": 0.006645953405924776
+      },
+      "readings": {
+        "n": 64,
+        "median": 25.5,
+        "min": 7,
+        "max": 55
+      },
+      "planned": {
+        "n": 64,
+        "median": 46.0,
+        "min": 44,
+        "max": 62
+      },
+      "stops": {
+        "hit": 64
+      },
+      "fallback": 0,
+      "covers": 61,
+      "at_stop_mm": {
+        "n": 64,
+        "median": 0.3012136238087003,
+        "min": 0.02368796837503588,
+        "max": 0.9356681845391783
+      },
+      "at_stop_in_tol": 64,
+      "stop_s": {
+        "n": 64,
+        "median": 4.390000000000001,
+        "min": 3.52,
+        "max": 5.36
+      },
+      "information_s": {
+        "n": 64,
+        "median": 13.39,
+        "min": 12.52,
+        "max": 14.36
+      }
+    },
+    "tighter": {
+      "n": 64,
+      "more_reads": 64,
+      "different_tick": 54,
+      "later": 6
+    },
+    "twins_stop_apart_s": {
+      "n": 32,
+      "median": 1.1549999999999998,
+      "min": 0.62,
+      "max": 1.73
+    }
+  },
+  "side_1": {
+    "bodies": 32,
+    "draws": 32,
+    "prefix_s": {
+      "9": 32
+    },
+    "decision": {
+      "direct": 32
+    },
+    "exits": {
+      "stable": 32
+    },
+    "event": 32,
+    "structure": 32,
+    "early_breach": 0,
+    "task": {
+      "success": 32,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 32
+      },
+      "placement_mm": {
+        "n": 32,
+        "median": 0.03955284593829132,
+        "min": 0.007206728621217596,
+        "max": 0.13670438909657867
+      },
+      "end_mm": {
+        "n": 32,
+        "median": 0.14924228964220043,
+        "min": 0.007873399280351143,
+        "max": 0.49699024598195607
+      },
+      "tube_mm": {
+        "n": 32,
+        "median": 5.781648208220576,
+        "min": 2.307923426807713,
+        "max": 17.024253209744735
+      },
+      "total_s": {
+        "n": 32,
+        "median": 27.0,
+        "min": 27.0,
+        "max": 34.25
+      },
+      "fraction_error": {
+        "n": 32,
+        "median": 0.000534548359866327,
+        "min": 3.543358959101628e-05,
+        "max": 0.0017298467120815397
+      }
+    },
+    "force9": {
+      "success": 32,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 32
+      },
+      "placement_mm": {
+        "n": 32,
+        "median": 0.03955284593829132,
+        "min": 0.007206728621217596,
+        "max": 0.13670438909657867
+      },
+      "end_mm": {
+        "n": 32,
+        "median": 0.14924228964220043,
+        "min": 0.007873399280351143,
+        "max": 0.49699024598195607
+      },
+      "tube_mm": {
+        "n": 32,
+        "median": 5.781648208220576,
+        "min": 2.307923426807713,
+        "max": 17.024253209744735
+      },
+      "total_s": {
+        "n": 32,
+        "median": 27.0,
+        "min": 27.0,
+        "max": 34.25
+      },
+      "fraction_error": {
+        "n": 32,
+        "median": 0.000534548359866327,
+        "min": 3.543358959101628e-05,
+        "max": 0.0017298467120815397
+      }
+    }
+  },
+  "any_1": {
+    "bodies": 32,
+    "draws": 32,
+    "prefix_s": {
+      "9": 27,
+      "11": 2,
+      "10": 3
+    },
+    "decision": {
+      "direct": 32
+    },
+    "exits": {
+      "stable": 32
+    },
+    "event": 32,
+    "structure": 32,
+    "early_breach": 0,
+    "task": {
+      "success": 30,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 30,
+        "range": 1,
+        "turn": 1
+      },
+      "placement_mm": {
+        "n": 31,
+        "median": 0.05018698093107517,
+        "min": 0.012279165317009278,
+        "max": 0.263202102575439
+      },
+      "end_mm": {
+        "n": 31,
+        "median": 0.15403092399114615,
+        "min": 0.026212881063288444,
+        "max": 0.7576999506767388
+      },
+      "tube_mm": {
+        "n": 31,
+        "median": 2.50300012705143,
+        "min": 1.551133604484901,
+        "max": 6.206308337558566
+      },
+      "total_s": {
+        "n": 31,
+        "median": 34.25,
+        "min": 27.0,
+        "max": 77.75
+      },
+      "fraction_error": {
+        "n": 31,
+        "median": 0.0008405662516930978,
+        "min": 4.774405108431967e-06,
+        "max": 0.003552840266516477
+      }
+    },
+    "force9": {
+      "success": 30,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 30,
+        "range": 1,
+        "turn": 1
+      },
+      "placement_mm": {
+        "n": 31,
+        "median": 0.05334291361521831,
+        "min": 0.017965749659843207,
+        "max": 0.263202102575439
+      },
+      "end_mm": {
+        "n": 31,
+        "median": 0.15403092399114615,
+        "min": 0.026212881063288444,
+        "max": 0.9478751904505507
+      },
+      "tube_mm": {
+        "n": 31,
+        "median": 2.50300012705143,
+        "min": 1.551133604484901,
+        "max": 6.206308337558566
+      },
+      "total_s": {
+        "n": 31,
+        "median": 34.25,
+        "min": 27.0,
+        "max": 77.75
+      },
+      "fraction_error": {
+        "n": 31,
+        "median": 0.0008405662516930978,
+        "min": 4.774405108431967e-06,
+        "max": 0.003552840266516477
+      }
+    }
+  },
+  "far_10": {
+    "bodies": 40,
+    "draws": 20,
+    "prefix_s": {
+      "10": 10,
+      "4": 2,
+      "12": 18,
+      "9": 6,
+      "11": 4
+    },
+    "decision": {
+      "scan": 38,
+      "diagonal": 2
+    },
+    "exits": {
+      "stable": 34,
+      "refuse": 2,
+      "budget": 4
+    },
+    "event": 26,
+    "structure": 36,
+    "early_breach": 0,
+    "task": {
+      "success": 11,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "placement": 2,
+        "pass": 29,
+        "diagonal": 2,
+        "terminal": 7
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.30491939044440064,
+        "min": 0.01910055430777164,
+        "max": 2.4243964901036197
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.5623510478359808,
+        "min": 0.06598001135571761,
+        "max": 2.462019060786973
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.635,
+        "min": 23.59,
+        "max": 42.11
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0024039684376319093,
+        "min": 0.00012760188061630706,
+        "max": 0.0117691548492449
+      },
+      "readings": {
+        "n": 38,
+        "median": 24.5,
+        "min": 6,
+        "max": 47
+      },
+      "planned": {
+        "n": 38,
+        "median": 48.0,
+        "min": 44,
+        "max": 54
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 0,
+      "covers": 24,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 0.4765037603562504,
+        "min": 0.09029530477677122,
+        "max": 2.466742211050356
+      },
+      "at_stop_in_tol": 35,
+      "stop_s": {
+        "n": 38,
+        "median": 4.33,
+        "min": 3.52,
+        "max": 5.23
+      },
+      "information_s": {
+        "n": 38,
+        "median": 15.545,
+        "min": 12.64,
+        "max": 17.23
+      }
+    },
+    "fine": {
+      "success": 4,
+      "reference_only": 1,
+      "method_only": 0,
+      "reasons_by_body": {
+        "placement": 11,
+        "diagonal": 2,
+        "terminal": 13,
+        "pass": 14
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.36190326444089393,
+        "min": 0.011328064188890041,
+        "max": 2.566398157712383
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.6366981255879618,
+        "min": 0.042459612534367364,
+        "max": 2.65625737195506
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.625,
+        "min": 23.57,
+        "max": 42.1
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0020982751807963884,
+        "min": 8.700102032010992e-05,
+        "max": 0.012094539993322662
+      },
+      "readings": {
+        "n": 38,
+        "median": 77.0,
+        "min": 13,
+        "max": 261
+      },
+      "planned": {
+        "n": 38,
+        "median": 180.0,
+        "min": 104,
+        "max": 351
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 4,
+      "covers": 13,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 0.4621268785290286,
+        "min": 0.03534141192204645,
+        "max": 2.7633468690673557
+      },
+      "at_stop_in_tol": 20,
+      "stop_s": {
+        "n": 38,
+        "median": 4.32,
+        "min": 3.49,
+        "max": 5.17
+      },
+      "information_s": {
+        "n": 38,
+        "median": 15.525,
+        "min": 12.6,
+        "max": 17.17
+      }
+    },
+    "as_fine": {
+      "success": 5,
+      "reference_only": 6,
+      "method_only": 0,
+      "reasons_by_body": {
+        "placement": 2,
+        "tight miss": 14,
+        "diagonal": 2,
+        "pass": 15,
+        "terminal": 7
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.30491939044440064,
+        "min": 0.01910055430777164,
+        "max": 2.4243964901036197
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.5623510478359808,
+        "min": 0.06598001135571761,
+        "max": 2.462019060786973
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.635,
+        "min": 23.59,
+        "max": 42.11
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0024039684376319093,
+        "min": 0.00012760188061630706,
+        "max": 0.0117691548492449
+      },
+      "readings": {
+        "n": 38,
+        "median": 24.5,
+        "min": 6,
+        "max": 47
+      },
+      "planned": {
+        "n": 38,
+        "median": 48.0,
+        "min": 44,
+        "max": 54
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 0,
+      "covers": 24,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 0.4765037603562504,
+        "min": 0.09029530477677122,
+        "max": 2.466742211050356
+      },
+      "at_stop_in_tol": 35,
+      "stop_s": {
+        "n": 38,
+        "median": 4.33,
+        "min": 3.52,
+        "max": 5.23
+      },
+      "information_s": {
+        "n": 38,
+        "median": 15.545,
+        "min": 12.64,
+        "max": 17.23
+      }
+    },
+    "dense": {
+      "success": 13,
+      "reference_only": 1,
+      "method_only": 3,
+      "reasons_by_body": {
+        "terminal": 5,
+        "pass": 32,
+        "diagonal": 2,
+        "placement": 1
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.3348541829013207,
+        "min": 0.027498463840078237,
+        "max": 2.5014547992510545
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.6125088659443774,
+        "min": 0.042459612534367364,
+        "max": 2.594480957914812
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.620000000000005,
+        "min": 23.57,
+        "max": 42.1
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0019903876768278816,
+        "min": 0.00012776839699357723,
+        "max": 0.012094539993322662
+      },
+      "readings": {
+        "n": 38,
+        "median": 183.0,
+        "min": 99,
+        "max": 268
+      },
+      "planned": {
+        "n": 38,
+        "median": 351.0,
+        "min": 351,
+        "max": 351
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 0,
+      "covers": 11,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 0.4621268785290286,
+        "min": 0.03534141192204645,
+        "max": 2.7633468690673557
+      },
+      "at_stop_in_tol": 34,
+      "stop_s": {
+        "n": 38,
+        "median": 4.32,
+        "min": 3.48,
+        "max": 5.17
+      },
+      "information_s": {
+        "n": 38,
+        "median": 15.52,
+        "min": 12.59,
+        "max": 17.17
+      }
+    },
+    "stationary": {
+      "success": 13,
+      "reference_only": 1,
+      "method_only": 3,
+      "reasons_by_body": {
+        "terminal": 5,
+        "pass": 31,
+        "diagonal": 2,
+        "placement": 2
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.3143210085674792,
+        "min": 0.028909979226784045,
+        "max": 3.28988842139076
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.5893478972498833,
+        "min": 0.06372119946289466,
+        "max": 3.656250881004553
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.695,
+        "min": 30.62,
+        "max": 42.11
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0019193493013228147,
+        "min": 0.0002645904765379292,
+        "max": 0.013320638026803278
+      },
+      "readings": {
+        "n": 38,
+        "median": 24.5,
+        "min": 6,
+        "max": 46
+      },
+      "planned": {
+        "n": 38,
+        "median": 47.0,
+        "min": 44,
+        "max": 54
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 0,
+      "covers": 25,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 19.97910370865123,
+        "min": 19.68204454671179,
+        "max": 22.91188104880652
+      },
+      "at_stop_in_tol": 0,
+      "stop_s": {
+        "n": 38,
+        "median": 4.32,
+        "min": 3.48,
+        "max": 5.22
+      },
+      "information_s": {
+        "n": 38,
+        "median": 15.52,
+        "min": 12.620000000000001,
+        "max": 17.22
+      }
+    },
+    "range": {
+      "success": 11,
+      "reference_only": 1,
+      "method_only": 1,
+      "reasons_by_body": {
+        "terminal": 10,
+        "pass": 25,
+        "diagonal": 2,
+        "placement": 3
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.3538327020150783,
+        "min": 0.031947739887168806,
+        "max": 3.090596114153305
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.5779843937790162,
+        "min": 0.04417873624430175,
+        "max": 3.0826986389549065
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.5,
+        "min": 30.5,
+        "max": 40.75
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0027828734074289985,
+        "min": 0.00013900197135985337,
+        "max": 0.025676695811741257
+      }
+    },
+    "precise": {
+      "success": 12,
+      "reference_only": 1,
+      "method_only": 2,
+      "reasons_by_body": {
+        "placement": 3,
+        "pass": 29,
+        "diagonal": 2,
+        "terminal": 6
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.21049860053168676,
+        "min": 0.04452250965966907,
+        "max": 3.1852355727122212
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.4540806185121615,
+        "min": 0.062149755143675864,
+        "max": 3.175909313630859
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 5.190193770495026,
+        "min": 2.2180718086561266,
+        "max": 13.33875376024879
+      },
+      "total_s": {
+        "n": 38,
+        "median": 33.5,
+        "min": 30.5,
+        "max": 40.75
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.0016000049779230502,
+        "min": 2.8852076216778766e-05,
+        "max": 0.008446974634652049
+      }
+    },
+    "force9": {
+      "success": 11,
+      "reference_only": 2,
+      "method_only": 2,
+      "reasons_by_body": {
+        "terminal": 9,
+        "placement": 3,
+        "unavailable": 2,
+        "pass": 26
+      },
+      "placement_mm": {
+        "n": 38,
+        "median": 0.3269687410596869,
+        "min": 0.03268508609488338,
+        "max": 2.4243964901036197
+      },
+      "end_mm": {
+        "n": 38,
+        "median": 0.6340552296856052,
+        "min": 0.06598001135571761,
+        "max": 2.462019060786973
+      },
+      "tube_mm": {
+        "n": 38,
+        "median": 4.985205391733026,
+        "min": 2.2180718086561266,
+        "max": 13.221029309054847
+      },
+      "total_s": {
+        "n": 38,
+        "median": 31.67,
+        "min": 23.59,
+        "max": 39.11
+      },
+      "fraction_error": {
+        "n": 38,
+        "median": 0.002922105884562237,
+        "min": 0.00021158337882404288,
+        "max": 0.01919286069021725
+      },
+      "readings": {
+        "n": 38,
+        "median": 24.0,
+        "min": 6,
+        "max": 48
+      },
+      "planned": {
+        "n": 38,
+        "median": 48.0,
+        "min": 44,
+        "max": 56
+      },
+      "stops": {
+        "hit": 38
+      },
+      "fallback": 0,
+      "covers": 22,
+      "at_stop_mm": {
+        "n": 38,
+        "median": 0.5010867895700185,
+        "min": 0.10031556050166221,
+        "max": 2.466742211050356
+      },
+      "at_stop_in_tol": 29,
+      "stop_s": {
+        "n": 38,
+        "median": 4.3100000000000005,
+        "min": 3.52,
+        "max": 5.4
+      },
+      "information_s": {
+        "n": 38,
+        "median": 13.309999999999999,
+        "min": 12.52,
+        "max": 14.4
+      }
+    },
+    "tighter": {
+      "n": 38,
+      "more_reads": 38,
+      "different_tick": 34,
+      "later": 2
+    },
+    "twins_stop_apart_s": {
+      "n": 19,
+      "median": 1.16,
+      "min": 0.72,
+      "max": 1.66
+    }
+  },
+  "side_10": {
+    "bodies": 20,
+    "draws": 20,
+    "prefix_s": {
+      "11": 3,
+      "10": 6,
+      "9": 6,
+      "4": 1,
+      "12": 4
+    },
+    "decision": {
+      "direct": 19,
+      "metric": 1
+    },
+    "exits": {
+      "stable": 17,
+      "refuse": 1,
+      "budget": 2
+    },
+    "event": 17,
+    "structure": 18,
+    "early_breach": 0,
+    "task": {
+      "success": 14,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "terminal": 5,
+        "pass": 14,
+        "metric": 1
+      },
+      "placement_mm": {
+        "n": 19,
+        "median": 0.14223335226497408,
+        "min": 0.021048267102099012,
+        "max": 0.4556614858904065
+      },
+      "end_mm": {
+        "n": 19,
+        "median": 0.6149149806497812,
+        "min": 0.09734528905173787,
+        "max": 2.865055758700134
+      },
+      "tube_mm": {
+        "n": 19,
+        "median": 5.96871902553131,
+        "min": 2.278894522000151,
+        "max": 14.417438922866939
+      },
+      "total_s": {
+        "n": 19,
+        "median": 29.0,
+        "min": 27.0,
+        "max": 48.75
+      },
+      "fraction_error": {
+        "n": 19,
+        "median": 0.0025260228983408073,
+        "min": 0.00028670321879506466,
+        "max": 0.010413164458832114
+      }
+    },
+    "force9": {
+      "success": 13,
+      "reference_only": 1,
+      "method_only": 0,
+      "reasons_by_body": {
+        "terminal": 6,
+        "pass": 13,
+        "unavailable": 1
+      },
+      "placement_mm": {
+        "n": 19,
+        "median": 0.11589841865139079,
+        "min": 0.048969044087567484,
+        "max": 0.5644685359818961
+      },
+      "end_mm": {
+        "n": 19,
+        "median": 0.649759472358848,
+        "min": 0.09734528905173787,
+        "max": 2.6036018525378886
+      },
+      "tube_mm": {
+        "n": 19,
+        "median": 5.96871902553131,
+        "min": 2.0044390529919367,
+        "max": 13.160390243667916
+      },
+      "total_s": {
+        "n": 19,
+        "median": 34.25,
+        "min": 19.75,
+        "max": 48.75
+      },
+      "fraction_error": {
+        "n": 19,
+        "median": 0.002053191888138628,
+        "min": 0.0005443429191450411,
+        "max": 0.012225707742875236
+      }
+    }
+  },
+  "any_10": {
+    "bodies": 20,
+    "draws": 20,
+    "prefix_s": {
+      "9": 6,
+      "4": 2,
+      "11": 4,
+      "12": 8
+    },
+    "decision": {
+      "direct": 18,
+      "metric": 1,
+      "diagonal": 1
+    },
+    "exits": {
+      "stable": 13,
+      "refuse": 2,
+      "budget": 5
+    },
+    "event": 10,
+    "structure": 17,
+    "early_breach": 0,
+    "task": {
+      "success": 8,
+      "reference_only": 0,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 8,
+        "metric": 1,
+        "terminal": 8,
+        "diagonal": 1,
+        "range": 1,
+        "placement": 1
+      },
+      "placement_mm": {
+        "n": 17,
+        "median": 0.169440352478394,
+        "min": 0.04052604265106242,
+        "max": 1.7738445079032563
+      },
+      "end_mm": {
+        "n": 17,
+        "median": 1.132421605964687,
+        "min": 0.1555275908543513,
+        "max": 2.9917773167570325
+      },
+      "tube_mm": {
+        "n": 17,
+        "median": 3.204212153574893,
+        "min": 1.5397891277140574,
+        "max": 4.796329381437524
+      },
+      "total_s": {
+        "n": 17,
+        "median": 37.25,
+        "min": 27.0,
+        "max": 88.0
+      },
+      "fraction_error": {
+        "n": 17,
+        "median": 0.0011371621425898815,
+        "min": 0.00011206578622385832,
+        "max": 0.010612286803978882
+      }
+    },
+    "force9": {
+      "success": 6,
+      "reference_only": 2,
+      "method_only": 0,
+      "reasons_by_body": {
+        "pass": 6,
+        "unavailable": 2,
+        "terminal": 10,
+        "range": 1,
+        "placement": 1
+      },
+      "placement_mm": {
+        "n": 17,
+        "median": 0.19766698217454115,
+        "min": 0.05470774868319241,
+        "max": 1.909104356781133
+      },
+      "end_mm": {
+        "n": 17,
+        "median": 1.2282327233905286,
+        "min": 0.1555275908543513,
+        "max": 3.664534842506142
+      },
+      "tube_mm": {
+        "n": 17,
+        "median": 3.204212153574893,
+        "min": 1.5397891277140574,
+        "max": 4.497287211017812
+      },
+      "total_s": {
+        "n": 17,
+        "median": 41.5,
+        "min": 27.0,
+        "max": 85.0
+      },
+      "fraction_error": {
+        "n": 17,
+        "median": 0.005121208084987755,
+        "min": 0.00011909559312961449,
+        "max": 0.0156698362022214
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Beam · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#15273b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1260px;padding:23px 34px 50px}header,.line,.legend,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:17px}a{color:inherit}header a{font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.06em}header strong{font-size:13px;margin-left:14px;color:#43726e;letter-spacing:.14em}h1{font-size:clamp(30px,3.15vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.04em}p{margin:0;color:#4a6071}button{background:#fff;color:#15273b;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid #c9d2d8;cursor:pointer}button:hover,button:focus-visible{border-color:#009078}#tag{background:#dcebe6;color:#146753;border-radius:30px;font-size:14px;padding:8px 15px;font-weight:700}.board{display:grid;grid-template-columns:46% 1fr;gap:16px;margin-top:20px}.panel{background:#fff;border:1px solid #d6dfdd;border-radius:21px;padding:19px 23px;min-width:0}.dark{color:white;background:radial-gradient(circle at 48% 55%,#123d4e,#11253a 70%);border-color:#11283e}.dark p{color:#b5cdd5}.dark button{color:#c3d9e4;border:1px solid #426071;background:#153448;padding:6px 9px}.dark button[aria-pressed=true]{color:#082d33;border-color:#86ead1;background:#86ead1}.dark .line{gap:5px}h2{margin:0;font-size:19px;letter-spacing:-.02em}svg{width:100%;height:auto;display:block;overflow:visible}#graph{max-height:352px}#chart{margin:8px auto 10px}small,.legend{font-size:13px}.legend,#jumps{justify-content:flex-start;font-weight:650;color:#52707f;gap:17px}.teal{color:#007f74}.coral{color:#c84a30}.row{font-size:15px;font-weight:650;background:#f2f6f5;padding:11px 14px;border-radius:12px;margin-top:8px}big{font-size:26px;font-weight:720;letter-spacing:-.025em}.row small{color:#4c6574}.bar{margin:14px 0 12px;flex-wrap:nowrap;background:white;border:1px solid #d6dfdd;border-radius:12px;padding:11px 17px;gap:15px}input{accent-color:#0a807b;flex:1;min-width:45px}#time{font-size:14px;font-weight:700;color:#126958}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}#stats p{font-size:14px;display:inline}#stats>div{padding:12px 0;border-top:2px solid #97b8b6}#stats big{margin-right:10px}#jumps{margin:18px 0 10px}.seed{min-width:0;padding:8px 2px;font-size:12px;font-weight:600;color:#176c5f;background:#ddede6;border-color:#ddede6}.loss{color:#a04130;background:#f5e0d8;border-color:#f5e0d8}.skip{background:#e6ebec;color:#4c6471;border-color:#d5dedf}.sel{outline:2px solid #16334b;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:12px 0 20px}summary{cursor:pointer;font-weight:700}details{margin:22px 0}details p,#context,#limit{display:block;margin-top:10px}#rank{color:#8df0d2;font-size:14px;font-weight:650}#note{min-height:39px;display:block;color:#bdced9}#chartTitle{margin-bottom:7px}.bar label,.bar output{white-space:nowrap}.status{text-align:right}
+@media(max-width:850px){main{padding:15px}.board{grid-template-columns:1fr}#grid{grid-template-columns:repeat(6,1fr)}.panel{padding:16px}#stats{gap:10px}.row{gap:5px}#stats big{display:block;font-size:22px}header strong{font-size:11px;margin-left:6px}#stats p{font-size:12px}header{gap:6px}.bar{gap:7px;padding:10px}small{font-size:12px}.bar label{font-size:13px}#time{font-size:12px}.line h2{font-size:17px}}
+@media(max-width:490px){#grid{grid-template-columns:repeat(4,1fr)}.bar label{display:none}button{padding:7px 10px}.row{gap:6px}big{font-size:21px}.status{font-size:13px}header a{font-size:14px}header strong{letter-spacing:.06em}#chart{margin-bottom:2px}}
+
+.board{grid-template-columns:52% 1fr}.dark{background:radial-gradient(ellipse at 60% 40%,#173d4c,#101e32 75%)}#tree{margin:9px 0}.dark .legend{color:#cfdfec}.status{font-size:14px}.light{display:flex;flex-direction:column;justify-content:space-between}.light .line{gap:4px}#tag{padding:6px 11px;font-size:13px}.line h2{font-size:18px}#chart{margin:10px 0}#cases{margin-top:20px}#jumps{display:flex;flex-wrap:wrap;gap:7px}.row{padding:9px 12px;font-size:14px}select{font:inherit;max-width:100%;background:#fff;border:1px solid #b5caca;border-radius:7px;padding:8px;color:inherit}#note{min-height:0;margin-top:8px}td,th{padding:6px 8px;border-bottom:1px solid #d5dfdf;text-align:right}table{width:100%;font-size:14px;border-collapse:collapse}#context{margin:8px 0 16px}#status{font-weight:bold}#group{flex:1}#port{font-size:14px;margin-top:9px}#stats{margin-top:20px}button[aria-pressed=true]{background:#dfeee4}.rail{overflow:auto}#stats p{line-height:1.3}#stat{white-space:nowrap}.fine{color:#c4d7e3;font-size:13px}#legend{gap:8px}#legend span{white-space:nowrap}#caption{min-height:40px;line-height:1.45;font-size:14px;margin-top:10px}#tag.warn{background:#f5e7df;color:#9d3b2c}
+@media(max-width:850px){.board{grid-template-columns:1fr}#group{flex:none;max-width:100%}#tree{max-height:340px}.light .line{gap:8px}}@media(max-width:480px){.panel{padding:12px}main{padding:13px}.legend{font-size:12px}#stats{gap:8px}.line h2{font-size:16px}.row{font-size:13px}header strong{font-size:10px}#tag{font-size:12px}#stat{white-space:normal}#caption{font-size:13px}}
+
+.board{grid-template-columns:49% 1fr}#dial{margin:2px auto 0;max-height:320px}.dark{background:radial-gradient(ellipse at 30% 54%,#163f4c 10%,#0c2034 72%)}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}#metrics div{padding:8px 12px;border-radius:10px;background:#edf5f3}#metrics div:last-child{background:#fff3ec}#metrics small{display:block;font-weight:bold}#keys{gap:13px}#note{line-height:1.45;min-height:38px;margin-top:4px}#stats{margin-top:14px}.bar{margin:12px 0}.bar button{min-width:78px}#stamp{font-size:14px;font-weight:650;min-width:75px;text-align:right}#cursor{width:50%}select{font-size:15px}#chart{margin:2px auto}#chart:focus,#dial:focus{outline:2px solid #0e9c86}#stage{font-size:13px;color:#c3dce6}#cases{padding:4px 0}#details{display:flex;gap:13px;flex-wrap:wrap;align-items:center}#details strong{font-size:14px;color:#0d6372}#details a{font-size:14px}#group{max-width:330px}th,td{white-space:nowrap}#stats big{display:inline-block}h2#titleL{font-size:17px}
+@media(max-width:850px){.board{grid-template-columns:1fr}.dark{padding:12px}.dark .line{gap:6px}#stats big{display:block}.bar label{display:none}#stamp{min-width:48px}#metrics big{font-size:21px}#stats{margin-top:9px}#stats big{margin:0;font-size:21px}#metrics small{font-size:11px}#tag{font-size:11px}#titleL{font-size:15px}#note{font-size:12px}.bar{flex-wrap:wrap}#group{max-width:100%}}
+#vs{font:inherit;font-size:14px;border:1px solid #99b2b0;border-radius:7px;padding:5px 8px;background:white}#note{display:block;min-height:0}#jumps{display:flex;gap:6px;flex-wrap:wrap}#jumps button{font-size:13px;padding:5px 9px}#legend{color:#d5e3e9}#chart{margin-top:10px}#caption{font-size:14px}#params{width:100%}#tag{font-size:13px}#details{margin:10px 0}#stats p{display:inline-block}#metrics big{font-size:23px}svg{font-family:inherit}#legend{gap:15px;margin-top:3px}#note{color:#d2dfe6;margin:7px 0 0}#tag{padding:5px 11px}#stats p{display:block}#titleL{font-size:16px}.bar #time{max-width:260px}#chart{margin-top:2px}.dark button{font-size:13px}#caption{min-height:58px}#note{min-height:39px}#chart{max-height:248px}#legend span{font-size:13px}#metrics .coral{color:#a34429}#vs{font-weight:650}#legend{gap:12px}#dial{max-height:337px}@media(max-width:440px){#titleL{font-size:14px}.dark button{font-size:11px}.bar button{min-width:49px}#metrics big{font-size:18px}#caption{font-size:13px}#tag{font-size:11px}} #dial{max-height:326px}#chart{max-height:230px}#caption{min-height:56px}#legend{gap:20px}#metrics span{font-size:13px}#jumps{padding-top:5px}#vs{max-width:100%}#note{min-height:35px}#tag{white-space:nowrap}td:first-child{text-align:left}#stage{font-size:13px} @media(max-width:430px){#tag{font-size:12px}#metrics{gap:5px}#metrics div{padding:6px}#metrics span{font-size:11px}#intro{font-size:14px}} </style><main>
+<header><a id="home" href="../index.html">KINETAPE <strong>BEAM　/　V1</strong></a><button id="language"></button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="board">
+<section class="panel dark"><div class="line"><h2 id="titleL"></h2><span id="stage"></span></div>
+<svg id="dial" role="img" viewBox="0 0 530 313"></svg>
+<div id="legend" class="legend"></div><small id="note"></small>
+</section>
+<section class="panel light"><div class="line"><select id="vs" aria-label="Comparison"></select><span id="tag"></span></div>
+<svg id="chart" role="img" viewBox="0 0 520 230"></svg>
+<div id="metrics"></div><p id="caption"></p></section></div>
+<div class="bar"><button id="play"></button><label for="cursor" id="time"></label><input id="cursor" aria-label="Time" type="range" min="0" step="1"><output id="stamp"></output></div>
+<div id="stats"></div>
+<section id="cases"><div class="line"><h2 id="picker"></h2><select id="group" aria-label="Group"></select><div><button id="prev" aria-label="Previous">←</button> <select id="case" aria-label="Seed"></select> <button id="next" aria-label="Next">→</button></div></div>
+<div id="jumps"></div><div id="details"></div><p id="context"></p>
+<div class="rail"><table id="params"></table></div>
+<details open><summary id="how"></summary><p id="limit"></p><p id="links"></p></details></section></main>
+<script>
+const R=/*DATA*/,T=/*TAPES*/, $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s
+const teal='#008578',coral='#ca502d',sun='#ffcb77',mint='#69efcd',silver='#c0d9e1',ink='#12273c',degree=x=>(x*180/Math.PI).toFixed(1)+'°'
+const tr=(a,b)=>zh?a:b,format=(x,n=3)=>Number(x).toFixed(n),pct=(x,n=3)=>format(x*100,n)+'%',point=x=>x.map(t=>format(t)).join(', ')
+const line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`
+const label=(x,y,s,c='#536777',size=14,a='middle',bold=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,r,c,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`
+
+
+
+
+let i=0,zh=new URLSearchParams(location.search).get('lang')!=='en',mode='task',frames=[],timer=null
+const pal=[mint,'#ffad76'],paper=[teal,coral]
+const option=(v,s)=>'<option value="'+v+'">'+s+'</option>'
+const mm=(x,n=2)=>x==null?'—':format(x*1000,n)+' mm',group=a=>['far','side','any'].indexOf(a[0].layout)+(a[0].noise===10?3:0)
+const groupNames=()=>zh?['对端 · 常规','侧置 · 常规','分支 · 常规','对端 · 强噪声','侧置 · 强噪声','分支 · 强噪声']:['Far · Regular','Side · Regular','Tree · Regular','Far · Stress','Side · Stress','Tree · Stress']
+const names=()=>zh?{task:'按任务读取 · 1 mm',fine:'收紧精度 · 0.5 mm',dense:'每 10 毫秒读取',stationary:'原地扫描后送达',range:'单次常规测距',precise:'单次精密测距',force9:'第 9 秒强制出发'}:{task:'Task schedule · 1 mm',fine:'Tighter · 0.5 mm',dense:'Every 10 ms',stationary:'Scan in place',range:'One range',precise:'Precise range',force9:'Force at 9 s'}
+const kind=r=>r.kind==='light'?tr('A　轻载','A　Light'):r.kind==='heavy'?tr('B　重载','B　Heavy'):tr('T　分支','T　Tree')
+const verdict=(r,m)=>{const k=r[m]?.reason||r.decision;return (zh?{pass:'通过',guard:'保持超差',turn:'转角超差',terminal:'终点超差',corridor:'越界',placement:'放置超差',range:'行程不足',metric:'未辨识',diagonal:'未辨识','no scan':'无可行扫描'}:{pass:'Pass',guard:'Drift',turn:'Turn miss',terminal:'Final miss',corridor:'Breach',placement:'Place miss',range:'Travel limit',metric:'No fit',diagonal:'No fit','no scan':'No scan'})[k]||k}
+const decode=s=>{if(!s)return [];const v=new DataView(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);return Array.from({length:v.byteLength/4},(_,j)=>[v.getInt16(j*4,true)/100,v.getInt16(j*4+2,true)/100])}
+const poly=(a,c,width=2.6)=>'<polyline points="'+a.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'
+function pause(){clearInterval(timer);timer=null;put('play',tr('▶ 回放','▶ Replay'))}
+function draw(){
+ const pair=R[i],tick=+$('cursor').value,max=Math.max(1,+$('cursor').max),live=pair.some(r=>r[mode]?.reads),hz=live?100:10
+ $('stamp').value=max>1?format(tick/hz,2)+' s':'—'
+ let x=j=>55+j*439/max,y=v=>249-v*8.5
+ const ext=frames.flat().map(p=>p[0]),lo=Math.min(-2,...ext),hi=Math.max(22,...ext)
+ y=v=>259-212*(v-lo)/(hi-lo)
+ let g=label(55,23,tr('沿送达方向的位移  /  mm','Progress along bearing  /  mm'),silver,15,'start',650)
+ const tol=mode==='fine'?.5:1
+ g+='<rect x="55" y="'+y(20+tol)+'" width="439" height="'+(y(20-tol)-y(20+tol))+'" fill="#f3c479" opacity=".13"/>'
+ for(let v of [0,5,10,15,20]){
+  g+=line(55,y(v),494,y(v),v==20?sun:'#406173',1,v==20?'6 4':'')+label(42,y(v)+5,v,v==20?sun:silver,14,'end')
+ }
+ for(let j=0;j<5;j++)g+=label(x(max*j/4),285,format(max*j/(4*hz),2)+' s',silver,13)
+ g+=line(x(tick),41,x(tick),264,'#94c4c7',1,'3 5')
+ if(!ext.length)g+=label(277,150,tr('本次未开始运动','No continuation'),sun,18)
+ frames.forEach((a,j)=>{
+  if(!a.length)return
+  const path=a.slice(0,tick+1).map((p,t)=>[x(t),y(p[0])])
+  const last=path.at(-1)
+  g+=poly(path,pal[j],3)+dot(...last,5,pal[j],'#102439',1.5)
+  if(tick>=a.length-1&&live)g+=dot(...last,10,'none',pal[j],1.7)+label(last[0]-5,Math.max(24,last[1]-17),j?'B':'A',pal[j],16,'middle',750)
+ })
+ put('dial',g)
+ let graph=label(24,22,live?tr('开关记录　│ 未触发　● 触发','Optical reads　│ Negative　● Trigger'):tr('初始辨识时长  /  s','Initial identification  /  s'),ink,15,'start',650)
+ pair.forEach((r,j)=>{
+  const v=r[mode],top=67+j*89,c=paper[j]
+  graph+=label(24,top,kind(r),c,16,'start',700)
+  if(live&&v?.reads){
+   const pts=v.pulses.map(k=>k/4).filter(k=>k<=tick)
+   const hit=pts.length===v.reads && v.stop==='hit'
+   const show=hit?format(v.scan_ticks/400,2)+' s':tr('等待中','Waiting')
+   graph+=label(490,top,pts.length+tr(' 次　/　',' reads　/　')+show,c,16,'end',700)
+   const xx=t=>25+460*(t-230)/Math.max(max-230,1)
+   graph+=line(25,top+31,490,top+31,'#c8d8d8',1.6)
+   for(let p of pts)graph+=line(xx(p),top+21,xx(p),top+41,c,1.45)
+   if(hit)graph+=dot(xx(pts.at(-1)),top+31,7,c,'white',1.3)
+   graph+=line(xx(Math.max(230,tick)),top+14,xx(Math.max(230,tick)),top+48,'#93a5a6',1,'3 4')
+  }else{
+   graph+=label(487,top,r.prefix+' s',c,16,'end',700)
+   graph+=line(25,top+31,487,top+31,'#e2eceb',12)+line(25,top+31,25+462*r.prefix/12,top+31,c,12)
+  }
+ })
+ if(live)graph+=label(25,222,'2.30 s','#586e80',13,'start')+label(490,222,format(max/100,2)+' s','#586e80',13,'end')
+ put('chart',graph)
+}
+function select(index,link=true){
+ pause();i=(index+R.length)%R.length
+ const pair=R[i],a=pair[0],available=['task','fine','dense','stationary'].filter(k=>a[k])
+ if(!available.includes(mode))mode='task'
+ const live=pair.some(r=>r[mode]?.reads)
+ put('vs',live?available.map(k=>option(k,names()[k])).join(''):option('task',tr('无需开关或提前停止','Direct or stopped')))
+ $('vs').disabled=!live;$('vs').value=mode
+ $('group').value=group(pair)
+ put('case',R.map((g,j)=>group(g)===group(pair)?option(j,g[0].seed+(g.every(r=>r.task?.success)?' ✓':' ×')):'').join(''))
+ $('case').value=i
+ frames=T[i].map(a=>decode(a[mode]))
+ $('cursor').max=Math.max(0,...frames.map(a=>a.length-1));$('cursor').value=$('cursor').max
+ $('cursor').disabled=$('play').disabled=+$('cursor').max===0
+ put('stage','#'+a.seed+'　·　'+groupNames()[group(pair)])
+ put('titleL',live?tr('同一动作，何时停？','When to stop?'):tr('货物运动','Cargo motion'))
+ put('legend',pair.map((r,j)=>'<span style="color:'+pal[j]+'">━ '+kind(r)+'　'+pct(r.theta,1)+'</span>').join('')+'<span style="color:'+sun+'">'+tr('目标 20 mm','Goal 20 mm')+'</span>')
+ put('note',live?tr('两台机器在同一动作中先后触发。曲线止于最后一次读取，百分比为真实载荷占比，仅用于评分。','Curves end at the last read. Load fractions are hidden from the controller.'):tr('横轴从初始辨识结束开始计时。','Time starts at the end of initial identification.'))
+ put('time',live?tr('扫描时间','Scan time'):tr('运动时间','Time'))
+ const ok=pair.every(r=>r[mode]?.success)
+ put('tag',pair.length>1?(ok?tr('两台均完成','Both pass'):tr('未全部完成','Pair failed')):verdict(a,mode))
+ $('tag').className=ok?'':'warn'
+ put('metrics',pair.map((r,j)=>'<div class="'+(j?'coral':'teal')+'"><small>'+kind(r)+' · '+(live?tr('触发时误差','Miss at hit'):tr('最终误差','Final miss'))+'</small><big>'+mm(live?r[mode]?.at_stop:r[mode]?.final,3)+'</big>　<span>'+verdict(r,mode)+'</span></div>').join(''))
+ put('caption',live?tr('上方误差按真实二维位置计算。开关每次只返回正负，首次为正便关闭。随后还需放稳货物并转动机身。','Miss uses the full 2D position. Every read returns a sign. The first positive disables the switch. Placement and a turn still follow.'):tr('本组从滑轨、朝向和加速度读数估计尺度。','These bodies infer scale from slides, yaw and acceleration.'))
+ put('details',pair.map(r=>'<strong>'+kind(r)+'　'+r.n+tr(' 根滑轨　·　辨识 ',' slides　·　Fit ')+r.prefix+' s　'+(r.exit==='budget'?tr('触及时限','Budget exit'):'')+'</strong>').join(''))
+ const row=arr=>'<tr>'+arr.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ put('params',row(zh?['机器与方法','开关次数','触发误差','终点误差','最大偏离','区间含真值','结果']:['Machine and method','Reads','At hit','Final','Excursion','Ratio covered','Result'])+pair.map(r=>Object.keys(names()).filter(k=>r[k]||k==='force9'&&r.fixed==='shared').map(k=>{let key=k==='force9'&&r.fixed==='shared'?'task':k,v=r[key];return row([kind(r)+' · '+names()[k],v.reads,mm(v.at_stop,3),mm(v.final,3),mm(v.tube),v.covers==null?'—':v.covers?'✓':'×',verdict(r,key)])}).join('')).join(''))
+ if(link)history.replaceState(null,'','?lang='+(zh?'zh':'en')+'#'+a.seed)
+ draw()
+}
+
+function setup(){
+ document.documentElement.lang=zh?'zh':'en';$('home').href='../index.html?lang='+(zh?'zh':'en')
+ put('language',tr('English','中文'))
+ put('title',tr('开关亮起时，货物已经到位了吗？','Can a switch trip just as the load arrives?'))
+ put('intro',tr('两台仿真机器的内部读数几乎相同。机器人用搬运动作扫描可能的质量比，靠一个机内开关决定何时停止测量。','Two simulated bodies share nearly identical internal readings. A delivery motion sweeps through possible mass ratios until an onboard switch fires.'))
+ put('picker',tr('逐组查看 208 台仿真机器','Explore all 208 machines'))
+ put('group',groupNames().map((s,j)=>option(j,s)).join(''))
+ put('how',tr('读数、任务与局限','What the switch measures'))
+ put('limit',tr('开关装在加速度计所在连杆。控制器先选定一个方向，每次读取货物在分界线的哪一边。每个阴性读数都计数。传感器位置、连杆质量和捕获时刻未知。光学信号为仿真假设，误差上限 0.20 毫米。结构与姿态的误差未被这个界限覆盖。','The switch shares the accelerometer link. Each read gives the side of a line chosen once before the scan. Every negative counts. The simulated switch error bound of 0.20 mm excludes errors in the learned body and measured poses.'))
+ put('links','<a href="https://github.com/ArtificialZeng/KineTape/blob/main/'+tr('docs/beam.zh-CN.md','beam/README.md')+'">'+tr('论文式说明与数学推导','Study and mathematics')+'</a>　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/beam-1">'+tr('原始数据','Raw records')+'</a>')
+ put('stats',[['64 / 64',tr('常规对端组触发时，距目标 ≤ 1 mm','Regular far bodies within 1 mm at trigger')],['30 / 32',tr('常规对端组，整对完成放置和转向','Regular pairs passing the entire task')],['11 / 20',tr('强噪声对端组，整对完成任务','Stress pairs passing the entire task')]].map(([a,b])=>'<div><big>'+a+'</big><p>'+b+'</p></div>').join(''))
+ put('context',tr('对端组按一对机器都完成计分。侧置和分支组按单台计。收紧精度会重新安排读取。密集读取每 10 毫秒采一次。原地扫描把目标推进推迟到测量之后。','Far pairs require both passes. Side and tree cases are singles. The tighter task replans exposures. Dense sampling reads every 10 ms. Stationary scanning delays progress until after measurement.'))
+ const jumps=[[2211000,tr('第一对','First pair')],[2211017,tr('途中越界','Breach')],[2213000,tr('强噪声超差','Stress miss')],[2213001,tr('提前停止','Refusal')],[2211500,tr('无需开关','No switch')],[2212000,tr('分支树','Tree')]]
+ put('jumps',jumps.map(([j,s])=>'<button data-j="'+j+'">'+s+'</button>').join(''))
+ for(const b of $('jumps').children)b.onclick=()=>{mode='task';select(R.findIndex(g=>g[0].seed===+b.dataset.j))}
+ $('dial').setAttribute('aria-label',tr('货物位移对比','Projected cargo displacement'))
+ $('chart').setAttribute('aria-label',tr('开关读取时间','Switch reads'))
+}
+$('play').onclick=()=>{
+ if(timer){pause();return}
+ if(+$('cursor').value>=+$('cursor').max)$('cursor').value=0
+ put('play',tr('Ⅱ 暂停','Ⅱ Pause'))
+ timer=setInterval(()=>{if(+$('cursor').value>=+$('cursor').max)return pause();$('cursor').value=+$('cursor').value+1;draw()},16)
+}
+$('cursor').oninput=()=>{pause();draw()}
+$('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1)
+$('group').onchange=()=>select(R.findIndex(a=>group(a)===+$('group').value))
+$('case').onchange=()=>select(+$('case').value)
+$('vs').onchange=()=>{mode=$('vs').value;select(i)}
+$('language').onclick=()=>{zh=!zh;setup();select(i)}
+setup();select(Math.max(0,R.findIndex(g=>g[0].seed===+location.hash.slice(1))),false)
+</script></html>
