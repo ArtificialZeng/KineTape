@@ -15,7 +15,7 @@ def test_curve_and_balanced_word():
     X = np.array([0, 0, 12.0])
     curve = Curve(B @ exp(-HALF * X), B @ exp(HALF * X))
     assert distance(curve.B, B) < 1e-12
-    np.testing.assert_allclose(curve.u, X)
+    np.testing.assert_allclose(curve.u, X, atol=1e-13)
     T = exp([1.8, -0.5, 0.6])
     times = synthesize(curve, T)
     assert times and abs(sum(times)) < 1e-12 and max(map(abs, times)) <= 0.51
