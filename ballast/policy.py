@@ -23,9 +23,9 @@ def cancel(f, s, ratio, goal):
     return end, loaded, float(stretch)
 
 
-def steps(stretch):
+def steps(stretch, limit=10):
     p = 0.0
-    for _ in range(10):
+    for _ in range(limit):
         p = min(1.0, p + (0.66 + p) / max(stretch, 1e-8))
         yield p
         if p == 1.0:
@@ -33,7 +33,7 @@ def steps(stretch):
     raise Wait("exchange budget")
 
 
-def act(n, goal, turn, read, move, toggle, log):
+def act(n, goal, turn, read, move, toggle, log, *, adapt=False):
     hist, f = prepare(n, read, move, log)
     if not log["need"]:
         raise Wait("not a scalar ambiguity")
@@ -66,9 +66,11 @@ def act(n, goal, turn, read, move, toggle, log):
     last = probe(first)
     (base, full), a, c, p = fit(hist, f, at, at, same_point=True)
     ratio = c / a
-    if not 1.1 < ratio < 4:
+    if not 1.1 < ratio < (7.4 if adapt else 4):
         raise Wait("ratio")
     theta = np.array([1.0 / 7.5, 1.0 / 2.4])
+    if adapt:
+        theta[1] = min(theta[1], 0.999 / ratio)
     radii = p * np.where(hist.contact[2].all(), a / theta, np.ones(2))
     end, loaded, stretch = cancel((1 - theta) * radii, theta * radii, ratio, goal)
     V = lambda x: feature(base, x)
@@ -87,7 +89,7 @@ def act(n, goal, turn, read, move, toggle, log):
     def go(law, x, target):
         return np.mean(move(glide(law, x, target))[-60:], axis=0)
 
-    for progress in steps(stretch):
+    for progress in steps(stretch, 64 if adapt else 10):
         stop = go(full, last, V(before) + progress * loaded - carrier)
         carrier += V(stop) - V(before)
         toggle(False)
