@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Orbital · KineTape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#142f3b;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1350px;padding:22px 40px 50px}header,.flex,.controls,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.flex{justify-content:space-between}header{border-bottom:1px solid #ccd6d5;padding-bottom:15px}header a{letter-spacing:2px;text-decoration:none}a{color:inherit;font-weight:700}header span{font-weight:500;letter-spacing:.04em;margin-left:11px;font-size:13px}button,select{color:inherit;background:white;border:1px solid #c7d4d3;border-radius:8px;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:#008878}h1{font-size:clamp(30px,3vw,48px);line-height:1.25;letter-spacing:-.04em;margin:22px 0 8px}h2{font-size:21px;line-height:1.35;margin:0}p{margin:6px 0;color:#4d6267}small,.minor{font-size:14px;color:#50646e}b{font-weight:680}.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:17px 0}.stats{grid-template-columns:repeat(3,1fr);gap:0;background:#153543;color:white;border-radius:16px;padding:18px 0}.stats div{padding:0 25px;border-right:1px solid #40626f}.stats div:last-child{border:0}.stats strong{font-size:clamp(27px,2.6vw,41px);line-height:1.1;display:block;letter-spacing:-.04em;margin-bottom:6px}.stats span{font-size:14px;color:#e0edef}.stats div:nth-child(2) strong{color:#ffbc86}.stats div:last-child strong{color:#7ce4ca}section{border:1px solid #d6dfdd;background:#fff;border-radius:16px;padding:20px;min-width:0}section p{font-size:14px}.tag{letter-spacing:.06em;font-weight:600;color:#38715f;font-size:12px}.plots svg{display:block;width:100%;margin:4px auto}svg text{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#54707a}#pairs{cursor:crosshair;touch-action:pan-y}.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:620}.legend i{display:inline-block;width:10px;height:10px;background:currentColor;margin-right:5px;border-radius:12px}.legend em{font-style:normal}.controls{margin-top:10px;gap:6px}#counter{background:#fdf2e8;color:#9e4b2e;border:1px solid #f0c4a5}.controls button{padding:6px 11px}#details{margin-top:16px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #e3eceb;font-size:15px}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#516972}#foot{padding:16px 0;font-size:14px}#task{margin-top:14px}#task strong{color:#007c6e}
+@media(max-width:870px){main{padding:14px}.grid{grid-template-columns:1fr}section{padding:14px}.stats div{padding:0 9px}.stats span{font-size:12px;line-height:1.4;display:block}.stats strong{font-size:23px}.stats{padding:14px 0}.legend{font-size:13px;gap:10px}.tag,header span{font-size:11px}h2{font-size:19px}button,select,td,th{font-size:13px;padding:6px}header span{margin-left:5px}#task{overflow:auto}.controls{gap:5px}.controls button{font-size:12px;padding:6px 8px}svg text{font-size:16px}}
+</style></head>
+<body><main>
+<header><a id="index" href="../index.html">KINETAPE <span> /  ORBITAL　 01 / 58</span></a><div class="buttons"><span id="group"></span><button id="lang">English</button></div></header>
+<h1 id="title"></h1><p id="subtitle"></p>
+<div class="stats"><div><strong>91 / 96</strong><span id="wins"></span></div><div><strong>4.434 mm</strong><span id="before"></span></div><div><strong>0.695 mm</strong><span id="after"></span></div></div>
+<div class="grid plots">
+<section><div class="flex"><h2 id="all"></h2><span class="tag">N = 96</span></div><p id="choose"></p><div id="leftLegend" class="legend"></div><svg id="pairs" viewBox="0 0 560 260" role="img"></svg><p id="method"></p></section>
+<section><div class="flex"><h2 id="one"></h2><span class="tag" id="flag"></span></div><p id="retrospective"></p><div id="rightLegend" class="legend"></div><svg id="curve" viewBox="0 0 560 260" role="img"></svg>
+<div class="controls"><button id="prev" aria-label="Previous">←</button><select id="seed" aria-label="Seed"></select><button id="next" aria-label="Next">→</button><button id="counter"></button><button id="typical"></button></div></section>
+</div>
+<div id="details" class="grid plots"><section><h2 id="motion"></h2><p id="caption"></p><svg id="path" viewBox="0 0 560 252" role="img"></svg><div class="legend" id="motionLegend"></div></section><section><h2 id="numbers"></h2><table id="values"></table><p id="comment"></p><p id="tails"></p></section></div>
+<section id="task"><h2 id="outcome"></h2><p id="protocol"></p><table id="score"></table><p id="warning"></p></section><div id="foot"></div>
+</main><script>
+const records=__TRACES__;
+const $=id=>document.getElementById(id),colors=['#d86526','#008676','#7685a3'],pick=(x,i)=>x.arms[i][0],lost=x=>pick(x,0)<pick(x,1),cases=records.filter(lost),ordered=records.slice().sort((x,y)=>pick(x,0)-pick(y,0))
+const cost=x=>Math.abs(pick(x,0)-4.434)+Math.abs(pick(x,1)-.695)
+const base=records.slice().sort((a,b)=>cost(a)-cost(b))[0]
+const params=new URLSearchParams(location.search)
+let en=params.get('lang')=='en',chosen=records.find(x=>x.id==+params.get('seed'))||base
+const tr=(a,b)=>en?b:a
+const line=(x,y,a,b,c='#e0e9ea',w=1)=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}"/>`
+const label=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`
+const dot=(x,y,c,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const path=(p,c)=>`<polyline points="${p.map(v=>v.map(q=>q.toFixed(2)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`
+const fmt=x=>x<.01?x.toFixed(4):x.toFixed(2)
+const names=()=>tr(['沿线','横向','静止指令'],['Along','Across','Fixed command'])
+const table=rows=>rows.map((row,i)=>'<tr>'+row.map(s=>i?`<td>${s}</td>`:`<th>${s}</th>`).join('')+'</tr>').join('')
+function render(){
+ const a=chosen.arms
+ $('seed').value=chosen.id
+ $('flag').textContent=lost(chosen)?tr('反例 · 沿线更准','Exception · along wins'):tr('横向更准','Across wins')
+ let chart=''
+ const gy=x=>220-201*Math.log1p(x)/Math.log(23)
+ for(const tick of [0,1,2,5,10,20])chart+=line(41,gy(tick),548,gy(tick))+label(34,gy(tick)+4,tick,'end')
+ chart+=label(6,13,'mm','start')+label(42,247,tr('沿线误差小','Lower along error'),'start')+label(548,247,tr('沿线误差大','Higher along error'),'end')
+ ordered.forEach((r,i)=>{let x=44+5.26*i,y=gy(pick(r,0)),z=gy(pick(r,1))
+ if(r==chosen)chart+=line(x,15,x,222,'#163442',2)
+ chart+=line(x,y,x,z,'#aac0c1',1.4)+dot(x,y,colors[0],r==chosen?5:2.55)+dot(x,z,colors[1],r==chosen?5:2.55)})
+ $('pairs').innerHTML=chart
+ let scale=Math.max(1,Math.ceil(Math.max(...a.flatMap(o=>o[2].map(Math.abs)))))
+ let y=x=>118-x*95/scale
+ chart=label(6,12,'mm','start')
+ for(let t=0;t<5;t++){let x=55+122*t
+ chart+=line(x,18,x,219)+label(x,246,(1.11*t).toFixed(2)+'s')}
+ for(let t of [-scale,-scale/2,0,scale/2,scale])chart+=line(55,y(t),543,y(t),t?'#e0e9ea':'#80989f')+label(48,y(t)+4,t,'end')
+ for(const j of [2,0,1]){let points=a[j][2].map((v,i)=>[55+488*Math.min(10*i,2219)/2219,y(v)])
+ chart+=path(points,colors[j])+dot(...points.at(-1),colors[j],4)}
+ $('curve').innerHTML=chart
+ const data=a.flatMap(z=>z[3]),span=Math.max(1,Math.ceil(Math.max(...data.flatMap(p=>p.map(Math.abs)))))
+ const X=x=>280+95*x/span,Y=y=>125-95*y/span
+ chart=label(280,15,tr('横向','Across'))+label(543,118,tr('沿线','Along'),'end')+line(20,125,542,125,'#9daeb5')+line(280,23,280,231,'#9daeb5')
+ for(let u of [-1,1])chart+=line(X(u*span),121,X(u*span),129,'#74909a')+label(X(u*span),146,u*span+' mm')
+ for(let j of [2,0,1]){const points=a[j][3].map(([x,y])=>[X(x),Y(y)]);chart+=path(points,colors[j])+dot(...points.at(-1),colors[j],4)}
+ $('path').innerHTML=chart+dot(280,125,'#153543',4)
+ $('values').innerHTML=table([tr(['动作','径向误差 / mm','实走 / mm'],['Action','Radial error / mm','Travel / mm']),...names().map((v,j)=>[v,fmt(a[j][0]),fmt(a[j][1])])])
+ $('comment').textContent=tr(`两种动作的指令峰值均为 0.10 rad，局部模型预计位移均为 ${chosen.peak.toFixed(2)} mm。图中黑点是共同起点。`,`Each pulse has a command norm of 0.10 rad at its peak. Both predict ${chosen.peak.toFixed(2)} mm of motion locally. The black dot marks their common start.`)
+}
+function draw(){
+ document.documentElement.lang=en?'en':'zh'
+ $('index').href='../index.html?lang='+document.documentElement.lang
+ const copy={
+ lang:['English','中文'],group:['零重力仿真','Zero gravity'],title:['想知道货物在哪，试试横着动','A sideways motion helps locate unseen cargo'],
+ subtitle:['机器人看不见载荷。沿着机体质心和载荷之间的连线运动，再和垂直于连线的运动比较。两次从相同状态出发，指令幅度相同。','The robot cannot see its cargo. From the same state it moves along or across the inferred line between the two mass centers, with equal command amplitude.'],
+ wins:['横向动作的径向误差更小','Bodies with lower radial error across'],before:['沿线运动的径向误差中位数','Median radial error moving along'],after:['横向运动的径向误差中位数','Median radial error moving across'],
+ all:['每台机器的两次估计','Two estimates per body'],choose:['点选任意一列。纵轴按 log(1 + 误差) 缩放。','Pick any column. Height scales with log(1 + error).'],method:['按沿线误差排序。两组实际路程中位数分别是 56.34 和 53.79 毫米。','Ordered by along error. Median travel was 56.34 mm along and 53.79 mm across.'],
+ one:['径向误差随时间的变化','Signed radial error'],retrospective:['用本轮末尾的数据回看四次动作，带正负号。','Retrospective reconstruction through the end of four pulses.'],
+ counter:['查看反例 × 5','Exceptions × 5'],typical:['中位附近','Near medians'],
+ motion:['真实载荷怎么动','Actual motion in a plane'],caption:['仿真真值投影到两种指令的预计运动方向。','Simulated displacements projected onto both predicted directions.'],
+ numbers:['这台机器的结果','Selected body'],tails:['默认案例最接近两组径向误差中位数。主指标取最后一个样本的径向误差绝对值。曲线每 20 毫秒取样并保留末点。','Default case is nearest the two medians. The score uses absolute radial error at the last sample. Charts show 20 ms samples plus the endpoint.'],
+ outcome:['定位更准，能不能送准？','How often did delivery succeed?'],protocol:['单独的交付实验要求移动 20 毫米，自主停机，再保持 200 毫秒。每 2 毫秒检查一次，全部通过 1 毫米容差才算成功。','A separate task requires a 20 mm move, a declared stop and 200 ms within 1 mm at all 101 samples.'],
+ warning:['上方的 96 台只比较定位。表中所用的交付动作按位移灵敏度选取两个方向，串联组的成功次数低于随机方向。另有 64 台无弹簧和阻尼的机器只测轨迹重建。','The 96-body comparison above tests estimation only. Delivery used two directions chosen for displacement sensitivity. On serial chains they lost to random directions. Another 64 bodies had thrust without springs or dampers for estimation only.']}
+ for(const [id,v] of Object.entries(copy))$(id).textContent=v[+en]
+ for(let id of ['leftLegend','rightLegend','motionLegend'])$(id).innerHTML=names().slice(0,id=='leftLegend'?2:3).map((v,j)=>`<em><i style="color:${colors[j]}"></i>${v}</em>`).join('')
+ $('score').innerHTML=table([tr(['策略','串联成功','误报','树形成功','误报'],['Policy','Serial','False stops','Tree','False stops']),[tr('模型选向','Two strongest directions'),'89 / 128',7,'17 / 48',1],[tr('随机正交方向','Random orthogonal directions'),'102 / 128',7,'12 / 48',1],[tr('直接修正','Direct correction'),'27 / 128',7,'1 / 48',0]])
+ $('foot').innerHTML=`<a href="https://github.com/ArtificialZeng/KineTape/tree/main/orbital">${tr('代码、证据与局限','Code, evidence and limitations')}</a>　·　<a href="https://github.com/ArtificialZeng/KineTape/releases/tag/orbital-1">${tr('下载 336 份记录','Download all 336 records')}</a>`
+ for(let id of ['curve','path','pairs'])$(id).setAttribute('aria-label',$(id=='curve'?'one':id=='path'?'motion':'all').textContent)
+ render()
+}
+$('seed').innerHTML=records.map(r=>`<option value="${r.id}"># ${r.id}</option>`).join('')
+function move(v){chosen=v;render()}
+$('lang').onclick=()=>{en=!en;draw()}
+$('seed').onchange=e=>move(records.find(x=>x.id==+e.target.value))
+$('counter').onclick=()=>move(cases[(cases.indexOf(chosen)+1)%cases.length])
+$('typical').onclick=()=>move(base)
+$('next').onclick=()=>move(records[(records.indexOf(chosen)+1)%records.length])
+$('prev').onclick=()=>move(records[(records.indexOf(chosen)+records.length-1)%records.length])
+$('pairs').onclick=e=>{const box=$('pairs').getBoundingClientRect();move(ordered[Math.min(95,Math.max(0,Math.round(((e.clientX-box.left)*560/box.width-44)/5.26)))])}
+draw()
+</script></body></html>

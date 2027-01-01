@@ -1,0 +1,18 @@
+{
+  "seed": 2371039,
+  "theta": 0.3077868248246908,
+  "rms_mm": 0.36416757786433424,
+  "peak_acceleration": 17.55906233948464,
+  "aimed": {
+    "state": "budget",
+    "hold_mm": 5.078610503578528
+  },
+  "random": {
+    "state": "budget",
+    "hold_mm": 2.335784512103655
+  },
+  "direct": {
+    "state": "budget",
+    "hold_mm": 18.421440651114327
+  }
+}
