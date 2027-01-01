@@ -55,3 +55,25 @@ def test_paired_records():
     assert json.loads(json.dumps(report(data))) == json.loads(
         (BASE / "report.json").read_text()
     )
+
+
+def test_perturbations_match_receiver_and_command_budget():
+    d = [r for r in rows() if r["noise"] == 1]
+    shifts = json.loads((BASE / "shift.json").read_text())
+    local = json.loads((BASE / "adapt.json").read_text())
+    assert len(shifts) == len(local) == len(d) == 48
+    for r, s, t in zip(d, shifts, local, strict=True):
+        assert all(r[k] == s[k] == t[k] for k in ["seed", "layout"])
+        assert (
+            t["kg"]
+            == s["variants"]["same_kg"]["helper"]
+            == r["worlds"][r["source"]]["extra_kg"]
+        )
+        assert len(t["events"]) <= 128
+        for u in [t["score"], *s["variants"].values()]:
+            assert u["success"] == (
+                max(u["placement"], u["final"]) <= 0.001
+                and u["tube"] <= 0.02
+                and max(u["turn"], u["heading"]) <= 0.006
+                and u["peak_drift"] <= 0.002
+            )
