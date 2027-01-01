@@ -146,3 +146,57 @@ def test_table():
                 abs(r["tilt_deg"] - np.rad2deg(0.65 * np.linalg.norm(r["v"][:2])))
                 < 1.0e-9
             )
+
+
+def test_reciprocal_gain_ratios():
+    pytest.importorskip("scipy")
+    from tare.proprio import gains
+
+    rng = np.random.default_rng(88)
+    k = np.exp(rng.normal(size=9))
+    X = rng.normal(size=(9, 9))
+    A = (X.T @ X) / k[:, None] + np.diag(rng.random(9))
+    estimated = gains(A)
+    np.testing.assert_allclose(estimated / estimated[0], k / k[0], atol=1.0e-10)
+
+
+def test_common_scale_is_invisible():
+    mj = pytest.importorskip("mujoco")
+    pytest.importorskip("scipy")
+    from tare.blind import HiddenServo
+
+    a, b = [HiddenServo(231, 8, "load") for _ in range(2)]
+    a.time = b.time = 114
+    r = b.r
+    for m in (r.full, r.empty):
+        m.body_mass[:] *= 2
+        m.body_inertia[:] *= 2
+        mj.mj_setConst(m, mj.MjData(m))
+    r.mass *= 2
+    r.armature *= 2
+    r.viscous *= 2
+    b.kp *= 2
+    b.kd *= 2
+    refs = np.random.default_rng(31).normal(size=(301, r.n)) * 0.004
+    np.testing.assert_allclose(a.read(refs), b.read(refs), rtol=0, atol=1.0e-9)
+    assert b.r.mass == 2 * a.r.mass
+
+
+def test_encoder_table():
+    from tare.two_report import summarize
+
+    rows = json.loads((ROOT / "blind.json").read_text())
+    assert len(rows) == 60 and {r["seed"] for r in rows} == set(range(348200, 348260))
+    assert summarize(rows) == json.loads((ROOT / "two_report.json").read_text())
+    for r in rows:
+        if "identified" in r:
+            g = r["identified"]
+            assert np.isclose(
+                g["mass_per_anchor"] / g["true_mass_per_anchor"],
+                g["geometry"]["mass"] / r["mass"],
+            )
+        if r["final"]:
+            assert r["final"]["ok"] == (
+                r["final"]["mm"] <= 1 and r["final"]["deg"] <= 0.5
+            )
+        assert r["pair_pass"] == (r["delivered"] and not r["pull"]["commit"])
